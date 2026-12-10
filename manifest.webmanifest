@@ -1,14 +1,14 @@
 {
   "name": "시스템",
   "short_name": "시스템",
-  "description": "매일 새벽 4시에 도착하는 퀘스트와 하루 시계판.",
+  "description": "하루 시계판과 앞날 사다리. 지금과 그날을 잇는 도구.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0A0A0A",
-  "theme_color": "#0A0A0A",
+  "background_color": "#F2F2F7",
+  "theme_color": "#F2F2F7",
   "lang": "ko",
   "icons": [
     {
