@@ -1,5 +1,5 @@
-/* 시스템 오프라인 캐시: 화면은 네트워크 우선(새 버전 즉시 반영), 끊기면 저장본. 기록은 여기 저장하지 않는다. */
-const V = 'system-v2.2.0';
+/* 시스템 오프라인 캐시: 화면은 네트워크 우선(서버에 매번 새 버전 확인), 끊기면 저장본. 기록은 여기 저장하지 않는다. */
+const V = 'system-v2.2.1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 const FONTS = 'fonts-v1';
 
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (r.mode === 'navigate') {
-    e.respondWith(fetch(r).then(res => {
+    e.respondWith(fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
       if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put('./index.html', cp)); }
       return res;
     }).catch(() => caches.match('./index.html')));
