@@ -244,7 +244,7 @@ textarea.inp{min-height:96px;resize:vertical;font-size:16px;line-height:1.5}
 .xrow .tm{font-family:var(--mono);font-size:13px;color:var(--sub);width:40px;flex:none}
 </style>
 <section id="v-sched" hidden>
-  <div class="vh"><h1>일정</h1><div class="act"><button class="btn sm" data-evnew="">+ 일정</button><button class="ib" data-v="set" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.1"/><circle cx="12" cy="12" r="2.3"/><path class="tth" d="M12 3.3v2.4M12 18.3v2.4M3.3 12h2.4M18.3 12h2.4M5.8 5.8l1.7 1.7M16.5 16.5l1.7 1.7M5.8 18.2l1.7-1.7M16.5 7.5l1.7-1.7"/></svg></button></div></div>
+  <div class="vh"><h1>일정</h1><div class="act"><button class="btn sm ghost" id="caltoday" data-cal="" hidden>오늘</button><button class="btn sm" data-evnew="">+ 일정</button><button class="ib" data-v="set" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.1"/><circle cx="12" cy="12" r="2.3"/><path class="tth" d="M12 3.3v2.4M12 18.3v2.4M3.3 12h2.4M18.3 12h2.4M5.8 5.8l1.7 1.7M16.5 16.5l1.7 1.7M5.8 18.2l1.7-1.7M16.5 7.5l1.7-1.7"/></svg></button></div></div>
   <div class="calh" id="calnav"></div>
   <div class="calg" id="calg"></div>
   <div class="lg2"><span><em class="ms pf"></em>모두 완료</span><span><em class="ms x"></em>놓침</span><span><em class="mt">측정</em>측정일</span><span><em class="mcb"></em>챙김</span><span style="color:var(--sig)">빨간 날짜는 공휴일</span></div>
@@ -516,7 +516,7 @@ const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"
 const CHEVL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
 
 /* ───── 시스템 정의 ───── */
-const START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12',VER='4.0.1';
+const START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12',VER='4.0.2';
 const QK=['wake','deep','run','gym','lights'];
 const QN={wake:'기상',deep:'몰입',run:'달리기',gym:'단련',lights:'소등'};
 const WAKE=[600,510,450,390];
@@ -852,7 +852,8 @@ function renderSched(){const m=CALM||TODAY.slice(0,7),y=+m.slice(0,4),mo=+m.slic
  let h='';['월','화','수','목','금','토','일'].forEach(w=>h+='<span class="wd">'+w+'</span>');h+='<span class="nil"></span>'.repeat(lead);
  for(let i=1;i<=nd;i++)h+=calCell(m+'-'+pad(i));h+='<span class="nil"></span>'.repeat((7-(lead+nd)%7)%7);$('#calg').innerHTML=h;
  const pm=ymd(new Date(y,mo-2,1)).slice(0,7),nm=ymd(new Date(y,mo,1)).slice(0,7);
- $('#calnav').innerHTML='<button class="ib" data-cal="'+pm+'" aria-label="이전 달">'+CHEVL+'</button><b>'+y+'년 '+mo+'월</b><button class="ib" data-cal="'+nm+'" aria-label="다음 달">'+CHEV+'</button>'+(m!==TODAY.slice(0,7)?'<button class="btn sm ghost" data-cal="'+TODAY.slice(0,7)+'">오늘</button>':'');
+ $('#calnav').innerHTML='<button class="ib" data-cal="'+pm+'" aria-label="이전 달">'+CHEVL+'</button><b>'+y+'년 '+mo+'월</b><button class="ib" data-cal="'+nm+'" aria-label="다음 달">'+CHEV+'</button>';
+ const tdb=$('#caltoday');tdb.dataset.cal=TODAY.slice(0,7);tdb.hidden=m===TODAY.slice(0,7);
  renderUpcoming()}
 function calCell(s){const p=P(),hol=holOf(s),evs=eventsOn(s),tk=testKeyOf(s),cb=CBS.filter(c=>!c.off&&c.due===s);let cls='cdy',st='';
  if(s===TODAY)cls+=' now';else if(s<TODAY)cls+=' past';if(hol)cls+=' hol';
