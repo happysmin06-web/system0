@@ -1,7 +1,7 @@
 {
   "name": "시스템",
   "short_name": "시스템",
-  "description": "없어도 사는 데 큰 지장은 없지만, 있으면 하루하루와 긴 시간의 효율이 크게 오르는 도구.",
+  "description": "매일 새벽 4시에 도착하는 퀘스트와 하루 시계판.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -11,8 +11,21 @@
   "theme_color": "#0A0A0A",
   "lang": "ko",
   "icons": [
-    {"src": "icons/mono-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/mono-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/mono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/mono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/mono-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/mono-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
