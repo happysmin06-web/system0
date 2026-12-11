@@ -1,5 +1,5 @@
 /* 시스템 오프라인 캐시: 화면은 네트워크 우선(서버에 매번 새 버전 확인), 끊기면 저장본. 기록은 여기 저장하지 않는다. */
-const V = 'system-v6.3.0';
+const V = 'system-v6.4.0';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/mono-180.png', './icons/mono-192.png', './icons/mono-512.png', './icons/mono-maskable-512.png'];
 const FONTS = 'fonts-v1';
 
