@@ -21,7 +21,7 @@
 :root[data-theme="dark"]{--bg:#000000;--card:#1C1C1E;--well:#2C2C2E;--fill:#2C2C2E;--ink:#F2F2F7;--sub:#98989F;--line:#2C2C2E;--sep:#38383A;--sig:#FF453A;--sigt:#FF6961;--acc:#0A84FF;--acct:#5EA8FF;--c0:#F2F2F7;--c1:#FF9F0A;--c1t:#FFB340;--c1s:#3A2A12;--c2:#7D7AFF;--c2t:#A5A3FF;--c2s:#26254A;--c3:#30D158;--c3t:#30D158;--c3s:#16341F;--c4:#40C8E0;--c4t:#64D2FF;--c4s:#123238;--pro:#F2F2F7;--onpro:#000000;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-x:none}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -418,7 +418,7 @@ details.fold .ql{background:none;padding:0;margin-top:0;border-radius:0}
   <div class="vh"><h1>큰 그림</h1><div class="act"><button class="btn sm" data-bgnew="">+ 놓기</button><button class="ib" data-v="set" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.1"/><circle cx="12" cy="12" r="2.3"/><path class="tth" d="M12 3.3v2.4M12 18.3v2.4M3.3 12h2.4M18.3 12h2.4M5.8 5.8l1.7 1.7M16.5 16.5l1.7 1.7M5.8 18.2l1.7-1.7M16.5 7.5l1.7-1.7"/></svg></button></div></div>
   <button class="vis" id="bvis" data-open="vision"></button>
   <div class="lad" id="blad"></div>
-  <p class="fine ctr" id="bhint">막대를 누르면 펼쳐져요 · 두 손가락으로 벌리면 더 멀리</p>
+  <p class="fine ctr" id="bhint">막대를 누르면 펼쳐져요 · 벌리면 가까이, 모으면 멀리</p>
 </section>
 
 <style>
@@ -471,7 +471,6 @@ details.fold .ql{background:none;padding:0;margin-top:0;border-radius:0}
   <div class="sec" id="rweek"></div>
   <div class="sec" id="rstat"></div>
   <div class="sec" id="rfig"></div>
-  <div class="sec" id="rbook"></div>
 </section>
 
 <style>
@@ -599,8 +598,8 @@ main .u{background:var(--card)}
 <nav id="nav" hidden><div class="in">
   <button data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>오늘</button>
   <button data-v="sched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>일정</button>
-  <button data-v="care"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>챙김</button>
   <button data-v="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 21L10 3M16.5 21L14 3M8.3 15.5h7.4M9.1 9.5h5.8"/></svg>큰 그림</button>
+  <button data-v="care"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>챙김</button>
   <button data-v="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M10 20V5M15 20v-6M20 20V9"/></svg>기록</button>
 </div></nav>
 <div id="sheet" class="shw" hidden><div class="shc" id="shp" role="dialog" aria-modal="true" aria-label="상세"><div class="shh" id="shh"><div class="hnd"></div></div><div class="shb" id="shc"></div></div></div>
@@ -649,7 +648,7 @@ const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"
 const CHEVL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
 
 /* ───── 시스템 정의 ───── */
-const START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12',VER='5.0.0';
+const START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12',VER='5.0.1';
 const QK=['wake','deep','run','gym','lights'];
 const QN={wake:'기상',deep:'몰입',run:'달리기',gym:'단련',lights:'소등'};
 const WAKE=[600,510,450,390];
@@ -703,7 +702,7 @@ const PRO_TPL=[{t:360,n:'기상 · 준비',k:'wake'},{t:400,n:'몰입 ①',k:'de
 const PRO_MIN={w:370,h:7,l:1360},PROK={wake:'기상',deep:'몰입',move:'운동',lights:'소등'};
 
 /* ───── 상태 ───── */
-let PROS=[],CALV='m',CALY=null,LANEV='t',VDRAFT=null,JDAY='',BGD={},QCI={};const MQP=[];
+let RD='',PROS=[],CALV='m',CALY=null,LANEV='t',VDRAFT=null,JDAY='',BGD={},QCI={};const MQP=[];
 let STORE={},TODAY=gameDay(),TAB='today',BACKTAB='today',DK=[],RT=[],EVS=[],CBS=[],ARRQ='',SHEET=[],CALM=null,CP=null,HALF=null,CBF='all',REV=0,DSIG='',DH=-1,DMIN=-1,NSIG='',LOCKN=0,LOCKY=0,SUPPRESS=false;
 const P=()=>STORE.profile||null;
 const day=s=>STORE['day-'+s]||null;
@@ -988,23 +987,23 @@ function renderTodayList(){const s=TODAY,pl=planOf(s),e=ev(s),evs=eventsLogical(
  $('#tql').innerHTML=rows.map(r=>r.h).join('')}
 
 /* ── 일정 ── */
-function renderSched(){$$('[data-calv]').forEach(b=>{const on=b.dataset.calv===CALV;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const tdb=$('#caltoday');tdb.dataset.cal=TODAY.slice(0,7);
- if(CALV==='y'){renderYear();tdb.hidden=(CALY||+TODAY.slice(0,4))===+TODAY.slice(0,4)}
- else{$('#yearg').hidden=true;$('#calg').hidden=false;const m=CALM||TODAY.slice(0,7),y=+m.slice(0,4),mo=+m.slice(5,7),lead=(new Date(y,mo-1,1).getDay()+6)%7,nd=dim(y,mo),bd=P()&&P().bd,al=bd?ageOn(bd,m+'-'+pad(nd)):null;
+function renderSched(){$$('[data-calv]').forEach(b=>{const on=b.dataset.calv===CALV;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});RD=ymd(new Date());const tdb=$('#caltoday');tdb.dataset.cal=RD.slice(0,7);
+ if(CALV==='y'){renderYear();tdb.hidden=(CALY||+RD.slice(0,4))===+RD.slice(0,4)}
+ else{$('#yearg').hidden=true;$('#calg').hidden=false;const m=CALM||RD.slice(0,7),y=+m.slice(0,4),mo=+m.slice(5,7),lead=(new Date(y,mo-1,1).getDay()+6)%7,nd=dim(y,mo),bd=P()&&P().bd,al=bd?ageOn(bd,m+'-'+pad(nd)):null;
   let h='';['월','화','수','목','금','토','일'].forEach(w=>h+='<span class="wd">'+w+'</span>');h+='<span class="nil"></span>'.repeat(lead);
   for(let i=1;i<=nd;i++)h+=calCell(m+'-'+pad(i));h+='<span class="nil"></span>'.repeat((7-(lead+nd)%7)%7);$('#calg').innerHTML=h;
   const pm=ymd(new Date(y,mo-2,1)).slice(0,7),nm=ymd(new Date(y,mo,1)).slice(0,7);
   $('#calnav').innerHTML='<button class="ib" data-cal="'+pm+'" aria-label="이전 달">'+CHEVL+'</button><b>'+y+'년 '+mo+'월'+(al!=null&&al>=0?'<span>'+al+'살</span>':'')+'</b><button class="ib" data-cal="'+nm+'" aria-label="다음 달">'+CHEV+'</button>';
-  tdb.hidden=m===TODAY.slice(0,7);
+  tdb.hidden=m===RD.slice(0,7);
   $('#calleg').innerHTML='<span><em class="ms pf"></em>모두 완료</span><span><em class="ms x"></em>놓침</span><span><em class="mt">측정</em>측정일</span><span><em class="mcb"></em>챙김</span><span><em class="mbg"></em>큰 그림</span><span><i class="lpro"></i>프로 기간</span><span style="color:var(--sigt)">빨간 날은 쉬는 날</span>'}
  renderProCard();renderUpcoming()}
 function calCell(s){const p=P(),hol=holOf(s),evs=eventsOn(s),tk=testKeyOf(s),cb=CBS.filter(c=>!c.off&&c.due===s);let cls='cdy',st='';
- if(s===TODAY)cls+=' now';else if(s<TODAY)cls+=' past';if(hol)cls+=' hol';if(pd(s).getDay()===0)cls+=' sun';if(proOn(s))cls+=' pro';
+ if(s===(RD||TODAY))cls+=' now';else if(s<(RD||TODAY))cls+=' past';if(hol)cls+=' hol';if(pd(s).getDay()===0)cls+=' sun';if(proOn(s))cls+=' pro';
  if(p&&s>=p.d&&s<=TODAY){const e=ev(s);st=e.pf?'pf':e.done?'ok':e.xs&&s<TODAY?'x':''}
  const lines=evs.slice(0,2).map(x=>'<i class="el">'+esc(x.t)+'</i>').join('')+(evs.length>2?'<i class="el more">+'+(evs.length-2)+'</i>':'');
  const mk=(st?'<em class="ms '+st+'"></em>':'')+(tk?'<em class="mt">측정</em>':'')+(cb.length?'<em class="mcb"></em>':'')+(BGD[s]?'<em class="mbg"></em>':'');
  return '<button class="'+cls+'" data-day="'+s+'" aria-label="'+esc(mdK(s)+' '+WDF[pd(s).getDay()]+(hol?' '+hol:'')+(evs.length?' 일정 '+evs.length+'개':''))+'"><span class="dn">'+(+s.slice(8))+'</span>'+lines+'<span class="mks">'+mk+'</span></button>'}
-function renderUpcoming(){const out=[];for(let i=0;i<=30&&out.length<16;i++){const s=addD(TODAY,i),it=[],hol=holOf(s);if(hol)it.push('<div class="xrow"><span class="tm"></span><span style="color:var(--sigt)">'+esc(hol)+'</span></div>');
+function renderUpcoming(){const out=[],T0=RD||TODAY;for(let i=0;i<=30&&out.length<16;i++){const s=addD(T0,i),it=[],hol=holOf(s);if(hol)it.push('<div class="xrow"><span class="tm"></span><span style="color:var(--sigt)">'+esc(hol)+'</span></div>');
   PROS.forEach(p=>{if(p.s===s)it.push('<button class="xrow" data-open="pro:'+esc(p.id)+'"><span class="tm"><span class="tag pro">프로</span></span><span>'+esc(p.n||'프로 기간')+' 시작 · '+mdS(p.e)+'까지</span>'+CHEV+'</button>')});
   bgList().forEach(x=>{if(x.d===s&&!x.done)it.push('<button class="xrow" data-open="bg:'+esc(x.id)+'"><span class="tm"></span><span>큰 그림 · '+esc(x.t)+'</span>'+CHEV+'</button>')});
   eventsOn(s).forEach(e=>it.push('<button class="xrow" data-open="ev:'+esc(e.id)+'" data-s="'+s+'"><span class="tm">'+(e.a==null?'종일':hm(e.a))+'</span><span>'+esc(e.t)+(e.rep?' · '+REPN[e.rep]:'')+'</span>'+CHEV+'</button>'));
@@ -1038,8 +1037,9 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='mta'){clearTim
 document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='mta'&&MT)saveMemo()});
 
 /* ───── 큰 그림: 앞날 사다리 ───── */
-const HZL={365:'1년',1826:'5년',3652:'10년'};
-const hzDays=()=>{const v=+cfg().hz;return HZL[v]?v:1826};
+const HZP=[30,365,1826,3652],HZMIN=21,HZMAX=10957;let HZLIVE=null;
+const hzDays=()=>{if(HZLIVE)return HZLIVE;const v=+cfg().hz;return v>=HZMIN&&v<=HZMAX?v:1826};
+const hzLabel=d=>{if(d<28)return Math.max(1,Math.round(d/7))+'주';const m=d/30.44,y=d/365.25;if(y<.92){const h=m<3?Math.round(m*2)/2:Math.round(m);return Math.floor(h)+'달'+(h%1?' 반':'')}if(y<3){const h=Math.round(y*2)/2;return Math.floor(h)+'년'+(h%1?' 반':'')}return Math.round(y)+'년'};
 function bigDoc(){const b=STORE.big||{},raw=Array.isArray(b.p)&&b.p.length?b.p:PIL_DEF,used=[];
  const p=raw.map(x=>{let ci=+x.ci;if(!(ci>=1&&ci<=4)||used.includes(ci))ci=[1,2,3,4].find(c=>!used.includes(c))||4;used.push(ci);return{id:String(x.id),n:String(x.n||'기둥'),s:String(x.s||''),ci,q:Array.isArray(x.q)?x.q.slice():[]}});
  return{v:String(b.v||''),p}}
@@ -1055,7 +1055,8 @@ function bigItems(B){const pids=B.p.map(x=>x.id),first=pids[0],out=[];
  EVS.forEach(e=>{if(!e.rep&&isDate(e.d)&&e.d>=TODAY)out.push({id:'e-'+e.id,src:'ev',ev:e.id,t:e.t,p:life,d:e.d,pr:70,kind:'ev'})});
  return out}
 const ddTxt=d=>d>0?'D-'+d:d===0?'D-day':(-d)+'일 지남';
-function rungsFor(hz){const R=[[1,'내일'],[7,'1주'],[30,'1달'],[91,'3달']];if(hz<=365)R.push([182,'6달'],[365,'1년']);else if(hz<=1826)R.push([365,'1년'],[1096,'3년'],[1826,'5년']);else R.push([365,'1년'],[1826,'5년'],[3652,'10년']);return R}
+function rungsFor(hz,Y){const L=hz<=45?[[1,'내일'],[7,'1주'],[14,'2주'],[21,'3주'],[30,'1달']]:hz<=200?[[1,'내일'],[7,'1주'],[30,'1달'],[91,'3달'],[182,'6달']]:hz<=400?[[1,'내일'],[7,'1주'],[30,'1달'],[91,'3달'],[182,'6달'],[365,'1년']]:hz<=2000?[[1,'내일'],[7,'1주'],[30,'1달'],[91,'3달'],[365,'1년'],[1096,'3년'],[1826,'5년']]:hz<=4000?[[1,'내일'],[7,'1주'],[30,'1달'],[91,'3달'],[365,'1년'],[1826,'5년'],[3652,'10년']]:[[1,'내일'],[30,'1달'],[365,'1년'],[1826,'5년'],[3652,'10년'],[7305,'20년']];
+ const out=[[hz,hzLabel(hz)]];let ly=Y(hz);L.filter(r=>r[0]<hz*.97).reverse().forEach(r=>{const y=Y(r[0]);if(y-ly>=20){out.push(r);ly=y}});return out}
 function renderBig(){const B=bigDoc();
  $('#bvis').innerHTML='<span class="vl">되고 싶은 나</span><span class="vt'+(B.v?'':' ph')+'">'+esc(B.v||'눌러서 적어 보세요')+'</span><span class="pls">'+B.p.map(x=>'<span class="pl"><i style="background:var(--c'+x.ci+')"></i>'+esc(x.n)+(x.s?' · '+esc(x.s):'')+'</span>').join('')+'</span>';
  renderLadder(B)}
@@ -1064,7 +1065,7 @@ function renderLadder(B){const el=$('#blad');if(!el||TAB!=='big')return;B=B||big
  const top=92,y0=474,H=528,Ls=Math.log(1+hz),Y=d=>y0-(y0-top)*Math.log(1+Math.max(0,d))/Ls,g0=70,x0=g0+4,x1=W-8,sb=(x1-x0)/n,st=sb*.66,cx=(x0+x1)/2;
  const sp=y=>st+(sb-st)*(y-top)/(y0-top),LX=(i,y)=>cx+(i-(n-1)/2)*sp(y);
  let g='',ovR='',ovL='',ovI='',ovB='';
- rungsFor(hz).forEach(([d,nm])=>{const y=Y(d);g+='<path d="M'+(g0-2)+' '+f(y)+'H'+(W-10)+'" stroke="var(--line)" stroke-width="1"/>';
+ rungsFor(hz,Y).forEach(([d,nm])=>{const y=Y(d);g+='<path d="M'+(g0-2)+' '+f(y)+'H'+(W-10)+'" stroke="var(--line)" stroke-width="1"/>';
   let lb=nm;if(bd&&d>=365){const a=ageOn(bd,addD(TODAY,d));if(a!=null&&a>=0)lb+=' · '+a+'살'}ovR+='<span class="lt" style="top:'+f(y-7)+'px">'+esc(lb)+'</span>'});
  g+='<path d="M'+(g0-2)+' '+y0+'H'+(W-10)+'" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round"/>';
  const a0=bd?ageOn(bd,TODAY):null;ovR+='<span class="lt now" style="top:'+(y0-8)+'px">지금</span>'+(a0!=null&&a0>=0?'<span class="lt" style="top:'+(y0+9)+'px">'+a0+'살</span>':'');
@@ -1076,7 +1077,7 @@ function renderLadder(B){const el=$('#blad');if(!el||TAB!=='big')return;B=B||big
  PROS.forEach(p=>{if(p.e<TODAY)return;const a=Math.max(0,dd(TODAY,p.s)),b=Math.min(hz,dd(TODAY,p.e));if(a>hz)return;const ya=Y(a),yb=Y(b),on=proState(p)!=='풀림';
   ovR+='<button class="prb" data-open="pro:'+esc(p.id)+'" aria-label="프로 기간 '+esc(p.n||'')+'" style="left:'+(g0-7)+'px;top:'+f(yb-2)+'px;height:'+f(Math.max(14,ya-yb+4))+'px;background:'+(on?'var(--pro)':'var(--fill)')+'"></button>'});
  const placed=[],dots=items.map(x=>({x:x.x,y:x.y,r:x.r+2,id:x.id}));
- if(!items.some(x=>x.src==='bg'&&x.dl>365)&&hz>365){const y=(Y(365)+top)/2,w=176,bx=Math.max(x0-10,Math.min(W-w-8,cx-w/2));placed.push({x:bx,y:y-15,w,h:30});ovB+='<button class="slot" data-bgnew="" style="left:'+f(bx)+'px;top:'+f(y-15)+'px;width:'+w+'px">+ '+(hz>=1826?'3년':'1년')+' 뒤 나를 놓아 보기</button>'}
+ if(!items.some(x=>x.src==='bg'&&x.dl>365)&&hz>=1096){const y=(Y(365)+top)/2,w=176,bx=Math.max(x0-10,Math.min(W-w-8,cx-w/2));placed.push({x:bx,y:y-15,w,h:30});ovB+='<button class="slot" data-bgnew="" style="left:'+f(bx)+'px;top:'+f(y-15)+'px;width:'+w+'px">+ '+(hz>=1826?'3년':'1년')+' 뒤 나를 놓아 보기</button>'}
  const fold={};
  items.slice().sort((a,b)=>a.pr-b.pr||a.dl-b.dl).forEach(x=>{const ttl=x.t,sub=(x.kind==='period'&&isDate(x.e)?mdS(x.d)+'–'+mdS(x.e):mdS(x.d))+(x.src==='bg'?' · '+ddTxt(x.dl):''),fs=x.src==='bg'?12.5:11.5,tw=Math.min(132,Math.max(twd(ttl,fs),twd(sub,10.5))+6),h=30;let ok=null;
   for(const[lx,side]of [[x.x+x.r+6,'r'],[x.x-x.r-6-tw,'l']]){const bx={x:lx,y:x.y-h/2,w:tw,h};if(bx.x<g0+14||bx.x+bx.w>W-6||bx.y<top-16||bx.y+bx.h>y0+4)continue;
@@ -1095,7 +1096,7 @@ function renderLadder(B){const el=$('#blad');if(!el||TAB!=='big')return;B=B||big
   const qs=p.q.filter(qExists),x=LX(i,y0+18),w2=Math.min(sb-8,120),txt=qs.map(k=>{const q=qOf(TODAY,k);if(!q)return '';const v=eff(TODAY,q);return q.n+(v==='O'||v==='T'?' ✓':'')}).filter(Boolean).join(' · ');
   if(txt)ovB+='<span class="base" style="left:'+f(x-w2/2)+'px;top:'+(y0+12)+'px;width:'+f(w2)+'px;background:var(--c'+p.ci+'s);color:var(--c'+p.ci+'t)">'+esc(fitT(txt,w2-12,11))+'</span>'});
  el.style.height=H+'px';
- el.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+g+'</svg><span class="lhd">앞날</span><button class="hz" id="hz" aria-label="얼마나 멀리 볼지 바꾸기">'+HZL[hz]+'까지</button>'+ovR+ovL+ovI+ovB}
+ el.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+g+'</svg><span class="lhd">앞날</span><button class="hz" id="hz" aria-label="얼마나 멀리 볼지 바꾸기">'+hzLabel(hz)+'까지</button>'+ovR+ovL+ovI+ovB}
 function accDays(qs,from,to){const p=P();if(!qs.length||!p)return 0;let n=0;const end=to<TODAY?to:TODAY;for(let s=from<p.d?p.d:from;s<=end;s=addD(s,1)){if(qs.every(k=>{const v=eff(s,k);return v==='O'||v==='T'}))n++}return n}
 function fitProj(){const rows=[['pu','팔굽혀펴기'],['su','윗몸일으키기'],['run','3km']].map(([f,n])=>{const t=traj(f);if(!t.st)return null;const fm=v=>f==='run'?fmtS(v):String(Math.round(v));return '<div class="pjr"><span>'+n+'</span><b>'+({start:'시작점',on:'목표선 위',ahead:'앞섬',behind:'뒤처짐'}[t.st])+' · '+fm(t.L.v)+' → '+fm(t.gv)+'</b></div>'}).filter(Boolean);
  return rows.length?'<div>'+rows.join('')+'</div>':'<p class="pj">첫 측정을 하면, 지금처럼 갈 때 그날 어디쯤일지 보여 드려요.</p>'}
@@ -1194,11 +1195,11 @@ function renderProCard(){const L=PROS.filter(p=>p.e>=TODAY).sort((a,b)=>a.s<b.s?
 /* ───── 나이 · 1년 보기 ───── */
 function ageOn(bd,s){if(!isDate(bd)||!isDate(s))return null;let a=+s.slice(0,4)-+bd.slice(0,4);if(s.slice(5)<bd.slice(5))a--;return a}
 function ageLabel(bd,y){const a=ageOn(bd,y+'-01-01'),b=ageOn(bd,y+'-12-31');if(b==null||b<0)return '';return a===b||a<0?b+'살':a+' → '+b+'살'}
-function renderYear(){const y=CALY||+TODAY.slice(0,4),bd=P()&&P().bd,al=bd?ageLabel(bd,y):'';$('#calg').hidden=true;$('#yearg').hidden=false;
+function renderYear(){const y=CALY||+RD.slice(0,4),bd=P()&&P().bd,al=bd?ageLabel(bd,y):'';$('#calg').hidden=true;$('#yearg').hidden=false;
  $('#calnav').innerHTML='<button class="ib" data-caly="'+(y-1)+'" aria-label="이전 해">'+CHEVL+'</button><b>'+y+'년'+(al?'<span>'+al+'</span>':'')+'</b><button class="ib" data-caly="'+(y+1)+'" aria-label="다음 해">'+CHEV+'</button>';
  let h='';for(let mo=1;mo<=12;mo++){const lead=(new Date(y,mo-1,1).getDay()+6)%7,nd=dim(y,mo),ms=y+'-'+pad(mo);let c='<i></i>'.repeat(lead);
-  for(let d=1;d<=nd;d++){const s=ms+'-'+pad(d),k=[];if(holOf(s)||(lead+d-1)%7===6)k.push('r');if(proOn(s))k.push('pr');if(s===TODAY)k.push('td');else if(BGD[s])k.push('bg');else if(testKeyOf(s))k.push('ms2');if(bd&&s.slice(5)===bd.slice(5)&&s!==TODAY)k.push('bd');c+='<i'+(k.length?' class="'+k.join(' ')+'"':'')+'>'+d+'</i>'}
-  h+='<button class="ym'+(ms===TODAY.slice(0,7)?' cur':'')+'" data-calm2="'+ms+'" aria-label="'+y+'년 '+mo+'월 보기"><b>'+mo+'월</b><span class="yd">'+c+'</span></button>'}
+  for(let d=1;d<=nd;d++){const s=ms+'-'+pad(d),k=[];if(holOf(s)||(lead+d-1)%7===6)k.push('r');if(proOn(s))k.push('pr');if(s===RD)k.push('td');else if(BGD[s])k.push('bg');else if(testKeyOf(s))k.push('ms2');if(bd&&s.slice(5)===bd.slice(5)&&s!==RD)k.push('bd');c+='<i'+(k.length?' class="'+k.join(' ')+'"':'')+'>'+d+'</i>'}
+  h+='<button class="ym'+(ms===RD.slice(0,7)?' cur':'')+'" data-calm2="'+ms+'" aria-label="'+y+'년 '+mo+'월 보기"><b>'+mo+'월</b><span class="yd">'+c+'</span></button>'}
  $('#yearg').innerHTML=h;
  $('#calleg').innerHTML='<span><em class="mbg"></em>큰 그림</span><span><em class="mt">측정</em></span><span><i class="lpro"></i>프로 기간</span>'+(bd?'<span><i class="lbd"></i>생일</span>':'')+'<span style="color:var(--sigt)">빨간 날은 쉬는 날</span>'}
 
@@ -1217,9 +1218,7 @@ function renderRec(){const s=TODAY,c=cyc(s),nm=nextMeasure(s),st=streaks(),m=cfg
  $('#rstat').innerHTML='<div class="row2"><h2 class="sh">상태창 · 실제 측정값</h2><button class="btn sm ghost" data-open="goal">목표</button></div><table class="t"><thead><tr><th scope="col" style="width:38%">항목</th><th scope="col" style="width:20%">첫 측정</th><th scope="col" style="width:20%">최근</th><th scope="col" style="width:22%">목표 '+mdS(g.date)+'</th></tr></thead><tbody>'+rows+'</tbody></table>'
   +'<div class="add"><span class="u"><input id="wtin" type="number" inputmode="decimal" step="0.1" placeholder="체중 · 선택" value="'+esc(wt??'')+'" aria-label="오늘 체중"><span>kg</span></span><button class="btn sm ghost" id="wtsave">'+(wt!=null?'고치기':'오늘 체중')+'</button></div>'+(g.date<s?'<p class="fine" style="margin-top:8px;color:var(--sig)">[시스템] 목표 날짜가 지났습니다. 다음 목표를 정하세요.</p>':'');
  $('#rfig').innerHTML='<h2 class="sh">추세 · 점선은 목표선</h2><div class="figs">'+[['pu','팔굽혀펴기'],['su','윗몸일으키기'],['run','3km'],['wt','체중']].map(([f,n])=>{const t=traj(f);return '<div class="fg"><b>'+n+'</b><span>'+(t.st?{start:'시작점',on:'목표선 위',ahead:'앞섬',behind:'뒤처짐'}[t.st]:'측정 전')+'</span><div class="fig" data-f="'+f+'">'+(t.st?'<svg role="img" aria-label="'+n+' 추세"></svg>':'<div class="empty">측정하면 그려집니다</div>')+'</div></div>'}).join('')+'</div>';
- drawFigs();
- const bs=allBooks(),grp=tr=>bs.filter(b=>b.tr===tr).map(b=>'<div class="br'+(b.done?' on':'')+'"><button class="bt" data-book="'+esc(b.id)+'" aria-pressed="'+b.done+'"><i>'+(b.done?CHECK:'')+'</i><span>'+esc(b.t)+(b.a?' · '+esc(b.a):'')+'</span></button>'+(b.own?'<button class="del" data-bdel="'+esc(b.id)+'" aria-label="삭제">×</button>':'')+'</div>').join(''),open=$('#rbook details')?.open;
- $('#rbook').innerHTML='<details class="fold"'+(open?' open':'')+'><summary>책 · 완독 '+bs.filter(b=>b.done).length+'/'+bs.length+'</summary><p class="fine" style="margin-top:8px">지식 · 경제·금융 기초는 위에서부터 순서대로. 몰입 블록에서 읽습니다.</p><div class="bk">'+grp('지식')+'</div><p class="fine" style="margin-top:12px">교양·이야기</p><div class="bk">'+grp('교양·이야기')+'</div>'+(bs.some(b=>b.own)?'<p class="fine" style="margin-top:12px">내 책</p><div class="bk">'+grp('내 책')+'</div>':'')+'<div class="add"><input id="bnew" class="inp" maxlength="60" placeholder="책 제목 추가" aria-label="책 제목"><button class="btn sm" id="badd">추가</button></div></details>'}
+ drawFigs();}
 function drawFigs(){$$('#rfig .fig[data-f]').forEach(el=>{const svg=el.querySelector('svg');if(!svg)return;const f=el.dataset.f,t=traj(f),W=el.clientWidth,H=el.clientHeight;if(!W||!H||!t.st)return;
  const x0=pd(t.a.d).getTime(),x1=Math.max(pd(t.end).getTime(),pd(t.L.d).getTime()+864e5),vals=t.s.map(p=>p.v).concat([t.gv]);let lo=Math.min(...vals),hi=Math.max(...vals);if(hi-lo<1e-6){lo-=1;hi+=1}const pp=(hi-lo)*.15;lo-=pp;hi+=pp;
  const X=d=>(pd(d).getTime()-x0)/(x1-x0)*(W-30),Y=v=>{const q=(v-lo)/(hi-lo);return f==='run'?q*(H-14)+4:H-10-q*(H-14)},fm=v=>f==='run'?fmtS(v):f==='wt'?(+v).toFixed(1):String(Math.round(v));
@@ -1391,10 +1390,10 @@ document.addEventListener('click',e=>{if(SUPPRESS){SUPPRESS=false;e.preventDefau
  if(D.tog){toggleQuick(D.s||TODAY,D.tog);return}
  if(D.day){openSheet('day',D.day);return}
  if(D.cal){CALM=D.cal;CALY=null;renderSched();return}
- if(D.calv){CALV=D.calv==='y'?'y':'m';if(CALV==='y')CALY=+(CALM||TODAY).slice(0,4);renderSched();return}
+ if(D.calv){CALV=D.calv==='y'?'y':'m';if(CALV==='y')CALY=+(CALM||ymd(new Date())).slice(0,4);renderSched();return}
  if(D.caly){CALY=+D.caly;renderSched();return}
  if(D.calm2){CALV='m';CALM=D.calm2;renderSched();window.scrollTo(0,0);return}
- if(b.id==='hz'){const L=[365,1826,3652],i=L.indexOf(hzDays());setCfg(c=>{c.hz=L[(i+1)%3]});return}
+ if(b.id==='hz'){const h=hzDays(),nx=HZP.find(v=>v>h*1.05)||HZP[0];setCfg(c=>{c.hz=nx});return}
  if(D.bgnew!=null){openSheet('bge:new'+(D.bgnew?':'+D.bgnew:''),TODAY,push);return}
  if(D.bgpin){const o=clone(STORE['bg-'+D.bgpin]);if(!o)return;o.pin=!o.pin;commit('bg-'+D.bgpin,o);return}
  if(D.bgp){$$('[data-bgp]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});const g=$('#bgq');if(g&&!g.dataset.touched){const pq=(bigDoc().p.find(p=>p.id===D.bgp)||{q:[]}).q;$$('#bgq [data-bgq]').forEach(x=>{const on=pq.includes(x.dataset.bgq);x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}return}
@@ -1492,12 +1491,23 @@ function tick(force){const a=document.activeElement;if(!force&&a&&(a.tagName==='
 setInterval(()=>{if(gameDay()!==TODAY)tick(true);else tick(false)},60000);
 setInterval(()=>secTick(false),1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){HALF=null;tick(true)}});
+/* 설정: 화면 왼쪽 끝에서 오른쪽으로 밀면 뒤로. 끌고 있는 동안만 움직임을 붙잡는다. */
+(()=>{let G=null;const v=()=>$('#v-set');
+ const mv=e=>{if(!G)return;const t=e.touches[0],dx=t.clientX-G.x,dy=t.clientY-G.y;
+  if(!G.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){off();G=null;return}if(dx>8&&dx>Math.abs(dy)){G.on=true;v().style.transition='none'}else return}
+  if(e.cancelable)e.preventDefault();G.dx=Math.max(0,dx);v().style.transform='translateX('+G.dx+'px)';v().style.opacity=String(1-Math.min(.5,G.dx/innerWidth*.6))};
+ const off=()=>{document.removeEventListener('touchmove',mv);document.removeEventListener('touchend',fin);document.removeEventListener('touchcancel',fin)};
+ const fin=()=>{off();if(!G)return;const g=G;G=null;if(!g.on)return;const el=v(),sp=g.dx/Math.max(1,Date.now()-g.t);el.style.transition='transform .22s ease-out, opacity .22s ease-out';
+  if(g.dx>90||(g.dx>30&&sp>.5)){el.style.transform='translateX('+innerWidth+'px)';el.style.opacity='0';setTimeout(()=>{el.style.transition='';el.style.transform='';el.style.opacity='';if(TAB==='set'){TAB=BACKTAB||'today';render();window.scrollTo(0,0)}},200)}
+  else{el.style.transform='';el.style.opacity='';setTimeout(()=>{el.style.transition=''},240)}};
+ document.addEventListener('touchstart',e=>{if(TAB!=='set'||SHEET.length||!$('#modal').hidden||e.touches.length!==1){if(G){off();G=null;v().style.transform='';v().style.opacity=''}return}const t=e.touches[0];if(t.clientX>28)return;
+  G={x:t.clientX,y:t.clientY,t:Date.now(),on:false,dx:0};document.addEventListener('touchmove',mv,{passive:false});document.addEventListener('touchend',fin);document.addEventListener('touchcancel',fin)},{passive:true})})();
 if(window.ResizeObserver)new ResizeObserver(()=>{if(TAB==='today')renderDial();else if(TAB==='big')renderLadder()}).observe($('#app'));
-/* 큰 그림: 두 손가락으로 벌리면 더 멀리, 모으면 더 가까이 */
-(()=>{const el=$('#blad');let d0=0;const ds=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
- el.addEventListener('touchstart',e=>{if(e.touches.length===2)d0=ds(e.touches)},{passive:true});
- el.addEventListener('touchmove',e=>{if(e.touches.length!==2||!d0)return;const r=ds(e.touches)/d0,L=[365,1826,3652],i=L.indexOf(hzDays());if(r>1.3&&i<2){d0=ds(e.touches);setCfg(c=>{c.hz=L[i+1]})}else if(r<.77&&i>0){d0=ds(e.touches);setCfg(c=>{c.hz=L[i-1]})}},{passive:true});
- el.addEventListener('touchend',()=>{d0=0})})();
+/* 큰 그림: 두 손가락으로 벌리면 가까운 앞날, 모으면 먼 앞날. 그리는 동안 손가락 아래 요소가 바뀌어도 끊기지 않게 처음 닿은 요소에 직접 듣는다. */
+(()=>{let PZ=null;const ds=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ const mv=e=>{if(!PZ||e.touches.length<2)return;if(e.cancelable)e.preventDefault();if(e._pz)return;e._pz=1;const r=ds(e.touches)/PZ.d0;HZLIVE=Math.round(Math.min(HZMAX,Math.max(HZMIN,PZ.h0*Math.pow(r,-2.2))));renderLadder()};
+ const end=e=>{if(!PZ||e.touches.length>=2)return;PZ.els.forEach(x=>{x.removeEventListener('touchmove',mv);x.removeEventListener('touchend',end);x.removeEventListener('touchcancel',end)});PZ=null;if(HZLIVE){const v=HZLIVE;HZLIVE=null;setCfg(c=>{c.hz=v})}};
+ $('#blad').addEventListener('touchstart',e=>{if(e.touches.length!==2)return;if(!PZ)PZ={d0:Math.max(20,ds(e.touches)),h0:hzDays(),els:new Set()};for(const t of e.touches){const x=t.target;if(x&&!PZ.els.has(x)){PZ.els.add(x);x.addEventListener('touchmove',mv,{passive:false});x.addEventListener('touchend',end);x.addEventListener('touchcancel',end)}}},{passive:true});$('#blad').addEventListener('touchmove',mv,{passive:false})})();
 /* 앱처럼: 두 손가락 확대·두 번 탭 확대 막기, 글 쓰는 동안 아래 탭 바 숨기기 */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1||(e.scale!==undefined&&e.scale!==1))e.preventDefault()},{passive:false});
