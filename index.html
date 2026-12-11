@@ -25,6 +25,10 @@ html{-webkit-text-size-adjust:100%;touch-action:pan-y;overscroll-behavior-x:none
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 input,textarea{-webkit-user-select:text;user-select:text}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%}
+input[type=date].inp,input[type=time].inp{display:block}
+input::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+.rr input::-webkit-date-and-time-value,.u input::-webkit-date-and-time-value{text-align:center}
 body.kb #nav,body.kb #toasts{display:none}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;background:none;border:0;padding:0;text-align:inherit}
@@ -540,20 +544,20 @@ details.fold .ql{background:none;padding:0;margin-top:0;border-radius:0}
 </main>
 
 <style>
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:.5px solid var(--sep);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;transform:translateY(var(--gap,0px));background:var(--card);border-top:.5px solid var(--sep);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
 #nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 #nav button{min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--sub);font-size:11px;font-weight:500;text-align:center}
 #nav button.on{color:var(--acct);font-weight:600}
 #nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #nav button.on svg{stroke-width:2}
 /* 아래에서 올라오는 창 */
-.shw{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,0);transition:background .28s;overscroll-behavior:contain}
+.shw{position:fixed;inset:0;bottom:calc(-1 * var(--gap,0px));z-index:20;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,0);transition:background .28s;overscroll-behavior:contain}
 .shw.open{background:rgba(0,0,0,.35)}
 .shc{width:100%;max-width:560px;margin:0 auto;max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;background:var(--card);border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.25,1);will-change:transform}
 .shw.open .shc{transform:translateY(0)}
 .shh{flex:none;height:24px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
 .shh .hnd{width:36px;height:5px;border-radius:3px;background:var(--sep)}
-.shb{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 20px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.shb{flex:1;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 20px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
 .shb>.hd{position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:flex-start;gap:6px;padding:2px 0 6px;margin-bottom:-6px;touch-action:none}
 .hd>div{flex:1;display:flex;flex-direction:column;gap:2px}
 .hd .hl{font-size:12.5px;color:var(--sub)}
@@ -613,14 +617,14 @@ main .u{background:var(--card)}
 .mdials{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mdials .md{display:flex;justify-content:center}
 .mw{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px}
-.mc{width:min(100%,420px);max-height:86vh;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;animation:up .2s ease-out}
+.mc{width:min(100%,420px);max-height:86vh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;animation:up .2s ease-out}
 .mc .ml{display:flex;flex-direction:column}
 .mc .ml div{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:.5px solid var(--sep);font-size:14px}
 .mc .ml div b{width:44px;flex:none;font-size:13px;font-weight:600}
 .mc .ml div i{width:48px;flex:none;font-style:normal;font-weight:600}
 .mc .ml div span{color:var(--sub);font-size:13px}
 .mc .ml div.pn i,.mc .ml div.pn b{color:var(--sigt)}
-#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;gap:6px;width:min(92vw,420px);pointer-events:none}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px) - var(--gap,0px));z-index:40;display:grid;gap:6px;width:min(92vw,420px);pointer-events:none}
 .toast{display:flex;align-items:center;justify-content:center;gap:12px;padding:11px 16px;border-radius:14px;background:var(--ink);color:var(--card);font-size:14px;text-align:center;animation:up .2s ease-out}
 .toast.act{pointer-events:auto;justify-content:space-between;text-align:left}
 .toast .ta{color:var(--card);font-weight:700;text-decoration:underline;min-height:32px;padding:0 4px;flex:none}
@@ -680,7 +684,7 @@ const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"
 const CHEVL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
 
 /* ───── 시스템 정의 ───── */
-let START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12';const VER='6.2.0';
+let START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12';const VER='6.2.1';
 function anchor(){const p=STORE.profile;if(!p||p.tpl!=='h12'||!isDate(p.d)){START='2026-12-10';W1='2026-12-14';BASE_TEST='2026-12-12';return}const d=p.d,k=(6-pd(d).getDay()+7)%7||7;START=d;BASE_TEST=addD(d,k);W1=addD(BASE_TEST,2)}
 const QK=['wake','deep','run','gym','lights'];
 const QN={wake:'기상',deep:'몰입',run:'달리기',gym:'단련',lights:'소등'};
@@ -739,7 +743,7 @@ const PRO_TPL=[{t:360,n:'기상 · 준비',k:'wake'},{t:400,n:'몰입 ①',k:'de
 const PRO_MIN={w:370,h:7,l:1360},PROK={wake:'기상',deep:'몰입',move:'운동',lights:'소등'};
 
 /* ───── 상태 ───── */
-let HEAL=()=>{},BKN=false,RD='',PROS=[],CALV='m',CALY=null,LANEV='t',VDRAFT=null,JDAY='',BGD={},QCI={};const MQP=[];
+let GAP=0,HEAL=()=>{},BKN=false,RD='',PROS=[],CALV='m',CALY=null,LANEV='t',VDRAFT=null,JDAY='',BGD={},QCI={};const MQP=[];
 let STORE={},TODAY=gameDay(),TAB='today',BACKTAB='today',DK=[],RT=[],EVS=[],CBS=[],ARRQ='',SHEET=[],CALM=null,CP=null,HALF=null,CBF='all',REV=0,DSIG='',DH=-1,DMIN=-1,NSIG='',LOCKN=0,LOCKY=0,SUPPRESS=false;
 const P=()=>STORE.profile||null;
 const day=s=>STORE['day-'+s]||null;
@@ -1385,7 +1389,7 @@ function renderSet(){const c=cfg(),lb=ls.get('sys-lastbackup'),bd=P().bd||'',mt=
  $('#srec').innerHTML='<div class="rr"><span class="nm"><b>늘리기·줄이기 추천</b><span>기록을 보고 시각이나 양을 바꾸자고 제안해요. 받기 전엔 아무것도 바뀌지 않아요.</span></span><button class="sw'+(c.rec?' on':'')+'" role="switch" aria-checked="'+c.rec+'" id="recSw" aria-label="늘리기·줄이기 추천"></button></div>';
  $('#sbak').innerHTML='<div class="stack"><p class="fine"'+(BKN?' style="color:var(--sigt)"':'')+'>마지막 백업 · '+(lb?esc(mdK(lb))+' ('+dd(lb,TODAY)+'일 전)':'없음')+(BKN?' · 지금 저장해 두세요':'')+'</p><p class="fine">기록은 이 기기 안에만 있어요. 어디에도 보내지 않아요. 앱을 지우면 기록도 사라지니, 백업 파일을 파일 앱에 저장해 두세요.</p><button class="btn" id="exp">백업 파일 저장</button><button class="btn ghost" data-import>백업 가져오기</button>'+(ls.get('sys-store-prev')?'<button class="btn ghost" id="undoimp">가져오기 전 상태로 되돌리기</button>':'')+'</div>';
  const ro=$('#sabout details')?.open;
- $('#sabout').innerHTML='<h2 class="sh">도움말</h2><details class="fold" style="margin-top:6px"'+(ro?' open':'')+'><summary>시스템 규칙</summary><ol class="rules">'+RULES.concat(H12()?RULES12:[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></details><p class="fine" style="margin-top:12px">'+(H12()?'12주 하방 견본 · ':'')+'버전 '+VER+'</p>'}
+ $('#sabout').innerHTML='<h2 class="sh">도움말</h2><details class="fold" style="margin-top:6px"'+(ro?' open':'')+'><summary>시스템 규칙</summary><ol class="rules">'+RULES.concat(H12()?RULES12:[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="fine" style="margin-top:8px">화면 점검 · '+innerWidth+'×'+innerHeight+' · 기기 '+screen.width+'×'+screen.height+(window.visualViewport?' · 보이는 '+Math.round(visualViewport.height)+(visualViewport.offsetTop?'+'+Math.round(visualViewport.offsetTop):''):'')+' · 보정 '+GAP+'</p></details><p class="fine" style="margin-top:12px">'+(H12()?'12주 하방 견본 · ':'')+'버전 '+VER+'</p>'}
 
 /* ───── 아래에서 올라오는 창: 쌓기 · 끌어 닫기 · 뒤 화면 고정 ───── */
 const PANEL=$('#shp');let DRAG=null;
@@ -1662,7 +1666,9 @@ setInterval(()=>secTick(false),1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){HALF=null;tick(true)}});
 /* 아이폰 홈 화면 앱: 키보드가 한 번 열리면 화면 높이가 줄어든 채 남아 하단 바가 뜨는 문제를 되돌린다 */
 (()=>{let maxH=innerHeight;const typing=()=>{const a=document.activeElement;return !!a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.type!=='file'};
- const heal=()=>{if(typing())return;const vv=window.visualViewport;if(innerHeight>maxH)maxH=innerHeight;if(maxH-innerHeight<=4&&!(vv&&vv.offsetTop>1))return;const y=scrollY,b=document.body;b.style.display='none';void b.offsetHeight;b.style.display='';window.scrollTo(0,y)};
+ const gap=()=>{let g=0;const vv=window.visualViewport;if(!typing()){if(vv)g=Math.max(g,vv.offsetTop+vv.height-innerHeight);if(STANDALONE&&Math.abs(screen.width-innerWidth)<2&&screen.height>innerHeight)g=Math.max(g,screen.height-innerHeight)}g=g>4&&g<160?Math.round(g):0;if(g!==GAP){GAP=g;document.documentElement.style.setProperty('--gap',g+'px')}};
+ const heal=()=>{gap();if(typing())return;const vv=window.visualViewport;if(innerHeight>maxH)maxH=innerHeight;if(maxH-innerHeight<=4&&!(vv&&vv.offsetTop>1))return;const y=scrollY,b=document.body;b.style.display='none';void b.offsetHeight;b.style.display='';window.scrollTo(0,y);setTimeout(gap,60)};
+ addEventListener('resize',()=>setTimeout(gap,30));if(window.visualViewport)visualViewport.addEventListener('scroll',gap);document.addEventListener('focusin',()=>setTimeout(gap,0));setInterval(gap,2000);gap();
  addEventListener('resize',()=>{if(!typing())maxH=Math.max(maxH,innerHeight)});addEventListener('orientationchange',()=>{maxH=0;setTimeout(()=>{maxH=innerHeight},400)});
  document.addEventListener('focusout',()=>{setTimeout(heal,150);setTimeout(heal,550)});
  if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(heal,120));
