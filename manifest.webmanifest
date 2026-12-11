@@ -1,7 +1,7 @@
 {
-  "name": "시스템",
-  "short_name": "시스템",
-  "description": "하루 시계판과 앞날 사다리. 지금과 그날을 잇는 도구.",
+  "name": "system",
+  "short_name": "system",
+  "description": "하루의 바닥을 지키고, 앞날을 넓게 보는 기반.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
