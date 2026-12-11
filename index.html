@@ -10,6 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="system">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>try{if(navigator.standalone)document.documentElement.classList.add("sa")}catch(e){}</script>
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/mono-192.png">
@@ -21,8 +22,10 @@
 :root[data-theme="dark"]{--bg:#000000;--card:#1C1C1E;--well:#2C2C2E;--fill:#2C2C2E;--ink:#F2F2F7;--sub:#98989F;--line:#2C2C2E;--sep:#38383A;--sig:#FF453A;--sigt:#FF6961;--acc:#0A84FF;--acct:#5EA8FF;--c0:#F2F2F7;--c1:#FF9F0A;--c1t:#FFB340;--c1s:#3A2A12;--c2:#7D7AFF;--c2t:#A5A3FF;--c2s:#26254A;--c3:#30D158;--c3t:#30D158;--c3s:#16341F;--c4:#40C8E0;--c4t:#64D2FF;--c4s:#123238;--pro:#F2F2F7;--onpro:#000000;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;touch-action:pan-y;overscroll-behavior:none;overflow-x:hidden;height:100%;min-height:calc(100% + var(--gap,0px))}
-html.fit{overflow-y:hidden}
+html{-webkit-text-size-adjust:100%;touch-action:pan-y;overscroll-behavior:none;overflow-x:hidden;height:100%}
+/* 아이폰 홈 화면 앱(iOS 26): 문서가 화면보다 짧으면 보이는 높이를 상태 표시줄만큼 줄여 줘서 하단 바가 뜬다(WebKit 301108). 문서를 화면 높이로 맞춰 두면 처음부터 전체 높이를 준다. */
+@media (display-mode: standalone){html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}}
+html.sa{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}
 .stp{display:flex;align-items:center;gap:6px}.stp b{min-width:36px;text-align:center;font-size:15px}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -103,7 +106,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
 .tmbs .btn{flex:1}
 @keyframes blink{50%{opacity:.25}}
 .tmr:not(.end) .tdot,.tdot.live{animation:blink 1.6s ease-in-out infinite}
-#tpill{position:fixed;left:50%;transform:translate(-50%,var(--gap,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 14px;border-radius:22px;background:var(--card);box-shadow:0 0 0 .5px var(--sep),0 6px 20px rgba(0,0,0,.14);max-width:92vw}
+#tpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 14px;border-radius:22px;background:var(--card);box-shadow:0 0 0 .5px var(--sep),0 6px 20px rgba(0,0,0,.14);max-width:92vw}
 #tpill[hidden]{display:none}
 #tpill .tpm{display:flex;align-items:center;gap:7px;min-height:36px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
 #tpill .tpm span{overflow:hidden;text-overflow:ellipsis;max-width:38vw}
@@ -662,14 +665,14 @@ details.fold .ql{background:none;padding:0;margin-top:0;border-radius:0}
 </main>
 
 <style>
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;transform:translateY(var(--gap,0px));background:var(--card);border-top:.5px solid var(--sep);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:.5px solid var(--sep);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
 #nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 #nav button{min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--sub);font-size:11px;font-weight:500;text-align:center}
 #nav button.on{color:var(--acct);font-weight:600}
 #nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #nav button.on svg{stroke-width:2}
 /* 아래에서 올라오는 창 */
-.shw{position:fixed;inset:0;bottom:calc(-1 * var(--gap,0px));z-index:20;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,0);transition:background .28s;overscroll-behavior:contain}
+.shw{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,0);transition:background .28s;overscroll-behavior:contain}
 .shw.open{background:rgba(0,0,0,.35)}
 .shc{width:100%;max-width:560px;margin:0 auto;max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;background:var(--card);border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.25,1);will-change:transform}
 .shw.open .shc{transform:translateY(0)}
@@ -742,7 +745,7 @@ main .u{background:var(--card)}
 .mc .ml div i{width:48px;flex:none;font-style:normal;font-weight:600}
 .mc .ml div span{color:var(--sub);font-size:13px}
 .mc .ml div.pn i,.mc .ml div.pn b{color:var(--sigt)}
-#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px) - var(--gap,0px));z-index:40;display:grid;gap:6px;width:min(92vw,420px);pointer-events:none}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;gap:6px;width:min(92vw,420px);pointer-events:none}
 .toast{display:flex;align-items:center;justify-content:center;gap:12px;padding:11px 16px;border-radius:14px;background:var(--ink);color:var(--card);font-size:14px;text-align:center;animation:up .2s ease-out}
 .toast.act{pointer-events:auto;justify-content:space-between;text-align:left}
 .toast .ta{color:var(--card);font-weight:700;text-decoration:underline;min-height:32px;padding:0 4px;flex:none}
@@ -828,7 +831,7 @@ const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"
 const CHEVL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
 
 /* ───── 시스템 정의 ───── */
-let START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12';const VER='6.4.0';
+let START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12';const VER='6.4.1';
 const satOn=x=>addD(x,(6-pd(x).getDay()+7)%7),satBefore=x=>addD(x,-((pd(x).getDay()+1)%7));
 function anchor(){const p=STORE.profile;if(!p||p.tpl!=='h12'||!isDate(p.d)){START='2026-12-10';W1='2026-12-14';BASE_TEST='2026-12-12';return}
  const ps=isDate(p.ps)?p.ps:null,b0=ps&&ps<p.d?ps:p.d,sat=addD(b0,(6-pd(b0).getDay()+7)%7||7);START=p.d;
@@ -891,7 +894,7 @@ const PRO_TPL=[{t:360,n:'기상 · 준비',k:'wake'},{t:400,n:'몰입 ①',k:'de
 const PRO_MIN={w:370,h:7,l:1360},PROK={wake:'기상',deep:'몰입',move:'운동',lights:'소등'};
 
 /* ───── 상태 ───── */
-let GAP=0,FIT=()=>{},SAMPLE=()=>{},BRK=false,BKN=false,RD='',PROS=[],CALV='m',CALY=null,LANEV='t',VDRAFT=null,JDAY='',BGD={},QCI={};const MQP=[];
+let BKN=false,RD='',PROS=[],CALV='m',CALY=null,LANEV='t',VDRAFT=null,JDAY='',BGD={},QCI={};const MQP=[];
 let STORE={},TODAY=gameDay(),TAB='today',BACKTAB='today',DK=[],RT=[],EVS=[],CBS=[],ARRQ='',SHEET=[],CALM=null,CP=null,HALF=null,CBF='all',REV=0,DSIG='',DH=-1,DMIN=-1,NSIG='',LOCKN=0,LOCKY=0,SUPPRESS=false;
 const P=()=>STORE.profile||null;
 const day=s=>STORE['day-'+s]||null;
@@ -1133,7 +1136,7 @@ function applyTheme(){const t=isDark()?'dark':'light';if(document.documentElemen
 
 /* ───── 그리기 ───── */
 const VIEWS=['today','sched','care','big','rec','set'];
-function render(){FIT();anchor();TODAY=gameDay();{const p=STORE.profile,lb=ls.get('sys-lastbackup'),need=!!p&&isDate(p.d)&&dd(p.d,TODAY)>=7&&(!lb||dd(lb,TODAY)>=14);$$('button[data-v="set"]').forEach(b=>b.classList.toggle('need',need));BKN=need}DK=Object.keys(STORE).filter(k=>k.startsWith('day-')&&STORE[k]).map(k=>k.slice(4)).sort();RT=routines();EVS=evList();CBS=cbList();PROS=proList();LGS=lgList();applyTheme();
+function render(){anchor();TODAY=gameDay();{const p=STORE.profile,lb=ls.get('sys-lastbackup'),need=!!p&&isDate(p.d)&&dd(p.d,TODAY)>=7&&(!lb||dd(lb,TODAY)>=14);$$('button[data-v="set"]').forEach(b=>b.classList.toggle('need',need));BKN=need}DK=Object.keys(STORE).filter(k=>k.startsWith('day-')&&STORE[k]).map(k=>k.slice(4)).sort();RT=routines();EVS=evList();CBS=cbList();PROS=proList();LGS=lgList();applyTheme();
  const p=P(),reg=!p,guide=reg&&!STANDALONE&&!ls.get('sys-browser-ok');
  $('#inst').hidden=!guide;$('#reg').hidden=!reg||guide;$('#nav').hidden=reg;VIEWS.forEach(v=>$('#v-'+v).hidden=reg||TAB!==v);
  $$('#nav button').forEach(b=>{const on=b.dataset.v===TAB;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});
@@ -1787,13 +1790,11 @@ function renderSet(){const c=cfg(),lb=ls.get('sys-lastbackup'),bd=P().bd||'',mt=
  $('#sme').innerHTML='<div class="rr"><span class="nm"><b>이름</b></span><input id="nm" class="inp sm" maxlength="16" value="'+esc(P().name||'')+'" aria-label="이름"><button class="btn sm ghost" id="nsave">저장</button></div>'
   +'<div class="rr"><span class="nm"><b>생일</b><span>'+(bd?'만 '+ageOn(bd,TODAY)+'살 · 달력과 큰 그림에 나이가 나와요':'넣으면 달력과 큰 그림에 나이가 나와요')+'</span></span><input id="bdin" type="date" value="'+esc(bd)+'" max="'+TODAY+'" aria-label="생일"><button class="btn sm ghost" id="bdsave">저장</button></div>'
   +'<div class="rr"><button class="rb" data-open="memo"><span class="nm"><b>메모</b><span>'+esc(mt?fitT(mt,200,12):'떠오르는 걸 적어 두는 곳')+'</span></span>'+CHEV.replace('<svg','<svg style="width:16px;height:16px;fill:none;stroke:var(--sub);stroke-width:1.8"')+'</button></div>';
- $('#sview').innerHTML='<div class="rr"><span class="nm"><b>화면 모드</b></span><div class="seg" style="width:180px" role="radiogroup" aria-label="화면 모드">'+[['light','라이트'],['dark','다크']].map(o=>'<button role="radio" data-theme="'+o[0]+'" class="'+(c.theme===o[0]?'on':'')+'" aria-checked="'+(c.theme===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>'
-  +'<div class="rr"><span class="nm"><b>하단 바 위치</b><span>아래 바가 떠 있거나 흔들리면 바꿔 보세요'+(BRK?' · 흔들려서 껐어요':'')+'</span></span><div class="seg" style="width:210px" role="radiogroup" aria-label="하단 바 위치">'+[['auto','자동'],['off','끔'],['man','직접']].map(o=>{const f=STORE.cfg&&STORE.cfg.fx,cur=f==null?'auto':f==='off'?'off':'man';return '<button role="radio" data-fx="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'" aria-checked="'+(cur===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'
-  +(STORE.cfg&&typeof STORE.cfg.fx==='number'?'<div class="rr"><span class="nm"><b>내리는 만큼</b><span>숫자가 클수록 아래로 내려가요</span></span><div class="stp"><button class="btn sm ghost" data-fxs="-4" aria-label="덜 내리기">−</button><b class="mono">'+STORE.cfg.fx+'</b><button class="btn sm ghost" data-fxs="4" aria-label="더 내리기">+</button></div></div>':'');
+ $('#sview').innerHTML='<div class="rr"><span class="nm"><b>화면 모드</b></span><div class="seg" style="width:180px" role="radiogroup" aria-label="화면 모드">'+[['light','라이트'],['dark','다크']].map(o=>'<button role="radio" data-theme="'+o[0]+'" class="'+(c.theme===o[0]?'on':'')+'" aria-checked="'+(c.theme===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>';
  $('#srec').innerHTML='<div class="rr"><span class="nm"><b>늘리기·줄이기 추천</b><span>기록을 보고 시각이나 양을 바꾸자고 제안해요. 받기 전엔 아무것도 바뀌지 않아요.</span></span><button class="sw'+(c.rec?' on':'')+'" role="switch" aria-checked="'+c.rec+'" id="recSw" aria-label="늘리기·줄이기 추천"></button></div>';
  $('#sbak').innerHTML='<div class="stack"><p class="fine"'+(BKN?' style="color:var(--sigt)"':'')+'>마지막 백업 · '+(lb?esc(mdK(lb))+' ('+dd(lb,TODAY)+'일 전)':'없음')+(BKN?' · 지금 저장해 두세요':'')+'</p><p class="fine">기록은 이 기기 안에만 있어요. 어디에도 보내지 않아요. 앱을 지우면 기록도 사라지니, 백업 파일을 파일 앱에 저장해 두세요.</p><button class="btn" id="exp">백업 파일 저장</button><button class="btn ghost" data-import>백업 가져오기</button>'+(ls.get('sys-store-prev')?'<button class="btn ghost" id="undoimp">가져오기 전 상태로 되돌리기</button>':'')+'</div>';
  const ro=$('#sabout details')?.open;
- $('#sabout').innerHTML='<h2 class="sh">도움말</h2><details class="fold" style="margin-top:6px"'+(ro?' open':'')+'><summary>시스템 규칙</summary><ol class="rules">'+RULES.concat(H12()?RULES12:[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="fine" style="margin-top:8px">화면 점검 · '+innerWidth+'×'+innerHeight+' · 기기 '+screen.width+'×'+screen.height+(window.visualViewport?' · 보이는 '+Math.round(visualViewport.height)+(visualViewport.offsetTop?'+'+Math.round(visualViewport.offsetTop):''):'')+' · 보정 '+GAP+(BRK?' (흔들려서 끔)':'')+'</p></details><p class="fine" style="margin-top:12px">'+(H12()?'12주 견본 · ':'')+'버전 '+VER+'</p>'}
+ $('#sabout').innerHTML='<h2 class="sh">도움말</h2><details class="fold" style="margin-top:6px"'+(ro?' open':'')+'><summary>시스템 규칙</summary><ol class="rules">'+RULES.concat(H12()?RULES12:[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="fine" style="margin-top:8px">화면 점검 · '+innerWidth+'×'+innerHeight+' · 기기 '+screen.width+'×'+screen.height+(window.visualViewport?' · 보이는 '+Math.round(visualViewport.height)+(visualViewport.offsetTop?'+'+Math.round(visualViewport.offsetTop):''):'')+' · 문서 '+document.documentElement.scrollHeight+(STANDALONE?' · 홈 화면 앱':'')+'</p></details><p class="fine" style="margin-top:12px">'+(H12()?'12주 견본 · ':'')+'버전 '+VER+'</p>'}
 
 /* ───── 아래에서 올라오는 창: 쌓기 · 끌어 닫기 · 뒤 화면 고정 ───── */
 const PANEL=$('#shp');let DRAG=null;
@@ -2073,8 +2074,6 @@ document.addEventListener('click',e=>{if(SUPPRESS){SUPPRESS=false;e.preventDefau
  if(D.sga){sugApply(D.sga);return}
  if(D.sgx){sugKeep(D.sgx);return}
  if(D.theme){setCfg(c=>{c.theme=D.theme});return}
- if(D.fx){BRK=false;setCfg(c=>{if(D.fx==='auto')delete c.fx;else if(D.fx==='off')c.fx='off';else c.fx=typeof c.fx==='number'?c.fx:(GAP||60)});SAMPLE();return}
- if(D.fxs){setCfg(c=>{c.fx=Math.max(0,Math.min(120,(typeof c.fx==='number'?c.fx:GAP)+(+D.fxs)))});SAMPLE();return}
  if(b.id==='mvsave'){const v=$('#mvd').value;if(!isDate(v)||v<TODAY){toast('오늘이나 그 뒤로 정해 주세요');return}backOrClose();setCfg(c=>{c.td=v});toast('측정일 · '+mdK(v)+' '+WDF[pd(v).getDay()]);return}
  if(b.id==='mvclear'){backOrClose();setCfg(c=>{delete c.td});toast('측정일을 지웠어요');return}
  if(b.id==='gsave'){const rs=runSec($('#g-run').value),dt=$('#g-date').value,gp=+$('#g-pu').value||GOAL_DEF.pu,gs=+$('#g-su').value||GOAL_DEF.su;backOrClose();commit('goals',{pu:gp,su:gs,run:rs?fmtS(rs):GOAL_DEF.run,date:isDate(dt)?dt:GOAL_DEF.date});toast('목표를 저장했어요 · 목표선을 다시 그려요');return}
@@ -2097,32 +2096,16 @@ function tick(force){const a=document.activeElement;if(!force&&a&&(a.tagName==='
 setInterval(()=>{if(gameDay()!==TODAY)tick(true);else tick(false)},60000);
 setInterval(()=>secTick(false),1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){HALF=null;tick(true)}});
-/* 아이폰 홈 화면 앱: 보이는 높이가 기기보다 짧게 잡히면 하단 바를 바닥까지 내린다.
-   기준은 '기기 높이 − 보이는 높이' 하나뿐이고, 두 번 연속 같게 읽힐 때만 바꾸며,
-   계속 흔들리면 스스로 끈다. 주기적으로 도는 코드와 화면을 껐다 켜는 동작은 없다. */
-(()=>{const root=document.documentElement,typing=()=>{const a=document.activeElement;return !!a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.type!=='file'};
- let cand=null,candAt=0,flips=[],maxH=innerHeight,kbWas=false,healAt=0,stable=0;
- const mode=()=>{const f=STORE.cfg&&STORE.cfg.fx;return f==null?'auto':f};
- const want=()=>{const f=mode();if(f==='off')return 0;if(typeof f==='number')return Math.max(0,Math.min(120,Math.round(f)));
-  if(!STANDALONE||Math.abs(screen.width-innerWidth)>2||innerWidth>innerHeight)return 0;const g=screen.height-innerHeight;return g>4&&g<=120?Math.round(g):0};
- const put=g=>{if(g===GAP)return;GAP=g;root.style.setProperty('--gap',g+'px');FIT()};
- const sample=()=>{if(typing())return;const g=want();if(g===GAP){cand=null;return}
-  if(mode()!=='auto'){stable=g;put(g);return}
-  const t=performance.now();if(cand!==g){cand=g;candAt=t;setTimeout(sample,320);return}
-  if(t-candAt<280)return;cand=null;flips=flips.filter(x=>t-x<20000);flips.push(t);
-  if(flips.length>4){BRK=true;stable=0;put(0);STORE.cfg=Object.assign({},STORE.cfg,{fx:'off'});save();setTimeout(()=>toast('화면이 흔들려서 하단 바 보정을 껐어요 · 설정에서 다시 켤 수 있어요'),0);return}
-  stable=g;put(g)};
- const soon=ms=>setTimeout(sample,ms);
- FIT=()=>{requestAnimationFrame(()=>{const b=document.body,short=GAP>0&&b.offsetHeight<=innerHeight+1;if(root.classList.contains('fit')!==short){root.classList.toggle('fit',short);if(short&&scrollY)scrollTo(0,0)}})};
- SAMPLE=()=>{cand=null;sample()};
- const heal=()=>{const t=performance.now();if(healAt&&t-healAt<5000)return;if(innerHeight>maxH)maxH=innerHeight;if(maxH-innerHeight<=4)return;healAt=t;const y=scrollY,b=document.body;b.style.display='none';void b.offsetHeight;b.style.display='';scrollTo(0,y);soon(150)};
- [0,300,900,2000,4500].forEach(soon);
- addEventListener('resize',()=>{if(!typing())maxH=Math.max(maxH,innerHeight);soon(250);FIT()});
- addEventListener('orientationchange',()=>{maxH=0;soon(400);soon(1000);setTimeout(()=>{maxH=innerHeight},600)});
- addEventListener('pageshow',()=>soon(200));
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){soon(200);soon(900)}});
- document.addEventListener('focusin',()=>{if(typing()){kbWas=true;if(GAP)put(0)}});
- document.addEventListener('focusout',()=>{setTimeout(()=>{if(typing())return;if(!GAP&&stable)put(stable);sample();if(kbWas){kbWas=false;heal()}},350)})})();
+/* 아이폰 홈 화면 앱: 하단 바를 바닥에 붙이는 일은 CSS(html 최소 높이) 한 줄이 한다. 값을 재서 옮기는 코드는 없다.
+   여기서는 키보드를 닫은 뒤 보이는 높이가 줄어든 채 남는 경우에만 한 번 되살린다. */
+(()=>{const typing=()=>{const a=document.activeElement;return !!a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.type!=='file'};
+ let maxH=innerHeight,kbWas=false,healAt=0;
+ if(STANDALONE)document.documentElement.classList.add('sa');
+ const heal=()=>{const t=performance.now();if(healAt&&t-healAt<5000)return;if(innerHeight>maxH)maxH=innerHeight;if(maxH-innerHeight<=4)return;healAt=t;const y=scrollY,b=document.body;b.style.display='none';void b.offsetHeight;b.style.display='';scrollTo(0,y)};
+ addEventListener('resize',()=>{if(!typing())maxH=Math.max(maxH,innerHeight)});
+ addEventListener('orientationchange',()=>{maxH=0;setTimeout(()=>{maxH=innerHeight},600)});
+ document.addEventListener('focusin',()=>{if(typing())kbWas=true});
+ document.addEventListener('focusout',()=>{setTimeout(()=>{if(typing()||!kbWas)return;kbWas=false;heal()},350)})})();
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='lgt')lgSync()});
 /* 설정: 화면 왼쪽 끝에서 오른쪽으로 밀면 뒤로. 끌고 있는 동안만 움직임을 붙잡는다. */
 (()=>{let G=null;const v=()=>$('#v-set');
