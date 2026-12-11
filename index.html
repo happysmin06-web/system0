@@ -853,7 +853,7 @@ const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"
 const CHEVL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
 
 /* ───── 시스템 정의 ───── */
-let START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12';const VER='6.5.0';
+let START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12';const VER='6.5.1';
 const satOn=x=>addD(x,(6-pd(x).getDay()+7)%7),satBefore=x=>addD(x,-((pd(x).getDay()+1)%7));
 function anchor(){const p=STORE.profile;if(!p||p.tpl!=='h12'||!isDate(p.d)){START='2026-12-10';W1='2026-12-14';BASE_TEST='2026-12-12';return}
  const ps=isDate(p.ps)?p.ps:null,b0=ps&&ps<p.d?ps:p.d,sat=addD(b0,(6-pd(b0).getDay()+7)%7||7);START=p.d;
@@ -861,7 +861,7 @@ function anchor(){const p=STORE.profile;if(!p||p.tpl!=='h12'||!isDate(p.d)){STAR
  W1=ps;BASE_TEST=ps>addD(sat,2)?satBefore(addD(ps,-1)):sat}
 const QK=['wake','deep','run','gym','lights'];
 const QN={wake:'기상',deep:'몰입',run:'달리기',gym:'단련',lights:'소등'};
-const WAKE=[600,510,450,390];
+const WAKE=[420,420,420,390];
 const MOVE_DEF={2:'2027-02-04'};
 const HOL={'2026-12-25':'성탄절','2027-01-01':'신정','2027-02-06':'설 연휴','2027-02-07':'설날','2027-02-08':'설 연휴','2027-02-09':'대체공휴일','2027-03-01':'삼일절','2027-05-01':'노동절','2027-05-03':'대체공휴일','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-07-17':'제헌절','2027-07-19':'대체공휴일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일'};
 const FIXH={'01-01':'신정','03-01':'삼일절','05-01':'노동절','05-05':'어린이날','06-06':'현충일','07-17':'제헌절','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'성탄절'};
@@ -1197,9 +1197,9 @@ function renderReg(force){const el=$('#reg'),R=REGS,d=RGD(),key=R.mode+R.st;if(!
  let h='';
  if(!R.st)h=tag('')+'<h1 class="big">하루의 바닥을 지키고,<br>앞날을 넓게 봐요.</h1><p>매일 새벽 4시에 그날 할 일이 도착하고, 시계판 하나로 지금 할 일을 보여 줘요. 목표와 하루 틀은 직접 정해요.</p>'
   +'<button class="btn" data-rg="own">직접 만들기</button>'
-  +'<button class="btn ghost" data-rg="h12">12주 견본으로 시작</button><p class="fine">기상을 06:30까지 당기고, 하루 3~4시간 종이로 몰입하고, 달리기·헬스로 군 체력검정 1급을 노리는 12주 계획이에요.</p>'
+  +'<button class="btn ghost" data-rg="h12">12주 견본으로 시작</button><p class="fine">기상을 07:00에서 06:30으로 당기고, 하루 3~4시간 종이로 몰입하고, 달리기·헬스로 군 체력검정 1급을 노리는 12주 계획이에요.</p>'
   +'<button class="btn ghost" data-import>백업 불러오기</button><p class="fine">쓰던 기록이 있다면 백업 파일로 그대로 이어서 써요.</p>';
- else if(R.mode==='h12')h=tag('12주 견본')+'<h1 class="big">12주 견본으로<br>시작해요.</h1><ol class="fine"><li>기상은 10:00에서 06:30까지 주마다 당겨요.</li><li>종이로 하루 3~4시간 몰입해요.</li><li>달리기는 주 4번(편하게·인터벌·템포·길게), 팔굽혀펴기·윗몸은 주 3번, 헬스는 주 2번이에요.</li><li>준비되면 팔굽혀펴기·윗몸일으키기·3km를 재요. 목표는 군 체력검정 1급이에요.</li></ol>'
+ else if(R.mode==='h12')h=tag('12주 견본')+'<h1 class="big">12주 견본으로<br>시작해요.</h1><ol class="fine"><li>기상은 07:00으로 시작해 3주차부터 06:30이에요.</li><li>종이로 하루 3~4시간 몰입해요.</li><li>달리기는 주 4번(편하게·인터벌·템포·길게), 팔굽혀펴기·윗몸은 주 3번, 헬스는 주 2번이에요.</li><li>준비되면 팔굽혀펴기·윗몸일으키기·3km를 재요. 목표는 군 체력검정 1급이에요.</li></ol>'
   +who+'<p class="fine">늘리기·줄이기는 모두 추천으로 떠요. 받기 전엔 바뀌지 않아요. 시작한 뒤에도 오늘 탭 → 하루 틀에서 바꿀 수 있어요.</p>'+nav(true);
  else if(R.st===1)h=tag('1 / 4')+'<h1 class="big">어떻게<br>부를까요?</h1>'+who+'<p class="fine">생일을 넣으면 달력과 큰 그림에 나이가 나와요. 기록은 이 기기 안에만 있어요.</p>'+nav(false);
  else if(R.st===2)h=tag('2 / 4')+'<h1 class="big">어느 쪽으로<br>가고 싶나요?</h1><label>방향 · 날짜 없이 오래 가져갈 것, 1~4개</label><div class="rgp">'+[0,1,2,3].map(i=>'<input id="rp'+i+'" class="inp" maxlength="8" value="'+esc(d.pil[i]||'')+'" placeholder="'+(i<3?'방향':'넷째 · 선택')+'" aria-label="방향 '+(i+1)+'">').join('')+'</div><p class="fine">건강, 지식, 혹시 모를 일 대비처럼요. 큰 그림에서 지금부터 뻗어 나가는 줄기가 되고, 매일 하는 일이 이 줄기로 이어져요. 나중에 바꿀 수 있어요.</p>'+nav(false);
@@ -1211,7 +1211,7 @@ function renderReg(force){const el=$('#reg'),R=REGS,d=RGD(),key=R.mode+R.st;if(!
 function regFinish(){const R=REGS,d=RGD(),now=new Date(),T=gameDay(),h12=R.mode==='h12';
  const prof={name:d.name||'나',d:T,m:adj(now.getHours()*60+now.getMinutes()),at:stamp(),tpl:h12?'h12':''};if(d.bd)prof.bd=d.bd;
  const c=STORE.cfg?clone(STORE.cfg):{};c.v6=1;c.bg=2;STORE.profile=prof;anchor();
- if(h12){c.tm=Object.assign({},c.tm,{wake:600});c.wt=390;c.on={deep:true,run:true,gym:true};
+ if(h12){c.tm=Object.assign({},c.tm,{wake:WAKE[Math.min(wkOf(T),3)]});c.wt=390;c.on={deep:true,run:true,gym:true};
   if(!STORE['bg-fit'])STORE['bg-fit']={t:'체력 목표',p:'body',kind:'goal',auto:'fit',why:'',give:[],rw:'',pin:false,rank:1,q:['run','gym'],from:T,at:stamp()}}
  else{c.tm={wake:d.wk,lights:d.lt,deep:d.dt,gym:d.gt,run:d.rt};c.on={deep:!!d.on.deep,gym:!!d.on.gym,run:!!d.on.run};c.amt={deep:d.dh,run:d.rm};c.nm={gym:'운동'};if(d.wt!=null&&adj(d.wt)<adj(d.wk))c.wt=d.wt;else delete c.wt;
   const ps=[];d.pil.forEach((n,i)=>{if(!n)return;const b=PIL_DEF[i];ps.push(b?{id:b.id,n,ci:b.ci,q:b.q.filter(k=>k==='wake'||k==='lights'||c.on[k])}:{id:'p'+(i+1),n,ci:i+1,q:[]})});
