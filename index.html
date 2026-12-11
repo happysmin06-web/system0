@@ -21,7 +21,7 @@
 :root[data-theme="dark"]{--bg:#000000;--card:#1C1C1E;--well:#2C2C2E;--fill:#2C2C2E;--ink:#F2F2F7;--sub:#98989F;--line:#2C2C2E;--sep:#38383A;--sig:#FF453A;--sigt:#FF6961;--acc:#0A84FF;--acct:#5EA8FF;--c0:#F2F2F7;--c1:#FF9F0A;--c1t:#FFB340;--c1s:#3A2A12;--c2:#7D7AFF;--c2t:#A5A3FF;--c2s:#26254A;--c3:#30D158;--c3t:#30D158;--c3s:#16341F;--c4:#40C8E0;--c4t:#64D2FF;--c4s:#123238;--pro:#F2F2F7;--onpro:#000000;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden;height:100%}
+html{-webkit-text-size-adjust:100%;touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden;height:100%;min-height:calc(100% + var(--gap,0px))}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -684,7 +684,7 @@ const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"
 const CHEVL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
 
 /* ───── 시스템 정의 ───── */
-let START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12';const VER='6.2.1';
+let START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12';const VER='6.2.2';
 function anchor(){const p=STORE.profile;if(!p||p.tpl!=='h12'||!isDate(p.d)){START='2026-12-10';W1='2026-12-14';BASE_TEST='2026-12-12';return}const d=p.d,k=(6-pd(d).getDay()+7)%7||7;START=d;BASE_TEST=addD(d,k);W1=addD(BASE_TEST,2)}
 const QK=['wake','deep','run','gym','lights'];
 const QN={wake:'기상',deep:'몰입',run:'달리기',gym:'단련',lights:'소등'};
