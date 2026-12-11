@@ -1,7 +1,7 @@
 {
   "name": "system",
   "short_name": "system",
-  "description": "하루의 바닥을 지키고, 앞날을 넓게 보는 기반.",
+  "description": "오늘과 그날을 잇는 도구.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
