@@ -696,7 +696,7 @@ details.fold .ql{background:none;padding:0;margin-top:0;border-radius:0}
 .rx span{font-size:13px;color:var(--sub)}
 .rxl{display:flex;flex-direction:column}
 .rxl div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:.5px solid var(--sep);font-size:14px}
-.rxl b{font-size:13px;font-weight:600;white-space:nowrap}
+.rxl b{font-size:13px;font-weight:600;white-space:nowrap;flex:none}
 .why p{font-size:14px;line-height:1.6}
 .kv{display:flex;flex-direction:column}
 .kv div{display:flex;gap:14px;padding:11px 0;border-bottom:.5px solid var(--sep);font-size:14px}
@@ -758,6 +758,7 @@ main .u{background:var(--card)}
 .tpr small{font-size:12.5px;color:var(--sub);font-weight:400;line-height:1.35}
 .xrow.tpr .dd2{color:var(--sub);font-weight:500;font-size:13px;max-width:36%;text-align:right;white-space:nowrap}
 .plw.now b,.plw.now .dd2{color:var(--acct)}
+.plw .plf{color:var(--ink);font-size:13px}
 .xrow.plr{min-height:46px}.plr b{width:22px;flex:none;font-size:14px}.xrow.plr>span:not(.dd2){white-space:normal}.plr.now b,.plr.now>span:not(.dd2){color:var(--acct);font-weight:600}
 .plr .dd2{max-width:46%;text-align:right;white-space:normal;color:var(--sub);font-weight:400;font-size:12.5px}
 .tpn{background:var(--well);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
@@ -853,7 +854,7 @@ const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"
 const CHEVL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
 
 /* ───── 시스템 정의 ───── */
-let START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12';const VER='6.5.1';
+let START='2026-12-10',W1='2026-12-14',BASE_TEST='2026-12-12';const VER='6.5.2';
 const satOn=x=>addD(x,(6-pd(x).getDay()+7)%7),satBefore=x=>addD(x,-((pd(x).getDay()+1)%7));
 function anchor(){const p=STORE.profile;if(!p||p.tpl!=='h12'||!isDate(p.d)){START='2026-12-10';W1='2026-12-14';BASE_TEST='2026-12-12';return}
  const ps=isDate(p.ps)?p.ps:null,b0=ps&&ps<p.d?ps:p.d,sat=addD(b0,(6-pd(b0).getDay()+7)%7||7);START=p.d;
@@ -867,7 +868,7 @@ const HOL={'2026-12-25':'성탄절','2027-01-01':'신정','2027-02-06':'설 연�
 const FIXH={'01-01':'신정','03-01':'삼일절','05-01':'노동절','05-05':'어린이날','06-06':'현충일','07-17':'제헌절','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'성탄절'};
 const holOf=s=>HOL[s]||(s>'2027-12-31'?FIXH[s.slice(5)]:null)||null;
 const MIN={wake:'일어나 현관 밖으로 나가 1분',deep:'책상에 앉아 종이를 펴고 1분',run:'천변에 도착해 1분 걷고 돌아와도 된다',gym:'헬스장이나 매트 위에서 1분',lights:'폰을 방 밖 충전기에 꽂기만'};
-const ENVT={wake:'알람(폰)은 방 밖 충전기에. 커튼은 반쯤 열고 잔다.',deep:'폰과 노트북은 다른 방 상자에. 책상엔 읽을 것, 연필, 메모지, 아날로그 타이머만. 50분 집중, 10분 휴식.',run:'러닝복·양말·신발은 전날 밤 현관에. 비·눈·한파 땐 러닝머신이나 천국의 계단.',gym:'물병은 정해진 자리에. 끝나면 느낌만 한 번 누르면 된다.',lights:'충전기는 방 밖에만. 침실은 어둡고 서늘하게, 머리맡엔 종이책 한 권.'};
+const ENVT={wake:'알람(폰)은 방 밖 충전기에. 커튼은 반쯤 열고 잔다.',deep:'폰과 노트북은 다른 방 상자에. 책상엔 읽을 것, 연필, 아날로그 타이머만. 50분 집중, 10분 휴식.',run:'러닝복·양말·신발은 전날 밤 현관에. 비·눈·한파 땐 러닝머신이나 천국의 계단.',gym:'물병은 정해진 자리에. 끝나면 느낌만 한 번 누르면 된다.',lights:'충전기는 방 밖에만. 침실은 어둡고 서늘하게, 머리맡엔 종이책 한 권.'};
 const MING={wake:'일어나 커튼을 열고 1분',deep:'책상에 앉아 1분',run:'운동화를 신고 밖에서 1분 걷기',gym:'매트를 펴고 1분',lights:'폰을 방 밖에 두기만'};
 const ENVG={wake:'알람은 손이 닿지 않는 곳에. 일어나면 바로 빛을 봐요.',deep:'폰은 다른 방에. 50분 집중, 10분 휴식.',run:'운동복과 신발은 전날 밤 꺼내 두기.',gym:'할 운동을 미리 정해 두면 시작이 쉬워요.',lights:'충전기는 방 밖에. 침실은 어둡고 서늘하게.'};
 const minT=k=>(H12()?MIN:MING)[k],envT=k=>(H12()?ENVT:ENVG)[k];
@@ -1766,11 +1767,35 @@ function statsHTML(did){const all=did==='all',s=TODAY,p0=P().d,mo=STP==='m',ws=a
 function statsSheet(did){const all=did==='all',d=all?null:dirOf(did);if(!all&&!d)return null;return hd('통계',all?'전체':d.n,'')+statsHTML(did)+(all?actsHTML():'')}
 
 /* ───── 12주 견본 · 계획표와 시작일 ───── */
+/* 굿노트 플래너에서 옮긴 것 (앱 계획 기준으로 고침): 주차별 단계와 핵심, 규칙, 12주 회고 질문 */
+const WKF=[['준비','처음 측정, 그리고 환경 깔기: 폰 상자는 다른 방, 충전기는 방 밖, 현관에 운동복, 책상엔 종이만'],
+ ['1단계 리셋','정해진 시각과 장소에 도착만 해도 성공. 7일 모두 기록 남기기'],
+ ['1단계 리셋','기상 시각 굳히기. 쉬는 날에도 시간표 그대로'],
+ ['1단계 리셋','기상 6:30으로 당기기. 하루도 끊기지 않게 1분 룰로'],
+ ['1단계 리셋','1단계 마무리. 4주를 한 줄로 돌아보기'],
+ ['2단계 빌드','몰입 시간을 늘려 가기'],
+ ['2단계 빌드','2분 연습 기록으로 중간 점검'],
+ ['2단계 빌드','자주 흔들리는 시간대를 찾아 환경 하나 고치기'],
+ ['2단계 빌드','2단계 마무리. 4주를 한 줄로 돌아보기'],
+ ['3단계 고성능','몰입을 가장 길게'],
+ ['3단계 고성능','가장 자주 깨지는 약속 하나를 1분 룰로 잇기'],
+ ['3단계 고성능','주말 하루는 쉬는 시간 5분만 두고 4시간 연속 몰입해 보기'],
+ ['3단계 마무리','주 초는 가볍게. 마지막 측정, 12주 돌아보기와 다음 계획']];
+const PLR=[['1분 룰','정해진 시각에 정해진 곳에 도착해 1분 하면 그날 약속은 지킨 거예요. 1분 뒤 그만둬도 돼요.'],
+ ['이틀 연속은 없기','못한 다음 날은 그 약속부터 1분 룰로 지켜요. 못함은 패배가 아니라 셀 수 없이 겪을 실패 중 하나예요.'],
+ ['전날 밤 준비','현관에 러닝복, 책상 위에 종이, 충전기는 방 밖.'],
+ ['몸이 안 좋은 날','컨디션 나쁨, 잠 5시간 이하, 몸이 무거움, 어제 머리 맑음 3 이하 중 하나라도 있으면 달리기는 걷기로, 근력은 한 세트 줄여요.'],
+ ['식사','끼니마다 손바닥만 한 단백질. 간식은 우유나 요거트. 체중은 주 1회 같은 요일 아침 공복에.'],
+ ['카페인 · 낮잠','카페인은 오후 2시까지. 낮잠은 오후 3시 전에 20분 이내.'],
+ ['일요일','이번 주에 읽은 것 하나를 보지 않고 A4 한 장으로 설명해 봐요.']];
+const PLQ=['12주 동안 가장 잘 지킨 약속과 그 이유','가장 자주 깨진 약속, 그리고 그때의 환경','처음 측정과 마지막 측정에서 가장 크게 변한 것','머리가 가장 맑았던 날들의 공통점','다음 라운드 목표 세 가지'];
+const wkHol=(a,n)=>{const o=[];for(let i=0;i<n;i++){let h=holOf(addD(a,i));if(h&&h.includes('설'))h='설 연휴';if(h&&!o.includes(h))o.push(h)}return o.length?' · '+o.join('·')+'에도 1분 룰':''};
 const WKP=[['월','편하게 달리기','집 보강 가볍게'],['화','인터벌','헬스장 A'],['수','회복 걷기 20분','집 보강 강하게'],['목','템포','헬스장 B'],['금','회복 걷기 20분','스트레칭'],['토','길게 편하게','2분 연습 · 측정'],['일','회복 걷기 20분','스트레칭']];
 function planSheet(){if(!H12())return null;const s=TODAY,m=cfg().meas,nm=nextMeasure(s),k=s<W1?0:dd(W1,s)+1,pct=Math.max(0,Math.min(100,Math.round(k/84*100))),ps=P().ps,g=goals();
  const tests=[[BASE_TEST,'처음 측정']].concat([1,2,3].map(n=>[mDate(n),n+'번째 측정']));
- const wk=[];for(let w=1;w<=12;w++){const a=addD(W1,7*(w-1)),b=addD(a,6),cur=s>=a&&s<=b,past=b<s,ts=tests.filter(x=>x[0]>=a&&x[0]<=b),dp=Math.round(deepAmt(a)*10)/10;
-  wk.push('<button class="xrow tpr plw'+(cur?' now':'')+'" data-day="'+a+'" data-push="1"><span><b>'+w+'주차'+(w%4===0&&w<12?'':'')+'</b><small>'+mdS(a)+' ~ '+mdS(b)+' · 기상 '+hm(wakeAt(a)%1440)+' · 몰입 '+fmtH(dp)+(m&&ts.length?' · '+ts.map(x=>x[1]+' '+mdS(x[0])).join(', '):'')+'</small></span><span class="dd2">'+(cur?'지금':past?'지남':'')+'</span></button>')}
+ const wk=[];for(let w=1;w<=12;w++){const a=addD(W1,7*(w-1)),b=addD(a,6),cur=s>=a&&s<=b,past=b<s,fut=a>s,ts=tests.filter(x=>x[0]>=a&&x[0]<=b),wa=adj(wakeAt(a)%1440),wv=fut?Math.min(wa,WAKE[Math.min(w,3)]):wa,dp=Math.round((fut?Math.max(deepAmt(a),deepBase(a)):deepAmt(a))*10)/10;
+  wk.push('<button class="xrow tpr plw'+(cur?' now':'')+'" data-day="'+a+'" data-push="1"><span><b>'+w+'주차 · '+esc(WKF[w][0])+'</b><small>'+mdS(a)+' ~ '+mdS(b)+' · 기상 '+hm(wv%1440)+' · 몰입 '+fmtH(dp)+(m&&ts.length?' · '+ts.map(x=>x[1]+' '+mdS(x[0])).join(', '):'')+'</small><small class="plf">'+esc(WKF[w][1]+wkHol(a,7))+'</small></span><span class="dd2">'+(cur?'지금':past?'지남':'')+'</span></button>')}
+ if(START<W1){const a=START,b=addD(W1,-1),cur=s<W1,n=dd(a,b)+1;wk.unshift('<button class="xrow tpr plw'+(cur?' now':'')+'" data-day="'+a+'" data-push="1"><span><b>준비 주간</b><small>'+mdS(a)+(n>1?' ~ '+mdS(b):'')+' · 기상 '+hm(wakeAt(a)%1440)+(m&&BASE_TEST>=a&&BASE_TEST<=b?' · 처음 측정 '+mdS(BASE_TEST):'')+'</small><small class="plf">'+esc(WKF[0][1]+wkHol(a,n))+'</small></span><span class="dd2">'+(cur?'지금':'지남')+'</span></button>')}
  const rows=[['pu','팔굽혀펴기 2분'],['su','윗몸일으키기 2분'],['run','3km']].map(([f,n])=>{const sr=series(f),a=sr[0],l=sr[sr.length-1],fm=v=>v==null?'–':f==='run'?fmtS(v):String(Math.round(v)),gv=f==='run'?runSec(g.run):+g[f];
   return '<tr><th scope="row">'+n+'</th><td class="sub">'+fm(a&&a.v)+'</td><td class="lt">'+fm(l&&l.v)+'</td><td>'+fm(gv)+'</td></tr>'}).join('');
  return hd('12주 견본','계획표',planLine())
@@ -1779,9 +1804,9 @@ function planSheet(){if(!H12())return null;const s=TODAY,m=cfg().meas,nm=nextMea
   +(ps?'<button class="btn ghost sm" id="plreset">처음 기준으로 되돌리기</button>':'')
   +'<div><div class="lb2" style="margin-bottom:4px">한 주</div><div class="ql">'+WKP.map(r=>'<div class="xrow plr'+(WDN[pd(s).getDay()]===r[0]?' now':'')+'"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span><span class="dd2">'+esc(r[2])+'</span></div>').join('')+'</div></div>'
   +'<div><div class="lb2" style="margin-bottom:4px">세부 계획</div>'+planDetail()+'<p class="fine" style="margin-top:8px">무게는 지금 기록 기준이에요. 운동 뒤 \'쉬움·힘듦\'을 누르면 다음 무게가 바뀌어요.</p></div>'
-  +'<div><div class="lb2" style="margin-bottom:4px">12주</div><div class="ql">'+wk.join('')+'</div></div>'
+  +'<div><div class="lb2" style="margin-bottom:4px">12주</div><div class="ql">'+wk.join('')+'</div><p class="fine" style="margin-top:6px">앞으로 올 주의 기상·몰입은 계획이에요. 그때가 되면 추천으로 물어봐요.</p><details class="fold plq" style="margin-top:8px"><summary><span>12주 회고 질문</span><span class="sr">'+mdS(addD(W1,83))+'</span></summary><div class="pdi"><div class="rxl">'+PLQ.map((q,i)=>'<div><span>'+(i+1)+'. '+esc(q)+'</span></div>').join('')+'</div><p class="fine" style="margin:8px 0 12px">끝나는 날, 측정값과 기록을 옆에 두고 답해요.</p></div></details></div>'
   +'<div class="rbtn">'+(m?'<button class="btn ghost sm" data-open="test" data-push="1">측정 기록</button><button class="btn ghost sm" data-open="mv" data-push="1">측정일 정하기</button>':'')+'<button class="btn ghost sm" id="measSw" aria-pressed="'+m+'">'+(m?'측정 끄기':'측정 켜기')+'</button></div>'
-  +'<div><div class="row2" style="margin-bottom:6px"><span class="lb2">측정값</span><button class="btn sm ghost" data-open="goal" data-push="1">목표</button></div><table class="t"><thead><tr><th scope="col" style="width:38%">항목</th><th scope="col" style="width:20%">첫 측정</th><th scope="col" style="width:20%">최근</th><th scope="col" style="width:22%">목표 '+mdS(g.date)+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+(g.date<s?'<p class="fine" style="margin-top:8px;color:var(--sigt)">목표 날짜가 지났어요. 다음 목표를 정해 주세요.</p>':'')+'</div>'
+  +'<div><div class="row2" style="margin-bottom:6px"><span class="lb2">측정값</span><button class="btn sm ghost" data-open="goal" data-push="1">목표</button></div><table class="t"><thead><tr><th scope="col" style="width:38%">항목</th><th scope="col" style="width:20%">첫 측정</th><th scope="col" style="width:20%">최근</th><th scope="col" style="width:22%">목표 '+mdS(g.date)+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+(g.date<s?'<p class="fine" style="margin-top:8px;color:var(--sigt)">목표 날짜가 지났어요. 다음 목표를 정해 주세요.</p>':'')+'<p class="fine" style="margin-top:8px">군 체력검정(남, 25세 이하) 1급은 팔굽혀펴기 64 · 윗몸일으키기 78 · 3km 13:32, 특급은 72 · 86 · 12:30이에요.</p></div>'
   +'<button class="btn ghost" data-plst aria-expanded="'+PLST+'">'+(PLST?'추세 닫기':'추세 보기')+'</button>'
   +(PLST?'<div class="figs">'+[['pu','팔굽혀펴기'],['su','윗몸일으키기'],['run','3km']].map(([f,n])=>{const t=traj(f);return '<div class="fg"><b>'+n+'</b><span>'+(t.st?{start:'시작점',on:'목표선 위',ahead:'앞서요',behind:'조금 뒤예요'}[t.st]:'측정 전')+'</span><div class="fig" data-f="'+f+'">'+(t.st?'<svg role="img" aria-label="'+n+' 추세"></svg>':'<div class="empty">측정하면 그려져요</div>')+'</div></div>'}).join('')+'</div><p class="fine">점선은 목표선이에요.</p>':'')}
 /* 12주 계획표 · 세부 계획: 앱이 이미 알고 있는 운동 내용을 미리 볼 수 있게 한다 */
@@ -1797,7 +1822,16 @@ function planDetail(){const base=TODAY<addD(W1,7)?addD(W1,7):TODAY,ws=addD(base,
  let runs='';
  try{const RN={easy:'편하게 달리기',int:'인터벌',tempo:'템포',long:'길게 편하게'},o=[];[1,2,4,6].forEach(wd=>{const d=dOf(wd),rp=planOf(d).rp;if(rp&&rp.kind&&RN[rp.kind])o.push('<div class="pdr"><div class="pdh"><b>'+WDN[wd]+' · '+RN[rp.kind]+'</b><span>'+rp.m+'분</span></div><p class="fine">'+esc(rp.why||'')+'</p></div>')});
   if(o.length)runs=fold('달리기','월 화 목 토',o.join(''))}catch(e){}
+ let dayf='';
+ try{const T=k=>adj(qTime(k,TODAY)%1440),w=T('wake'),dp=T('deep'),rn=T('run'),gm=T('gym'),lt=T('lights'),R=(n,sub,t)=>'<div><span>'+esc(n)+'<i>'+esc(sub)+'</i></span><b>'+esc(t)+'</b></div>',o=[R('기상','물 한 컵 · 세수 · 커튼 열기',hm(w)),R('아침 식사 · 산책','단백질(계란·우유·요거트), 바깥 햇빛 15분',hm(w+15))];
+  if(ON('deep'))o.push(R('몰입','종이만. 50분 집중, 10분 휴식',hmr(dp,dp+Math.round(deepAmt(TODAY)*60))));
+  if(ON('run')){o.push(R('달리기 · 걷기','월 화 목 토는 달리기, 나머지 날은 회복 걷기',hm(rn)));o.push(R('점심 · 식후 산책','단백질, 식후 10분 걷기',hm(rn+60)));if(gm-(rn+105)>=30)o.push(R('독서 · 쉬기','영상·SNS는 한 시간에 몰아서',hmr(rn+105,gm)))}
+  if(ON('gym'))o.push(R('근력','월 수 집 보강 · 화 목 헬스장 · 토 2분 연습 · 금 일 스트레칭',hm(gm)),R('저녁 · 자유','단백질, 식후 10분 걷기, 독서',hm(gm+60)));
+  o.push(R('소등','폰은 방 밖 충전기에. 내일 러닝복과 종이 꺼내 두기',hm(lt)),R('잠','불 끄고 눕기. 머리맡엔 종이책만',hm(lt+60)));
+  dayf=fold('하루 설계','기상 '+hm(w),'<div class="rxl">'+o.join('')+'</div><p class="fine" style="margin:8px 0 12px">오늘 시각 기준이에요. 기상이 바뀌면 함께 움직여요.</p>')}catch(e){}
  return '<div class="pdl">'
+  +dayf
+  +fold('규칙',PLR.length+'가지','<div class="rxl">'+PLR.map(r=>'<div><span>'+esc(r[0])+'<i>'+esc(r[1])+'</i></span></div>').join('')+'</div>')
   +gym(2,'A','헬스장 A','1주차는 2세트로 시작해요. 컨디션이 나쁜 날엔 세트를 하나 줄여요.')
   +gym(4,'B','헬스장 B','1주차는 2세트로 시작해요. 컨디션이 나쁜 날엔 세트를 하나 줄여요.')
   +gym(1,'bl','집 보강 · 가볍게','여유 있게, 자세를 지키며. 쉬는 시간은 1분.')
