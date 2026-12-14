@@ -270,7 +270,9 @@ mark{background:var(--c7s);color:var(--c7t);border-radius:3px;padding:0 1px}
 .mwrap .ov path{fill:none;stroke-width:3;stroke-linecap:round}
 .cdy.gd .dn{font-weight:700}
 .mapw .yr{font-size:22px;font-weight:800;text-align:center;letter-spacing:-.01em;margin:18px 0 12px}
-.mapw .yr{position:sticky;top:-6px;z-index:3;background:var(--card);margin:0 -10px 8px;padding:12px 0 6px}
+/* 연도 머리는 선보다 위에 있다. 제자리에선 투명해서 선이 글자 뒤로 이어지고, 위에 붙으면(.st) 불투명해져 아래로 지나가는 선과 얼굴을 가린다 */
+.mapw .yr{position:sticky;top:-6px;z-index:5;background:transparent;margin:0 -10px 8px;padding:12px 0 6px}
+.mapw .yr.st{background:var(--card)}
 .mapw .yb:first-child .yr{margin-top:0}
 .ym.past{opacity:.45}
 .ym .yd i.pa{opacity:.55}
@@ -518,7 +520,7 @@ button.bc:active{transform:scale(.92)}
 <script>
 'use strict';
 /* system 7 · 오늘과 그날을 잇는 도구 */
-const VER='7.2.1',KEY='sys7';
+const VER='7.2.2',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -792,7 +794,7 @@ function renderCal(){let h='<div class="calbar"><div class="seg" role="group" ar
  else if(CALV==='m')h+='<div class="calh"><button class="ib" data-calnav="-1" aria-label="이전 달">'+CHEVL+'</button><b>'+esc(+CALM.slice(0,4)+'년 '+(+CALM.slice(5))+'월')+'</b><button class="ib" data-calnav="1" aria-label="다음 달">'+CHEVR+'</button></div><div class="mwrap" id="mwrap">'+monthHTML()+'<svg class="ov" id="mov" aria-hidden="true"></svg></div>'+dayList(CALD);
  else h+=listHTML();
  $('#calv').innerHTML=h;
- if(CALV==='y'){fitFrame();const w=$('#mapw');if(YSC!=null&&!YFOC)w.scrollTop=YSC;else{frameTo(YFOC||TODAY.slice(0,7),false);YFOC=null}YSC=w.scrollTop;drawMap();w.addEventListener('scroll',onMapScroll,{passive:true})}
+ if(CALV==='y'){fitFrame();const w=$('#mapw');if(YSC!=null&&!YFOC)w.scrollTop=YSC;else{frameTo(YFOC||TODAY.slice(0,7),false);YFOC=null}YSC=w.scrollTop;drawMap();markStuck();w.addEventListener('scroll',onMapScroll,{passive:true})}
  if(CALV==='m')drawMonth()}
 const isHol=s=>!!holOf(s);
 function marksOn(s){const o=[];const bd=S.prof&&S.prof.bd;if(isDate(bd)&&bd.slice(5)===s.slice(5)&&s>bd)o.push({t:'생일 · 만 '+ageOn(bd,s)+'살',bd:true});const hl=holOf(s);if(hl)o.push({t:hl,hol:true});return o}
@@ -826,10 +828,12 @@ function bigYearHTML(){const D=ddSorted(),DD=gMap();
 function fitFrame(){const f=$('#yframe');if(!f)return;const top=f.getBoundingClientRect().top+scrollY,nv=$('#nav'),nh=nv&&!nv.hidden?nv.getBoundingClientRect().height:0,pb=parseFloat(getComputedStyle(document.body).paddingBottom)||0;f.style.height=Math.max(320,Math.floor(innerHeight-top-Math.max(nh,pb)-12))+'px'}
 function frameTo(ym,smooth){const w=$('#mapw'),m=w&&w.querySelector('[data-ym="'+ym+'"]');if(!m)return;const R=w.getBoundingClientRect(),r=m.getBoundingClientRect(),yr=w.querySelector('.yr'),top=Math.max(0,w.scrollTop+r.top-R.top-(yr?yr.offsetHeight:0)-8);if(smooth&&w.scrollTo)w.scrollTo({top,behavior:'smooth'});else w.scrollTop=top}
 /* 위로 넓히기는 손을 뗀 뒤(관성 스크롤이 끊기지 않게), 아래로 넓히기는 바로 */
-function onMapScroll(){const w=$('#mapw');if(!w)return;YSC=w.scrollTop;const y=+TODAY.slice(0,4);
+let YST=0;
+function markStuck(){YST=0;const w=$('#mapw');if(!w)return;const top=w.getBoundingClientRect().top;w.querySelectorAll('.yr').forEach(e=>{e.classList.toggle('st',e.getBoundingClientRect().top<=top+1)})}
+function onMapScroll(){const w=$('#mapw');if(!w)return;YSC=w.scrollTop;if(!YST)YST=requestAnimationFrame(markStuck);const y=+TODAY.slice(0,4);
  if(w.scrollHeight-w.scrollTop-w.clientHeight<900&&YHI<y+60){YHI++;$('#mapov').insertAdjacentHTML('beforebegin',yearBlock(YHI,gMap()));drawMap()}
  clearTimeout(YPT);if(w.scrollTop<900&&YLO>y-60)YPT=setTimeout(growUp,w.scrollTop<=0?0:140)}
-function growUp(){const w=$('#mapw');if(!w||w.scrollTop>=900)return;const y=+TODAY.slice(0,4);if(YLO<=y-60)return;const h0=w.scrollHeight;YLO--;w.insertAdjacentHTML('afterbegin',yearBlock(YLO,gMap()));w.scrollTop+=w.scrollHeight-h0;YSC=w.scrollTop;drawMap()}
+function growUp(){const w=$('#mapw');if(!w||w.scrollTop>=900)return;const y=+TODAY.slice(0,4);if(YLO<=y-60)return;const h0=w.scrollHeight;YLO--;w.insertAdjacentHTML('afterbegin',yearBlock(YLO,gMap()));w.scrollTop+=w.scrollHeight-h0;YSC=w.scrollTop;drawMap();markStuck()}
 /* 선은 날짜 숫자를 가리지 않게, 오늘 칸과 그날 칸의 테두리에서 시작하고 끝난다 (ta·tb = 잘라 낼 길이) */
 function curve(a,b,i,ta,tb){const dx=b[0]-a[0],dy=b[1]-a[1];let c1,c2;if(Math.abs(dy)<40){const bow=(i%2?-1:1)*Math.min(64,Math.abs(dx)*.28+22);c1=[a[0]+dx*.25,a[1]+bow];c2=[b[0]-dx*.25,b[1]+bow]}else{const side=(i%2?-1:1)*Math.min(70,Math.max(24,Math.abs(dy)*.12));c1=[a[0]+side,a[1]+dy*.35];c2=[b[0]-side*.6,b[1]-dy*.35]}
  const cut=(p,q,t)=>{if(!t)return p;const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;return[p[0]+dx/L*t,p[1]+dy/L*t]};a=cut(a,c1,ta);b=cut(b,c2,tb);
@@ -837,8 +841,10 @@ function curve(a,b,i,ta,tb){const dx=b[0]-a[0],dy=b[1]-a[1];let c1,c2;if(Math.ab
 function drawMap(){const w=$('#mapw'),ov=$('#mapov');if(!w||!ov)return;ov.setAttribute('height',0);const R=w.getBoundingClientRect(),W=w.clientWidth,H=w.scrollHeight;ov.setAttribute('width',W);ov.setAttribute('height',H);ov.setAttribute('viewBox','0 0 '+W+' '+H);
  const at=s=>{const e=w.querySelector('[data-md="'+s+'"]');if(!e)return null;const r=e.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2+w.scrollTop]};
  const a=at(TODAY);if(!a){ov.innerHTML='';return}let g='';
- ddSorted().filter(x=>x.d>TODAY).forEach((x,i)=>{const b=at(x.d);if(!b)return;g+='<path data-ddp="'+esc(x.id)+'" d="'+curve(a,b,i,9,12)+'" stroke="'+col(x.c)+'" opacity=".92"/>';
-  g+='<circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="11" fill="none" stroke="'+col(x.c)+'" stroke-width="2.5"/><g transform="translate('+(b[0]+8).toFixed(1)+' '+(b[1]-30).toFixed(1)+')">'+face(tierOf(ddScore(x).s),22)+'</g>'});
+ ddSorted().filter(x=>x.d>TODAY).forEach((x,i)=>{const b=at(x.d);if(!b)return;
+  /* 얼굴은 그날 칸의 오른쪽 위에 두되, 액자 오른쪽 끝에 닿으면 왼쪽 위로 옮겨 액자 안에 담는다 */
+  const fx=Math.max(3,Math.min(W-25,b[0]+8+22>W-3?b[0]-30:b[0]+8));g+='<path data-ddp=""'+esc(x.id)+'" d="'+curve(a,b,i,9,12)+'" stroke="'+col(x.c)+'" opacity=".92"/>';
+  g+='<circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="11" fill="none" stroke="'+col(x.c)+'" stroke-width="2.5"/><g class="mf" transform="translate('+fx.toFixed(1)+' '+Math.max(2,b[1]-30).toFixed(1)+')">'+face(tierOf(ddScore(x).s),22)+'</g>'});
  ov.innerHTML=g}
 /* 월: 이 달 안에서 이어지는 선은 진하게, 바깥 달로 나가거나 들어오는 선은 흐리게 */
 function drawMonth(){const w=$('#mwrap'),ov=$('#mov'),g0=$('#calg');if(!w||!ov||!g0)return;const R=w.getBoundingClientRect(),G=g0.getBoundingClientRect();ov.setAttribute('width',R.width);ov.setAttribute('height',R.height);ov.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
