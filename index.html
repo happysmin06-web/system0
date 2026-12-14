@@ -518,7 +518,7 @@ button.bc:active{transform:scale(.92)}
 <script>
 'use strict';
 /* system 7 · 오늘과 그날을 잇는 도구 */
-const VER='7.2.0',KEY='sys7';
+const VER='7.2.1',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -830,21 +830,23 @@ function onMapScroll(){const w=$('#mapw');if(!w)return;YSC=w.scrollTop;const y=+
  if(w.scrollHeight-w.scrollTop-w.clientHeight<900&&YHI<y+60){YHI++;$('#mapov').insertAdjacentHTML('beforebegin',yearBlock(YHI,gMap()));drawMap()}
  clearTimeout(YPT);if(w.scrollTop<900&&YLO>y-60)YPT=setTimeout(growUp,w.scrollTop<=0?0:140)}
 function growUp(){const w=$('#mapw');if(!w||w.scrollTop>=900)return;const y=+TODAY.slice(0,4);if(YLO<=y-60)return;const h0=w.scrollHeight;YLO--;w.insertAdjacentHTML('afterbegin',yearBlock(YLO,gMap()));w.scrollTop+=w.scrollHeight-h0;YSC=w.scrollTop;drawMap()}
-function curve(a,b,i){const dx=b[0]-a[0],dy=b[1]-a[1];let c1,c2;if(Math.abs(dy)<40){const bow=(i%2?-1:1)*Math.min(64,Math.abs(dx)*.28+22);c1=[a[0]+dx*.25,a[1]+bow];c2=[b[0]-dx*.25,b[1]+bow]}else{const side=(i%2?-1:1)*Math.min(70,Math.max(24,Math.abs(dy)*.12));c1=[a[0]+side,a[1]+dy*.35];c2=[b[0]-side*.6,b[1]-dy*.35]}
+/* 선은 날짜 숫자를 가리지 않게, 오늘 칸과 그날 칸의 테두리에서 시작하고 끝난다 (ta·tb = 잘라 낼 길이) */
+function curve(a,b,i,ta,tb){const dx=b[0]-a[0],dy=b[1]-a[1];let c1,c2;if(Math.abs(dy)<40){const bow=(i%2?-1:1)*Math.min(64,Math.abs(dx)*.28+22);c1=[a[0]+dx*.25,a[1]+bow];c2=[b[0]-dx*.25,b[1]+bow]}else{const side=(i%2?-1:1)*Math.min(70,Math.max(24,Math.abs(dy)*.12));c1=[a[0]+side,a[1]+dy*.35];c2=[b[0]-side*.6,b[1]-dy*.35]}
+ const cut=(p,q,t)=>{if(!t)return p;const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;return[p[0]+dx/L*t,p[1]+dy/L*t]};a=cut(a,c1,ta);b=cut(b,c2,tb);
  const f=v=>v.toFixed(1);return 'M'+f(a[0])+' '+f(a[1])+'C'+f(c1[0])+' '+f(c1[1])+' '+f(c2[0])+' '+f(c2[1])+' '+f(b[0])+' '+f(b[1])}
 function drawMap(){const w=$('#mapw'),ov=$('#mapov');if(!w||!ov)return;ov.setAttribute('height',0);const R=w.getBoundingClientRect(),W=w.clientWidth,H=w.scrollHeight;ov.setAttribute('width',W);ov.setAttribute('height',H);ov.setAttribute('viewBox','0 0 '+W+' '+H);
  const at=s=>{const e=w.querySelector('[data-md="'+s+'"]');if(!e)return null;const r=e.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2+w.scrollTop]};
  const a=at(TODAY);if(!a){ov.innerHTML='';return}let g='';
- ddSorted().filter(x=>x.d>TODAY).forEach((x,i)=>{const b=at(x.d);if(!b)return;g+='<path data-ddp="'+esc(x.id)+'" d="'+curve(a,b,i)+'" stroke="'+col(x.c)+'" opacity=".92"/>';
+ ddSorted().filter(x=>x.d>TODAY).forEach((x,i)=>{const b=at(x.d);if(!b)return;g+='<path data-ddp="'+esc(x.id)+'" d="'+curve(a,b,i,9,12)+'" stroke="'+col(x.c)+'" opacity=".92"/>';
   g+='<circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="11" fill="none" stroke="'+col(x.c)+'" stroke-width="2.5"/><g transform="translate('+(b[0]+8).toFixed(1)+' '+(b[1]-30).toFixed(1)+')">'+face(tierOf(ddScore(x).s),22)+'</g>'});
- g+='<circle cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" r="4" fill="var(--sig)"/>';ov.innerHTML=g}
+ ov.innerHTML=g}
 /* 월: 이 달 안에서 이어지는 선은 진하게, 바깥 달로 나가거나 들어오는 선은 흐리게 */
 function drawMonth(){const w=$('#mwrap'),ov=$('#mov'),g0=$('#calg');if(!w||!ov||!g0)return;const R=w.getBoundingClientRect(),G=g0.getBoundingClientRect();ov.setAttribute('width',R.width);ov.setAttribute('height',R.height);ov.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
  const at=s=>{const e=w.querySelector('.cdy[data-md="'+s+'"] .dn');if(!e)return null;const r=e.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2]};
  const first=CALM+'-01',st=addD(first,-pd(first).getDay()),last=addD(st,g0.querySelectorAll('.cdy').length-1),colX=s=>G.left-R.left+(pd(s).getDay()+.5)*G.width/7,top=G.top-R.top+30,bot=G.bottom-R.top-4;let g='';
  ddSorted().filter(x=>x.d>TODAY).forEach((x,i)=>{const inT=TODAY>=st&&TODAY<=last,inD=x.d>=st&&x.d<=last;if(!inT&&!inD&&!(TODAY<st&&x.d>last))return;
   let a=inT?at(TODAY):[colX(TODAY),top],b=inD?at(x.d):[colX(x.d),bot+6];if(!a||!b)return;const op=inT&&inD?.92:.28;
-  g+='<path data-mdp="'+esc(x.id)+'" data-full="'+(inT&&inD)+'" d="'+curve(a,b,i)+'" stroke="'+col(x.c)+'" opacity="'+op+'"'+(inT&&inD?'':' stroke-dasharray="1 7"')+'/>'});
+  g+='<path data-mdp="'+esc(x.id)+'" data-full="'+(inT&&inD)+'" d="'+curve(a,b,i,inT?15:0,inD?15:0)+'" stroke="'+col(x.c)+'" opacity="'+op+'"'+(inT&&inD?'':' stroke-dasharray="1 7"')+'/>'});
  ov.innerHTML=g}
 /* 년 ↔ 월: 시점이 다가가고 물러나듯 */
 const EASE='cubic-bezier(.2,.8,.2,1)';
