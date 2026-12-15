@@ -932,7 +932,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='8.5.1',KEY='sys7';
+const VER='8.5.2',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1509,18 +1509,19 @@ function growUp(){const w=$('#mapw');if(!w||w.scrollTop>=900)return;const y=+TOD
 function curve(a,b,i,ta,tb){const dx=b[0]-a[0],dy=b[1]-a[1];let c1,c2;if(Math.abs(dy)<40){const bow=(i%2?-1:1)*Math.min(64,Math.abs(dx)*.28+22);c1=[a[0]+dx*.25,a[1]+bow];c2=[b[0]-dx*.25,b[1]+bow]}else{const side=(i%2?-1:1)*Math.min(70,Math.max(24,Math.abs(dy)*.12));c1=[a[0]+side,a[1]+dy*.35];c2=[b[0]-side*.6,b[1]-dy*.35]}
  const cut=(p,q,t)=>{if(!t)return p;const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;return[p[0]+dx/L*t,p[1]+dy/L*t]};a=cut(a,c1,ta);b=cut(b,c2,tb);
  const f=v=>v.toFixed(1);return 'M'+f(a[0])+' '+f(a[1])+'C'+f(c1[0])+' '+f(c1[1])+' '+f(c2[0])+' '+f(c2[1])+' '+f(b[0])+' '+f(b[1])}
-function drawMap(){const w=$('#mapw'),ov=$('#mapov');if(!w||!ov)return;ov.setAttribute('height',0);const R=w.getBoundingClientRect(),W=w.clientWidth,H=w.scrollHeight;ov.setAttribute('width',W);ov.setAttribute('height',H);ov.setAttribute('viewBox','0 0 '+W+' '+H);
- const at=s=>{const e=w.querySelector('[data-md="'+s+'"]');if(!e)return null;const r=e.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2+w.scrollTop]};
+/* 자리는 화면 좌표가 아니라 틀 안의 좌표로 잰다: 년 ↔ 월 확대 움직임(크기 변환) 중에 다시 그려도 선과 얼굴이 제자리에 오게 k로 되돌린다 */
+function drawMap(){const w=$('#mapw'),ov=$('#mapov');if(!w||!ov)return;ov.setAttribute('height',0);const R=w.getBoundingClientRect(),W=w.clientWidth,H=w.scrollHeight,k=R.width?w.offsetWidth/R.width:1;ov.setAttribute('width',W);ov.setAttribute('height',H);ov.setAttribute('viewBox','0 0 '+W+' '+H);
+ const at=s=>{const e=w.querySelector('[data-md="'+s+'"]');if(!e)return null;const r=e.getBoundingClientRect();return[(r.left-R.left+r.width/2)*k,(r.top-R.top+r.height/2)*k+w.scrollTop]};
  const a=at(TODAY);if(!a){ov.innerHTML='';return}let g='';
  ddSorted().filter(x=>x.d>TODAY).forEach((x,i)=>{const b=at(x.d);if(!b)return;
   /* 얼굴은 그날 칸의 오른쪽 위에 두되, 액자 오른쪽 끝에 닿으면 왼쪽 위로 옮겨 액자 안에 담는다 */
-  const fx=Math.max(3,Math.min(W-25,b[0]+8+22>W-3?b[0]-30:b[0]+8));g+='<path data-ddp=""'+esc(x.id)+'" d="'+curve(a,b,i,9,12)+'" stroke="'+col(x.c)+'" opacity=".92"/>';
+  const fx=Math.max(3,Math.min(W-25,b[0]+8+22>W-3?b[0]-30:b[0]+8));g+='<path data-ddp="'+esc(x.id)+'" d="'+curve(a,b,i,9,12)+'" stroke="'+col(x.c)+'" opacity=".92"/>';
   g+='<circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="11" fill="none" stroke="'+col(x.c)+'" stroke-width="2.5"/><g class="mf" transform="translate('+fx.toFixed(1)+' '+Math.max(2,b[1]-30).toFixed(1)+')">'+face(tierOf(ddScore(x).s),22)+'</g>'});
  ov.innerHTML=g}
 /* 월: 이 달 안에서 이어지는 선은 진하게, 바깥 달로 나가거나 들어오는 선은 흐리게 */
-function drawMonth(){const w=$('#mwrap'),ov=$('#mov'),g0=$('#calg');if(!w||!ov||!g0)return;const R=w.getBoundingClientRect(),G=g0.getBoundingClientRect();ov.setAttribute('width',R.width);ov.setAttribute('height',R.height);ov.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
- const at=s=>{const e=w.querySelector('.cdy[data-md="'+s+'"] .dn');if(!e)return null;const r=e.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2]};
- const first=CALM+'-01',st=addD(first,-pd(first).getDay()),last=addD(st,g0.querySelectorAll('.cdy').length-1),colX=s=>G.left-R.left+(pd(s).getDay()+.5)*G.width/7,top=G.top-R.top+30,bot=G.bottom-R.top-4;let g='';
+function drawMonth(){const w=$('#mwrap'),ov=$('#mov'),g0=$('#calg');if(!w||!ov||!g0)return;const R=w.getBoundingClientRect(),G=g0.getBoundingClientRect(),k=R.width?w.offsetWidth/R.width:1,k2=R.height?w.offsetHeight/R.height:1,WW=w.offsetWidth,HH=w.offsetHeight;ov.setAttribute('width',WW);ov.setAttribute('height',HH);ov.setAttribute('viewBox','0 0 '+WW+' '+HH);
+ const at=s=>{const e=w.querySelector('.cdy[data-md="'+s+'"] .dn');if(!e)return null;const r=e.getBoundingClientRect();return[(r.left-R.left+r.width/2)*k,(r.top-R.top+r.height/2)*k2]};
+ const first=CALM+'-01',st=addD(first,-pd(first).getDay()),last=addD(st,g0.querySelectorAll('.cdy').length-1),colX=s=>(G.left-R.left)*k+(pd(s).getDay()+.5)*G.width*k/7,top=(G.top-R.top)*k2+30,bot=(G.bottom-R.top)*k2-4;let g='';
  ddSorted().filter(x=>x.d>TODAY).forEach((x,i)=>{const inT=TODAY>=st&&TODAY<=last,inD=x.d>=st&&x.d<=last;if(!inT&&!inD&&!(TODAY<st&&x.d>last))return;
   let a=inT?at(TODAY):[colX(TODAY),top],b=inD?at(x.d):[colX(x.d),bot+6];if(!a||!b)return;const op=inT&&inD?.92:.28;
   g+='<path data-mdp="'+esc(x.id)+'" data-full="'+(inT&&inD)+'" d="'+curve(a,b,i,inT?15:0,inD?15:0)+'" stroke="'+col(x.c)+'" opacity="'+op+'"'+(inT&&inD?'':' stroke-dasharray="1 7"')+'/>'});
@@ -1528,10 +1529,10 @@ function drawMonth(){const w=$('#mwrap'),ov=$('#mov'),g0=$('#calg');if(!w||!ov||
 /* 년 ↔ 월: 시점이 다가가고 물러나듯 */
 const EASE='cubic-bezier(.2,.8,.2,1)';
 function zoomToMonth(el,ym){const r0=el?el.getBoundingClientRect():null;CALV='m';CALM=ym;CALD=ym===TODAY.slice(0,7)?TODAY:ym+'-01';render();calTop();if(!r0||!$('#calg').animate)return;
- const g=$('#mwrap'),r1=g.getBoundingClientRect();try{g.animate([{transformOrigin:'0 0',transform:'translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px) scale('+(r0.width/r1.width)+','+(r0.height/r1.height)+')',opacity:.35},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:380,easing:EASE});const dl=$('#dayl');dl&&dl.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:320,delay:120,easing:EASE,fill:'backwards'})}catch(e){}}
+ const g=$('#mwrap'),r1=g.getBoundingClientRect();try{g.animate([{transformOrigin:'0 0',transform:'translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px) scale('+(r0.width/r1.width)+','+(r0.height/r1.height)+')',opacity:.35},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:380,easing:EASE}).onfinish=()=>{if(CALV==='m')drawMonth()};const dl=$('#dayl');dl&&dl.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:320,delay:120,easing:EASE,fill:'backwards'})}catch(e){}}
 function zoomToYear(){const g0=$('#mwrap'),r0=g0?g0.getBoundingClientRect():null,ym=CALM;CALV='y';YFOC=ym;render();calTop();const C=$('#mapw'),m=C&&C.querySelector('[data-ym="'+ym+'"]');if(!m||!r0)return;
  const r1=m.getBoundingClientRect(),Cr=C.getBoundingClientRect(),s=r0.width/r1.width,ox=r1.left-Cr.left,oy=r1.top-Cr.top,tx=r0.left-Cr.left-s*ox,ty=r0.top-Cr.top-s*oy;
- try{C.animate([{transformOrigin:'0 0',transform:'translate('+tx+'px,'+ty+'px) scale('+s+')',opacity:.5},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:420,easing:EASE})}catch(e){}}
+ try{const an=C.animate([{transformOrigin:'0 0',transform:'translate('+tx+'px,'+ty+'px) scale('+s+')',opacity:.5},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:420,easing:EASE});an.onfinish=()=>{if(CALV==='y'){drawMap();markStuck()}}}catch(e){}}
 
 /* ── 챙김: 언제까지 무엇을 해 둘 일. 오늘 화면의 '챙길 것'과 달력의 그 날짜에 보인다 ── */
 const ckOn=s=>S.ck.filter(x=>x.d===s);
