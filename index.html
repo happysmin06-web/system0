@@ -785,6 +785,59 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 #nav button{z-index:1;background:none}
 #nav button.on svg{stroke-width:1.9}
 @media (prefers-reduced-motion:reduce){#nav .lens{transition:none}}
+/* ───── 8.3: 브리핑 · 코치 한 줄 · 러닝 수업 ───── */
+.brf{background:var(--card);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--hi,none),0 10px 24px -18px rgba(60,20,90,.35)}
+.brf .bh{font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
+.brws{display:flex;flex-direction:column}
+.brw{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;padding:9px 0;border-top:.5px solid var(--sep)}
+.brw span{font-size:13px;color:var(--sub);grid-column:1;grid-row:1}
+.brw b{font-size:17px;font-weight:700;letter-spacing:-.01em;grid-column:1;grid-row:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brw em{font-style:normal;font-size:13.5px;font-weight:700;grid-column:2;grid-row:1/3;align-self:center;text-align:right;white-space:nowrap;color:var(--sub)}
+.brw em.up{color:#1E9E46}.brw em.dn2{color:var(--sigt)}
+:root[data-theme="dark"] .brw em.up{color:#30D158}
+.bmix .zbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}
+.bmix .zbar i{display:block}
+.bmix .fine{margin-top:6px}
+.bfirst{font-size:14px;line-height:1.5;background:var(--well);border-radius:12px;padding:9px 12px}
+.bfirst em{font-style:normal;font-weight:700}
+.bnb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bnb li{font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#30B355 12%,var(--card));color:var(--ink)}
+.cstr{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:18px;background:var(--card);text-align:left;box-shadow:0 8px 20px -16px rgba(60,20,90,.4)}
+.cstr>i{width:10px;align-self:stretch;border-radius:5px;background:var(--hz);flex:none}
+.cstr .m{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.cstr .m b{font-size:17px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cstr .m small{font-size:12.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cstr .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cstr:active{transform:scale(.985)}
+.cc .cpat{font-size:13.5px;line-height:1.5;background:rgba(0,0,0,.18);border-radius:12px;padding:8px 11px}
+.cc .cpat .lk{color:#fff;text-decoration:underline;font-weight:700;min-height:0;margin:0;padding:0}
+.lpr{background:var(--card);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.lpr .btn{margin:0}
+.lno{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--accs);color:var(--acct)}
+.lsr.done .lno{background:var(--grad);color:#fff}
+.lsr.done .m b{color:var(--sub)}
+.lsn .lkk{font-size:19px;font-weight:800;line-height:1.4;letter-spacing:-.015em;word-break:keep-all}
+.lsec{display:flex;flex-direction:column;gap:4px}
+.lsec b{font-size:13px;font-weight:700;color:var(--acct)}
+.lsec p{font-size:15.5px;line-height:1.65;word-break:keep-all}
+.lmy{background:var(--well);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column}
+.lmy>b{font-size:13px;font-weight:700;color:var(--acct);margin-bottom:4px}
+.lmr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:.5px solid var(--sep);font-size:14px}
+.lmy>b+.lmr{border-top:0}
+.lmr span{color:var(--sub)}
+.lmr b{font-weight:700;text-align:right}
+.lq{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 0 1.5px var(--accs)}
+.lq>b{font-size:13px;font-weight:700;color:var(--acct)}
+.lq>p{font-size:16px;font-weight:700;line-height:1.45;word-break:keep-all}
+.lqo{display:flex;flex-direction:column;gap:8px}
+.lqo button{min-height:48px;padding:10px 14px;border-radius:14px;background:var(--well);font-size:15px;font-weight:600;text-align:left;line-height:1.4;word-break:keep-all}
+.lqo button.ok{background:color-mix(in srgb,#30B355 18%,var(--card));box-shadow:inset 0 0 0 1.5px #30B355}
+.lqo button.no{background:color-mix(in srgb,var(--sig) 12%,var(--card));box-shadow:inset 0 0 0 1.5px var(--sig)}
+.lqo button:disabled{opacity:1;color:var(--ink)}
+.lqo button:active{transform:scale(.98)}
+.lqa{font-size:14.5px;line-height:1.55;font-weight:600}
+.lqa.ok{color:#1E9E46}.lqa.no{color:var(--sigt)}
+:root[data-theme="dark"] .lqa.ok{color:#30D158}
 
 </style>
 </head>
@@ -852,7 +905,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <script>
 'use strict';
 /* system 7 · 오늘과 그날을 잇는 도구 */
-const VER='8.2.0',KEY='sys7';
+const VER='8.3.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -921,7 +974,7 @@ function fixStore(o){const b=blank();if(o&&typeof o==='object'&&o.v===7)o=migrat
  /* 8.1: 아침 · 점심 · 저녁 기본 틀은 없앴다. 챙김(언제까지 무엇을)은 ck */
  o.rt=o.rt.filter(r=>r&&!['bf','lunch','dinner'].includes(r.key));o.ck=o.ck.filter(x=>x&&x.id&&isDate(x.d)&&typeof x.t==='string');
  delete o.tmr;if(!o.tp.some(p=>p&&p.k==='run')){const r=runTp(o.tp.map(x=>x.c));if(o.tp.some(p=>p.id==='run'))r.id=uid('p');o.tp.unshift(r)}
- const c=o.coach=o.coach&&typeof o.coach==='object'&&!Array.isArray(o.coach)?o.coach:{};if(!c.log||typeof c.log!=='object'||Array.isArray(c.log))c.log={};if(![2,3,4,5,6].includes(c.n))c.n=3;if(c.tone&&!['k','b','s'].includes(c.tone))delete c.tone;return o}
+ const c=o.coach=o.coach&&typeof o.coach==='object'&&!Array.isArray(o.coach)?o.coach:{};if(!c.log||typeof c.log!=='object'||Array.isArray(c.log))c.log={};if(![2,3,4,5,6].includes(c.n))c.n=3;if(c.tone&&!['k','b','s'].includes(c.tone))delete c.tone;if(c.lsn!=null){if(typeof c.lsn!=='object'||Array.isArray(c.lsn))delete c.lsn;else for(const k in c.lsn)if(!/^[a-d][1-4]$/.test(k)||!isDate(c.lsn[k]))delete c.lsn[k]}return o}
 /* 옮기거나 고친 것이 있으면(옛 판 · 7.5의 러닝 기본 · 코치 칸) 바로 저장한다 */
 function load(){const raw=ls.get(KEY);let o=null;try{o=JSON.parse(raw||'null')}catch(e){o=null}const r=fixStore(o);if(r.prof){const j=JSON.stringify(r);if(j!==raw)ls.set(KEY,j)}return r}
 function save(){ls.set(KEY,JSON.stringify(S))}
@@ -995,6 +1048,10 @@ const MET={km:{n:'거리',u:'km',agg:'sum',b:1,st:'0.01',fmt:'km2'},min:{n:'시�
  sets:{n:'세트',u:'세트',agg:'sum',b:1,st:'1'},vol:{n:'볼륨',u:'kg',agg:'sum',b:1,dv:v=>num(v.kg)&&num(v.reps)?v.kg*v.reps*(num(v.sets)?+v.sets:1):null},sec:{n:'버틴 시간',u:'초',agg:'max',b:1,st:'1'},
  elev:{n:'오른 높이',u:'m',agg:'sum',b:1,st:'1'},bw:{n:'몸무게',u:'kg',agg:'avg',b:0,st:'0.1'},waist:{n:'허리둘레',u:'cm',agg:'avg',b:-1,st:'0.1'},rhr:{n:'안정시 심박',u:'bpm',agg:'avg',b:-1,st:'1'},cnt:{n:'횟수',u:'회',agg:'sum',b:1,st:'1'},
  cad:{n:'케이던스',u:'spm',agg:'avg',b:1,st:'1'},
+ /* 추정 1RM: 무게와 횟수(12회 이하)로 한 번 들 수 있는 무게를 어림한다(Epley: 무게 × (1 + 횟수 ÷ 30), 1회면 그 무게). 횟수가 달라도 견줄 수 있게 */
+ e1rm:{n:'추정 1RM',u:'kg',agg:'max',b:1,dv:v=>num(v.kg)&&+v.kg>0&&num(v.reps)&&+v.reps>=1&&+v.reps<=12?(+v.reps===1?+v.kg:v.kg*(1+v.reps/30)):null},
+ /* 운동 횟수: 기록 한 건 = 한 번 (주 · 월로 묶어 본다) */
+ n:{n:'운동 횟수',u:'번',agg:'sum',b:1,dv:()=>1},
  eff:{n:'심박당 거리',u:'m',agg:'avg',b:1,fmt:'d2',dv:v=>num(v.km)&&+v.km>0&&num(v.min)&&+v.min>0&&num(v.hr)&&+v.hr>0?v.km*1000/v.min/v.hr:null},
  stride:{n:'보폭',u:'m',agg:'avg',b:0,fmt:'d2',dv:v=>num(v.km)&&+v.km>0&&num(v.min)&&+v.min>0&&num(v.cad)&&+v.cad>0?v.km*1000/v.min/v.cad:null}};
 /* 러닝: 거리 · 시간(초까지) · 평균 심박 · 케이던스를 적고, 페이스 · 심박당 거리(심박 한 번에 가는 거리 = 체력) · 보폭은 계산한다 */
@@ -1471,7 +1528,7 @@ function ckSave(){const f=$('#ckf'),id=f.dataset.id,t=$('#ckt').value.trim(),d=$
 function ckToggle(id){const x=S.ck.find(y=>y.id===id);if(!x)return;const on=!x.done;haptic();commit(s=>{const y=s.ck.find(z=>z.id===id);if(y){if(on)y.done=TODAY;else delete y.done}});if(SHEET.length)refreshSheet();popEl($('[data-ckt="'+id+'"] i'))}
 
 /* ───── 운동: 러닝(코치) · 종목 · 통계 (지난 기록은 큰 그림 달력에서 본다) ───── */
-let THP={per:'w',wk:null,ym:null},TPV='r',XRN=40,RPL='a',RTAB='c',RECY=0;
+let THP={per:'w',wk:null,ym:null},TPV='r',XRN=40,RPL='a',RTAB='s',RECY=0;
 function thpReset(){const w=wkStart(TODAY);THP={per:'w',wk:w,ym:wkYm(w)}}
 const unitOf=(p,k)=>k==='min'?'':mdef(p,k).u;
 const big=(p,k,y)=>y==null?'–':k==='min'?(secT(p)?fmtMS(y):fmtMin(y)):fmtV(p,k,y);
@@ -1506,7 +1563,7 @@ function tpTile(p){const L=xlOf(p.id),e=L[L.length-1];return '<div class="tpt'+(
 function renderTp(){const p=tpOf(SUB);if(!p)return;const run=isRun(p);
  $('#tpact').innerHTML='<button class="ib" data-open="xr:'+esc(p.id)+'|new" aria-label="기록 남기기">'+PLUS+'</button>'+(run?'<button class="ib" data-open="cs" aria-label="코치 설정">'+SLID+'</button>':'<button class="ib star'+(p.fav?' on':'')+'" data-fav="'+esc(p.id)+'" aria-pressed="'+!!p.fav+'" aria-label="즐겨찾기">'+STAR+'</button>');
  $('#tpb').innerHTML='<div class="pt">'+tic(p,'lg')+'<h1>'+esc(p.n)+'</h1></div>'+(run?runPage(p):tpPage(p))}
-function pushTp(id){if(!tpOf(id))return;RECY=TAB==='rec'&&!SUB?scrollY:0;TAB='rec';SUB=id;const p=tpOf(id);TPV=onlyMin(p)?'w':'r';XRN=40;RPL='a';RTAB='c';CUI=null;haptic();closeSheet(true);render();scrollTo(0,0);slideIn($('#v-tp'),1)}
+function pushTp(id){if(!tpOf(id))return;RECY=TAB==='rec'&&!SUB?scrollY:0;TAB='rec';SUB=id;const p=tpOf(id);TPV=onlyMin(p)?'w':'r';XRN=40;RPL='a';RTAB='s';CUI=null;haptic();closeSheet(true);render();scrollTo(0,0);slideIn($('#v-tp'),1)}
 function popTp(){if(!SUB)return;SUB=null;CUI=null;haptic();render();scrollTo(0,RECY);slideIn($('#v-rec'),-1)}
 const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 function slideIn(el,dir){if(RM||!el||!el.animate)return;try{el.animate([{transform:'translateX('+(dir>0?'44px':'-28px')+')',opacity:dir>0?0:.5},{transform:'none',opacity:1}],{duration:dir>0?320:260,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}}
@@ -1553,13 +1610,6 @@ function weekHTML(p){const w=wkStart(TODAY),k=dd(w,TODAY)+1,pa=addD(w,-7),C=recs
  if(x){const dv=tot(C,x)-tot(P,x);h+='<p class="cmp">지난주 같은 때보다 '+(Math.abs(dv)<1e-9?'<em>같아요</em>':'<em class="'+(dv>0?'up':'dn2')+'">'+(dv>0?'▲ ':'▼ ')+esc(fv(p,x,Math.abs(dv)))+'</em>')+'</p>'}
  return h}
 const UPW=(k,dv,agg)=>k==='pace'||k==='p100'?(dv<0?'빨라졌어요':'느려졌어요'):k==='spd'?(dv>0?'빨라졌어요':'느려졌어요'):agg==='sum'?(dv>0?'늘었어요':'줄었어요'):(dv>0?'높아졌어요':'낮아졌어요');
-function insights(p,L){const o=[];
- p.m.forEach(k=>{const d=mdef(p,k);if(d.b===0)return;const ys=L.map(e=>mval(p,k,e.v||{})).filter(v=>v!=null);if(ys.length<4)return;const n=Math.min(3,Math.floor(ys.length/2)),A=avg(ys.slice(-n)),B=avg(ys.slice(-2*n,-n)),dv=A-B;if(Math.abs(dv)<=Math.abs(B)*.02)return;o.push({g:(dv>0)===(d.b>0),t:d.n+' · 최근 '+n+'번 평균이 그 전 '+n+'번보다 '+fv(p,k,Math.abs(dv))+' '+UPW(k,dv,d.agg)})});
- const sp=p.m.includes('spd')?'spd':p.m.includes('pace')?'pace':null;
- if(sp&&p.m.includes('hr')){const E=L.map(e=>{const h=mval(p,'hr',e.v||{}),q=mval(p,sp,e.v||{});return h&&q?(sp==='spd'?q:60/q)/h:null}).filter(v=>v!=null);
-  if(E.length>=4){const n=Math.min(3,Math.floor(E.length/2)),pc=(avg(E.slice(-n))/avg(E.slice(0,n))-1)*100;if(Math.abs(pc)>=2)o.push({g:pc>0,t:'같은 심박에서 '+Math.round(Math.abs(pc))+'% 더 '+(pc>0?'빨라졌어요':'느려졌어요')+' · 처음 '+n+'번과 최근 '+n+'번의 심박 대비 속도'})}}
- if(L.length>=3){const c=L.filter(e=>e.d>addD(TODAY,-28)).length;o.push({g:null,t:'최근 4주 동안 '+c+'번 · 주 평균 '+(Math.round(c/4*10)/10)+'번'})}
- return o}
 /* 그래프: 합계 수치는 막대, 평균·최고 수치는 선. 점선은 평균. 페이스는 위로 갈수록 빠르다.
    o.goal = 목표선(초록 점선), o.ref = 기준선(회색 점선, 케이던스 170), o.ov = 겹쳐 그릴 평균 심박(회색 선). 트레드밀 기록은 속이 빈 점 · 옅은 막대 */
 function tpChart(p,k,pts,o){o=o||{};const d=mdef(p,k),W=320,H=132,x0=12,x1=W-12,y0=20,y1=100,ys=pts.map(q=>q.y).filter(v=>v!=null);if(!ys.length)return '';
@@ -1581,12 +1631,12 @@ function seriesL(it,k,per,n,L){const d=mdef(it,k),keys=[];let cur=per==='w'?wkSt
  return keys.map((st,i)=>{const en=i<keys.length-1?keys[i+1]:'9999',vs=L.filter(e=>e.d>=st&&e.d<en).map(e=>mval(it,k,e.v||{})).filter(v=>v!=null);let y=null;
   if(vs.length)y=d.agg==='sum'?vs.reduce((a,b)=>a+b,0):d.agg==='max'?Math.max(...vs):vs.reduce((a,b)=>a+b,0)/vs.length;
   const t=pd(st);return{st,y,l:per==='w'?(t.getMonth()+1)+'/'+t.getDate():(t.getMonth()+1)+'월'}})}
-const CNOTE={eff:'심박 한 번에 가는 거리예요. 같은 심박에서 더 멀리 갈수록 체력이 좋아진 거예요.',pace:'위로 갈수록 빨라요. 회색 점선은 평균 심박이에요.',cad:'점선은 170이에요. 보통 170 언저리가 효율적이라고 해요.'};
+const CNOTE={e1rm:'무게와 횟수로 어림한, 한 번 들 수 있는 무게예요. 횟수가 달라도 힘이 늘었는지 견줄 수 있어요. 실제로 들어 보라는 뜻은 아니에요.',n:'주마다(달마다) 몇 번 했는지예요. 꾸준함이 보여요.',eff:'심박 한 번에 가는 거리예요. 같은 심박에서 더 멀리 갈수록 체력이 좋아진 거예요.',pace:'위로 갈수록 빨라요. 회색 점선은 평균 심박이에요.',cad:'점선은 170이에요. 보통 170 언저리가 효율적이라고 해요.'};
 function flowHTML(p,L,ks){ks=ks||p.m;const v=TPV,V=[['r','회마다'],['w','주'],['m','월']],g=(isRun(p)&&p.goal)||{};let h='<div class="row2"><div class="sub2" style="margin:0">흐름</div><div class="seg" style="width:180px">'+V.map(o=>'<button data-tpv="'+o[0]+'" class="'+(v===o[0]?'on':'')+'" aria-pressed="'+(v===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>';
- h+=ks.map(k=>{const d=mdef(p,k),pts=v==='r'?L.slice(-12).map(e=>({y:mval(p,k,e.v||{}),l:mdS(e.d),t:isT(e)})):seriesL(p,k,v,12,L),o={};
+ h+=ks.filter(k=>!(k==='n'&&v==='r')).map(k=>{const d=mdef(p,k),pts=v==='r'?L.slice(-12).map(e=>({y:mval(p,k,e.v||{}),l:mdS(e.d),t:isT(e)})):seriesL(p,k,v,12,L),o={};
   if(isRun(p)){if(k==='km'&&v==='r'&&num(g.km))o.goal=+g.km;if(k==='pace'&&num(g.pace))o.goal=+g.pace;if(k==='cad')o.ref=170;if(k==='pace')o.ov=v==='r'?L.slice(-12).map(e=>({y:mval(p,'hr',e.v||{})})):seriesL(p,'hr',v,12,L)}
-  const sv=tpChart(p,k,pts,o),ys=pts.map(q=>q.y).filter(y=>y!=null);if(!sv)return '';const an=v==='r'?'한 번마다':(v==='w'?'주 ':'월 ')+(d.agg==='sum'?'합계':d.agg==='max'?'최고':'평균');
-  return '<div class="chart"><div class="hd2"><b>'+esc(d.n)+' <span>· '+an+'</span></b><span>'+(ys.length>1?'평균 '+esc(lab(p,k,avg(ys)))+' ':'')+esc(unitOf(p,k))+'</span></div>'+(isRun(p)&&CNOTE[k]?'<p class="cnote">'+CNOTE[k]+'</p>':'')+sv+'</div>'}).join('');
+  const sv=tpChart(p,k,pts,o),ys=pts.map(q=>q.y).filter(y=>y!=null);if(!sv)return '';const an=v==='r'?'한 번마다':k==='n'?(v==='w'?'주마다':'달마다'):(v==='w'?'주 ':'월 ')+(d.agg==='sum'?'합계':d.agg==='max'?'최고':'평균');
+  return '<div class="chart"><div class="hd2"><b>'+esc(d.n)+' <span>· '+an+'</span></b><span>'+(ys.length>1?'평균 '+esc(lab(p,k,avg(ys)))+' ':'')+esc(unitOf(p,k))+'</span></div>'+(CNOTE[k]&&(isRun(p)||k==='e1rm'||k==='n')?'<p class="cnote">'+CNOTE[k]+'</p>':'')+sv+'</div>'}).join('');
  return h+(isRun(p)&&v==='r'&&L.some(isT)?'<p class="fine">속이 빈 점과 옅은 막대는 트레드밀 기록이에요.</p>':'')}
 function bestHTML(p,L,ks){ks=ks||p.m;const R=ks.map(k=>{const d=mdef(p,k);if(d.b===0)return null;let be=null;L.forEach(e=>{const y=mval(p,k,e.v||{});if(y!=null&&(!be||(d.b>0?y>be.y:y<be.y)))be={y,d:e.d}});return be?{k,d,be}:null}).filter(Boolean);if(!R.length)return '';
  return '<div class="sub2">최고 기록</div><div class="tiles">'+R.map(r=>'<div class="tile"><span>'+(r.k==='km'?'가장 긴 ':r.d.fmt==='pace'?'가장 빠른 ':r.d.b<0?'가장 낮은 ':'최고 ')+esc(shortN(p,r.k))+'</span><b>'+esc(lab(p,r.k,r.be.y))+'<small>'+esc(unitOf(p,r.k))+'</small></b><em>'+esc(mdK(r.be.d))+'</em></div>').join('')+'</div>'}
@@ -1632,19 +1682,53 @@ function rgSave(){const f=$('#rgf'),pid=f.dataset.p,p=tpOf(pid);if(!p)return;con
  if(!km&&!mn&&!pace&&!hr){toast('목표를 하나 이상 넣어 주세요');return}
  const g={};if(km)g.km=Math.round(km*100)/100;if(mn)g.min=Math.round(mn*60)/60;if(pace)g.pace=Math.round(pace*60)/60;if(hr)g.hr=Math.round(hr);
  commit(s=>{const x=s.tp.find(y=>y.id===pid);if(x)x.goal=g});haptic();toast('목표를 정했어요');backOrClose();refreshSheet()}
-function runPage(p){const A=xlOf(p.id);let h='<div class="seg pseg" role="group" aria-label="러닝 보기">'+[['c','코치'],['r','기록']].map(o=>'<button data-rtab="'+o[0]+'" class="'+(RTAB===o[0]?'on':'')+'" aria-pressed="'+(RTAB===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
- if(RTAB==='c'){h+=coachCard();if(!S.coach.tone)return h+tipHTML();const st=cSt();return h+cWeekHTML(st)+goalHTML(p,A)+cWayHTML(st)+cZoneHTML(st)+tipHTML()+'<p class="fine pfoot">'+SAFE+'</p>'}
+/* 통계에 쓰는 수치: 근력은 추정 1RM을 앞에, 모든 종목에 주마다 운동 횟수 */
+function statKeys(p){if(isRun(p))return ['eff','km','pace','cad','n'];const k=p.m.slice();if(k.includes('kg')&&k.includes('reps'))k.unshift('e1rm');k.push('n');return k}
+const sig=(dv,base)=>Math.abs(dv)>Math.max(1e-9,Math.abs(base||0)*.02);
+const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+(c>=0xAC00&&c<=0xD7A3?((c-0xAC00)%28?a:b):a)};
+/* 브리핑: 최근 4주와 그 전 4주를 견줘 비서처럼 짧게 알려 준다. 지난 기록과 오늘만 말하고 앞날은 말하지 않는다 */
+function brief(p,L){const a=addD(TODAY,-27),b0=addD(TODAY,-55),A=L.filter(e=>e.d>=a&&e.d<=TODAY),B=L.filter(e=>e.d>=b0&&e.d<a),run=isRun(p),rows=[],good=[];
+ const agg=(k,R)=>{const d=mdef(p,k),ys=R.map(e=>mval(p,k,e.v||{})).filter(y=>y!=null);if(!ys.length)return null;return d.agg==='sum'?ys.reduce((x,y)=>x+y,0):d.agg==='max'?Math.max(...ys):avg(ys)};
+ const nd=A.length-B.length;rows.push({k:'n',l:'횟수',v:A.length+'번 · 주 '+(Math.round(A.length/4*10)/10)+'번',dl:B.length?(nd?(nd>0?'▲ ':'▼ ')+Math.abs(nd)+'번':'같아요'):'',g:B.length&&nd?nd>0:null});
+ const ks=(run?['km','min','pace','eff','cad']:statKeys(p).filter(k=>k!=='n'));
+ ks.forEach(k=>{const d=mdef(p,k),x=agg(k,A);if(x==null)return;const y=agg(k,B),r={k,l:(d.agg==='sum'?'':d.agg==='max'?'최고 ':'평균 ')+shortN(p,k),v:k==='min'?fmtMin(x):fv(p,k,x),dl:'',g:null};
+  if(y!=null){const dv=x-y;if(!sig(dv,y))r.dl='비슷해요';else{r.g=d.b===0?null:(dv>0)===(d.b>0);r.dl=(d.fmt==='pace'?(dv<0?'▲ ':'▼ ')+secS(dv*60)+(dv<0?' 빨라짐':' 느려짐'):(dv>0?'▲ ':'▼ ')+(k==='min'?fmtMin(Math.abs(dv)):fv(p,k,Math.abs(dv))))+(d.agg==='sum'&&y>0?' · '+Math.round(Math.abs(dv)/y*100)+'%':'');if(d.b!==0)good.push({k,d,dv,y,g:r.g})}}
+  rows.push(r)});
+ /* 새 최고 기록 (최근 4주에 나온 것만, 그 전 기록이 있을 때) */
+ const nb=[];if(L.length>A.length)statKeys(p).forEach(k=>{const d=mdef(p,k);if(k==='n'||d.b===0)return;let be=null;L.forEach(e=>{const y=mval(p,k,e.v||{});if(y!=null&&(!be||(d.b>0?y>be.y:y<be.y)))be={y,d:e.d}});if(be&&be.d>=a&&L.some(e=>e.d<a&&mval(p,k,e.v||{})!=null))nb.push(mdK(be.d)+' '+(k==='km'?'가장 긴 거리 ':d.fmt==='pace'?'가장 빠른 '+shortN(p,k)+' ':'최고 '+shortN(p,k)+' ')+(k==='min'?fmtMin(be.y):fv(p,k,be.y)))});
+ /* 첫 줄: 횟수와 가장 중요한 수치 하나 */
+ let hd=B.length?(nd>0?'그 전 4주보다 '+nd+'번 더 했어요.':nd<0?'그 전 4주보다 '+(-nd)+'번 덜 했어요.':'그 전 4주와 같은 횟수예요.'):'최근 4주 '+A.length+'번 했어요. 4주가 더 쌓이면 견줘 드릴게요.';
+ const pri=good.find(x=>x.k==='eff')||good.find(x=>x.k==='e1rm')||good.find(x=>mdef(p,x.k).agg!=='sum')||good[0];
+ if(pri){const d=pri.d,pc=Math.round(Math.abs(pri.dv)/Math.abs(pri.y)*100);hd+=' '+(pri.k==='eff'?'같은 심박에서 '+pc+'% '+(pri.dv>0?'더 멀리 갔어요(체력이 좋아졌어요).':'덜 갔어요.'):d.fmt==='pace'?jo(shortN(p,pri.k),'이','가')+' 1km에 '+secS(pri.dv*60)+' '+(pri.dv<0?'빨라졌어요.':'느려졌어요.'):jo(shortN(p,pri.k),'이','가')+' '+pc+'% '+UPW(pri.k,pri.dv,d.agg).replace(/요$/,'요.'))}
+ return{A,B,rows,nb,hd,a}}
+function briefHTML(p,L){const R=brief(p,L),run=isRun(p);let h='<div class="brf"><div class="lh2"><b>브리핑</b><span>최근 4주 · 그 전 4주와 견줘요</span></div>';
+ if(!R.A.length&&!R.B.length)return h+'<p class="bh">최근 8주 동안 기록이 없어요. 오늘 하나 남기면 여기서부터 다시 견줘 드릴게요.</p></div>';
+ h+='<p class="bh">'+esc(R.hd)+'</p><div class="brws">'+R.rows.map(r=>'<div class="brw"><span>'+esc(r.l)+'</span><b>'+esc(r.v)+'</b><em class="'+(r.g==null?'':r.g?'up':'dn2')+'">'+esc(r.dl)+'</em></div>').join('')+'</div>';
+ if(run){const st=cSt(),Z=zones(),A=R.A,c={};let e=0,t=0;A.forEach(r=>{const k=kindOf(st,r);c[k]=(c[k]||0)+1;const m=st.v(r,'min')||0,z=Z?zoneOf(Z,st.v(r,'hr')):null;t+=m;if(!isHard(k)&&(z==null||z<=1))e+=m});
+  const ks=['easy','long','tempo','int'].filter(k=>c[k]);if(ks.length)h+='<div class="bmix"><div class="zbar">'+ks.map(k=>'<i style="flex:'+c[k]+';background:'+ZC(KZ[k])+'"></i>').join('')+'</div><p class="fine">'+ks.map(k=>KN[k]+' '+c[k]+'번').join(' · ')+(t?' · 쉬운 강도 시간 '+Math.round(e/t*100)+'%':'')+'</p></div>'}
+ if(!run){const k0=statKeys(p).find(k=>k!=='n'&&mdef(p,k).b!==0);if(k0){const V=L.map(e=>mval(p,k0,e.v||{})).filter(y=>y!=null);if(V.length>=4){const f=V[0],nw=avg(V.slice(-3)),d=mdef(p,k0),dv=nw-f;if(sig(dv,f))h+='<p class="bfirst">처음과 견주면 · '+esc(shortN(p,k0))+' '+esc(fv(p,k0,f))+' → 최근 3번 평균 '+esc(fv(p,k0,nw))+' <em class="'+((dv>0)===(d.b>0)?'up':'dn2')+'">'+Math.round(Math.abs(dv)/Math.abs(f)*100)+'% '+esc(UPW(k0,dv,d.agg))+'</em></p>'}}}
+ if(R.nb.length)h+='<ul class="bnb">'+R.nb.slice(0,3).map(t=>'<li>새 최고 · '+esc(t)+'</li>').join('')+'</ul>';
+ return h+'</div>'}
+/* 러닝 화면 맨 위의 코치 한 줄: 누르면 코치 탭 */
+function cStrip(){const c=S.coach;if(!c.tone)return '<button class="cstr" data-rtab="c" style="--hz:var(--z2)"><i></i><span class="m"><small>코치</small><b>코치를 고르면 오늘 할 것을 알려 줘요</b></span>'+CHEV+'</button>';
+ const T=cToday(),Z=zones();let b,sm,hz;
+ if(T.state==='done'){const e=T.st.T[T.st.T.length-1];b='오늘 달렸어요';sm=summE(T.st.p,e).split(' · ').slice(0,3).join(' · ');hz=ZC(1)}
+ else if(T.state==='rest'){b='오늘은 쉬어요';sm='쉬는 날로 남겼어요';hz=ZC(-1)}
+ else{b=sesTitle(T.ses);sm=sesSub(T.ses,Z);hz=ZC(KZ[T.ses.k])}
+ return '<button class="cstr" data-rtab="c" style="--hz:'+hz+'"><i></i><span class="m"><small>'+(T.state==='new'?'코치 · 오늘 제안':'코치 · 오늘')+'</small><b>'+esc(b)+'</b><small>'+esc(sm)+'</small></span>'+CHEV+'</button>'}
+function runPage(p){const A=xlOf(p.id);let h='<div class="seg pseg" role="group" aria-label="러닝 보기">'+[['s','통계'],['c','코치'],['l','수업']].map(o=>'<button data-rtab="'+o[0]+'" class="'+(RTAB===o[0]?'on':'')+'" aria-pressed="'+(RTAB===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
+ if(RTAB==='l')return h+learnHTML();
+ if(RTAB==='c'){h+=coachCard();if(!S.coach.tone)return h+lsCard();const st=cSt();return h+cWeekHTML(st)+goalHTML(p,A)+cWayHTML(st)+cZoneHTML(st)+lsCard()+'<p class="fine pfoot">'+SAFE+'</p>'}
  const hasT=A.some(isT),L=hasT&&RPL!=='a'?A.filter(e=>(isT(e)?'t':'o')===RPL):A;
- h+='<button class="btn" data-open="xr:'+esc(p.id)+'|new">+ 기록 남기기</button>';
+ h+=cStrip()+'<button class="btn" data-open="xr:'+esc(p.id)+'|new">+ 기록 남기기</button>';
  if(hasT)h+='<div class="seg" role="group" aria-label="장소">'+[['a','전체'],['o','야외'],['t','트레드밀']].map(o=>'<button data-rpl="'+o[0]+'" class="'+(RPL===o[0]?'on':'')+'" aria-pressed="'+(RPL===o[0])+'">'+o[1]+'</button>').join('')+'</div>'+(RPL==='a'?'<p class="fine">야외와 트레드밀은 재는 방식이 달라 값이 조금 달라요. 나눠 보면 더 정확해요.</p>':'');
- if(!L.length)h+='<p class="empty">'+(A.length?'이 장소의 기록이 없어요.':'아직 기록이 없어요. 쌓이면 나아진 정도와 흐름, 최고 기록이 보여요.')+'</p>';
- else h+=lastHTML(p,L,['km','min','pace','hr','cad','eff'])+weekHTML(p)+improveHTML(p,L)+flowHTML(p,L,['eff','km','pace','cad'])+bestHTML(p,L,['km','pace','eff','cad'])+tableHTML(p,L,['km','pace','hr','cad']);
+ if(!L.length)h+='<p class="empty">'+(A.length?'이 장소의 기록이 없어요.':'아직 기록이 없어요. 쌓이면 브리핑과 나아진 정도, 흐름, 최고 기록이 보여요.')+'</p>';
+ else h+=briefHTML(p,L)+lastHTML(p,L,['km','min','pace','hr','cad','eff'])+weekHTML(p)+improveHTML(p,L)+flowHTML(p,L,statKeys(p))+bestHTML(p,L,['km','pace','eff','cad'])+tableHTML(p,L,['km','pace','hr','cad']);
  return h+'<button class="btn ghost" data-open="tpe:'+esc(p.id)+'">이름 · 색 · 그림 고치기</button>'}
-function tpPage(p){const L=xlOf(p.id);
+function tpPage(p){const L=xlOf(p.id),ks=statKeys(p),k1=ks.filter(k=>k!=='n');
  let h='<button class="btn" data-open="xr:'+esc(p.id)+'|new">+ 기록 남기기</button>';
- if(!L.length)h+='<p class="empty">아직 기록이 없어요. 쌓이면 흐름과 최고 기록, 알 수 있는 것이 보여요.</p>';
- else{h+=lastHTML(p,L)+weekHTML(p);const I=insights(p,L);if(I.length)h+='<div class="sub2">알 수 있는 것</div><ul class="ins">'+I.map(x=>'<li class="'+(x.g==null?'':x.g?'g1':'g0')+'">'+esc(x.t)+'</li>').join('')+'</ul>';
-  h+=flowHTML(p,L)+bestHTML(p,L)+tableHTML(p,L)}
+ if(!L.length)h+='<p class="empty">아직 기록이 없어요. 쌓이면 브리핑과 흐름, 최고 기록이 보여요.</p>';
+ else h+=briefHTML(p,L)+lastHTML(p,L,k1)+weekHTML(p)+flowHTML(p,L,ks)+bestHTML(p,L,k1)+tableHTML(p,L);
  return h+'<button class="btn ghost" data-open="tpe:'+esc(p.id)+'">이름 · 색 · 그림 고치기</button><button class="btn warn" id="tpdel" data-id="'+esc(p.id)+'">종목 지우기</button>'}
 /* 기록 한 건: 남기기 · 고치기 (달력에서 고른 날로도) */
 function xrSheet(arg){const[pid,rid,dt]=arg.split('|'),p=tpOf(pid);if(!p)return null;const nw=rid==='new',e=nw?{d:isDate(dt)&&dt<=TODAY?dt:TODAY,v:{},memo:''}:(S.xl[pid]||[]).find(x=>x.id===rid);if(!e)return null;const ins=inMet(p).filter(k=>k!=='min'),v=e.v||{},mn=num(v.min)?+v.min:null,sc=secT(p),run=isRun(p),tot=mn!=null?Math.round(mn*60):null,pl=nw?(()=>{const L=xlOf(p.id);return isT(L[L.length-1])?'t':'o'})():isT(e)?'t':'o';
@@ -1680,7 +1764,8 @@ function zones(){const c=S.coach,a=cAge(),mm=num(c.mhr)&&+c.mhr>=120&&+c.mhr<=23
  const r=num(c.rhr)&&+c.rhr>=30&&+c.rhr<max-40?+c.rhr:null,at=p=>Math.round(r!=null?r+(max-r)*p:max*p);return{max,mm,age:a,rhr:r,b:ZP.map(at)}}
 const zRange=(Z,i)=>Z.b[i]+'–'+(i<4?Z.b[i+1]-1:Z.max);
 const zoneOf=(Z,h)=>{if(!Z||!num(h))return null;for(let i=4;i>=0;i--)if(+h>=Z.b[i])return i;return -1};
-const KN={rest:'쉬기',easy:'쉬운 달리기',long:'오래 달리기',tempo:'조금 빠르게'},KZ={rest:-1,easy:1,long:1,tempo:2};
+const KN={rest:'쉬기',easy:'쉬운 달리기',long:'오래 달리기',tempo:'템포',int:'인터벌'},KZ={rest:-1,easy:1,long:1,tempo:2,int:3};
+const isHard=k=>k==='tempo'||k==='int';
 const fmtKm=x=>String(Math.round(x*100)/100);
 
 /* 지난 기록에서 코치가 보는 것 */
@@ -1688,12 +1773,20 @@ function cSt(){const p=runP(),lg=S.coach.log,A=p?xlOf(p.id).filter(e=>{const v=e
  let idle=0;if(last)for(let d=addD(last.d,1);d<TODAY;d=addD(d,1))if(!(lg[d]&&lg[d].a==='rest'))idle++;
  let streak=0;for(let d=yd;P.some(e=>e.d===d);d=addD(d,-1))streak++;
  const v=(e,k)=>mval(p,k,e.v||{}),R6=P.slice(-6),f28=addD(TODAY,-28),P28=P.filter(e=>e.d>=f28),k28=P28.map(e=>v(e,'km')).filter(x=>x!=null),w=wkStart(TODAY);
- return{p,A,P,T,last,yd,lastY:!!last&&last.d===yd,gap:last?dd(last.d,TODAY):null,idle,streak,typMin:med(R6.map(e=>v(e,'min'))),typKm:med(R6.map(e=>v(e,'km'))),long28:k28.length?Math.max(...k28):null,n28:P28.length,W:A.filter(e=>e.d>=w&&e.d<=TODAY),w,nT:S.coach.n||3,lastFl:last&&last.fl||0,v}}
+ /* 닻: 4~8주 전의 평소 값. 지금의 평소 값이 그보다 25% 넘게 벗어나지 않게 묶는다 — 답이 쌓여 한쪽으로 끝없이 불어나거나 줄어드는 것을 막는다 */
+ const O=P.filter(e=>e.d>=addD(TODAY,-56)&&e.d<f28),anc=k=>{const m=med(O.map(e=>v(e,k)));return m},cl=(x,a)=>x==null||a==null||O.length<3?x:Math.max(a*.75,Math.min(a*1.25,x));
+ return{p,A,P,T,last,yd,lastY:!!last&&last.d===yd,gap:last?dd(last.d,TODAY):null,idle,streak,typMin:cl(med(R6.map(e=>v(e,'min'))),anc('min')),typKm:cl(med(R6.map(e=>v(e,'km'))),anc('km')),long28:k28.length?Math.max(...k28):null,n28:P28.length,W:A.filter(e=>e.d>=w&&e.d<=TODAY),w,nT:S.coach.n||3,lastFl:last&&last.fl||0,v}}
 /* 그날 무엇을 했는지: 코치에게 답한 날은 그 답, 아니면 거리로 (평소의 1.25배 이상이면 오래 달리기) */
-function kindOf(st,e){const g=S.coach.log[e.d];if(g&&g.a!=='rest'&&(g.k==='easy'||g.k==='long'||g.k==='tempo'))return g.k;const km=st.v(e,'km');return km!=null&&st.typKm&&km>=st.typKm*1.25?'long':'easy'}
-/* 이번 주 계획: 쉬운 달리기가 대부분, 오래 달리기 한 번, 빠르게 한 번(최근 4주 6번 넘게 달렸을 때만) */
-const PLAN={2:['easy','long'],3:['easy','tempo','long'],4:['easy','tempo','easy','long'],5:['easy','tempo','easy','easy','long'],6:['easy','tempo','easy','easy','easy','long']};
-function cPlan(st){const pl=PLAN[st.nT].map(k=>k==='tempo'&&st.n28<6?'easy':k),rem=pl.slice(),done=st.W.map(e=>kindOf(st,e));done.forEach(k=>{let i=rem.indexOf(k);if(i<0)i=rem.indexOf('easy');if(i<0&&rem.length)i=0;if(i>=0)rem.splice(i,1)});return{pl,done,rem}}
+function kindOf(st,e){const g=S.coach.log[e.d];if(g&&g.a!=='rest'&&KN[g.k]&&g.k!=='rest')return g.k;const km=st.v(e,'km');return km!=null&&st.typKm&&km>=st.typKm*1.25?'long':'easy'}
+/* 이번 주 계획: 쉬운 달리기가 대부분(시간으로 80% 안팎), 오래 달리기 한 번, 힘든 달리기 한 번(최근 4주 6번 넘게 달렸을 때만).
+   힘든 날은 템포와 인터벌을 번갈아 한다(인터벌은 최근 4주 8번 넘게 달렸을 때부터). 같은 것만 되풀이하지 않게. */
+const PLAN={2:['easy','long'],3:['easy','H','long'],4:['easy','H','easy','long'],5:['easy','H','easy','easy','long'],6:['easy','H','easy','easy','easy','long']};
+/* 지난번 힘든 날이 템포였으면 인터벌, 아니면 템포 (이번 주 것은 빼고 본다) */
+function hardKind(st){if(st.n28<8)return 'tempo';for(let i=st.P.length-1;i>=0;i--){const e=st.P[i];if(e.d<addD(TODAY,-42))break;if(e.d>=st.w)continue;const k=kindOf(st,e);if(isHard(k))return k==='tempo'?'int':'tempo'}return 'tempo'}
+/* 가벼운 주: 가벼운 주 없이 3주를 내리 채웠으면(주 n번) 이번 주는 짧고 쉽게(힘든 날 없이). 지난 16주를 앞에서부터 센다 */
+function lightWeek(st){const n=st.nT;let run=0;for(let i=16;i>=1;i--){const a=addD(st.w,-7*i),b=addD(a,6),c=st.A.filter(e=>e.d>=a&&e.d<=b).length;if(run>=3)run=0;else run=c>=n?run+1:0}return run>=3}
+function cPlan(st){const lt=lightWeek(st),hk=hardKind(st),pl=PLAN[st.nT].map(k=>k==='H'?(st.n28<6||lt?'easy':hk):k),rem=pl.slice(),done=st.W.map(e=>kindOf(st,e));
+ done.forEach(k=>{let i=isHard(k)?rem.findIndex(isHard):rem.indexOf(k);if(i<0)i=rem.indexOf('easy');if(i<0&&rem.length)i=0;if(i>=0)rem.splice(i,1)});return{pl,done,rem,lt}}
 /* 오늘의 기본 제안 (답하기 전) */
 function cBase(st){const g=S.coach.log[st.yd],pl=cPlan(st),dow=(pd(TODAY).getDay()+6)%7,left=7-dow,lk=st.last?kindOf(st,st.last):null;
  if(!st.P.length)return{k:'easy',r:'first'};
@@ -1704,29 +1797,33 @@ function cBase(st){const g=S.coach.log[st.yd],pl=cPlan(st),dow=(pd(TODAY).getDay
  if(st.lastY&&(st.lastFl>=5||(lk!=='easy'&&st.lastFl>=4)))return{k:'easy',r:'hardY',f:.8};
  if(st.idle>=3)return{k:'easy',r:'gap',f:.8};
  if(st.lastY&&st.nT<=4&&left-1>=pl.rem.length)return{k:'rest',r:'space'};
- if(pl.rem.includes('long')&&st.long28&&(dow>=5||pl.rem.length===1||left<=pl.rem.length))return{k:'long',r:'long'};
- if(pl.rem.includes('tempo')&&!(st.lastY&&lk!=='easy'))return{k:'tempo',r:'tempo'};
- return{k:'easy',r:'easy'}}
+ if(pl.rem.includes('long')&&st.long28&&(dow>=5||pl.rem.length===1||left<=pl.rem.length))return{k:'long',r:pl.lt?'light':'long',lt:pl.lt};
+ const hk=pl.rem.find(isHard);if(hk&&!(st.lastY&&lk!=='easy'))return{k:hk,r:hk};
+ return{k:'easy',r:pl.lt?'light':'easy'}}
 /* 강도: 성향(다정 −½ · 균형 0 · 스파르타 +½) + 지난 2주의 답(더 가볍게 −1 · 더 세게 +1) + 체감(쉬움 이하 +½ · 힘듦 −½ · 아주 힘듦 −1), −2 ~ +2 */
 function cLv(st){const c=S.coach,f=addD(TODAY,-14);let s={k:-.5,b:0,s:.5}[c.tone||'b'];for(const d in c.log)if(d>=f&&d<TODAY){const a=c.log[d].a;if(a==='easy')s-=1;else if(a==='hard')s+=1}
  st.P.forEach(e=>{if(e.d<f||!e.fl)return;if(e.fl<=2)s+=.5;else if(e.fl>=6)s-=1;else if(e.fl>=5)s-=.5});return Math.max(-2,Math.min(2,Math.round(s)))||0}
 const r5=m=>Math.max(5,Math.round(m/5)*5);
-/* 얼마나: 쉬운 달리기는 평소 시간(최근 6번 가운데값)에 강도를 곱하고, 오래 달리기는 최근 4주 가장 긴 거리의 10% 안쪽으로만 늘린다 */
-function cDose(st,k,Lv,f){f=f||1;if(k==='rest')return{k};
- if(k==='long'&&st.long28){const m=Math.min(1.1,1+.05*(Lv+1)),x=Math.min(Math.max(st.long28*m,(st.typKm||0)*1.2),st.long28*1.1),km=Math.floor(x*10+1e-6)/10;return{k,km,cap:m>=1.1,pct:Math.round((km/st.long28-1)*100)}}
+/* 얼마나: 쉬운 달리기는 평소 시간(최근 6번 가운데값)에 강도를 곱하되 평소의 1.2배(또는 +5분)를 넘지 않는다.
+   오래 달리기는 최근 4주 가장 긴 거리의 10% 안쪽으로만 늘리고, 가벼운 주엔 늘리지 않고 줄인다.
+   인터벌은 3분 빠르게를 3~6번(강도에 따라), 사이 2분 천천히. 늘 '더 세게'를 눌러도 한 번에 불어나는 폭은 이 상한에 막힌다 */
+function cDose(st,k,Lv,f,lt){f=f||1;if(k==='rest')return{k};
+ if(k==='long'&&st.long28&&lt){const km=Math.floor(Math.max((st.typKm||0)*1.2,st.long28*.8)*10+1e-6)/10;return{k,km,lt:1,pct:Math.round((km/st.long28-1)*100)}}
+ if(k==='int'){const n=Math.max(3,Math.min(6,4+Lv));return{k,n,min:10+n*3+(n-1)*2+5}}
+ if(k==='long'&&st.long28){const m=Math.min(1.1,1+.05*(Lv+1)),x=Math.min(Math.max(st.long28*m,(st.typKm||0)*1.2),st.long28*1.1,st.typKm?Math.max(st.typKm*2,st.long28):1e9)*f,km=Math.floor(x*10+1e-6)/10;return{k,km,cap:m>=1.1,pct:Math.round((km/st.long28-1)*100)}}
  if(k==='tempo'){const main=Math.max(5,Math.min(25,10+5*Lv)),g=(runP()||{}).goal||{};if(num(g.pace)){const each=Math.max(2,Math.round(main/3));return{k,main,each,gp:+g.pace,min:10+each*3+4+5}}return{k,main,min:main+15}}
- return{k:'easy',min:Math.max(15,Math.min(75,r5((st.typMin||20)*(1+.1*Lv)*f)))}}
+ const ty=st.typMin||20,up=Math.max(ty*1.2,ty+5);return{k:'easy',min:Math.max(15,Math.min(75,r5(Math.min(up,ty*(1+.1*Lv)*f*(lt?.8:1)))))}}
 /* 오늘: 기본 제안에 오늘의 답을 더한다. 무리한 '더 세게'는 막는다 */
 function cToday(){const st=cSt(),g=S.coach.log[TODAY]||null,Lv=cLv(st),B=cBase(st);let k=B.k,f=B.f||1,lv=Lv,guard=null,str=false;
  if(st.T.length)return{st,B,g,Lv,state:'done'};
  if(g&&g.a==='rest')return{st,B,g,Lv,state:'rest',ses:{k:'rest'}};
  if(g&&g.sh){k='easy';f=g.sh}
- else if(g&&g.a==='easy'){if(k==='easy')f*=.7;else if(k!=='rest')k='easy'}
- else if(g&&g.a==='hard'){if(k==='rest'){k='easy';if(B.r==='streak'||B.r==='fl6'){guard=B.r;f=.6}}
+ else if(g&&g.a==='easy'){if(k==='easy')f*=.7;else if(k==='long')f*=.85;else if(k!=='rest')k='easy'}
+ else if(g&&g.a==='hard'){if(k==='rest'){k='easy';if(B.r==='streak'||B.r==='fl6'||B.r==='target'){guard=B.r;f=.6}}
   else if(k==='easy'){if(/^after_|hardY/.test(B.r))guard=B.r;else{f*=1.2;str=true}}
-  else if(k==='long'){if(cDose(st,'long',Lv).cap)guard='cap';else lv=Math.min(2,Lv+1)}
+  else if(k==='long'){if(B.lt)guard='light';else if(cDose(st,'long',Lv).cap)guard='cap';else lv=Math.min(2,Lv+1)}
   else lv=Math.min(2,Lv+1)}
- const ses=cDose(st,k,lv,f);if(str)ses.str=1;return{st,B,g,Lv,state:g?g.a:'new',ses,guard}}
+ const lt=cPlan(st).lt,ses=cDose(st,k,lv,f,lt);if(str)ses.str=1;return{st,B,g,Lv,state:g?g.a:'new',ses,guard,lt}}
 /* 쉬어야 할 만큼 쌓였는지 */
 function cLoad(st){const r=[],n7=st.P.filter(e=>e.d>=addD(TODAY,-6)).length;
  if(st.streak>=2)r.push(st.streak+'일 연속으로 달렸어요');
@@ -1738,6 +1835,11 @@ function cWhy(T,why){const st=T.st;if(why==='hurt'||why==='sick')return{acc:true
  const L=cLoad(st);if(L.length)return{acc:true,rk:'restOk',rv:{load:L[0]}};
  const none=why==='none',f=why==='tired'?.6:why==='time'?.5:(T.B.f||1),ses=cDose(st,none?T.B.k:'easy',T.Lv,f),gp=st.gap==null?'아직 기록이 없어요':st.gap===1?'어제 달렸어요':st.gap+'일 전에 달렸어요';
  return{acc:false,rk:why,rv:{m:ses.min||'',gp},ses,f:none?0:f}}
+/* 한쪽으로 쏠린 습관을 짚는다: 쉬는 날 없이 7일 넘게 · 2주에 다섯 번 넘게 '더 가볍게' 또는 '더 세게' */
+function cPattern(st){if(st.streak>=7)return '쉬는 날 없이 '+st.streak+'일째 달리고 있어요. 쉬는 날이 있어야 오래 달리기와 힘든 달리기를 넣을 수 있어요.';
+ const f=addD(TODAY,-14);let e=0,h=0;for(const d in S.coach.log)if(d>=f&&d<TODAY){const a=S.coach.log[d].a;if(a==='easy')e++;else if(a==='hard')h++}
+ if(e>=5)return '최근 2주 동안 '+e+'번 가볍게 바꿨어요. 계획이 버겁다면 주 횟수를 줄여 보는 게 나아요.';
+ if(h>=5)return '최근 2주 동안 '+h+'번 더 세게 바꿨어요. 여유가 있다면 강도보다 주 횟수를 하나 늘리는 게 더 안전해요.';return ''}
 /* 사흘 넘게 비면(쉬는 날로 남긴 날은 빼고) 한마디. 오늘 답했거나 달렸으면 조용히 */
 const NUDGE=st=>{const y=S.coach.log[st.yd];if(y&&y.a==='rest'&&(y.why==='hurt'||y.why==='sick'))return false;return !!st.last&&st.idle>=3&&!st.T.length&&!S.coach.log[TODAY]};
 
@@ -1754,7 +1856,9 @@ const TX={
  gap:['{g}일 만이에요. 가볍게 다시 시작해요.','마지막 달리기가 {g}일 전이에요. 평소보다 조금 짧게 다시 시작해요.','{g}일 쉬었어요. 오늘 다시 시작해요.'],
  space:['어제 뛰었으니 오늘은 쉬어도 돼요. 이번 주 남은 {r}번은 충분히 할 수 있어요.','어제 달렸어요. 오늘 쉬어도 이번 주 남은 {r}번을 할 날이 충분해요.','어제 뛰었어요. 오늘은 쉬고, 남은 {r}번은 빠짐없이 해요.'],
  long:['이번 주 오래 달리기 날이에요. 느려도 괜찮으니 끝까지 편하게 가요.','이번 주 오래 달리기예요. 최근 가장 긴 거리보다 10% 안쪽으로만 늘려요.','오래 달리기 날이에요. 거리는 끝까지 채워요.'],
- tempo:['조금 빠르게 달려 보는 날이에요. 힘들면 언제든 쉬운 빠르기로 바꿔도 돼요.','이번 주 빠르게 달리는 날이에요. 충분히 몸을 푼 뒤에 해요.','빠르게 달리는 날이에요. 정해진 시간은 버텨요.'],
+ tempo:['템포 날이에요. 조금 빠르게 달려 보는 날이에요. 힘들면 언제든 쉬운 빠르기로 바꿔도 돼요.','이번 주 빠르게 달리는 날이에요. 충분히 몸을 푼 뒤에 해요.','빠르게 달리는 날이에요. 정해진 시간은 버텨요.'],
+ int:['짧게 빠르게, 그리고 충분히 쉬는 날이에요. 빠른 구간은 끝까지 같은 빠르기로 할 수 있을 만큼만요.','인터벌 날이에요. 지난번 힘든 날이 템포였으니 이번엔 짧고 빠르게 해요. 심박은 늦게 오르니 숨으로 맞춰요.','인터벌 날이에요. 빠른 구간은 버티고, 쉬는 구간은 확실히 쉬어요.'],
+ light:['3주를 꾸준히 채웠어요! 이번 주는 가볍게 가요. 몸이 그동안 한 걸 따라잡는 주예요.','3주 내리 계획을 채웠어요. 이번 주는 가벼운 주예요. 짧고 쉽게, 힘든 달리기 없이.','3주 잘 버텼어요. 이번 주는 줄여요. 쉬는 것도 계획이에요.'],
  easy:['편하게 이야기할 수 있는 빠르기로 달려요.','쉬운 달리기예요. 대화할 수 있는 빠르기를 지켜요.','쉬운 날도 시간은 채워요.'],
  ok:['좋아요! 다녀와서 기록을 남겨 줘요.','좋아요. 다녀와서 기록을 남겨요.','좋아요. 다녀와서 기록 남겨요.'],
  easyA:['그래요, 가볍게 가요. 나오는 것만으로도 충분해요.','가볍게 바꿨어요. 꾸준함이 먼저예요.','알겠어요. 대신 빠지진 말아요.'],
@@ -1774,14 +1878,14 @@ const TX={
  zOk:['계획대로 {z}구간에서 잘 뛰었어요.','평균 심박이 계획한 {z}구간 안이었어요.','계획대로 했어요. 좋아요.'],
  hardF:['많이 힘들었죠. 내일은 쉬거나 아주 가볍게 가요.','체감이 \'{f}\'이었어요. 내일은 회복에 집중해요.','힘들었으면 내일은 회복이에요.'],
  done:['수고했어요! 오늘 할 일은 다 했어요.','오늘 달리기를 마쳤어요.','오늘 몫은 끝. 내일도 해요.']};
-const GUARDW={streak:'연속으로 많이 달렸어요.',fl6:'어제 아주 힘들었어요.',hardY:'어제 힘들게 뛰었어요.',after_hurt:'어제 통증으로 쉬었어요.',after_sick:'어제 아파서 쉬었어요.',cap:'거리를 한 번에 10%보다 많이 늘리면 다치기 쉬워요.'};
+const GUARDW={streak:'연속으로 많이 달렸어요.',fl6:'어제 아주 힘들었어요.',hardY:'어제 힘들게 뛰었어요.',after_hurt:'어제 통증으로 쉬었어요.',after_sick:'어제 아파서 쉬었어요.',cap:'거리를 한 번에 10%보다 많이 늘리면 다치기 쉬워요.',light:'이번 주는 가벼운 주예요.',target:'이번 주 계획을 이미 채웠어요.'};
 const cs=(key,o)=>{const a=TX[key];if(!a)return '';const t=a[{k:0,b:1,s:2}[S.coach.tone||'b']];return t.replace(/\{(\w+)\}/g,(m,x)=>o&&o[x]!=null?o[x]:'')};
 
 /* ── 화면 조각 ── */
-function sesTitle(s){return s.k==='rest'?'쉬기':s.k==='long'?'오래 달리기 '+fmtKm(s.km)+'km':s.k==='tempo'?'조금 빠르게 '+s.min+'분':'쉬운 달리기 '+s.min+'분'}
-function sesSub(s,Z){const z=KZ[s.k];if(z<0)return '가볍게 걷거나 스트레칭 정도는 좋아요';return Z?(z+1)+'구간 · 심박 '+zRange(Z,z):z===1?'대화할 수 있는 빠르기':'말이 짧아지는 빠르기'}
-function sesSteps(s,st){if(s.k==='tempo')return s.gp?'천천히 10분 → 목표 페이스 '+fmtV(st.p,'pace',s.gp)+'로 '+s.each+'분 × 3번 (사이 2분 천천히) → 천천히 5분':'천천히 10분 → 3구간 '+s.main+'분 → 천천히 5분';
- if(s.k==='long')return '최근 4주 가장 긴 '+fmtKm(st.long28)+'km보다 '+(s.pct>=0?s.pct+'% 길게':Math.abs(s.pct)+'% 짧게');if(s.str)return '끝나고 20초 빠르게 × 4번 (사이 1분 걷기)';return ''}
+function sesTitle(s){return s.k==='rest'?'쉬기':s.k==='long'?'오래 달리기 '+fmtKm(s.km)+'km':s.k==='tempo'?'템포 '+s.min+'분':s.k==='int'?'인터벌 3분 × '+s.n+'번':'쉬운 달리기 '+s.min+'분'}
+function sesSub(s,Z){const z=KZ[s.k];if(z<0)return '가볍게 걷거나 스트레칭 정도는 좋아요';if(s.k==='int')return Z?'빠른 구간 4~5구간 · 심박 '+Z.b[3]+' 넘게':'몇 마디만 할 수 있는 빠르기';return Z?(z+1)+'구간 · 심박 '+zRange(Z,z):z===1?'대화할 수 있는 빠르기':'말이 짧아지는 빠르기'}
+function sesSteps(s,st){if(s.k==='int')return '천천히 10분 → 3분 빠르게 × '+s.n+'번 (사이 2분 천천히) → 천천히 5분 · 모두 '+s.min+'분';if(s.k==='tempo')return s.gp?'천천히 10분 → 목표 페이스 '+fmtV(st.p,'pace',s.gp)+'로 '+s.each+'분 × 3번 (사이 2분 천천히) → 천천히 5분':'천천히 10분 → 3구간 '+s.main+'분 → 천천히 5분';
+ if(s.k==='long')return '최근 4주 가장 긴 '+fmtKm(st.long28)+'km보다 '+(s.pct>=0?s.pct+'% 길게':Math.abs(s.pct)+'% 짧게')+(s.lt?' · 가벼운 주':'');if(s.str)return '끝나고 20초 빠르게 × 4번 (사이 1분 걷기)';return ''}
 const cBtn=(a,t,cls)=>'<button class="cb'+(cls?' '+cls:'')+'" data-ca="'+a+'">'+t+'</button>';
 let CUI=null;
 /* 오늘의 코치 카드: 색은 오늘 할 달리기의 심박 구간 색 */
@@ -1804,6 +1908,7 @@ function coachCard(){const c=S.coach,Z=zones();
   h+=T.B.k==='rest'?'<div class="cbs">'+cBtn('restplan','쉴게요','pri')+cBtn('hard','그래도 달릴래요')+'</div>':'<div class="cbs c4">'+cBtn('ok','할게요','pri')+cBtn('easy','더 가볍게')+cBtn('hard','더 세게')+cBtn('rest','오늘은 쉴래요')+'</div>'}
  else{h+='<p class="cm">'+esc(T.guard?cs('guard',{why:GUARDW[T.guard]}):cs(T.state==='ok'?'ok':T.state==='easy'?'easyA':'hardA'))+'</p><div class="cbs">'+'<button class="cb pri" data-open="xr:'+esc(st.p.id)+'|new">+ 기록 남기기</button>'+cBtn('undo','바꾸기','sm')+'</div>'}
  if(T.Lv&&T.state==='new'&&T.B.k!=='rest')h+='<p class="clv">최근 2주 답과 체감, 성향을 반영해 '+(Math.abs(T.Lv)>1?'많이':'조금')+' '+(T.Lv<0?'가볍게':'세게')+' 잡았어요</p>';
+ const pt=T.state==='new'?cPattern(st):'';if(pt)h+='<p class="cpat">'+esc(pt)+(/횟수/.test(pt)?' <button class="lk" data-open="cs">주 횟수 바꾸기</button>':'')+'</p>';
  return h+'</div>'}
 /* 운동 탭 맨 위: 러닝 */
 function runHero(){const p=runP();if(!p)return '';const c=S.coach,Z=zones(),st=cSt(),pl=cPlan(st);let big='',sub='',hz='var(--z2)';
@@ -1814,7 +1919,7 @@ function runHero(){const p=runP();if(!p)return '';const c=S.coach,Z=zones(),st=c
  return '<button class="rhero" data-tp="'+esc(p.id)+'" style="--hz:'+hz+'"><span class="rt">'+tic(p,'w')+'<b>'+esc(p.n)+'</b><span class="rk">코치</span>'+CHEV+'</span><span class="rb">'+esc(big)+'</span><span class="rs">'+esc(sub)+'</span><span class="rf"><span>이번 주 <b>'+st.W.length+'</b>/'+st.nT+'번</span>'+(L?'<span>최근 '+esc(fmtKm(st.v(L,'km')||0))+'km · '+agoK(L.d)+'</span>':'<span>아직 기록 없음</span>')+'</span></button>'}
 /* 이번 주 계획 */
 function cWeekHTML(st){const pl=cPlan(st),rest=Object.keys(S.coach.log).filter(d=>d>=st.w&&d<=TODAY&&S.coach.log[d].a==='rest').length,left=7-((pd(TODAY).getDay()+6)%7),km=st.W.reduce((a,e)=>a+(st.v(e,'km')||0),0),k=dd(st.w,TODAY)+1,pw=addD(st.w,-7),pkm=st.A.filter(e=>e.d>=pw&&e.d<=addD(pw,k-1)).reduce((a,e)=>a+(st.v(e,'km')||0),0),dv=km-pkm;
- return '<div class="ccard"><div class="lh2"><b>이번 주</b><span>'+st.W.length+' / '+st.nT+'번 · '+fmtKm(km)+'km</span></div><div class="plan">'+pl.done.map(x=>'<span class="pk on" style="--kc:'+ZC(KZ[x])+'">✓ '+KN[x]+'</span>').join('')+pl.rem.map(x=>'<span class="pk" style="--kc:'+ZC(KZ[x])+'">'+KN[x]+'</span>').join('')+'</div><p class="fine">'+(left>1?'이번 주 '+left+'일 남았어요':'오늘이 이번 주 마지막 날이에요')+(rest?' · 쉰 날 '+rest+'일':'')+' · 지난주 같은 때보다 '+(Math.abs(dv)<.005?'같아요':(dv>0?'▲ ':'▼ ')+fmtKm(Math.abs(dv))+'km')+'</p><p class="fine">쉬운 달리기가 대부분, 오래 달리기 한 번'+(pl.pl.includes('tempo')?', 빠르게 한 번':'')+'이에요. 주 '+st.nT+'번은 코치 설정에서 바꿔요.</p></div>'}
+ return '<div class="ccard"><div class="lh2"><b>이번 주</b><span>'+st.W.length+' / '+st.nT+'번 · '+fmtKm(km)+'km</span></div><div class="plan">'+pl.done.map(x=>'<span class="pk on" style="--kc:'+ZC(KZ[x])+'">✓ '+KN[x]+'</span>').join('')+pl.rem.map(x=>'<span class="pk" style="--kc:'+ZC(KZ[x])+'">'+KN[x]+'</span>').join('')+'</div><p class="fine">'+(left>1?'이번 주 '+left+'일 남았어요':'오늘이 이번 주 마지막 날이에요')+(rest?' · 쉰 날 '+rest+'일':'')+' · 지난주 같은 때보다 '+(Math.abs(dv)<.005?'같아요':(dv>0?'▲ ':'▼ ')+fmtKm(Math.abs(dv))+'km')+'</p><p class="fine">'+(pl.lt?'가벼운 주예요. 3주를 내리 채웠으니 이번 주는 짧고 쉽게, 힘든 달리기 없이 가요.':'쉬운 달리기가 대부분, 오래 달리기 한 번'+(pl.pl.some(isHard)?', 힘든 달리기 한 번(템포와 인터벌을 번갈아)':'')+'이에요.')+' 주 '+st.nT+'번은 코치 설정에서 바꿔요.</p></div>'}
 /* 목표까지: 지금 상태와 가는 법(다음 한 걸음). 앞날의 기록은 예측하지 않는다 */
 function cWayHTML(st){const p=st.p,g=p.goal;if(!g)return '';const Z=zones(),R=st.A.slice(-3),av=k=>{const a=R.map(e=>st.v(e,k)).filter(x=>x!=null);return a.length?avg(a):null},L=[];
  if(num(g.km)){const all=st.A.map(e=>st.v(e,'km')).filter(x=>x!=null),la=all.length?Math.max(...all):null,l=st.long28;
@@ -1830,39 +1935,7 @@ function cZoneHTML(st){const Z=zones();if(!Z)return '<div class="ccard"><div cla
  return '<div class="ccard"><div class="lh2"><b>심박 구간</b><button class="lk" data-open="cs">고치기</button></div><div class="zl">'+[4,3,2,1,0].map(i=>'<div class="zr'+(i===1?' on':'')+'"><i style="background:'+ZC(i)+'"></i><b>'+(i+1)+'구간</b><span>'+ZN[i][0]+'<small>'+ZN[i][1]+'</small></span><em>'+zRange(Z,i)+'</em></div>').join('')+'</div>'
   +(H.length?'<div class="zd"><div class="zbar">'+cn.map((n,i)=>n?'<i style="flex:'+n+';background:'+ZC(i)+'"></i>':'').join('')+'</div><p class="fine">최근 4주 '+H.length+'번 중 평균 심박이 2구간 이하인 달리기 '+ez+'번('+Math.round(ez/H.length*100)+'%). 꾸준히 잘 뛰는 사람들도 80% 정도는 쉬운 빠르기로 뛰어요.</p></div>':'')
   +'<p class="fine">최대 심박 '+Z.max+' · '+(Z.mm?'직접 넣은 값':(Z.age)+'살로 계산(208 − 0.7 × 나이). 사람마다 ±10 정도 차이 날 수 있어요. 워치 값을 넣으면 더 정확해요')+(Z.rhr?' · 안정시 심박('+Z.rhr+')을 넣어 여유 심박으로 나눴어요':'')+'</p></div>'}
-/* 러닝 상식: 날마다 하나, 누르면 다음 */
-const TIPS=[
-['대부분은 쉽게','꾸준히 잘 뛰는 사람들도 달리기의 80% 정도는 쉬운 빠르기로 뛰어요. 쉬운 날을 쉽게 뛰어야 힘든 날을 제대로 뛸 수 있어요.'],
-['말하기 시험','쉬운 달리기인지 헷갈리면 말을 해 보세요. 문장으로 대화할 수 있으면 쉬운 빠르기예요.'],
-['조금씩 늘리기','거리나 시간은 한꺼번에 늘리지 않아요. 흔히 일주일에 10% 안쪽을 기준으로 삼지만, 알맞은 폭은 사람마다 달라요.'],
-['쉬는 날도 훈련','몸은 달리는 동안이 아니라 쉬는 동안 강해져요. 힘든 날 다음엔 쉬거나 쉽게 뛰어요.'],
-['목 위 규칙','콧물·코막힘처럼 증상이 목 위에만 있으면 가볍게 운동해도 대개 괜찮아요. 열, 몸살, 가슴 답답함, 심한 기침처럼 목 아래 증상이면 쉬어요.'],
-['케이던스','같은 빠르기에서 걸음 수를 5~10% 늘리면 무릎과 엉덩관절이 받는 부담이 줄었다는 연구가 있어요. 보폭을 조금 줄이고 발을 몸 가까이 딛는 느낌이에요.'],
-['최대 심박 계산','나이로 구한 최대 심박(208 − 0.7 × 나이)은 평균값이라 사람마다 ±10 정도 차이가 나요. 워치나 측정으로 안 값이 있으면 그 값이 더 정확해요.'],
-['심박이 서서히 오르는 이유','같은 빠르기로 오래 달려도 심박은 조금씩 올라가요. 체온이 오르고 땀으로 수분이 빠지기 때문이에요. 오래 달리기 후반에 심박이 오르는 건 자연스러운 일이에요.'],
-['더운 날엔 느리게','덥고 습한 날엔 같은 빠르기에서도 심박이 더 높아요. 페이스보다 심박과 체감을 기준으로 속도를 낮춰요.'],
-['트레드밀 경사 1%','트레드밀은 바람 저항이 없어 밖보다 조금 쉬워요. 경사를 1%로 두면 바깥 달리기와 비슷해진다는 연구가 있어요.'],
-['몸 풀기','빠르게 달리는 날은 5~10분 천천히 뛰거나 걸으며 몸을 데운 뒤 시작해요. 끝나고도 5분쯤 천천히 걸어요.'],
-['근육통','처음 하거나 오랜만에 한 운동 뒤의 근육통은 보통 하루에서 사흘 사이에 가장 심했다가 풀려요. 가볍게 움직이면 덜 뻐근해요.'],
-['멈춰야 할 통증','뛸수록 심해지는 통증, 한 곳을 콕 찌르는 통증, 붓기, 절뚝거림은 멈추라는 신호예요. 근육이 뻐근한 것과는 달라요.'],
-['물은 갈증에 맞춰','한 시간 안쪽 달리기는 평소처럼 마시면 돼요. 더 길게 뛰거나 더운 날엔 갈증이 날 때 마셔요. 억지로 많이 마시는 것도 좋지 않아요.'],
-['잠도 훈련','잠이 모자라면 같은 달리기도 더 힘들게 느껴지고 회복이 늦어요. 꾸준히 자는 것만으로도 달리기에 도움이 돼요.'],
-['며칠 쉬어도 괜찮아요','며칠 쉰다고 쌓은 체력이 사라지지 않아요. 아플 땐 쉬는 게 더 빨리 돌아오는 길이에요.'],
-['오래 달리기','일주일에 한 번 평소보다 길게, 천천히 달리면 오래 버티는 힘이 길러져요. 거리는 최근 가장 긴 거리보다 10% 안쪽으로 늘려요.'],
-['빠르게 달리는 날','빠르게 달리는 훈련은 일주일에 한두 번이면 충분해요. 힘든 날이 이어지면 다칠 위험이 커져요.'],
-['안정시 심박','아침에 일어나 누운 채로 잰 심박이 안정시 심박이에요. 평소보다 눈에 띄게 높은 날은 피곤하거나 아플 수 있으니 가볍게 가요.'],
-['러닝화','쿠션은 쓸수록 줄어요. 흔히 500~800km쯤에서 바꾸라고 하지만, 밑창이 닳았거나 뛰고 나서 안 아프던 곳이 아프면 바꿀 때예요.'],
-['호흡','정해진 호흡법은 없어요. 편한 대로 쉬되, 쉬운 날에 숨이 차서 말을 못 할 정도면 속도를 늦춰요.'],
-['옆구리 결림','달리다 옆구리가 결리면 속도를 늦추고 깊고 천천히 숨을 쉬어요. 뛰기 직전에 많이 먹거나 마시면 더 잘 생긴다고 해요.'],
-['먹고 뛰기','오래 또는 세게 달릴 땐 2~3시간 전에 소화가 잘 되는 탄수화물 위주로 먹어요. 짧고 쉬운 달리기는 크게 신경 쓰지 않아도 돼요.'],
-['꾸준함이 먼저','한 번 세게 뛰는 것보다 자주, 꾸준히 뛰는 게 더 많이 늘어요. 짧게 뛴 날도 기록으로 남겨요.'],
-['스트라이드','쉬운 달리기 끝에 20초쯤 빠르게 달리기를 몇 번 넣으면, 힘들이지 않고 빠른 자세를 익힐 수 있어요.']];
-let TOFF=0;
-const tipOf=(s,off)=>{const n=TIPS.length,k=Math.round(pd(s).getTime()/864e5)+(off||0);return TIPS[((k%n)+n)%n]};
 const SAFE='일반적인 운동 안내예요. 의학적 조언이 아니에요. 달리다 가슴 통증, 어지러움, 평소와 다른 숨 가쁨이 있으면 바로 멈추고 진료를 받아요.';
-function tipHTML(){const t=tipOf(TODAY,TOFF);return '<div class="ccard tipc"><div class="lh2"><b>러닝 상식</b><button class="lk" data-open="tips">모두 보기</button></div><button class="tipb" id="tipn" aria-label="다음 상식"><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span><small>눌러서 다음</small></button></div>'}
-function tipsSheet(){return hd('러닝','러닝 상식')+'<div class="shb"><ol class="tipl">'+TIPS.map(t=>'<li><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></li>').join('')+'</ol><p class="fine">'+SAFE+'</p></div>'}
-/* 코치 설정 */
 function csSheet(){const c=S.coach,bd=S.prof&&S.prof.bd,a=cAge(),Z=zones();
  return hd('러닝','코치 설정')+'<div class="shb" id="csf"><div class="fl"><span>성향</span><div class="ctone in">'+['k','b','s'].map(t=>'<button type="button" data-cst="'+t+'" class="'+((c.tone||'b')===t?'on':'')+'" aria-pressed="'+((c.tone||'b')===t)+'"><b>'+TONE[t]+'</b><span>'+TONED[t]+'</span><em>“'+esc(TX.nudge[{k:0,b:1,s:2}[t]].replace('{g}','4'))+'”</em></button>').join('')+'</div></div>'
   +'<div class="fl"><span>일주일에 달릴 횟수</span><div class="seg" role="group" aria-label="일주일에 달릴 횟수">'+[2,3,4,5,6].map(n=>'<button type="button" data-cn="'+n+'" class="'+(c.n===n?'on':'')+'" aria-pressed="'+(c.n===n)+'">'+n+'번</button>').join('')+'</div></div>'
@@ -1889,6 +1962,133 @@ function cAnswer(a,x){const T=cToday();x=x||{};if(a==='undo'){CUI=null;commit(s=
  else S.coach.log[TODAY]={a};
  const k=cToday().ses;S.coach.log[TODAY].k=k&&k.k!=='rest'?k.k:'easy';haptic();commit(()=>{})}
 
+/* ───── 러닝 수업 ─────
+   4단원 16강. 강마다 핵심 한 줄 · 무엇 · 왜 · 이렇게 · 내 숫자(내 기록과 심박으로) · 확인 문제 하나. 맞히면 마친 수업이 된다(S.coach.lsn = {강: 마친 날}).
+   일반적인 운동 상식이고 의학적 조언이 아니다. 앞날은 예측하지 않는다. */
+const LU=['시작 전에','훈련의 종류','한 주 짜기','몸 지키기'];
+const LESSONS=[
+ {id:'a1',u:0,t:'목표 정하기',k:'목표가 있어야 무엇을 얼마나 할지 정할 수 있어요.',
+  b:[['무엇','좋은 목표는 \'무엇을 · 언제까지 · 얼마나\'가 분명해요. 예를 들어 \'쉬지 않고 30분 달리기\', \'5km를 30분 안에\', \'3월에 하프 마라톤 완주\'처럼요.'],
+   ['왜','목표가 훈련을 정해요. 30분 완주가 목표면 쉬운 달리기를 늘리는 게 전부고, 기록이 목표면 템포와 인터벌이 들어가고, 하프 마라톤이면 오래 달리기가 중심이 돼요.'],
+   ['이렇게','지금 할 수 있는 것보다 조금 높게 잡아요. 너무 멀면 중간 목표를 둬요(10km → 하프). 앱의 목표에 거리 · 시간 · 페이스를 넣고, 대회가 있다면 큰 그림에서 그날로 이어 두세요.']],
+  q:['다음 중 가장 좋은 목표는?',['더 잘 달리기','3월 14일까지 하프 마라톤 완주','매일 최대한 많이 달리기'],1,'무엇을(하프 마라톤), 언제까지(3월 14일), 얼마나(완주)가 모두 분명해요.']},
+ {id:'a2',u:0,t:'심박 구간',k:'몸이 받는 부담은 빠르기보다 심박이 더 정직하게 알려 줘요.',
+  b:[['무엇','최대 심박을 기준으로 다섯 구간으로 나눠요. 1구간 회복, 2구간 쉬운 달리기, 3구간 조금 힘듦, 4구간 힘듦, 5구간 전력이에요. 최대 심박을 모르면 208 − 0.7 × 나이로 어림해요(사람마다 ±10 정도 차이).'],
+   ['왜','같은 빠르기라도 더운 날, 언덕, 피곤한 날엔 몸이 더 힘들어요. 페이스만 보면 이걸 놓치지만 심박은 그대로 보여 줘요. 그래서 쉬운 날을 정말 쉽게 지키는 데 심박이 가장 쓸모 있어요.'],
+   ['이렇게','손목 워치 심박은 처음 몇 분 늦게 오르고 가끔 튀어요. 한 순간 값보다 몇 분 동안의 흐름과 평균을 봐요. 안정시 심박을 넣으면 여유 심박 방식으로 더 내 몸에 맞게 나눠요.']],
+  my:'zones',q:['쉬운 달리기는 보통 몇 구간에서 하나요?',['2구간','4구간','5구간'],0,'2구간은 대화할 수 있는 빠르기예요. 달리기의 대부분을 여기서 해요.']},
+ {id:'a3',u:0,t:'말 테스트와 체감',k:'심박계가 없어도 말해 보면 강도를 알 수 있어요.',
+  b:[['무엇','달리면서 말해 봐요. 문장으로 편하게 말하면 2구간, 짧은 문장만 되면 3구간, 몇 마디만 되면 4구간, 말을 못 하면 5구간이에요.'],
+   ['왜','심박은 늦게 오르고 날씨에 흔들리지만 숨은 바로 반응해요. 심박과 말 테스트를 함께 보면 가장 정확해요.'],
+   ['이렇게','기록을 남길 때 체감(아주 쉬움 ~ 아주 힘듦)을 꼭 골라요. 코치는 최근 2주의 체감을 보고 다음 강도를 조절해요. 쉬운 달리기인데 \'힘듦\'이 자주 나오면 빠르기를 늦출 때예요.']],
+  q:['문장으로 편하게 대화하며 달리고 있다면?',['쉬운 달리기 강도예요','인터벌 강도예요','너무 느려서 운동이 안 돼요'],0,'편하게 말할 수 있으면 2구간, 쉬운 달리기예요. 이 강도로도 체력은 충분히 늘어요.']},
+ {id:'a4',u:0,t:'준비 운동과 마무리',k:'처음 10분과 마지막 10분이 부상과 회복을 가릅니다.',
+  b:[['무엇','준비 운동은 5~10분 빠르게 걷기나 아주 천천히 뛰기, 그리고 다리 흔들기 · 무릎 올리기 같은 움직이는 동작이에요. 마무리는 5~10분 천천히 뛰거나 걸으며 심박을 내리고, 종아리 · 허벅지 앞뒤 · 엉덩이를 20~30초씩 가볍게 늘이는 거예요.'],
+   ['왜','근육과 관절이 데워져야 힘을 받고, 심장과 숨도 갑자기 치솟지 않아요. 끝나고 바로 멈추면 어지러울 수 있고, 천천히 내려야 몸이 편하게 회복 쪽으로 넘어가요.'],
+   ['이렇게','힘든 날일수록 준비를 길게(10~15분) 해요. 가만히 오래 늘이는 스트레칭은 달리기 전보다 끝난 뒤에 해요. 코치가 템포 · 인터벌에 \'천천히 10분 → … → 천천히 5분\'을 붙이는 이유예요.']],
+  q:['달리기를 마친 직후 가장 먼저 할 일은?',['바로 앉아서 쉬기','천천히 걷거나 뛰며 심박 내리기','세게 오래 스트레칭하기'],1,'천천히 움직이며 심박을 내린 뒤에 가볍게 늘여요.']},
+ {id:'b1',u:1,t:'2구간 달리기 (존2)',k:'쉬운 날은 정말 쉽게. 이게 모든 훈련의 바탕이에요.',
+  b:[['무엇','대화할 수 있는 편한 빠르기, 2구간에서 달리는 거예요. \'존2 러닝\'이라고도 해요. 걷고 싶을 만큼 느리게 느껴져도 괜찮아요.'],
+   ['왜','심장이 한 번에 내보내는 피가 늘고, 근육 속에 에너지를 만드는 공장(미토콘드리아)과 모세혈관이 늘어요. 그래서 같은 빠르기를 더 낮은 심박으로 뛰게 돼요. 피로가 적어 자주 할 수 있고, 다음 날 회복도 돼요.'],
+   ['이렇게','한 주 달리기 시간의 80% 안팎을 여기서 해요. 흔한 실수는 쉬운 날을 조금씩 빨리 뛰는 거예요. 그러면 쉬운 날은 덜 쉽고 힘든 날은 덜 힘들어져요. 언덕에선 걸어도 돼요.']],
+  my:'z2',q:['쉬운 달리기를 많이 하는 가장 큰 이유는?',['칼로리를 가장 많이 태워서','오래 달릴 바탕을 만들고 회복도 되어서','빨리 달리는 연습이 되어서'],1,'유산소 바탕을 키우면서도 피로가 적어, 자주 꾸준히 할 수 있어요.']},
+ {id:'b2',u:1,t:'LSD · 오래 달리기',k:'일주일에 한 번, 쉬운 빠르기로 평소보다 길게.',
+  b:[['무엇','LSD는 오래 천천히 달리기예요. 2구간 빠르기로 평소보다 길게(평소의 1.5배 안팎) 달려요. 보통 일주일에 한 번이에요.'],
+   ['왜','지구력을 키우는 가장 직접적인 훈련이에요. 다리 근육 · 힘줄 · 뼈가 오래 버티는 데 적응하고, 몸이 연료(지방과 저장된 탄수화물)를 아껴 쓰는 법을 배워요. 하프 · 풀코스 준비의 중심이에요.'],
+   ['이렇게','빠르기는 끝까지 편하게, 거리는 지난 가장 긴 거리보다 10% 안쪽으로만 늘려요. 60~90분을 넘으면 물과 탄수화물을 챙겨요. 끝날 때 \'조금 더 갈 수 있겠다\' 싶으면 잘한 거예요.']],
+  my:'long',q:['LSD는 어떤 빠르기로 달리나요?',['쉬운 달리기처럼 편하게','대회 빠르기로','갈수록 빠르게 끝은 전력으로'],0,'길게 가는 게 목적이라 빠르기는 2구간으로 편하게 지켜요.']},
+ {id:'b3',u:1,t:'템포 달리기 (3~4구간)',k:'\'편하게 힘든\' 빠르기로 버티는 힘을 키워요.',
+  b:[['무엇','말이 짧아지는 3구간에서, 익숙해지면 4구간 아래쪽까지의 빠르기로 15~30분 이어서, 또는 10분 × 3번으로 끊어 달려요.'],
+   ['왜','몸이 감당할 수 있는 빠르기의 문턱(젖산 역치)을 올려요. 문턱이 올라가면 더 빠른 빠르기를 더 오래 버텨요. 5km부터 하프 마라톤 기록에 가장 직접 도움이 돼요.'],
+   ['이렇게','쉬운 달리기를 4주 넘게 꾸준히 한 뒤, 일주일에 한 번 이하로 해요. 3구간은 \'애매한 중간\'이라 쉬운 날이 여기로 새지 않게 조심해요. 코치는 최근 4주에 6번 넘게 달렸을 때부터 템포를 넣어요.']],
+  my:'tempo',q:['템포 달리기를 하는 이유는?',['근육을 크게 키우려고','더 빠른 빠르기를 더 오래 버티려고','쉬는 날 대신 하려고'],1,'문턱(역치)을 올려 빠른 빠르기를 오래 버티게 해요.']},
+ {id:'b4',u:1,t:'인터벌 (4~5구간)',k:'짧게 빠르게, 충분히 쉬고, 되풀이.',
+  b:[['무엇','빠르게 달리기와 천천히 쉬기를 되풀이해요. 예를 들어 3분 빠르게(몇 마디만 할 수 있는 빠르기) × 4~5번, 사이 2분 천천히.'],
+   ['왜','몸이 한 번에 쓸 수 있는 산소의 최대치(최대 산소 섭취량)를 끌어올려요. 빠른 빠르기에 다리가 익숙해지고, 쉬운 빠르기가 상대적으로 더 편해져요.'],
+   ['이렇게','일주일에 한 번 이하, 템포와 번갈아 해요. 앞뒤 날은 쉬거나 쉽게 달려요. 심박은 늦게 올라 첫 번째 반복에선 4구간에 못 미칠 수 있어요. 숨과 체감으로 맞춰요. 빠른 구간은 마지막 번까지 같은 빠르기로 할 수 있을 만큼만 빠르게.']],
+  my:'int',q:['인터벌을 한 다음 날은?',['또 인터벌을 해요','쉬거나 쉬운 달리기를 해요','오래 달리기를 빠르게 해요'],1,'힘든 날 다음엔 회복이 먼저예요. 몸은 쉬는 동안 강해져요.']},
+ {id:'c1',u:2,t:'80/20 원칙',k:'쉬운 강도 80%, 힘든 강도 20%.',
+  b:[['무엇','한 주 달리기 시간의 약 80%는 쉬운 강도(1~2구간), 약 20%는 힘든 강도(3구간 이상)로 나눠요. 잘 달리는 선수들도 대부분의 시간을 쉽게 달려요.'],
+   ['왜','쉬운 날이 쉬워야 힘든 날에 제대로 힘을 낼 수 있어요. 모든 날을 \'조금 힘들게\' 뛰면 피로는 쌓이는데 어느 쪽 효과도 크지 않아요.'],
+   ['이렇게','주 3번이면 쉬운 달리기 1번, 힘든 달리기(템포나 인터벌) 1번, 오래 달리기 1번이에요. 코치의 이번 주 계획이 이 원칙으로 짜여 있어요.']],
+  my:'ratio',q:['주 3번 달린다면 힘든 달리기는 몇 번이 알맞나요?',['1번','2번','3번 모두'],0,'세 번 중 한 번만 힘들게, 나머지는 쉽게(오래 달리기 포함) 달려요.']},
+ {id:'c2',u:2,t:'조금씩 늘리기',k:'한 번에 하나만, 조금씩. 그리고 3주 늘리면 1주는 줄이기.',
+  b:[['무엇','달리는 양은 한 주에 10% 안팎으로 늘리는 게 흔히 쓰는 기준이에요. 늘리는 순서는 횟수 → 시간 → 강도, 한 번에 하나만 바꿔요. 3주 늘렸으면 1주는 줄여요(가벼운 주).'],
+   ['왜','심장과 숨은 몇 주면 좋아지지만 힘줄 · 뼈는 더 천천히 따라와요. 숨이 괜찮다고 확 늘리면 다리가 먼저 탈이 나요. 가벼운 주는 몸이 그동안 한 것을 따라잡는 시간이에요.'],
+   ['이렇게','코치는 오래 달리기를 지난 가장 긴 거리의 10% 안쪽으로만 늘리고, 쉬운 달리기도 평소의 1.2배를 넘기지 않아요. 3주를 내리 채우면 다음 주는 저절로 가벼운 주가 돼요.']],
+  my:'vol',q:['늘리는 방법으로 알맞은 것은?',['횟수 · 시간 · 강도를 한꺼번에','한 번에 한 가지씩 조금씩','컨디션 좋은 주에 두 배로'],1,'한 번에 하나만, 10% 안팎으로 늘려야 몸이 따라와요.']},
+ {id:'c3',u:2,t:'회복',k:'체력은 달리는 동안이 아니라 쉬는 동안 늘어요.',
+  b:[['무엇','잠, 쉬는 날, 쉬운 날이 회복이에요. 훈련은 몸에 자극을 주고, 몸은 쉬면서 그 자극보다 조금 더 강해져요.'],
+   ['왜','쉬지 않으면 자극만 쌓이고 강해질 틈이 없어요. 계속 무겁고, 기록이 떨어지고, 잠을 설치고, 아침 안정시 심박이 평소보다 눈에 띄게(5 넘게) 높다면 쉬어 갈 때예요.'],
+   ['이렇게','하루 7~9시간 자요. 힘든 날 사이엔 쉬운 날이나 쉬는 날을 둬요. 쉬는 날을 코치에 \'쉴게요\'로 남기면 사흘 넘게 쉬어도 재촉하지 않아요. 아프거나 다쳤으면 무조건 쉬어요.']],
+  my:'rest',q:['체력이 실제로 좋아지는 때는?',['달리는 동안','쉬는 동안','땀을 많이 흘릴 때'],1,'훈련은 자극이고, 강해지는 건 쉬는 동안이에요.']},
+ {id:'c4',u:2,t:'대회 준비',k:'대회 전 1~2주는 양을 줄여 몸을 가볍게.',
+  b:[['무엇','대회 몇 달 전부터는 목표 거리에 맞춰 오래 달리기를 차근차근 늘려요. 대회 1~2주 전부터는 달리는 양을 줄이고(강도는 조금 남기고) 몸을 회복시켜요. 이걸 테이퍼라고 해요.'],
+   ['왜','대회 날 몸이 피로 없이 가장 좋은 상태여야 해요. 마지막에 몰아서 하는 훈련은 효과가 대회 뒤에나 나와요.'],
+   ['이렇게','대회 날은 처음 몇 km를 계획보다 조금 느리게 시작해요. 새 신발 · 새 음식 · 새 옷은 대회 날 처음 쓰지 않아요. 큰 그림에서 대회를 그날로 이어 두면 남은 날과 날마다의 평가로 준비를 챙길 수 있어요.']],
+  my:'race',q:['대회 1~2주 전에 알맞은 것은?',['달리는 양을 줄여 회복하기','가장 긴 거리를 새로 뛰어 보기','새 신발로 바꾸기'],0,'마지막엔 양을 줄여 피로를 빼는 게 기록에 도움이 돼요.']},
+ {id:'d1',u:3,t:'자세와 케이던스',k:'발은 몸 아래에, 걸음은 조금 잦게.',
+  b:[['무엇','몸을 발목부터 살짝 앞으로 기울이고, 발은 몸 바로 아래 가까이 닿게 해요. 팔은 90도쯤 굽혀 앞뒤로 흔들어요. 케이던스는 1분에 딛는 걸음 수예요.'],
+   ['왜','발을 몸 앞으로 성큼 뻗으면 착지 때마다 브레이크가 걸리고 무릎에 충격이 커요. 같은 빠르기에서 걸음 수를 5~10% 늘리면 무릎과 엉덩이에 오는 부담이 줄어든다는 연구가 있어요.'],
+   ['이렇게','케이던스를 한 번에 확 바꾸지 말고 지금보다 5% 정도만 올려 봐요. 많은 러너가 160~180 사이예요. 키와 빠르기에 따라 달라서 숫자보다 \'성큼 뻗지 않기\'가 먼저예요.']],
+  my:'cad',q:['발이 땅에 닿는 위치로 알맞은 곳은?',['몸보다 한참 앞','몸 바로 아래 가까이','최대한 뒤쪽'],1,'몸 아래 가까이 닿아야 브레이크가 덜 걸리고 무릎 부담이 줄어요.']},
+ {id:'d2',u:3,t:'통증 신호',k:'뻐근함은 괜찮고, 날카로운 한 점은 멈춤.',
+  b:[['무엇','근육 전체가 뻐근하고 하루 이틀이면 사라지는 건 훈련의 흔한 반응이에요. 한 점이 콕 찌르듯 아프거나, 뛸수록 더 아프거나, 절뚝이거나, 붓거나, 다음 날 아침에도 아프면 멈춰야 하는 신호예요.'],
+   ['왜','러너의 부상 대부분은 \'너무 많이, 너무 빨리\' 늘린 데서 와요. 정강이, 무릎 앞, 아킬레스힘줄, 발바닥이 흔한 자리예요. 초기에 쉬면 며칠이면 될 일이 참고 뛰면 몇 달이 돼요.'],
+   ['이렇게','신호가 오면 그날은 멈추고, 아프지 않을 때까지 쉬어요. 사흘 넘게 가거나 붓고 열이 나면 진료를 받아요. 코치에 \'다쳤거나 아파요\'를 고르면 바로 쉬는 날로 남기고, 다음 날은 짧고 가볍게만 제안해요.']],
+  q:['뛸수록 한 곳이 점점 더 아프다면?',['참고 끝까지 뛰기','빠르기를 올려 빨리 끝내기','멈추고 쉬기'],2,'뛸수록 심해지는 한 점 통증은 멈춤 신호예요.']},
+ {id:'d3',u:3,t:'먹고 마시기',k:'한 시간 넘게 달리면 물과 탄수화물을.',
+  b:[['무엇','한 시간 안쪽 달리기는 보통 평소 식사와 물이면 충분해요. 60~90분을 넘으면 달리는 중에 물과 탄수화물(한 시간에 30~60g, 에너지 젤 1~2개 정도)을 조금씩 먹어요. 끝나고 1~2시간 안에 탄수화물과 단백질이 든 식사를 해요.'],
+   ['왜','몸에 저장된 탄수화물은 오래 달리면 바닥나요. 바닥나면 갑자기 다리가 무거워지고 빠르기가 확 떨어져요. 끝난 뒤의 식사는 다음 훈련을 위한 회복 재료예요.'],
+   ['이렇게','목마를 때 마시되, 땀을 많이 흘린 더운 날엔 소금기도 챙겨요. 오래 달리기에서 젤이나 음료를 미리 연습해 두면 대회 날 배탈을 막을 수 있어요.']],
+  q:['90분짜리 오래 달리기라면?',['아무것도 안 먹고 버티기','중간에 물과 탄수화물 조금씩','시작 직전에 많이 먹기'],1,'60~90분을 넘으면 중간에 조금씩 채워야 끝까지 버텨요.']},
+ {id:'d4',u:3,t:'날씨와 달리기',k:'더운 날은 빠르기 대신 심박과 숨으로.',
+  b:[['무엇','더우면 같은 빠르기에도 심박이 더 오르고, 추우면 몸이 데워지는 데 시간이 더 걸려요. 비 · 눈 오는 날은 미끄럽고, 공기가 나쁜 날은 숨이 더 힘들어요.'],
+   ['왜','더운 날 평소 빠르기를 고집하면 실제로는 힘든 달리기가 돼요. 몸을 식히느라 피가 피부로 몰리기 때문이에요.'],
+   ['이렇게','더운 날은 아침 · 저녁에, 빠르기는 늦추고 심박과 말 테스트로 맞춰요. 추운 날은 겹쳐 입고 처음 10분은 천천히, 끝나면 바로 따뜻하게. 미끄러운 날은 보폭을 줄여요. 공기가 나쁜 날은 실내에서 해요. 오늘 화면의 날씨를 켜 두면 나가기 전에 확인할 수 있어요.']],
+  my:'wx',q:['더운 날 평소 빠르기로 달리면 심박은?',['평소보다 높아져요','평소와 같아요','평소보다 낮아져요'],0,'더위를 식히느라 심장이 더 일해서, 같은 빠르기에도 심박이 올라가요.']}];
+const lsOf=id=>LESSONS.find(x=>x.id===id)||null;
+const lsDone=id=>!!(S.coach.lsn&&S.coach.lsn[id]);
+const lsNext=()=>LESSONS.find(x=>!lsDone(x.id))||null;
+const lsNo=x=>(x.u+1)+'-'+(LESSONS.filter(y=>y.u===x.u).indexOf(x)+1);
+let LQ=null;
+/* 내 숫자: 내 기록 · 심박으로 그 수업을 내 것으로 */
+function lsMy(x){const Z=zones(),st=cSt(),p=st.p,R=[];const row=(a,b)=>R.push('<div class="lmr"><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>');const need='<button class="lk" data-open="cs">나이 넣기</button>';
+ switch(x.my){
+  case 'zones':if(!Z)return '<p class="fine">나이를 넣으면 내 구간이 나와요. '+need+'</p>';[0,1,2,3,4].forEach(i=>row((i+1)+'구간 · '+ZN[i][0],zRange(Z,i)));row('최대 심박',Z.max+(Z.mm?' (넣은 값)':' (나이로 계산)'));break;
+  case 'z2':if(!Z)return '<p class="fine">나이를 넣으면 내 2구간 심박이 나와요. '+need+'</p>';row('내 2구간','심박 '+zRange(Z,1));{const H=st.A.filter(e=>e.d>=addD(TODAY,-27)).map(e=>zoneOf(Z,st.v(e,'hr'))).filter(z=>z!=null);if(H.length)row('최근 4주 2구간 이하',H.filter(z=>z<=1).length+' / '+H.length+'번')}break;
+  case 'long':if(st.long28){row('최근 4주 가장 긴 거리',fmtKm(st.long28)+'km');row('다음 오래 달리기',fmtKm(Math.floor(st.long28*1.1*10+1e-6)/10)+'km 안쪽')}else return '<p class="fine">최근 4주 기록이 쌓이면 다음 오래 달리기 거리를 알려 줘요.</p>';break;
+  case 'tempo':if(!Z)return '<p class="fine">나이를 넣으면 내 템포 심박이 나와요. '+need+'</p>';row('3구간','심박 '+zRange(Z,2));row('4구간 아래쪽','심박 '+Z.b[3]+'–'+Math.round((Z.b[3]+Z.b[4])/2));row('최근 4주 달린 횟수',st.n28+'번'+(st.n28<6?' · 6번 넘으면 코치가 템포를 넣어요':''));break;
+  case 'int':if(!Z)return '<p class="fine">나이를 넣으면 내 인터벌 심박이 나와요. '+need+'</p>';row('빠른 구간','4~5구간 · 심박 '+Z.b[3]+' 넘게');row('쉬는 구간','1~2구간 · 심박 '+zRange(Z,0).split('–')[0]+'–'+(Z.b[2]-1));row('최근 4주 달린 횟수',st.n28+'번'+(st.n28<8?' · 8번 넘으면 코치가 인터벌을 넣어요':''));break;
+  case 'ratio':{const f=addD(TODAY,-27),A=st.A.filter(e=>e.d>=f);if(!A.length)return '<p class="fine">최근 4주 기록이 쌓이면 내 비율을 보여 줘요.</p>';let e=0,h=0;A.forEach(r=>{const k=kindOf(st,r),z=Z?zoneOf(Z,st.v(r,'hr')):null,m=st.v(r,'min')||0;if(isHard(k)||(z!=null&&z>=2&&k!=='easy'&&k!=='long'))h+=m;else e+=m});row('최근 4주 쉬운 강도',Math.round(e/Math.max(1,e+h)*100)+'%');row('힘든 강도',Math.round(h/Math.max(1,e+h)*100)+'%');break}
+  case 'vol':{const w=wkStart(TODAY);for(let i=4;i>=1;i--){const a=addD(w,-7*i),b=addD(a,6),m=st.A.filter(e=>e.d>=a&&e.d<=b).reduce((t,e)=>t+(st.v(e,'min')||0),0);row(mdK(a)+' 주',m?fmtMin(m):'–')}if(cPlan(st).lt)row('이번 주','가벼운 주');break}
+  case 'rest':{const f=addD(TODAY,-13);let n=0;for(let d=f;d<=TODAY;d=addD(d,1))if(!st.A.some(e=>e.d===d))n++;row('최근 2주 달리지 않은 날',n+'일');row('지금 연속으로 달린 날',st.streak+'일');if(num(S.coach.rhr))row('넣어 둔 안정시 심박',S.coach.rhr+' bpm');break}
+  case 'race':{const G=Object.entries(S.ev).filter(([k,e])=>e.link&&e.d>=TODAY).sort((a,b)=>a[1].d<b[1].d?-1:1);if(!G.length)return '<p class="fine">큰 그림에서 대회를 \'오늘과 선으로 잇기\'로 이어 두면 여기에 D-day가 나와요.</p>';G.slice(0,3).forEach(([k,e])=>row(e.t,'D-'+dd(TODAY,e.d)));break}
+  case 'cad':{const C=st.A.slice(-3).map(e=>st.v(e,'cad')).filter(v=>v!=null);if(!C.length)return '<p class="fine">기록에 케이던스를 넣으면 내 숫자가 나와요.</p>';const c=avg(C);row('최근 '+C.length+'번 평균',Math.round(c)+' spm');row('5% 올리면',Math.round(c*1.05)+' spm');break}
+  case 'wx':{const w=wxGet();if(!wxFresh(w))return '<p class="fine">오늘 화면에서 날씨를 켜 두면 지금 날씨에 맞는 한마디가 나와요.</p>';const k=wxKind(w.code);row('지금',w.t+'° · '+k[0]);row('오늘은',w.t>=25?'더운 날 · 빠르기를 늦추고 물을 챙겨요':w.t<=5?'추운 날 · 겹쳐 입고 처음 10분은 천천히':k[1]==='rain'||k[1]==='snow'||k[1]==='storm'?'미끄러운 날 · 보폭을 줄여요':'달리기 좋은 날이에요');break}
+  default:return ''}
+ return '<div class="lmy"><b>내 숫자</b>'+R.join('')+'</div>'}
+/* 수업 목록 (러닝 화면 · 수업) */
+function learnHTML(){const n=LESSONS.filter(x=>lsDone(x.id)).length,N=LESSONS.length,nx=lsNext();
+ let h='<div class="lpr"><div class="lh2"><b>러닝 수업</b><span>'+n+' / '+N+'강 마침</span></div><i class="gb"><b style="width:'+(n/N*100).toFixed(1)+'%"'+(n===N?' class="ok"':'')+'></b></i>'
+  +(nx?'<button class="btn" data-open="ls:'+nx.id+'" data-push="1">'+(n?'이어서 · ':'첫 수업 · ')+lsNo(nx)+' '+esc(nx.t)+'</button>':'<p class="fine">모든 수업을 마쳤어요. 언제든 다시 열어 볼 수 있어요.</p>')+'</div>';
+ LU.forEach((u,i)=>{const L=LESSONS.filter(x=>x.u===i),d=L.filter(x=>lsDone(x.id)).length;
+  h+='<div class="sub2">'+(i+1)+'단원 · '+u+' <span>'+d+' / '+L.length+'</span></div><div class="ql">'+L.map(x=>'<button class="xrow lsr'+(lsDone(x.id)?' done':'')+'" data-open="ls:'+x.id+'" data-push="1"><span class="lno">'+(lsDone(x.id)?'✓':lsNo(x))+'</span><span class="m"><b>'+esc(x.t)+'</b><small>'+esc(x.k)+'</small></span>'+CHEV+'</button>').join('')+'</div>'});
+ return h+'<p class="fine pfoot">'+SAFE+'</p>'}
+/* 수업 한 강 (창) */
+function lsSheet(id){const x=lsOf(id);if(!x)return null;const done=lsDone(id),q=x.q,pk=LQ&&LQ.id===id?LQ.pick:null,ok=done||pk===q[2],i=LESSONS.indexOf(x),nx=LESSONS[i+1];
+ let h=hd('러닝 수업',lsNo(x)+' '+x.t)+'<div class="shb lsn"><p class="lkk">'+esc(x.k)+'</p>'+x.b.map(s=>'<div class="lsec"><b>'+s[0]+'</b><p>'+esc(s[1])+'</p></div>').join('')+(x.my?lsMy(x):'');
+ h+='<div class="lq"><b>확인 문제</b><p>'+esc(q[0])+'</p><div class="lqo">'+q[1].map((o,j)=>'<button data-lq="'+id+'|'+j+'" class="'+(ok&&j===q[2]?'ok':pk===j&&j!==q[2]?'no':'')+'"'+(ok?' disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>'
+  +(ok?'<p class="lqa ok">맞았어요. '+esc(q[3])+'</p>':pk!=null?'<p class="lqa no">아니에요. 위의 \'왜\'를 다시 읽고 골라 봐요.</p>':'')+'</div>';
+ if(done)h+='<p class="fine">'+esc(mdK(S.coach.lsn[id]))+'에 마친 수업이에요.</p>';
+ if(ok&&nx)h+='<button class="btn" data-ls="'+nx.id+'">다음 수업 · '+lsNo(nx)+' '+esc(nx.t)+'</button>';
+ return h+'<p class="fine">'+SAFE+'</p></div>'}
+function lsAnswer(id,j){const x=lsOf(id);if(!x)return;LQ={id,pick:j};
+ if(j===x.q[2]&&!lsDone(id)){haptic();commit(s=>{s.coach.lsn=s.coach.lsn||{};s.coach.lsn[id]=TODAY});const n=LESSONS.filter(y=>lsDone(y.id)).length;toast(n===LESSONS.length?'모든 수업을 마쳤어요!':'맞았어요 · '+n+'강째 마쳤어요')}
+ else render();if(SHEET.length)renderSheet()}
+/* 코치 화면의 '다음 수업' 한 줄 */
+function lsCard(){const nx=lsNext(),n=LESSONS.filter(x=>lsDone(x.id)).length;if(!nx)return '';return '<div class="ql"><button class="xrow" data-open="ls:'+nx.id+'" data-push="1"><span class="lno">'+lsNo(nx)+'</span><span class="m"><b>다음 수업 · '+esc(nx.t)+'</b><small>'+n+' / '+LESSONS.length+'강 마침 · '+esc(nx.k)+'</small></span>'+CHEV+'</button></div>'}
+
 /* ───── 아래에서 올라오는 창 ───── */
 let SHEET=[],LOCKY=0,DRAG=null,SUPPRESS=false;
 function lockBg(){LOCKY=scrollY;const b=document.body.style;b.position='fixed';b.top=-LOCKY+'px';b.left='0';b.right='0'}
@@ -1905,7 +2105,7 @@ const refreshSheet=()=>{if(SHEET.length&&!$('#sheet').hidden)renderSheet(false)}
 function hd(label,title){return '<div class="hd">'+(SHEET.length>1?'<button class="ib bk" id="shback" aria-label="뒤로">'+CHEVL+'</button>':'')+'<div class="tt">'+(label?'<span>'+esc(label)+'</span>':'')+'<h1>'+esc(title)+'</h1></div><button class="ib" id="shx" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'}
 function sheetHTML(k){const [a,b]=[k.split(':')[0],k.slice(k.indexOf(':')+1)];
  switch(a){case 'set':return setSheet();case 'frame':return frameSheet();case 'rt':return rtSheet(b);case 'ev':return evSheet(b);case 'eve':return evSheet(b,true);case 'dd':return ddSheet(b);case 'rate':return rateSheet(b);case 'find':return findSheet();case 'help':return helpSheet();
-  case 'ws':return wsSheet();case 'tpe':return tpEdit(b);case 'cat':return catSheet();case 'xr':return xrSheet(b);case 'wkp':return wkpSheet(b);case 'rg':return rgSheet(b);case 'cs':return csSheet();case 'tips':return tipsSheet();case 'ck':return ckSheet(b)}
+  case 'ws':return wsSheet();case 'tpe':return tpEdit(b);case 'cat':return catSheet();case 'xr':return xrSheet(b);case 'wkp':return wkpSheet(b);case 'rg':return rgSheet(b);case 'cs':return csSheet();case 'ls':return lsSheet(b);case 'ck':return ckSheet(b)}
  return null}
 
 /* 설정 */
@@ -1915,9 +2115,9 @@ function setSheet(){const p=S.prof,lb=ls.get('sys7-lastbackup'),th=S.cfg.theme||
  +'<div class="sub2">날씨</div><div class="rowsw"><span class="m"><b>날씨 보기</b><span>지금 날씨를 하늘에 띄우고, 하늘과 바탕을 날씨에 맞춰 바꿔요. 대략적인 위치만 이 기기에 두고, 끄면 지워요.</span></span><button class="sw'+(wxGet().on?' on':'')+'" role="switch" aria-checked="'+!!wxGet().on+'" id="wxsw" aria-label="날씨 보기"></button></div>'
  +'<div class="sub2">틀</div><div class="ql"><button class="xrow" data-open="frame" data-push="1"><span class="m"><b>하루 틀</b><small>'+S.rt.filter(r=>r.on!==false).length+'개 · 기상 · 취침과 내 루틴</small></span>'+CHEV+'</button></div>'
  +'<div class="sub2">백업</div><p class="fine">마지막 백업 · '+(lb?esc(mdK(lb))+' ('+dd(lb,TODAY)+'일 전)':'없음')+'</p><p class="fine">기록은 이 기기 안에만 있어요. 앱을 지우면 기록도 사라지니, 백업 파일을 파일 앱(아이클라우드 드라이브)에 저장해 두세요.</p><button class="btn" id="exp">백업 파일 저장</button><button class="btn ghost" data-import>백업 가져오기</button>'
- +'<div class="sub2">도움말</div><div class="ql"><button class="xrow" data-open="help" data-push="1"><span class="m"><b>쓰는 법</b><small>그날, 평판, 하루 틀, 운동, 코치</small></span>'+CHEV+'</button></div>'
+ +'<div class="sub2">도움말</div><div class="ql"><button class="xrow" data-open="help" data-push="1"><span class="m"><b>쓰는 법</b><small>그날, 평판, 하루 틀, 운동, 코치, 수업</small></span>'+CHEV+'</button></div>'
  +'<button class="btn warn" id="wipe">처음부터 다시 시작</button><p class="fine ctr" style="text-align:center">system · 버전 '+VER+'</p></div>'}
-function helpSheet(){const L=['아래 탭은 오늘과 운동 둘이에요. 오늘 화면 맨 위의 하늘은 그날 해 뜨고 지는 시각에 맞춘 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이고, 설정에서 날씨를 켜면 지금 기온과 날씨가 하늘과 바탕에 얹혀요(흐림은 잿빛, 비는 빗줄기, 눈은 눈송이). 아래 탭의 유리 렌즈를 좌우로 밀어도 탭이 바뀌어요. 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있어요. 아래로 내리면 그날 카드, 큰 그림(목록 · 월 · 년), 오늘 목록, 그날 평가가 이어져요. 오늘 탭을 다시 누르면 맨 위로 가요.','큰 그림의 년 보기 액자 안을 위아래로 끝없이 넘기며 오늘부터 그날까지 이어진 선을 보고, 달을 누르면 그 달로 다가가요.','일정을 \'오늘과 선으로 잇기\'로 이으면 그날이 돼요. 그날까지 날마다 오늘 한 일이 그날에 가까워졌는지 멀어졌는지 4단계로 매기고, 가장 최근 평가 세 번의 합으로 평판(빛남·맑음·보통·흐림·어둠)이 정해져요. 평가하지 않은 날은 평판이 그대로예요.','하루는 자정에 바뀌어요.','하루 틀은 시작 시각만 정해요. 기본은 기상과 취침이고, 빼도 다시 넣을 수 있어요. 내 루틴을 더할 수 있고, 어느 틀이든 \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 범위는 시계판에 띠로 그려져요.','운동 탭 맨 위는 러닝이에요. 러닝은 기본으로 들어 있고, 누르면 코치와 기록이 있는 러닝 화면이 열려요.','코치는 고른 성향(다정 · 균형 · 스파르타)으로 날마다 오늘 달릴 것을 제안해요. 할게요 · 더 가볍게 · 더 세게 · 오늘은 쉴래요로 답하면, 답과 체감이 다음 제안의 강도에 반영돼요. 쉬려면 이유를 묻고, 다쳤거나 아프면 바로 쉬게 하고, 그 밖엔 최근 기록을 보고 판단해요. 사흘 넘게 달리지 않으면(쉬는 날로 남긴 날은 빼고) 한마디 해요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 코치의 안내는 일반적인 운동 안내이고 의학적 조언이 아니에요.','러닝 말고 하는 운동은 종목으로 담아요(운동 틀에서 고르거나 직접 만들기). 그림 타일의 별표를 누르면 앞으로 오고, 누르면 그 종목 화면이 열려요. 왼쪽 가장자리를 밀면 돌아가요.','큰 그림 달력의 월 보기에 운동한 날이 표시돼요. 날짜를 누르면 그날 한 운동이 나오고, 지난 날의 운동도 거기서 더할 수 있어요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','챙김은 \'언제까지 무엇을\' 해 둘 일이에요. 큰 그림 머리의 체크 단추로 더하고, 오늘 화면의 \'챙길 것\'과 달력의 그 날짜에 보여요. 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소·메모·링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.'];
+function helpSheet(){const L=['아래 탭은 오늘과 운동 둘이에요. 오늘 화면 맨 위의 하늘은 그날 해 뜨고 지는 시각에 맞춘 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이고, 설정에서 날씨를 켜면 지금 기온과 날씨가 하늘과 바탕에 얹혀요(흐림은 잿빛, 비는 빗줄기, 눈은 눈송이). 아래 탭의 유리 렌즈를 좌우로 밀어도 탭이 바뀌어요. 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있어요. 아래로 내리면 그날 카드, 큰 그림(목록 · 월 · 년), 오늘 목록, 그날 평가가 이어져요. 오늘 탭을 다시 누르면 맨 위로 가요.','큰 그림의 년 보기 액자 안을 위아래로 끝없이 넘기며 오늘부터 그날까지 이어진 선을 보고, 달을 누르면 그 달로 다가가요.','일정을 \'오늘과 선으로 잇기\'로 이으면 그날이 돼요. 그날까지 날마다 오늘 한 일이 그날에 가까워졌는지 멀어졌는지 4단계로 매기고, 가장 최근 평가 세 번의 합으로 평판(빛남·맑음·보통·흐림·어둠)이 정해져요. 평가하지 않은 날은 평판이 그대로예요.','하루는 자정에 바뀌어요.','하루 틀은 시작 시각만 정해요. 기본은 기상과 취침이고, 빼도 다시 넣을 수 있어요. 내 루틴을 더할 수 있고, 어느 틀이든 \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 범위는 시계판에 띠로 그려져요.','운동 탭 맨 위는 러닝이에요. 러닝 화면은 통계 · 코치 · 수업 셋이고 통계가 먼저 열려요. 통계 맨 위의 한 줄이 오늘 코치의 제안이고, 누르면 코치로 가요.','브리핑은 최근 4주를 그 전 4주와 견줘 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 모든 종목에 있어요. 근력 종목은 무게와 횟수로 어림한 추정 1RM으로 힘이 늘었는지 견줘요.','러닝 수업은 4단원 16강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','코치는 고른 성향(다정 · 균형 · 스파르타)으로 날마다 오늘 달릴 것을 제안해요. 할게요 · 더 가볍게 · 더 세게 · 오늘은 쉴래요로 답하면, 답과 체감이 다음 제안의 강도에 반영돼요. 쉬려면 이유를 묻고, 다쳤거나 아프면 바로 쉬게 하고, 그 밖엔 최근 기록을 보고 판단해요. 사흘 넘게 달리지 않으면(쉬는 날로 남긴 날은 빼고) 한마디 해요.','한 주는 쉬운 달리기가 대부분이고, 오래 달리기 한 번, 힘든 달리기 한 번이에요. 힘든 날은 템포와 인터벌을 번갈아 해요. 3주를 내리 채우면 다음 주는 가벼운 주예요. 답이 쌓여도 한쪽으로 치우치지 않게, 평소 시간은 4~8주 전보다 25% 넘게 바뀌지 않고, 쉬운 달리기는 평소의 1.2배, 오래 달리기는 최근 가장 긴 거리의 10%를 넘겨 늘리지 않아요. 2주에 다섯 번 넘게 가볍게(세게) 바꾸거나 쉬는 날 없이 7일 넘게 달리면 한마디 해요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 코치의 안내는 일반적인 운동 안내이고 의학적 조언이 아니에요.','러닝 말고 하는 운동은 종목으로 담아요(운동 틀에서 고르거나 직접 만들기). 그림 타일의 별표를 누르면 앞으로 오고, 누르면 그 종목 화면이 열려요. 왼쪽 가장자리를 밀면 돌아가요.','큰 그림 달력의 월 보기에 운동한 날이 표시돼요. 날짜를 누르면 그날 한 운동이 나오고, 지난 날의 운동도 거기서 더할 수 있어요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','챙김은 \'언제까지 무엇을\' 해 둘 일이에요. 큰 그림 머리의 체크 단추로 더하고, 오늘 화면의 \'챙길 것\'과 달력의 그 날짜에 보여요. 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소·메모·링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.'];
  return hd('설정','쓰는 법')+'<ol class="fine" style="font-size:15px;color:var(--ink);padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:0">'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="fine" style="margin-top:16px">화면 점검 · '+innerWidth+'×'+innerHeight+' · 기기 '+screen.width+'×'+screen.height+(window.visualViewport?' · 보이는 '+Math.round(visualViewport.height):'')+' · 문서 '+document.documentElement.scrollHeight+(STANDALONE?' · 홈 화면 앱':'')+'</p>'}
 
 /* 하루 틀 */
@@ -2058,8 +2258,9 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(D.ctone){commit(s=>{s.coach.tone=D.ctone});haptic();return}
  if(D.ca){cAnswer(D.ca);return}
  if(D.cw){cAnswer('why',{why:D.cw});return}
- if(D.rtab){if(RTAB!==D.rtab){RTAB=D.rtab;CUI=null;haptic();render()}return}
- if(b.id==='tipn'){TOFF++;haptic();const c=b.closest('.tipc');if(c){c.outerHTML=tipHTML();popEl($('#tipn'))}return}
+ if(D.rtab){if(RTAB!==D.rtab){RTAB=D.rtab;CUI=null;LQ=null;haptic();render();if(b.classList.contains('cstr'))scrollTo({top:0,behavior:RM?'auto':'smooth'})}return}
+ if(b.dataset.lq){const[i,j]=b.dataset.lq.split('|');lsAnswer(i,+j);return}
+ if(b.dataset.ls){LQ=null;SHEET[SHEET.length-1]='ls:'+b.dataset.ls;haptic();renderSheet(true);return}
  if(D.cst!=null||D.cn!=null){const at=D.cst!=null?'cst':'cn';$$('#csf [data-'+at+']').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});haptic();return}
  if(b.id==='cssave'){csSave();return}
  /* 운동: 종목 · 기록 */
