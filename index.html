@@ -863,6 +863,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .sky .qt{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sky .qt:active .qm{opacity:.8}
 .sky .qt.paused .qa::before{content:"";display:inline-block;width:3px;height:10px;margin-right:12px;vertical-align:0;background:currentColor;box-shadow:5px 0 0 currentColor;border-radius:1px}
+#impf{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 
 </style>
 </head>
@@ -926,11 +927,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div id="sheet" hidden><div id="shp" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div><div id="shc"></div></div></div>
 <div id="modal" hidden></div>
 <div id="toasts" aria-live="polite"></div>
+<input type="file" id="impf" accept=".json,application/json,text/plain" tabindex="-1" aria-hidden="true">
 <div id="rot">세로로 돌려 주세요</div>
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='8.5.0',KEY='sys7';
+const VER='8.5.1',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -2219,10 +2221,16 @@ function popEl(el){try{el&&el.animate&&el.animate([{transform:'scale(.86)'},{tra
 function calShift(n,anim){if(CALV!=='m')return;const t=pd(CALM+'-01');t.setMonth(t.getMonth()+n);CALM=ymd(t).slice(0,7);CALD=CALM===TODAY.slice(0,7)?TODAY:CALM+'-01';render();haptic();
  const g=$('#mwrap');if(g&&g.animate&&anim!==false)try{g.animate([{transform:'translateX('+(n>0?60:-60)+'%)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:EASE})}catch(e){}}
 function exportBackup(){const name='오르다 백업 '+TODAY+'.json';download(name,JSON.stringify({app:'오르다',v:9,at:new Date().toISOString(),data:S}),'application/json');ls.set('sys7-lastbackup',TODAY);toast('백업 파일을 저장했어요');render();refreshSheet()}
-function importBackup(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let o=null;try{o=JSON.parse(String(r.result))}catch(e){}
+/* 백업 가져오기: 아이폰은 화면에 붙어 있지 않은 파일 칸의 '골랐어요' 알림을 놓치므로, 화면에 늘 붙어 있는 숨은 칸(#impf)을 쓴다.
+   같은 파일을 다시 골라도 알림이 오게 고르기 전에 비운다 */
+function importBackup(){const i=$('#impf');i.value='';i.click()}
+function importFile(f){if(!f)return;toast('백업 파일을 읽고 있어요');const r=new FileReader();
+ r.onerror=()=>toast('파일을 읽지 못했어요. 파일 앱에서 다시 골라 주세요');
+ r.onload=()=>{let o=null;try{o=JSON.parse(String(r.result).replace(/^﻿/,''))}catch(e){}
  if(!o||(o.app!=='오르다'&&o.app!=='system')){toast('오르다 백업 파일이 아니에요');return}if(![7,8,9].includes(o.v)||!o.data){toast('예전 버전 백업은 새 버전에서 쓸 수 없어요');return}
  const apply=()=>{S=fixStore(o.data);if(!S.prof)S.prof={name:'나',bd:'',d:TODAY,at:new Date().toISOString()};save();dropOld();REG=null;closeSheet(true);TAB='today';if(S.cfg.theme)applyTheme(S.cfg.theme);render();toast('백업을 가져왔어요')};
- if(S.prof)modal('백업 가져오기','지금 기록을 이 백업('+esc(String(o.at||'').slice(0,10))+')으로 바꿀까요?',[{t:'바꾸기',fn:apply},{t:'취소',cls:'ghost'}]);else apply()};r.readAsText(f)};i.click()}
+ if(S.prof)modal('백업 가져오기','지금 기록을 이 백업('+esc(String(o.at||'').slice(0,10))+')으로 바꿀까요?',[{t:'바꾸기',fn:apply},{t:'취소',cls:'ghost'}]);else apply()};r.readAsText(f)}
+{const i=$('#impf'),h=()=>{const f=i.files&&i.files[0];if(f&&i.dataset.busy!==f.name+f.size+f.lastModified){i.dataset.busy=f.name+f.size+f.lastModified;setTimeout(()=>{delete i.dataset.busy},1500);importFile(f)}};i.addEventListener('change',h);i.addEventListener('input',h)}
 function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(t===$('#sheet')){closeSheet();return}
  if(t.closest&&t.closest('#tqt')){toggleQuote();return}
