@@ -1,14 +1,14 @@
 {
   "name": "system",
   "short_name": "system",
-  "description": "오늘과 그날을 잇는 도구.",
+  "description": "오늘과 그날을 잇고, 매일 달리게 하는 앱.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F2F2F7",
-  "theme_color": "#F2F2F7",
+  "background_color": "#FFF6F2",
+  "theme_color": "#7B48C2",
   "lang": "ko",
   "icons": [
     {
