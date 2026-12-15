@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
-<script>try{var o=JSON.parse(localStorage.getItem('sys7')||'{}'),t=o&&o.cfg&&o.cfg.theme;if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var h=new Date().getHours();document.documentElement.setAttribute('data-sky',h<5?'n':h<8?'d':h<16?'a':h<19?'s':'e');}catch(e){}</script>
+<script>try{var o=JSON.parse(localStorage.getItem('sys7')||'{}'),t=o&&o.cfg&&o.cfg.theme;if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var R=420,T=1080,x='',n=JSON.parse(localStorage.getItem('sys7-sun')||'null'),d=new Date(),m=d.getHours()*60+d.getMinutes();if(n&&typeof n.r==='number'){R=n.r;T=n.s;if(n.x&&Date.now()-n.at<108e5)x=n.x}document.documentElement.setAttribute('data-sky',m<R-60||m>=T+90?'n':m<R+45?'d':m<T-75?'a':m<T+20?'s':'e');if(x)document.documentElement.setAttribute('data-wx',x);}catch(e){}</script>
 <style>
 /* system 7 · 오늘과 그날을 잇는 도구. 7.5부터 입체: 바닥 위에 뜬 카드(--hi 윗빛 + --sh 그림자), 안으로 파인 칸(--inset), 누르면 눌려 들어간다 */
 :root{--bg:#FFF6F2;--card:#FFFFFF;--well:#F8F1F4;--fill:#F1E6EC;--ink:#22172C;--sub:#76687E;--sep:#ECDCE5;--line:#F2E6EC;--sig:#FF3B5C;--sigt:#C81E4A;--acc:#EE4F7E;--acct:#C2305E;--accs:#FFE4EC;
@@ -31,11 +31,11 @@
  --z0:#4338CA;--z1:#64748B;--z2:#2563EB;--z3:#15803D;--z4:#C9480B;--z5:#DC2626;
  /* 하늘(오늘 화면 맨 위 · 상태 표시줄 띠): 지금 시각에 따라 */
  --s1:#7B48C2;--s2:#E2577F;--s3:#F48A62}
-:root[data-sky="n"]{--s1:#1D1846;--s2:#3A2A6E;--s3:#6B3A86}
-:root[data-sky="d"]{--s1:#5F57B5;--s2:#C76C9E;--s3:#F2A07E}
-:root[data-sky="a"]{--s1:#4F7FE8;--s2:#8A6FE0;--s3:#D77FB6}
-:root[data-sky="s"]{--s1:#7B48C2;--s2:#E2577F;--s3:#F48A62}
-:root[data-sky="e"]{--s1:#2E2060;--s2:#6E3489;--s3:#C45A86}
+:root[data-sky="n"]{--s1:#0B1030;--s2:#151B48;--s3:#262C64;--glw:rgba(170,190,255,.2);--stars:.85}
+:root[data-sky="d"]{--s1:#5F57B5;--s2:#C76C9E;--s3:#F2A07E;--glw:rgba(255,226,170,.42);--stars:0}
+:root[data-sky="a"]{--s1:#3B78DD;--s2:#7C7FE4;--s3:#C68BC8;--glw:rgba(255,240,200,.45);--stars:0}
+:root[data-sky="s"]{--s1:#7B48C2;--s2:#E2577F;--s3:#F48A62;--glw:rgba(255,214,150,.5);--stars:0}
+:root[data-sky="e"]{--s1:#1E1A4A;--s2:#48307A;--s3:#8C4D8E;--glw:rgba(200,170,255,.2);--stars:.45}
 /* 어두울 땐 검정 대신 보랏빛 저녁 하늘 */
 :root[data-theme="dark"]{--bg:#191331;--card:#261E40;--well:#30274F;--fill:#3A305C;--ink:#F7F1FF;--sub:#B4A7D3;--sep:#3F3462;--line:#30284F;--sig:#FF5C7A;--sigt:#FF8098;--acc:#FF6F9D;--acct:#FF93B6;--accs:#4A2346;
  --bgg:radial-gradient(120% 55% at 0% 0%,rgba(240,90,140,.24),transparent 62%),radial-gradient(90% 45% at 100% 0%,rgba(120,90,230,.3),transparent 62%),linear-gradient(180deg,#24173F 0%,#1B1435 48%,#151029 100%);
@@ -141,7 +141,7 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 #nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:27px;font-size:11px;font-weight:600;color:var(--sub);position:relative}
 #nav button.dot::after{content:"";position:absolute;top:7px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 2px var(--card)}
 #nav button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#nav button.on{color:#fff;background:var(--grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),var(--gsh)}
+#nav button.on{color:var(--acct)}
 /* 오늘 */
 .th{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .th h1{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
@@ -242,8 +242,10 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 /* 일정 */
 .mode{margin-top:4px}
 .mode .seg button{min-height:44px;font-size:15px}
-.calbar{display:flex;align-items:center;gap:4px;margin-top:10px}
-.calbar .seg{flex:1}
+.calbar{display:flex;align-items:center;gap:8px;margin-top:10px}
+.calbar .seg{flex:none;padding:2px;border-radius:10px}
+.calbar .seg button{min-height:34px;padding:0 15px;font-size:13.5px;border-radius:8px}
+.calbar>.btn.sm{margin-left:auto;min-height:34px;padding:0 13px;font-size:13.5px}
 .calh{display:flex;align-items:center;gap:2px;margin-top:8px}
 .calh b{flex:1;font-size:18px;font-weight:700;text-align:center}
 .calh .ib svg{width:20px;height:20px}
@@ -644,7 +646,7 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 :root[data-theme="dark"] .seg button.on{background:#4E4378}
 /* ───── 8.0 노을: 오늘 화면 맨 위의 하늘 ───── */
 .sky{position:relative;margin:calc(-1 * (env(safe-area-inset-top,0px) + 44px)) -16px 0;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 16px;border-radius:0 0 34px 34px;color:#fff;overflow:hidden;
- background:radial-gradient(70% 45% at 88% 26%,rgba(255,226,170,.42),transparent 62%),radial-gradient(90% 60% at 0% 100%,rgba(255,255,255,.12),transparent 60%),linear-gradient(180deg,var(--s1) 0%,var(--s2) 58%,var(--s3) 100%);
+ background:radial-gradient(70% 45% at 88% 26%,var(--glw,rgba(255,226,170,.42)),transparent 62%),radial-gradient(90% 60% at 0% 100%,rgba(255,255,255,.12),transparent 60%),linear-gradient(180deg,var(--s1) 0%,var(--s2) 58%,var(--s3) 100%);
  box-shadow:inset 0 -1px 0 rgba(255,255,255,.18),0 22px 44px -26px color-mix(in srgb,var(--s2) 90%,transparent);transition:background .6s}
 .sky .qt{display:flex;flex-direction:column;justify-content:flex-end;height:98px;margin:0 0 10px;overflow:hidden}
 .sky .qm{font-size:16.5px;line-height:1.48;font-weight:700;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(30,0,40,.22);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
@@ -714,16 +716,75 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 .tbh{margin:-8px 4px -4px}
 .calsec .lh .act .ib svg rect{stroke-width:1.7}
 /* 시간 따라 바뀌는 바탕(밤 · 새벽 · 낮 · 노을 · 저녁) */
-:root[data-sky="n"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(140,130,235,.3),transparent 62%),radial-gradient(90% 45% at 100% 8%,rgba(110,150,240,.2),transparent 62%),linear-gradient(180deg,#F0EEFB 0%,#F5F3FC 45%,#F8F4FA 100%)}
+:root[data-sky="n"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(60,70,170,.26),transparent 62%),radial-gradient(90% 45% at 100% 8%,rgba(80,110,200,.18),transparent 62%),linear-gradient(180deg,#DCDDEE 0%,#E3E3F0 45%,#E8E7F2 100%)}
 :root[data-sky="d"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(255,165,140,.36),transparent 62%),radial-gradient(90% 45% at 100% 8%,rgba(200,150,240,.22),transparent 62%),linear-gradient(180deg,#FFF0EB 0%,#FFF5F3 45%,#F8F2FF 100%)}
 :root[data-sky="a"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(130,175,255,.3),transparent 62%),radial-gradient(90% 45% at 100% 8%,rgba(240,160,210,.18),transparent 62%),linear-gradient(180deg,#F1F5FF 0%,#F7F6FF 45%,#FCF4FA 100%)}
 :root[data-sky="s"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(255,170,140,.34),transparent 62%),radial-gradient(90% 45% at 100% 8%,rgba(190,140,255,.22),transparent 62%),linear-gradient(180deg,#FFF2EE 0%,#FFF6F4 42%,#F8F3FF 100%)}
-:root[data-sky="e"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(215,120,210,.28),transparent 62%),radial-gradient(90% 45% at 100% 8%,rgba(150,120,240,.22),transparent 62%),linear-gradient(180deg,#F9EFF8 0%,#F6F1FB 45%,#F1EEFB 100%)}
-:root[data-theme="dark"][data-sky="n"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(90,100,230,.22),transparent 62%),radial-gradient(90% 45% at 100% 0%,rgba(120,90,220,.18),transparent 62%),linear-gradient(180deg,#14163A 0%,#11122E 50%,#0E0F25 100%)}
+:root[data-sky="e"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(120,80,190,.24),transparent 62%),radial-gradient(90% 45% at 100% 8%,rgba(110,100,210,.18),transparent 62%),linear-gradient(180deg,#E6E1F1 0%,#EAE6F3 45%,#ECE9F4 100%)}
+:root[data-theme="dark"][data-sky="n"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(60,80,200,.18),transparent 62%),radial-gradient(90% 45% at 100% 0%,rgba(80,70,180,.14),transparent 62%),linear-gradient(180deg,#0D1030 0%,#0A0C24 50%,#07081A 100%)}
 :root[data-theme="dark"][data-sky="d"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(245,125,150,.24),transparent 62%),radial-gradient(90% 45% at 100% 0%,rgba(140,110,230,.24),transparent 62%),linear-gradient(180deg,#2A1A40 0%,#1E1636 50%,#171129 100%)}
 :root[data-theme="dark"][data-sky="a"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(90,140,255,.24),transparent 62%),radial-gradient(90% 45% at 100% 0%,rgba(170,110,230,.2),transparent 62%),linear-gradient(180deg,#1A1E48 0%,#17193D 50%,#131432 100%)}
 :root[data-theme="dark"][data-sky="s"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(240,90,140,.24),transparent 62%),radial-gradient(90% 45% at 100% 0%,rgba(120,90,230,.3),transparent 62%),linear-gradient(180deg,#24173F 0%,#1B1435 48%,#151029 100%)}
-:root[data-theme="dark"][data-sky="e"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(200,80,170,.24),transparent 62%),radial-gradient(90% 45% at 100% 0%,rgba(110,80,220,.26),transparent 62%),linear-gradient(180deg,#25163F 0%,#1A1233 50%,#140F28 100%)}
+:root[data-theme="dark"][data-sky="e"]{--bgg:radial-gradient(120% 55% at 0% 0%,rgba(150,80,190,.2),transparent 62%),radial-gradient(90% 45% at 100% 0%,rgba(90,70,200,.2),transparent 62%),linear-gradient(180deg,#1C1438 0%,#150F2C 50%,#100C22 100%)}
+
+/* ───── 8.2: 날씨 · 해에 맞춘 하늘 · 유리 탭 ───── */
+.sky>*{position:relative;z-index:1}
+.sky>.wxl{position:absolute;inset:0;z-index:0;pointer-events:none}
+/* 별: 밤과 저녁, 맑을 때만 */
+.sky::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--stars,0);transition:opacity .6s;
+ background:radial-gradient(1.2px 1.2px at 8% 14%,#fff,transparent),radial-gradient(1px 1px at 19% 31%,#fff,transparent),radial-gradient(1.4px 1.4px at 31% 9%,#fff,transparent),radial-gradient(1px 1px at 44% 24%,#fff,transparent),radial-gradient(1.2px 1.2px at 57% 12%,#fff,transparent),radial-gradient(1px 1px at 66% 35%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 8%,#fff,transparent),radial-gradient(1px 1px at 92% 18%,#fff,transparent),radial-gradient(1px 1px at 13% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 38% 46%,#fff,transparent),radial-gradient(1px 1px at 84% 44%,#fff,transparent),radial-gradient(1px 1px at 52% 58%,#fff,transparent),radial-gradient(1.1px 1.1px at 4% 72%,#fff,transparent),radial-gradient(1px 1px at 96% 66%,#fff,transparent)}
+:root[data-wx="cloud"] .sky::before,:root[data-wx="fog"] .sky::before,:root[data-wx="rain"] .sky::before,:root[data-wx="snow"] .sky::before,:root[data-wx="storm"] .sky::before{opacity:0}
+:root[data-wx="part"] .sky::before{opacity:calc(var(--stars,0) * .5)}
+/* 날씨 막: 낮엔 잿빛, 밤엔 먹빛 */
+:root{--wg1:rgba(96,104,126,.74);--wg2:rgba(148,154,174,.64)}
+:root[data-sky="n"],:root[data-sky="e"]{--wg1:rgba(14,16,28,.5);--wg2:rgba(54,58,78,.42)}
+.wxl{opacity:0;transition:opacity .6s}
+:root[data-wx] .wxl{opacity:1}
+:root[data-wx="clear"] .wxl{opacity:0}
+:root[data-wx="part"] .wxl{background:linear-gradient(180deg,var(--wg1),transparent 75%);opacity:.5}
+:root[data-wx="cloud"] .wxl,:root[data-wx="rain"] .wxl,:root[data-wx="snow"] .wxl{background:linear-gradient(180deg,var(--wg1),var(--wg2))}
+:root[data-wx="storm"] .wxl{background:linear-gradient(180deg,rgba(18,20,34,.66),rgba(52,56,78,.52))}
+:root[data-wx="fog"] .wxl{background:linear-gradient(180deg,rgba(200,204,216,.22),rgba(206,210,222,.5) 55%,rgba(214,218,228,.62))}
+:root[data-sky="n"][data-wx="fog"] .wxl,:root[data-sky="e"][data-wx="fog"] .wxl{background:linear-gradient(180deg,rgba(90,96,120,.2),rgba(100,106,130,.42) 55%,rgba(110,116,140,.52))}
+.wxl::before{content:"";position:absolute;inset:0;opacity:0}
+:root[data-wx="rain"] .wxl::before,:root[data-wx="storm"] .wxl::before{opacity:1;transform:skewX(-10deg);
+ background:radial-gradient(.8px 9px at 50% 50%,rgba(255,255,255,.55),transparent),radial-gradient(.7px 7px at 30% 40%,rgba(255,255,255,.42),transparent),radial-gradient(.9px 11px at 70% 60%,rgba(255,255,255,.5),transparent);
+ background-size:37px 67px,53px 97px,71px 131px;animation:wxRain .55s linear infinite}
+:root[data-wx="snow"] .wxl::before{opacity:1;
+ background:radial-gradient(circle 1.8px at 50% 50%,rgba(255,255,255,.95),transparent),radial-gradient(circle 1.3px at 30% 40%,rgba(255,255,255,.8),transparent),radial-gradient(circle 2.3px at 70% 60%,rgba(255,255,255,.9),transparent);
+ background-size:41px 53px,67px 79px,97px 113px;animation:wxSnow 7s linear infinite}
+@keyframes wxRain{to{background-position:0 67px,0 97px,0 131px}}
+@keyframes wxSnow{to{background-position:12px 53px,-18px 158px,24px 113px}}
+@media (prefers-reduced-motion:reduce){.wxl::before{animation:none!important}}
+/* 바탕도 날씨를 조금 탄다 */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:transparent;transition:background .6s}
+:root[data-wx="cloud"] body::after,:root[data-wx="fog"] body::after{background:rgba(120,128,148,.1)}
+:root[data-wx="rain"] body::after{background:linear-gradient(180deg,rgba(90,108,140,.14),rgba(90,108,140,.06))}
+:root[data-wx="storm"] body::after{background:linear-gradient(180deg,rgba(40,46,70,.2),rgba(40,46,70,.08))}
+:root[data-wx="snow"] body::after{background:linear-gradient(180deg,rgba(190,206,236,.22),rgba(255,255,255,.12))}
+/* 날씨 칩 */
+.dtop .dl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.wxc{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px 0 10px;border-radius:20px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;
+ background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.18)}
+.wxc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wxc b{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.wxc small{font-size:12px;font-weight:500;opacity:.78}
+.wxc.off{opacity:.9}
+.wxc:active{transform:scale(.94)}
+/* 아래 탭: 유리 렌즈 */
+#nav{background:color-mix(in srgb,var(--card) 58%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.04);backdrop-filter:blur(18px) saturate(1.8) brightness(1.04);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.22),inset 0 0 0 .5px rgba(255,255,255,.4),0 0 0 .5px rgba(18,24,40,.08),0 16px 36px -14px rgba(18,24,40,.42);touch-action:pan-y}
+:root[data-theme="dark"] #nav{background:color-mix(in srgb,var(--card) 52%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 .5px rgba(255,255,255,.1),0 0 0 .5px rgba(255,255,255,.06),0 16px 36px -14px rgba(5,0,20,.9)}
+#nav .in{position:relative}
+#nav .lens{position:absolute;top:0;bottom:0;left:0;width:50%;border-radius:27px;pointer-events:none;z-index:0;
+ background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.38));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),inset 0 0 0 .5px rgba(255,255,255,.7),0 6px 16px -6px rgba(60,30,110,.35),0 0 0 .5px rgba(120,80,190,.12);
+ transition:transform .42s cubic-bezier(.3,1.35,.5,1),box-shadow .2s}
+#nav .lens.drag{transition:transform .06s linear;box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 0 0 .5px rgba(255,255,255,.85),0 10px 24px -8px rgba(60,30,110,.45)}
+:root[data-theme="dark"] #nav .lens{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.2),0 6px 16px -6px rgba(0,0,0,.6)}
+#nav button{z-index:1;background:none}
+#nav button.on svg{stroke-width:1.9}
+@media (prefers-reduced-motion:reduce){#nav .lens{transition:none}}
 
 </style>
 </head>
@@ -748,9 +809,10 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 
 <section id="v-today" hidden>
   <div class="sky" id="sky">
+    <div class="wxl" aria-hidden="true"></div>
     <div class="qt" id="tqt"><span class="qm"></span><span class="qa"></span></div>
     <div class="th"><div><h1 id="ttitle"></h1><p class="sysl" id="tsys"></p></div><button class="ib gear" data-open="set" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.89 5.11L10.33 2.55L13.67 2.55L14.11 5.11A7.2 7.2 0 0 1 15.38 5.64L17.51 4.14L19.86 6.49L18.36 8.62A7.2 7.2 0 0 1 18.89 9.89L21.45 10.33L21.45 13.67L18.89 14.11A7.2 7.2 0 0 1 18.36 15.38L19.86 17.51L17.51 19.86L15.38 18.36A7.2 7.2 0 0 1 14.11 18.89L13.67 21.45L10.33 21.45L9.89 18.89A7.2 7.2 0 0 1 8.62 18.36L6.49 19.86L4.14 17.51L5.64 15.38A7.2 7.2 0 0 1 5.11 14.11L2.55 13.67L2.55 10.33L5.11 9.89A7.2 7.2 0 0 1 5.64 8.62L4.14 6.49L6.49 4.14L8.62 5.64A7.2 7.2 0 0 1 9.89 5.11Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-    <div class="dtop"><p class="fine" id="dnote"></p><div class="seg" role="group" aria-label="오전 오후"><button data-half="0" aria-pressed="false">오전</button><button data-half="1" aria-pressed="false">오후</button></div></div>
+    <div class="dtop"><div class="dl"><div id="twx"></div><p class="fine" id="dnote"></p></div><div class="seg" role="group" aria-label="오전 오후"><button data-half="0" aria-pressed="false">오전</button><button data-half="1" aria-pressed="false">오후</button></div></div>
     <div id="dial" class="dial"></div>
     <div id="nowc" class="nowc"></div>
   </div>
@@ -778,7 +840,7 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 
 </main>
 
-<nav id="nav" hidden><div class="in">
+<nav id="nav" hidden><div class="in"><i class="lens" aria-hidden="true"></i>
   <button data-v="today" aria-label="오늘"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></svg>오늘</button>
   <button data-v="rec" aria-label="운동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M17 7v10M3.5 9.5v5M20.5 9.5v5M7 12h10"/></svg>운동</button>
 </div></nav>
@@ -790,7 +852,7 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 <script>
 'use strict';
 /* system 7 · 오늘과 그날을 잇는 도구 */
-const VER='8.1.0',KEY='sys7';
+const VER='8.2.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1150,15 +1212,66 @@ function modal(title,html,btns){MODALCB=btns||[{t:'확인'}];const m=$('#modal')
 function modalClick(i){const b=MODALCB[i];$('#modal').hidden=true;$('#modal').innerHTML='';MODALCB=[];if(b&&b.fn)b.fn()}
 const confirmDel=(what,fn)=>modal(what+' 지울까요?','',[{t:'지우기',cls:'warn',fn},{t:'취소',cls:'ghost'}]);
 
+/* ───── 하늘과 날씨 ─────
+   하늘색: 그날 해 뜨고 지는 시각(NOAA 근사식, 날씨를 켜면 Open-Meteo가 준 시각)으로 밤 · 새벽 · 낮 · 노을 · 저녁을 정한다.
+   날씨: Open-Meteo(개인 사용은 열쇠 없음)에서 지금 기온 · 날씨 코드 · 최고/최저 · 해 뜨고 지는 시각을 받는다.
+   위치는 소수 둘째 자리(약 1km)로만 기기에 두고, 날씨를 받을 때만 쓴다. 기록(백업)에는 넣지 않는다. */
+const WXK='sys7-wx';
+function wxGet(){try{return JSON.parse(ls.get(WXK)||'null')||{}}catch(e){return{}}}
+function wxSet(o){ls.set(WXK,JSON.stringify(o))}
+/* 해 뜨는 · 지는 시각(그 지역 시계의 분). 극지방의 백야 · 극야면 null */
+function sunMin(ds,lat,lon,tz){const a=ds.split('-').map(Number),d=new Date(a[0],a[1]-1,a[2]),N=Math.round((d-new Date(a[0],0,0))/864e5),g=2*Math.PI/365*(N-1),r=Math.PI/180;
+ const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+ const c=Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(dec))-Math.tan(lat*r)*Math.tan(dec);if(c>1||c<-1)return null;const ha=Math.acos(c)/r;
+ return{rise:Math.round(720-4*(lon+ha)-eq+tz),set:Math.round(720-4*(lon-ha)-eq+tz)}}
+/* 위치: 날씨를 켰으면 그 위치, 아니면 시간대로 어림(한국 시간이면 서울) */
+function wxLoc(){const w=wxGet(),tz=-new Date().getTimezoneOffset();if(num(w.lat)&&num(w.lon))return{lat:+w.lat,lon:+w.lon,tz};return tz===540?{lat:37.57,lon:126.98,tz}:{lat:37,lon:tz/4,tz}}
+function sunToday(){const w=wxGet();if(w.on&&w.d===TODAY&&num(w.sr)&&num(w.ss))return{rise:+w.sr,set:+w.ss};const L=wxLoc();return sunMin(TODAY,L.lat,L.lon,L.tz)||{rise:420,set:1080}}
+/* 밤: 해 지고 1시간 반 뒤 ~ 해 뜨기 1시간 전 · 새벽: ~ 해 뜨고 45분 · 낮 · 노을: 해 지기 1시간 15분 전 ~ 지고 20분 · 저녁: ~ 지고 1시간 반 */
+function skyPhase(m){const s=sunToday(),R=s.rise,T=s.set;if(m<R-60||m>=T+90)return 'n';if(m<R+45)return 'd';if(m<T-75)return 'a';if(m<T+20)return 's';return 'e'}
+/* WMO 날씨 코드 → 이름 · 갈래(맑음 · 구름 조금 · 흐림 · 안개 · 비 · 눈 · 뇌우) */
+function wxKind(c){c=+c;if(c===0)return['맑음','clear'];if(c===1)return['대체로 맑음','clear'];if(c===2)return['구름 조금','part'];if(c===3)return['흐림','cloud'];if(c===45||c===48)return['안개','fog'];
+ if(c>=51&&c<=57)return['이슬비','rain'];if(c>=61&&c<=67)return['비','rain'];if(c>=80&&c<=82)return['소나기','rain'];if((c>=71&&c<=77)||c===85||c===86)return['눈','snow'];if(c>=95)return['뇌우','storm'];return['맑음','clear']}
+const wxFresh=w=>!!w&&!!w.on&&num(w.at)&&Date.now()-w.at<3*36e5&&num(w.code);
+const WXI={sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M21.2 12H19M5 12H2.8M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6M18.5 18.5l-1.6-1.6M7.1 7.1L5.5 5.5"/>',
+ moon:'<path d="M19.2 14.6A7.6 7.6 0 0 1 9.4 4.8a7.6 7.6 0 1 0 9.8 9.8z"/>',
+ cloud:'<path d="M7.2 18.4h9.6a4 4 0 0 0 .5-8 5.6 5.6 0 0 0-10.7 1.6 3.2 3.2 0 0 0 .6 6.4z"/>',
+ part:'<path d="M9 5.6a3.6 3.6 0 0 1 5.4 2.2M5.4 7.2l-1.1-1M8.8 3.4V2.2M3.6 10.4H2.4"/><path d="M8.2 19h8.6a3.6 3.6 0 0 0 .4-7.2 5 5 0 0 0-9.6 1.4 2.9 2.9 0 0 0 .6 5.8z"/>',
+ rain:'<path d="M7.2 14.4h9.6a3.8 3.8 0 0 0 .5-7.6 5.4 5.4 0 0 0-10.3 1.5 3.1 3.1 0 0 0 .2 6.1z"/><path d="M8.6 17.2l-1 2.6M12.4 17.2l-1 2.6M16.2 17.2l-1 2.6"/>',
+ snow:'<path d="M7.2 14.4h9.6a3.8 3.8 0 0 0 .5-7.6 5.4 5.4 0 0 0-10.3 1.5 3.1 3.1 0 0 0 .2 6.1z"/><path d="M8.4 18.2h.01M12 19.6h.01M15.6 18.2h.01" stroke-width="2.6"/>',
+ fog:'<path d="M4 9h16M6 13h12M4 17h16"/>',
+ storm:'<path d="M7.2 14.4h9.6a3.8 3.8 0 0 0 .5-7.6 5.4 5.4 0 0 0-10.3 1.5 3.1 3.1 0 0 0 .2 6.1z"/><path d="M12.6 15l-2 3.4h3l-2 3.4"/>',
+ loc:'<path d="M12 21s-6.2-5.6-6.2-10.4a6.2 6.2 0 0 1 12.4 0C18.2 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.2"/>'};
+const wxIc=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(WXI[k]||WXI.sun)+'</svg>';
+/* 오늘 화면 하늘 안의 날씨 칩: 끄면 '날씨 켜기', 켜면 기온 · 날씨 · 최고/최저 (누르면 새로 받기) */
+function wxHTML(){const w=wxGet();if(!w.on)return '<button class="wxc off" id="wxon">'+wxIc('loc')+'<span>날씨 켜기</span></button>';
+ if(!wxFresh(w))return '<button class="wxc" id="wxre" aria-label="날씨 새로 받기">'+wxIc('cloud')+'<span>날씨 받는 중</span></button>';
+ const k=wxKind(w.code),ph=skyPhase(physNow().m),ic=k[1]==='clear'?(ph==='n'||ph==='e'?'moon':'sun'):k[1];
+ return '<button class="wxc" id="wxre" aria-label="날씨 새로 받기">'+wxIc(ic)+'<b>'+w.t+'°</b><span>'+k[0]+'</span>'+(num(w.hi)&&num(w.lo)?'<small>'+w.hi+'° / '+w.lo+'°</small>':'')+'</button>'}
+let WXBUSY=false;
+const wxSheet=()=>{if(SHEET.length)renderSheet()};
+function wxFetch(force){const w=wxGet();if(!w.on||!num(w.lat)||!num(w.lon)||WXBUSY||typeof fetch!=='function')return;if(!force&&num(w.at)&&Date.now()-w.at<30*6e4&&w.d===TODAY)return;WXBUSY=true;
+ const u='https://api.open-meteo.com/v1/forecast?latitude='+w.lat+'&longitude='+w.lon+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=1';
+ fetch(u).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json()}).then(j=>{const c=j.current||{},d=j.daily||{},hm=s=>{const m=/T(\d\d):(\d\d)/.exec(s||'');return m?+m[1]*60+(+m[2]):null},n=wxGet();if(!n.on){WXBUSY=false;return}
+  const r1=v=>num(v)?Math.round(+v):null;Object.assign(n,{at:Date.now(),d:TODAY,t:r1(c.temperature_2m),code:num(c.weather_code)?+c.weather_code:null,hi:r1((d.temperature_2m_max||[])[0]),lo:r1((d.temperature_2m_min||[])[0]),sr:hm((d.sunrise||[])[0]),ss:hm((d.sunset||[])[0])});wxSet(n);WXBUSY=false;if(S&&S.prof)render()})
+ .catch(()=>{WXBUSY=false;if(force)toast('날씨를 받지 못했어요. 인터넷 연결을 확인해 주세요')})}
+function wxEnable(){if(!navigator.geolocation){toast('이 기기에선 위치를 쓸 수 없어요');return}toast('위치를 확인하고 있어요');
+ navigator.geolocation.getCurrentPosition(p=>{const w=wxGet(),r2=v=>Math.round(v*100)/100;Object.assign(w,{on:1,lat:r2(p.coords.latitude),lon:r2(p.coords.longitude)});delete w.at;wxSet(w);render();wxSheet();wxFetch(true)},
+  e=>{toast(e&&e.code===1?'위치를 허용해야 날씨를 볼 수 있어요. 아이폰 설정 → 개인정보 보호 → 위치 서비스에서 허용해 주세요':'위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요');render();wxSheet()},{enableHighAccuracy:false,timeout:12000,maximumAge:30*6e4})}
+/* 끄면 위치와 날씨를 모두 지운다 */
+function wxOff(){wxSet({});render();wxSheet();toast('날씨를 껐어요 · 위치도 지웠어요')}
+
 /* ───── 화면 그리기 ───── */
 /* 하늘: 지금 시각의 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁). 오늘 화면 맨 위와 상태 표시줄 띠가 같은 색이다 */
-const SKYTOP={n:'#1D1846',d:'#5F57B5',a:'#4F7FE8',s:'#7B48C2',e:'#2E2060'};
-function setSky(){const h=new Date().getHours(),k=h<5?'n':h<8?'d':h<16?'a':h<19?'s':'e',r=document.documentElement;if(r.dataset.sky!==k)r.dataset.sky=k;const m=$('#thc');if(m&&m.getAttribute('content')!==SKYTOP[k])m.setAttribute('content',SKYTOP[k])}
+const SKYTOP={n:'#0B1030',d:'#5F57B5',a:'#3B78DD',s:'#7B48C2',e:'#1E1A4A'};
+/* 하늘: 해 뜨고 지는 시각으로 다섯 가지, 날씨를 켰으면 구름 · 비 · 눈 · 안개 · 뇌우를 얹는다 */
+let SKYMEMO='';
+function setSky(){const k=skyPhase(physNow().m),r=document.documentElement,w=wxGet(),x=wxFresh(w)?wxKind(w.code)[1]:'',su=sunToday(),mm=su.rise+'|'+su.set+'|'+x;if(mm!==SKYMEMO){SKYMEMO=mm;ls.set('sys7-sun',JSON.stringify({r:su.rise,s:su.set,x,at:Date.now()}))}if(r.dataset.sky!==k)r.dataset.sky=k;if(x){if(r.dataset.wx!==x)r.dataset.wx=x}else if(r.dataset.wx)delete r.dataset.wx;const m=$('#thc');if(m&&m.getAttribute('content')!==SKYTOP[k])m.setAttribute('content',SKYTOP[k])}
 function render(){TODAY=gameDay();const p=S.prof;setSky();document.documentElement.dataset.tab=TAB;
  const inst=!STANDALONE&&!ls.get('sys7-browser-ok')&&!p;$('#inst').hidden=!inst;$('#reg').hidden=inst||!!p;$('#nav').hidden=!p;if(SUB&&!tpOf(SUB))SUB=null;const sub=TAB==='rec'&&!!SUB;
  ['today','rec'].forEach(v=>{$('#v-'+v).hidden=!p||TAB!==v||(v==='rec'&&sub)});$('#v-tp').hidden=!p||!sub;
  if(!p){if(!inst)renderReg();return}
- $$('#nav button').forEach(b=>{const on=b.dataset.v===TAB;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});
+ $$('#nav button').forEach(b=>{const on=b.dataset.v===TAB;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});lensTo(TAB==='rec'?1:0);
  const lb=ls.get('sys7-lastbackup'),need=dd(p.d,TODAY)>=7&&(!lb||dd(lb,TODAY)>=14);$$('.gear').forEach(b=>b.classList.toggle('dot',need));
  let nd=false;try{nd=!!S.coach.tone&&NUDGE(cSt())}catch(e){}$('#nav [data-v="rec"]').classList.toggle('dot',nd);
  if(TAB==='today'){renderToday();renderCal()}else if(sub)renderTp();else renderRec()}
@@ -1176,7 +1289,7 @@ function renderQuote(){const el=$('#tqt');if(!el)return;if(QI<0)qNext();const q=
 function rotateQuote(){if(document.hidden||TAB!=='today'||!S||!S.prof)return;const el=$('#tqt');if(!el)return;qNext();if(RM||!el.animate){renderQuote();return}
  const a=el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{duration:260,easing:'ease-in'});a.onfinish=()=>{renderQuote();el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})}}
 setInterval(rotateQuote,5000);
-function renderToday(){const s=TODAY,d=pd(s);renderQuote();$('#ttitle').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+WDF[d.getDay()];
+function renderToday(){const s=TODAY,d=pd(s);renderQuote();$('#twx').innerHTML=wxHTML();$('#ttitle').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+WDF[d.getDay()];
  const L=todayItems(),ne=L.filter(x=>x.kind==='ev').length+evOn(s).filter(e=>e.ad).length,nr=L.filter(x=>x.kind==='rt').length;
  $('#tsys').textContent=(S.prof.name&&S.prof.name!=='나'?S.prof.name+' · ':'')+'일정 '+ne+'개 · 하루 틀 '+nr+'개';
  const D=ddSorted();$('#tdd').innerHTML=D.map(x=>{const t=tierOf(ddScore(x).s);return '<button class="ddc" data-open="dd:'+esc(x.id)+'" style="--dc:'+col(x.c)+'">'+face(t,34)+'<span class="m"><b>'+esc(x.n)+'</b><small>'+esc(mdK(x.d))+' · '+(x.d>=TODAY?TIERS[t].n:'지남')+'</small></span><span class="dn" style="color:'+colT(x.c)+'">'+dLabel(x)+'</span></button>'}).join('')+'<button class="ddc add" data-open="eve:new||g">'+(D.length?'+ 그날':'+ 그날 정하기')+'</button>';
@@ -1256,7 +1369,7 @@ function regFinish(){const r=REG;S=blank();S.prof={name:r.name||'나',bd:isDate(
  dropOld();save();REG=null;TAB='today';render();scrollTo(0,0)}
 
 /* ── 큰 그림: 년(액자 안에서 끝없이) · 월 · 목록 ── */
-const CV=[['y','년'],['m','월'],['l','목록']];
+const CV=[['l','목록'],['m','월'],['y','년']];
 let YLO=null,YHI=null,YSC=null,YFOC=null,YPT=0;
 const farYear=()=>{const y=+TODAY.slice(0,4);return GD().filter(x=>x.d>=TODAY).reduce((a,x)=>Math.max(a,+x.d.slice(0,4)),y+1)};
 function yReset(){YLO=null;YSC=null;YFOC=null}
@@ -1799,11 +1912,12 @@ function sheetHTML(k){const [a,b]=[k.split(':')[0],k.slice(k.indexOf(':')+1)];
 function setSheet(){const p=S.prof,lb=ls.get('sys7-lastbackup'),th=S.cfg.theme||document.documentElement.getAttribute('data-theme');
  return hd('','설정')+'<div class="shb"><div class="sub2">나</div><label class="fl"><span>이름</span><input class="inp" id="stname" maxlength="16" value="'+esc(p.name)+'"></label><label class="fl"><span>생일 · 넣으면 달력에 나이가 나와요</span><input class="inp" id="stbd" type="date" max="'+TODAY+'" value="'+esc(p.bd||'')+'"></label><button class="btn ghost" id="stsave">저장</button>'
  +'<div class="sub2">화면</div><div class="seg" role="radiogroup" aria-label="화면 모드">'+[['light','라이트'],['dark','다크']].map(o=>'<button role="radio" data-theme="'+o[0]+'" class="'+(th===o[0]?'on':'')+'" aria-checked="'+(th===o[0])+'">'+o[1]+'</button>').join('')+'</div>'
+ +'<div class="sub2">날씨</div><div class="rowsw"><span class="m"><b>날씨 보기</b><span>지금 날씨를 하늘에 띄우고, 하늘과 바탕을 날씨에 맞춰 바꿔요. 대략적인 위치만 이 기기에 두고, 끄면 지워요.</span></span><button class="sw'+(wxGet().on?' on':'')+'" role="switch" aria-checked="'+!!wxGet().on+'" id="wxsw" aria-label="날씨 보기"></button></div>'
  +'<div class="sub2">틀</div><div class="ql"><button class="xrow" data-open="frame" data-push="1"><span class="m"><b>하루 틀</b><small>'+S.rt.filter(r=>r.on!==false).length+'개 · 기상 · 취침과 내 루틴</small></span>'+CHEV+'</button></div>'
  +'<div class="sub2">백업</div><p class="fine">마지막 백업 · '+(lb?esc(mdK(lb))+' ('+dd(lb,TODAY)+'일 전)':'없음')+'</p><p class="fine">기록은 이 기기 안에만 있어요. 앱을 지우면 기록도 사라지니, 백업 파일을 파일 앱(아이클라우드 드라이브)에 저장해 두세요.</p><button class="btn" id="exp">백업 파일 저장</button><button class="btn ghost" data-import>백업 가져오기</button>'
  +'<div class="sub2">도움말</div><div class="ql"><button class="xrow" data-open="help" data-push="1"><span class="m"><b>쓰는 법</b><small>그날, 평판, 하루 틀, 운동, 코치</small></span>'+CHEV+'</button></div>'
  +'<button class="btn warn" id="wipe">처음부터 다시 시작</button><p class="fine ctr" style="text-align:center">system · 버전 '+VER+'</p></div>'}
-function helpSheet(){const L=['아래 탭은 오늘과 운동 둘이에요. 오늘 화면 맨 위의 하늘은 지금 시각의 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이고, 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있어요. 아래로 내리면 그날 카드, 큰 그림(년 · 월 · 목록), 오늘 목록, 그날 평가가 이어져요. 오늘 탭을 다시 누르면 맨 위로 가요.','큰 그림의 년 보기 액자 안을 위아래로 끝없이 넘기며 오늘부터 그날까지 이어진 선을 보고, 달을 누르면 그 달로 다가가요.','일정을 \'오늘과 선으로 잇기\'로 이으면 그날이 돼요. 그날까지 날마다 오늘 한 일이 그날에 가까워졌는지 멀어졌는지 4단계로 매기고, 가장 최근 평가 세 번의 합으로 평판(빛남·맑음·보통·흐림·어둠)이 정해져요. 평가하지 않은 날은 평판이 그대로예요.','하루는 자정에 바뀌어요.','하루 틀은 시작 시각만 정해요. 기본은 기상과 취침이고, 빼도 다시 넣을 수 있어요. 내 루틴을 더할 수 있고, 어느 틀이든 \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 범위는 시계판에 띠로 그려져요.','운동 탭 맨 위는 러닝이에요. 러닝은 기본으로 들어 있고, 누르면 코치와 기록이 있는 러닝 화면이 열려요.','코치는 고른 성향(다정 · 균형 · 스파르타)으로 날마다 오늘 달릴 것을 제안해요. 할게요 · 더 가볍게 · 더 세게 · 오늘은 쉴래요로 답하면, 답과 체감이 다음 제안의 강도에 반영돼요. 쉬려면 이유를 묻고, 다쳤거나 아프면 바로 쉬게 하고, 그 밖엔 최근 기록을 보고 판단해요. 사흘 넘게 달리지 않으면(쉬는 날로 남긴 날은 빼고) 한마디 해요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 코치의 안내는 일반적인 운동 안내이고 의학적 조언이 아니에요.','러닝 말고 하는 운동은 종목으로 담아요(운동 틀에서 고르거나 직접 만들기). 그림 타일의 별표를 누르면 앞으로 오고, 누르면 그 종목 화면이 열려요. 왼쪽 가장자리를 밀면 돌아가요.','큰 그림 달력의 월 보기에 운동한 날이 표시돼요. 날짜를 누르면 그날 한 운동이 나오고, 지난 날의 운동도 거기서 더할 수 있어요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','챙김은 \'언제까지 무엇을\' 해 둘 일이에요. 큰 그림 머리의 체크 단추로 더하고, 오늘 화면의 \'챙길 것\'과 달력의 그 날짜에 보여요. 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소·메모·링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.'];
+function helpSheet(){const L=['아래 탭은 오늘과 운동 둘이에요. 오늘 화면 맨 위의 하늘은 그날 해 뜨고 지는 시각에 맞춘 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이고, 설정에서 날씨를 켜면 지금 기온과 날씨가 하늘과 바탕에 얹혀요(흐림은 잿빛, 비는 빗줄기, 눈은 눈송이). 아래 탭의 유리 렌즈를 좌우로 밀어도 탭이 바뀌어요. 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있어요. 아래로 내리면 그날 카드, 큰 그림(목록 · 월 · 년), 오늘 목록, 그날 평가가 이어져요. 오늘 탭을 다시 누르면 맨 위로 가요.','큰 그림의 년 보기 액자 안을 위아래로 끝없이 넘기며 오늘부터 그날까지 이어진 선을 보고, 달을 누르면 그 달로 다가가요.','일정을 \'오늘과 선으로 잇기\'로 이으면 그날이 돼요. 그날까지 날마다 오늘 한 일이 그날에 가까워졌는지 멀어졌는지 4단계로 매기고, 가장 최근 평가 세 번의 합으로 평판(빛남·맑음·보통·흐림·어둠)이 정해져요. 평가하지 않은 날은 평판이 그대로예요.','하루는 자정에 바뀌어요.','하루 틀은 시작 시각만 정해요. 기본은 기상과 취침이고, 빼도 다시 넣을 수 있어요. 내 루틴을 더할 수 있고, 어느 틀이든 \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 범위는 시계판에 띠로 그려져요.','운동 탭 맨 위는 러닝이에요. 러닝은 기본으로 들어 있고, 누르면 코치와 기록이 있는 러닝 화면이 열려요.','코치는 고른 성향(다정 · 균형 · 스파르타)으로 날마다 오늘 달릴 것을 제안해요. 할게요 · 더 가볍게 · 더 세게 · 오늘은 쉴래요로 답하면, 답과 체감이 다음 제안의 강도에 반영돼요. 쉬려면 이유를 묻고, 다쳤거나 아프면 바로 쉬게 하고, 그 밖엔 최근 기록을 보고 판단해요. 사흘 넘게 달리지 않으면(쉬는 날로 남긴 날은 빼고) 한마디 해요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 코치의 안내는 일반적인 운동 안내이고 의학적 조언이 아니에요.','러닝 말고 하는 운동은 종목으로 담아요(운동 틀에서 고르거나 직접 만들기). 그림 타일의 별표를 누르면 앞으로 오고, 누르면 그 종목 화면이 열려요. 왼쪽 가장자리를 밀면 돌아가요.','큰 그림 달력의 월 보기에 운동한 날이 표시돼요. 날짜를 누르면 그날 한 운동이 나오고, 지난 날의 운동도 거기서 더할 수 있어요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','챙김은 \'언제까지 무엇을\' 해 둘 일이에요. 큰 그림 머리의 체크 단추로 더하고, 오늘 화면의 \'챙길 것\'과 달력의 그 날짜에 보여요. 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소·메모·링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.'];
  return hd('설정','쓰는 법')+'<ol class="fine" style="font-size:15px;color:var(--ink);padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:0">'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="fine" style="margin-top:16px">화면 점검 · '+innerWidth+'×'+innerHeight+' · 기기 '+screen.width+'×'+screen.height+(window.visualViewport?' · 보이는 '+Math.round(visualViewport.height):'')+' · 문서 '+document.documentElement.scrollHeight+(STANDALONE?' · 홈 화면 앱':'')+'</p>'}
 
 /* 하루 틀 */
@@ -1936,6 +2050,10 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(b.id==='evlk'){const on=flip(b);haptic();$('#evrw').hidden=on;$('#evuw').hidden=true;return}
  if(b.id==='evsave'){evSave();return}if(b.id==='evdel'){evDel();return}
  if(b.id==='evics'){const f=$('#evf'),e=S.ev[f.dataset.id];if(e){download('system '+e.t.replace(/[^\p{L}\p{N} ._-]/gu,'').slice(0,40)+'.ics',icsOf(e),'text/calendar');toast('캘린더 파일을 열면 추가돼요')}return}
+ /* 날씨 */
+ if(b.id==='wxon'){wxEnable();return}
+ if(b.id==='wxre'){haptic();if(wxGet().on){toast('날씨를 새로 받고 있어요');wxFetch(true)}return}
+ if(b.id==='wxsw'){if(b.classList.contains('on'))wxOff();else wxEnable();return}
  /* 러닝 코치 */
  if(D.ctone){commit(s=>{s.coach.tone=D.ctone});haptic();return}
  if(D.ca){cAnswer(D.ca);return}
@@ -1995,15 +2113,22 @@ function esEnd(){if(!ES)return;const s0=ES;ES=null;if(!s0.on)return;SUPPRESS=tru
  if(s0.dx>innerWidth*.32||(v>.5&&s0.dx>40)){el.style.transition='transform .18s ease-in,opacity .18s';el.style.transform='translateX('+innerWidth+'px)';el.style.opacity='0';setTimeout(()=>{clr();popTp()},170)}
  else{el.style.transition='transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s';el.style.transform='';el.style.opacity='';setTimeout(clr,240)}}
 document.addEventListener('touchend',esEnd,{passive:true});document.addEventListener('touchcancel',esEnd,{passive:true});
+/* 아래 탭: 유리 렌즈. 누르면 그 탭으로 미끄러지고, 탭 바를 좌우로 밀면 렌즈가 손가락을 따라오다 놓은 쪽 탭으로 간다 */
+function lensTo(i,drag){const l=$('#nav .lens');if(!l)return;l.classList.toggle('drag',!!drag);l.style.transform='translateX('+(drag?i+'px':i*100+'%')+')'+(drag?' scale(1.1,1.06)':'')}
+let LD=null;const NAV=$('#nav');
+NAV.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0],r=NAV.querySelector('.in').getBoundingClientRect();LD={x0:t.clientX,r,i0:TAB==='rec'?1:0,on:false,px:0}},{passive:true});
+NAV.addEventListener('touchmove',e=>{if(!LD)return;const t=e.touches[0],dx=t.clientX-LD.x0,W=(LD.r.width-8)/2;if(!LD.on){if(Math.abs(dx)<8)return;LD.on=true}if(e.cancelable)e.preventDefault();LD.px=Math.max(-10,Math.min(W+10,LD.i0*W+dx));lensTo(LD.px,true);const k=LD.px>W/2?1:0;$$('#nav button').forEach((b,j)=>b.classList.toggle('on',j===k))},{passive:false});
+function navEnd(){if(!LD)return;const d=LD;LD=null;if(!d.on)return;SUPPRESS=true;setTimeout(()=>{SUPPRESS=false},80);const W=(d.r.width-8)/2,i=d.px>W/2?1:0;lensTo(i);if(d.i0!==i)go(i?'rec':'today');else haptic()}
+NAV.addEventListener('touchend',navEnd,{passive:true});NAV.addEventListener('touchcancel',navEnd,{passive:true});
 /* 시계 */
 let LASTDAY=TODAY;
-function tick(){if(document.hidden||!S.prof)return;setSky();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null;if(!SHEET.length)render();return}
+function tick(){if(document.hidden||!S.prof)return;setSky();wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null;if(!SHEET.length)render();return}
  if(TAB==='today'&&!SHEET.length){renderDial();renderNow()}}
 setInterval(tick,20000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null}if(!SHEET.length)render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null}if(!SHEET.length)render()}});
 let RZT=0;addEventListener('resize',()=>{clearTimeout(RZT);RZT=setTimeout(()=>{if(TAB==='today'){renderDial();if(CALV==='y'){fitFrame();drawMap()}if(CALV==='m')drawMonth()}},120)});
 /* 시작 */
-S=load();if(S.prof&&S.cfg.theme)applyTheme(S.cfg.theme);if(S.prof)dropOld();render();
+S=load();if(S.prof&&S.cfg.theme)applyTheme(S.cfg.theme);if(S.prof)dropOld();render();if(S.prof)wxFetch();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 </script>
