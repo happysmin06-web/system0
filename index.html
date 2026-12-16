@@ -127,6 +127,8 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 .cols button{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .cols button.on{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
+.cols.c9{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.cols .dflt{background:#fff;box-shadow:inset 0 0 0 1.5px var(--sep)}
 .fl{display:flex;flex-direction:column;gap:6px}
 .fl>span,.lb{font-size:13px;color:var(--sub);font-weight:500}
 .fl2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -682,7 +684,8 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 .sky .hand circle{fill:#FFD98A}
 .sky .dclk{fill:#fff}
 .sky .dsub{fill:rgba(255,255,255,.78)}
-.rng{fill:none;stroke:#FFD98A;stroke-opacity:.75;stroke-width:7;stroke-linecap:round}
+.rng{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:7;stroke-linecap:round}
+.rng.cc{stroke-opacity:.95}
 .rng.done{stroke-opacity:.35}
 .sky .nowc{margin-top:10px;background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);border-radius:20px}
 .sky .nrow+.nrow{border-top-color:rgba(255,255,255,.22)}
@@ -1125,7 +1128,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='8.11.2',KEY='sys7';
+const VER='8.11.3',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1195,7 +1198,7 @@ function fixStore(o){const b=blank();if(o&&typeof o==='object'&&o.v===7)o=migrat
  for(const id in o.xl)if(Array.isArray(o.xl[id]))o.xl[id].forEach(e=>{if(e&&e.s!=null&&!(Array.isArray(e.s)&&e.s.length&&e.s.length<=40&&e.s.every(x=>x&&typeof x==='object'&&(num(x.r)||num(x.sec)))))delete e.s});
  /* 7.5: 시간 재기는 없앴다. 러닝은 늘 있고, 코치는 성향 · 주 몇 번 · 심박 · 날마다의 답을 담는다 */
  /* 8.1: 아침 · 점심 · 저녁 기본 틀은 없앴다. 챙김(언제까지 무엇을)은 ck */
- o.rt=o.rt.filter(r=>r&&!['bf','lunch','dinner'].includes(r.key));o.day={};/* 8.5: 하루 틀은 체크하지 않는다(예전 체크 기록은 지운다) */o.ck=o.ck.filter(x=>x&&x.id&&isDate(x.d)&&typeof x.t==='string');
+ o.rt=o.rt.filter(r=>r&&!['bf','lunch','dinner'].includes(r.key));o.rt.forEach(r=>{if(r.c!=null&&!(Number.isInteger(r.c)&&r.c>=1&&r.c<=8))delete r.c});o.day={};/* 8.5: 하루 틀은 체크하지 않는다(예전 체크 기록은 지운다) */o.ck=o.ck.filter(x=>x&&x.id&&isDate(x.d)&&typeof x.t==='string');
  delete o.tmr;if(!o.tp.some(p=>p&&p.k==='run')){const r=runTp(o.tp.map(x=>x.c));if(o.tp.some(p=>p.id==='run'))r.id=uid('p');o.tp.unshift(r)}
  const c=o.coach=o.coach&&typeof o.coach==='object'&&!Array.isArray(o.coach)?o.coach:{};if(!c.log||typeof c.log!=='object'||Array.isArray(c.log))c.log={};if(![2,3,4,5,6].includes(c.n))c.n=3;if(c.tone&&!['k','b','s'].includes(c.tone))delete c.tone;if(c.plan!=null&&!(c.plan&&typeof c.plan==='object'&&Array.isArray(c.plan.days)&&c.plan.days.length===7&&c.plan.days.every(x=>typeof x==='boolean')&&c.plan.days.some(Boolean)))delete c.plan;else if(c.plan){c.plan.same=!!c.plan.same;c.plan.str=c.plan.str!==false;if(!isDate(c.plan.at))c.plan.at=TODAY}if(c.wp!=null&&!(Array.isArray(c.wp)&&c.wp.length===7&&c.wp.every(k=>['rest','easy','long','tempo','int'].includes(k))))delete c.wp;if(c.lsn!=null){if(typeof c.lsn!=='object'||Array.isArray(c.lsn))delete c.lsn;else for(const k in c.lsn)if(!/^[a-d][1-4]$/.test(k)||!isDate(c.lsn[k]))delete c.lsn[k]}return o}
 /* 옮기거나 고친 것이 있으면(옛 판 · 7.5의 러닝 기본 · 코치 칸) 바로 저장한다 */
@@ -1598,7 +1601,7 @@ function render(){TODAY=gameDay();const p=S.prof;setSky();document.documentEleme
 /* ── 오늘 ── */
 /* 취침을 범위로 정했으면 B = 늦어도 시각(자정을 넘으면 +1440) */
 const rtEnd=r=>{if(!num(r.t2))return null;const e=norm(r.t2);return e<=r.A?e+1440:e};
-function todayItems(){const L=[];rtsOf(TODAY).forEach(r=>L.push({kind:'rt',id:r.id,n:r.n,A:r.A,B:rtEnd(r),sub:num(r.t2)?'~ '+hm(r.t2)+' 사이에 '+rtVerb(r):'',tl:rtTime(r)}));
+function todayItems(){const L=[];rtsOf(TODAY).forEach(r=>L.push({kind:'rt',id:r.id,n:r.n,A:r.A,B:rtEnd(r),c:r.c||0,sub:num(r.t2)?'~ '+hm(r.t2)+' 사이에 '+rtVerb(r):'',tl:rtTime(r)}));
  evOn(TODAY).forEach(e=>{if(!e.ad)L.push({kind:'ev',id:e.id,st:e.st,n:e.t,A:e.a,B:num(e.b)?+e.b:null,sub:e.loc||'',c:evCol(e),tl:evTime(e)})});
  return L.sort((a,b)=>a.A-b.A||(a.kind==='ev'?-1:1))}
 /* 명언: 열 때마다 무작위로 시작해, 5초마다 다음으로 바뀐다. 한 바퀴를 다 돌기 전엔 겹치지 않는다 */
@@ -1630,9 +1633,9 @@ function dialSVG(B,o){const W=o.W,R=o.R,H=2*R+76,cx=W/2,cy=H/2,rd=x=>x*Math.PI/1
  for(let i=0;i<12;i++){const x=i*30,mj=i%3===0,[x1,y1]=P2(R-25-(mj?2:0),x),[x2,y2]=P2(R-19,x);g+='<line class="dtk'+(mj?' mj':'')+'" x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'"/>';if(mj){const[nx,ny]=P2(R-36,x);g+='<text class="dnum mj" x="'+f(nx)+'" y="'+f(ny)+'">'+(i===0?12:i)+'</text>'}}
  const hits=[],labs=[];let arcs='';
  B.forEach(b=>{const th=(b.A-o.W0)/2,[x,y]=P2(R,th);
-  if(b.B){const t1=(Math.min(b.B,o.W0+720)-o.W0)/2,[x1,y1]=P2(R,t1);arcs+='<path class="rng" d="M'+f(x)+' '+f(y)+'A'+R+' '+R+' 0 '+(t1-th>180?1:0)+' 1 '+f(x1)+' '+f(y1)+'"/>'}
+  if(b.B){const t1=(Math.min(b.B,o.W0+720)-o.W0)/2,[x1,y1]=P2(R,t1);arcs+='<path class="rng'+(b.c?' cc':'')+'"'+(b.c?' style="stroke:'+col(b.c)+'"':'')+' d="M'+f(x)+' '+f(y)+'A'+R+' '+R+' 0 '+(t1-th>180?1:0)+' 1 '+f(x1)+' '+f(y1)+'"/>'}
   if(b.kind==='ev')g+='<circle class="ep" cx="'+f(x)+'" cy="'+f(y)+'" r="5.5" fill="var(--card)" stroke="'+col(b.c)+'"/>';
-  else g+='<circle class="qp" cx="'+f(x)+'" cy="'+f(y)+'" r="5.5"/>';
+  else g+='<circle class="qp" cx="'+f(x)+'" cy="'+f(y)+'" r="5.5"'+(b.c?' style="stroke:'+col(b.c)+'"':'')+'/>';
   hits.push('<circle class="hitc" cx="'+f(x)+'" cy="'+f(y)+'" r="18" data-open="'+(b.kind==='ev'?'ev:'+esc(b.id)+'|'+b.st:'rt:'+esc(b.id))+'"><title>'+esc(b.n)+'</title></circle>');
   labs.push({th,n:b.n,t:b.B?c12(b.A)+'–'+c12(b.B):c12(b.A),cls:'lb'})});
  if(arcs)g=g.replace(/(<circle class="trk"[^>]*\/>)/,'$1'+arcs);
@@ -1647,10 +1650,11 @@ function dialSVG(B,o){const W=o.W,R=o.R,H=2*R+76,cx=W/2,cy=H/2,rd=x=>x*Math.PI/1
  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+(o.h===1?'오후':'오전')+' 시계판">'+g+hits.join('')+'</svg>'}
 let FITC=null;function fitT(t,w,fs){if(!FITC)FITC=document.createElement('canvas').getContext('2d');FITC.font='600 '+fs+'px -apple-system,"Apple SD Gothic Neo",sans-serif';if(FITC.measureText(t).width<=w)return t;let s=t;while(s.length>1&&FITC.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'}
 const leftK=m=>m<1?'곧':fmtMin(m)+' 뒤';
-function renderNow(){const el=$('#nowc');if(!el||TAB!=='today')return;const a=nowA(),L=todayItems(),past=L.filter(x=>x.A<=a),fut=L.filter(x=>x.A>a);let cur=past[past.length-1]||null,nx=fut[0]||null;
+function nowItem(L,a){const fut=L.filter(x=>x.A>a);for(let i=L.length-1;i>=0;i--){const x=L[i];if(x.A>a)continue;const nxA=(L.find(y=>y.A>x.A)||{}).A,end=x.B!=null?x.B:Math.min(x.A+60,nxA!=null?nxA:1e9);if(a<end)return x}return null}
+function renderNow(){const el=$('#nowc');if(!el||TAB!=='today')return;const a=nowA(),L=todayItems(),past=L.filter(x=>x.A<=a),fut=L.filter(x=>x.A>a);let cur=nowItem(L,a),nx=fut[0]||null;
  if(!nx){const t=rtsOf(addD(TODAY,1))[0];if(t)nx={n:t.n,A:1440+t.A,tl:hm(t.t),tm:true}}
  let h='<div class="nrow"><span class="tag">지금</span><span class="m">';
- if(!cur)h+='<b>'+(L.length?'하루 시작 전':'비어 있는 하루')+'</b>';else if(cur.kind==='rt'&&S.rt.find(r=>r.id===cur.id&&r.key==='sleep'))h+='<b>잘 시간</b><small>'+esc(cur.B?hmr(cur.A,cur.B)+' 사이에 눕기':hm(cur.A)+'부터')+'</small>';else{const rr=cur.kind==='rt'&&cur.B?S.rt.find(r=>r.id===cur.id):null;h+='<b>'+esc(cur.n)+'</b><small>'+esc(rr?hmr(cur.A,cur.B)+' 사이에 '+rtVerb(rr):hm(cur.A)+'부터')+'</small>'}
+ if(!cur)h+='<b>'+(!L.length?'비어 있는 하루':past.length?'빈 시간':'하루 시작 전')+'</b>'+(past.length&&L.length?'<small>정해 둔 것이 없는 시간이에요</small>':'');else if(cur.kind==='rt'&&S.rt.find(r=>r.id===cur.id&&r.key==='sleep'))h+='<b>잘 시간</b><small>'+esc(cur.B?hmr(cur.A,cur.B)+' 사이에 눕기':hm(cur.A)+'부터')+'</small>';else{const rr=cur.kind==='rt'&&cur.B?S.rt.find(r=>r.id===cur.id):null;h+='<b>'+esc(cur.n)+'</b><small>'+esc(rr?hmr(cur.A,cur.B)+' 사이에 '+rtVerb(rr):hm(cur.A)+'부터')+'</small>'}
  h+='</span></div>';
  if(nx)h+='<div class="nrow"><span class="tag inv">다음</span><span class="m"><b>'+esc(nx.n)+'</b><small>'+(nx.tm?'내일 ':'')+esc(hm(nx.A))+'</small></span><span class="r" id="nleft">'+leftK(nx.A-a)+'</span></div>';
  el.innerHTML=h}
@@ -2921,13 +2925,14 @@ function helpSheet(){const L=['아래 탭은 오늘과 운동 둘이에요. 오�
 /* 하루 틀 */
 function frameSheet(){const B=S.rt.filter(r=>r.key),M=S.rt.filter(r=>!r.key).sort((x,y)=>adj(x.t)-adj(y.t)),miss=BASE.filter(b=>!S.rt.some(r=>r.key===b.key));
  return hd('','하루 틀')+'<p class="fine" style="margin-bottom:12px">시작 시각만 정해요. 끈 것은 오늘 화면에서 빠지고, 언제든 다시 켤 수 있어요.</p><div class="ql">'+B.map(r=>'<div class="xrow"><button class="m" data-open="rt:'+esc(r.id)+'" data-push="1" style="text-align:left;min-height:52px;justify-content:center"><b style="'+(r.on===false?'color:var(--sub)':'')+'">'+esc(r.n)+'</b><small>'+(r.on===false?'꺼 둠':esc(rtTime(r))+(r.days&&r.days.length&&r.days.length<7?' · '+dayRule(r):''))+'</small></button><button class="sw'+(r.on!==false?' on':'')+'" role="switch" aria-checked="'+(r.on!==false)+'" data-rton="'+esc(r.id)+'" aria-label="'+esc(r.n)+' 켜기"></button></div>').join('')+miss.map(b=>'<div class="xrow"><span class="m"><b style="color:var(--sub)">'+b.n+'</b><small>지운 기본 틀</small></span><button class="btn sm ghost" data-rtback="'+b.key+'">다시 넣기</button></div>').join('')+'</div>'
- +'<div class="sub2" style="margin:20px 4px 8px">내 루틴</div><div class="ql">'+M.map(r=>'<button class="xrow" data-open="rt:'+esc(r.id)+'" data-push="1"><span class="tm">'+esc(hm(r.t))+'</span><span class="m"><b>'+esc(r.n)+'</b><small>'+dayRule(r)+(r.on===false?' · 꺼 둠':'')+'</small></span>'+CHEV+'</button>').join('')+'<button class="xrow" data-open="rt:new" data-push="1" style="color:var(--acct);font-weight:600">+ 루틴 더하기</button></div>'}
+ +'<div class="sub2" style="margin:20px 4px 8px">내 루틴</div><div class="ql">'+M.map(r=>'<button class="xrow" data-open="rt:'+esc(r.id)+'" data-push="1"><span class="tm">'+esc(hm(r.t))+'</span><span class="m"><b>'+(r.c?'<i class="cdot" style="background:'+col(r.c)+';margin-right:6px"></i>':'')+esc(r.n)+'</b><small>'+dayRule(r)+(r.on===false?' · 꺼 둠':'')+'</small></span>'+CHEV+'</button>').join('')+'<button class="xrow" data-open="rt:new" data-push="1" style="color:var(--acct);font-weight:600">+ 루틴 더하기</button></div>'}
 function rtSheet(id){const nw=id==='new',r=nw?{n:'',t:1260,days:[],on:true}:S.rt.find(x=>x.id===id);if(!r)return null;const isS=r.key==='sleep',isW=r.key==='wake',rg=num(r.t2);
  let h=hd('하루 틀',nw?'새 루틴':r.n)+'<div class="shb">';
  if(!r.key)h+='<label class="fl"><span>이름</span><input class="inp" id="rtn" maxlength="16" value="'+esc(r.n)+'" placeholder="예: 영어 단어" autocomplete="off"></label>';
  h+='<label class="fl"><span>'+(isS?'눕는 시각':isW?'일어나는 시각':'시작 시각')+'</span><input class="inp" id="rtt" type="time" value="'+hm24(r.t)+'"></label>';
  h+='<div class="rowsw"><span class="m"><b>범위로 정하기</b><span>이 시각부터 이 시각 사이에 '+rtVerb(r)+'</span></span><button class="sw'+(rg?' on':'')+'" role="switch" aria-checked="'+rg+'" id="rtrg" aria-label="범위로 정하기"></button></div><label class="fl" id="rtt2w"'+(rg?'':' hidden')+'><span>늦어도</span><input class="inp" id="rtt2" type="time" value="'+hm24(rg?r.t2:r.t+30)+'"></label>';
  h+='<div class="fl"><span>요일 · 고르지 않으면 매일</span><div class="chips">'+[1,2,3,4,5,6,0].map(i=>'<button type="button" data-wd="'+i+'" class="'+((r.days||[]).includes(i)?'on':'')+'" aria-pressed="'+(r.days||[]).includes(i)+'" style="min-width:44px;justify-content:center">'+WDN[i]+'</button>').join('')+'</div></div>';
+ h+='<div class="fl"><span>시계판 색</span>'+colPick(r.c||0).replace('class="cols" role="radiogroup" aria-label="색">','class="cols c9" role="radiogroup" aria-label="색"><button type="button" data-col="0" class="dflt'+(r.c?'':' on')+'" aria-checked="'+!r.c+'" role="radio" aria-label="기본 (흰색)"></button>')+'</div>';
  h+='<button class="btn" id="rtsave" data-id="'+esc(nw?'new':r.id)+'">저장</button>';
  if(!nw)h+=r.key?'<button class="btn warn" id="rtdel" data-id="'+esc(r.id)+'">하루 틀에서 지우기</button><p class="fine">지워도 하루 틀 화면에서 다시 넣을 수 있어요.</p>':'<button class="btn warn" id="rtdel" data-id="'+esc(r.id)+'">루틴 지우기</button>';
  return h+'</div>'}
@@ -3042,10 +3047,10 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(D.rtback){const bs=BASE.find(x=>x.key===D.rtback);if(bs)commit(s=>{s.rt.push({id:bs.key,key:bs.key,n:bs.n,t:bs.t,on:true,days:[]})});refreshSheet();toast(bs.n+' · 다시 넣었어요');return}
  if(b.id==='rtrg'){const on=flip(b);$('#rtt2w').hidden=!on;return}
  if(D.wd!=null){const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);return}
- if(b.id==='rtsave'){const id=D.id,nw=id==='new',r=nw?null:S.rt.find(x=>x.id===id),n=$('#rtn')?$('#rtn').value.trim():r.n,t=parseHM($('#rtt').value),days=$$('#shc [data-wd].on').map(x=>+x.dataset.wd);
+ if(b.id==='rtsave'){const id=D.id,nw=id==='new',r=nw?null:S.rt.find(x=>x.id===id),n=$('#rtn')?$('#rtn').value.trim():r.n,t=parseHM($('#rtt').value),days=$$('#shc [data-wd].on').map(x=>+x.dataset.wd),c=Math.max(0,Math.min(NCOL,+picked('col')||0));
   if(!n){toast('이름을 적어 주세요');$('#rtn').focus();return}if(t==null){toast('시각을 정해 주세요');return}let t2=null;
   if(swOn('rtrg')){t2=parseHM($('#rtt2').value);const len=t2==null?0:((t2-t)%1440+1440)%1440;if(!len||len>720){toast('늦어도 시각은 시작 시각보다 뒤여야 해요 (12시간 안)');return}}
-  commit(s=>{const dys=days.length===7?[]:days;if(nw)s.rt.push(Object.assign({id:uid('r'),n,t,days:dys,on:true},t2!=null?{t2}:{}));else{const x=s.rt.find(y=>y.id===id);x.n=n;x.t=t;x.days=dys;if(t2!=null)x.t2=t2;else delete x.t2}});backOrClose();refreshSheet();toast(nw?'루틴을 더했어요':'저장했어요');return}
+  commit(s=>{const dys=days.length===7?[]:days;if(nw)s.rt.push(Object.assign({id:uid('r'),n,t,days:dys,on:true},t2!=null?{t2}:{},c?{c}:{}));else{const x=s.rt.find(y=>y.id===id);x.n=n;x.t=t;x.days=dys;if(t2!=null)x.t2=t2;else delete x.t2;if(c)x.c=c;else delete x.c}});backOrClose();refreshSheet();toast(nw?'루틴을 더했어요':'저장했어요');return}
  if(b.id==='rtdel'){const r=S.rt.find(x=>x.id===D.id);if(!r)return;confirmDel(qo(r.n),()=>{commit(s=>{s.rt=s.rt.filter(x=>x.id!==r.id)});backOrClose();refreshSheet();toast('지웠어요')});return}
  /* 일정 */
  if(b.id==='evad'){const on=flip(b);$('#evaw').hidden=on;$('#evd2w').hidden=!on;$('#evbw').hidden=on;return}
