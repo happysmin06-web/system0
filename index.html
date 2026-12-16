@@ -1046,7 +1046,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .pcta .m{flex:1;display:flex;flex-direction:column;gap:3px}.pcta .m b{font-size:17px;font-weight:800}.pcta .m small{font-size:13px;color:var(--sub);line-height:1.4;word-break:keep-all}
 .pcta .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pcd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.pcd button{padding:0;min-width:0;min-height:46px;border-radius:14px;background:var(--well);font-size:15px;font-weight:700;color:var(--sub);box-shadow:var(--inset)}
+.pcd button{padding:0;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;border-radius:14px;background:var(--well);font-size:15px;font-weight:700;color:var(--sub);box-shadow:var(--inset)}
 .pcd button.on{color:#fff;background:var(--grad);box-shadow:var(--gsh)}
 .seg button.dim{opacity:.45}
 .pcw{color:var(--sgw)}
@@ -1125,7 +1125,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='8.11.0',KEY='sys7';
+const VER='8.11.1',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
