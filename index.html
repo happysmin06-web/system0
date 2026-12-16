@@ -1060,6 +1060,41 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .pck b{font-size:14px;font-weight:600;word-break:keep-all}
 .pck.on{box-shadow:inset 0 0 0 2px var(--acct);background:color-mix(in srgb,var(--acct) 9%,var(--card))}.pck.on b{font-weight:800}
 .pck:not(.on) .tic{filter:grayscale(.85);opacity:.6}
+/* 코치 상담: 한 갈래씩 */
+.pqw2{display:flex;flex-direction:column;min-height:min(620px,calc(100dvh - 210px))}
+.pqw2>.pqf{margin-top:auto;padding-top:16px}
+.pqbar{height:5px;border-radius:3px;background:var(--fill);overflow:hidden;margin:2px 0 18px}
+.pqbar i{display:block;height:100%;border-radius:3px;background:var(--grad);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.pqs .csay .cm,.pcr .csay .cm{background:var(--well);color:var(--ink);font-size:16.5px;font-weight:700;line-height:1.45;padding:11px 14px;word-break:keep-all}
+.pcr .csay .cm{font-size:15px;font-weight:600}
+.pqs .csay .cav,.pcr .csay .cav{box-shadow:0 0 0 2px var(--acct)}
+.pqh{margin:10px 2px 0;word-break:keep-all}
+.pqo{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.pqb{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:100%;min-height:64px;padding:12px 16px;border-radius:18px;background:var(--well);text-align:left;box-shadow:inset 0 0 0 1.5px transparent;transition:transform .12s ease}
+.pqb b{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.pqb small{font-size:13.5px;color:var(--sub);line-height:1.4;word-break:keep-all}
+.pqb:active{transform:scale(.98)}
+.pqb.on{box-shadow:inset 0 0 0 2px var(--acct);background:color-mix(in srgb,var(--acct) 9%,var(--card))}
+.pqo.sm{gap:8px}.pqo.sm .pqb{min-height:54px;padding:9px 16px}.pqo.sm .pqb b{font-size:16px}
+.pqd{margin-top:18px}.pqn{margin-top:14px}.pqdt{margin-top:18px}
+.pqf{display:flex;justify-content:space-between;align-items:center;margin-top:16px;min-height:32px}
+.pqf small{font-size:12.5px;color:var(--sub)}
+.pcr{display:flex;flex-direction:column;gap:14px}
+.pcdir2{display:flex;flex-direction:column;gap:4px;padding:2px 2px 0}
+.pcdir2 b{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25;word-break:keep-all}
+.pcdir2 small{font-size:14px;color:var(--sub);font-weight:600}
+.pcxs{display:flex;flex-wrap:wrap;gap:6px}
+.pxc{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:12px;background:var(--well)}
+.pxc b{font-size:13.5px;font-weight:600}
+.pcwhy{background:var(--well);border-radius:16px;padding:12px 14px}
+.pcwhy>b{font-size:14px;font-weight:800}
+.pcwhy ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.pcwhy li{font-size:13.5px;line-height:1.5;word-break:keep-all}
+.pcr .btn.ghost{margin-top:-4px}
+.pcrb{align-self:center}
+.pcdir{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--well)}
+.pcdir .m{flex:1;display:flex;flex-direction:column;gap:2px}.pcdir .m b{font-size:16px;font-weight:800;word-break:keep-all}.pcdir .m small{font-size:12.5px;color:var(--sub)}
+.pcta.pcre{margin:0;background:var(--well);box-shadow:none}
 
 </style>
 </head>
@@ -1128,7 +1163,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='8.11.4',KEY='sys7';
+const VER='8.12.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1200,7 +1235,7 @@ function fixStore(o){const b=blank();if(o&&typeof o==='object'&&o.v===7)o=migrat
  /* 8.1: 아침 · 점심 · 저녁 기본 틀은 없앴다. 챙김(언제까지 무엇을)은 ck */
  o.rt=o.rt.filter(r=>r&&!['bf','lunch','dinner'].includes(r.key));o.rt.forEach(r=>{if(r.c!=null&&!(Number.isInteger(r.c)&&r.c>=1&&r.c<=8))delete r.c});o.day={};/* 8.5: 하루 틀은 체크하지 않는다(예전 체크 기록은 지운다) */o.ck=o.ck.filter(x=>x&&x.id&&isDate(x.d)&&typeof x.t==='string');
  delete o.tmr;if(!o.tp.some(p=>p&&p.k==='run')){const r=runTp(o.tp.map(x=>x.c));if(o.tp.some(p=>p.id==='run'))r.id=uid('p');o.tp.unshift(r)}
- const c=o.coach=o.coach&&typeof o.coach==='object'&&!Array.isArray(o.coach)?o.coach:{};if(!c.log||typeof c.log!=='object'||Array.isArray(c.log))c.log={};if(![2,3,4,5,6].includes(c.n))c.n=3;if(c.tone&&!['k','b','s'].includes(c.tone))delete c.tone;if(c.plan!=null&&!(c.plan&&typeof c.plan==='object'&&Array.isArray(c.plan.days)&&c.plan.days.length===7&&c.plan.days.every(x=>typeof x==='boolean')&&c.plan.days.some(Boolean)))delete c.plan;else if(c.plan){c.plan.same=!!c.plan.same;c.plan.str=c.plan.str!==false;if(!isDate(c.plan.at))c.plan.at=TODAY}if(c.wp!=null&&!(Array.isArray(c.wp)&&c.wp.length===7&&c.wp.every(k=>['rest','easy','long','tempo','int'].includes(k))))delete c.wp;if(c.lsn!=null){if(typeof c.lsn!=='object'||Array.isArray(c.lsn))delete c.lsn;else for(const k in c.lsn)if(!/^[a-d][1-4]$/.test(k)||!isDate(c.lsn[k]))delete c.lsn[k]}return o}
+ const c=o.coach=o.coach&&typeof o.coach==='object'&&!Array.isArray(o.coach)?o.coach:{};if(!c.log||typeof c.log!=='object'||Array.isArray(c.log))c.log={};if(![2,3,4,5,6].includes(c.n))c.n=3;if(c.tone&&!['k','b','s'].includes(c.tone))delete c.tone;if(c.plan!=null&&!(c.plan&&typeof c.plan==='object'&&Array.isArray(c.plan.days)&&c.plan.days.length===7&&c.plan.days.every(x=>typeof x==='boolean')&&c.plan.days.some(Boolean)))delete c.plan;else if(c.plan){c.plan.same=!!c.plan.same;c.plan.str=c.plan.str!==false;if(!isDate(c.plan.at))c.plan.at=TODAY;const P=c.plan,bad=(k,ok)=>{if(P[k]!=null&&!ok(P[k]))delete P[k]},inn=A=>x=>A.includes(x),str=x=>typeof x==='string'&&x.length<=300;bad('sx',inn([2,3,4]));bad('sp',inn(['F','UL']));bad('g',inn(['fit','run','lose','mus']));bad('lv',inn([0,1,2,3]));bad('sl',inn([0,1,2]));bad('pain',inn(['no','leg','back','up']));bad('tm',inn([30,45,60,90]));bad('eq',inn(['gym','home']));bad('title',str);bad('sum',str);bad('rec',x=>x&&typeof x==='object'&&[2,3,4,5,6].includes(x.n)&&[2,3,4].includes(x.sx));bad('lvI',x=>x&&typeof x==='object'&&num(x.n)&&num(x.lg));bad('why',x=>Array.isArray(x)&&x.length<=8&&x.every(str));if(P.noH!=null)P.noH=P.noH===true}if(c.wp!=null&&!(Array.isArray(c.wp)&&c.wp.length===7&&c.wp.every(k=>['rest','easy','long','tempo','int'].includes(k))))delete c.wp;if(c.lsn!=null){if(typeof c.lsn!=='object'||Array.isArray(c.lsn))delete c.lsn;else for(const k in c.lsn)if(!/^[a-d][1-4]$/.test(k)||!isDate(c.lsn[k]))delete c.lsn[k]}return o}
 /* 옮기거나 고친 것이 있으면(옛 판 · 7.5의 러닝 기본 · 코치 칸) 바로 저장한다 */
 function load(){const raw=ls.get(KEY);let o=null;try{o=JSON.parse(raw||'null')}catch(e){o=null}const r=fixStore(o);if(r.prof){const j=JSON.stringify(r);if(j!==raw)ls.set(KEY,j)}return r}
 function save(){ls.set(KEY,JSON.stringify(S))}
@@ -2214,7 +2249,7 @@ const PLAN={2:['easy','long'],3:['easy','H','long'],4:['easy','H','easy','long']
 function hardKind(st){if(st.n28<8)return 'tempo';for(let i=st.P.length-1;i>=0;i--){const e=st.P[i];if(e.d<addD(TODAY,-42))break;if(e.d>=st.w)continue;const k=kindOf(st,e);if(isHard(k))return k==='tempo'?'int':'tempo'}return 'tempo'}
 /* 가벼운 주: 가벼운 주 없이 3주를 내리 채웠으면(주 n번) 이번 주는 짧고 쉽게(힘든 날 없이). 지난 16주를 앞에서부터 센다 */
 function lightWeek(st){const n=st.nT;let run=0;for(let i=16;i>=1;i--){const a=addD(st.w,-7*i),b=addD(a,6),c=st.A.filter(e=>e.d>=a&&e.d<=b).length;if(run>=3)run=0;else run=c>=n?run+1:0}return run>=3}
-function cPlan(st){const rc=raceOf(st),tp=rc&&rc.dr<=7,lt=!tp&&lightWeek(st),hk=hardKind(st),pl=PLAN[st.nT].map(k=>tp?'easy':k==='H'?(st.n28<6||lt?'easy':hk):k),rem=pl.slice(),done=st.W.map(e=>kindOf(st,e));
+function cPlan(st){const rc=raceOf(st),tp=rc&&rc.dr<=7,lt=!tp&&lightWeek(st),hk=hardKind(st),nh=!!(planOf()||{}).noH,pl=PLAN[st.nT].map(k=>tp?'easy':k==='H'?(st.n28<6||lt||nh?'easy':hk):k),rem=pl.slice(),done=st.W.map(e=>kindOf(st,e));
  done.forEach(k=>{let i=isHard(k)?rem.findIndex(isHard):rem.indexOf(k);if(i<0)i=rem.indexOf('easy');if(i<0&&rem.length)i=0;if(i>=0)rem.splice(i,1)});return{pl,done,rem,lt,tp}}
 /* 오늘의 기본 제안 (답하기 전) */
 /* 마지막 달리기 뒤 4일 안에 아프거나 다쳐서 쉬었으면 그 이유 */
@@ -2229,10 +2264,12 @@ function raceReady(st,rc){if(!rc||!rc.km||rc.km<15||rc.dr<21)return '';const nee
 const RACEKM=n=>{const m=/(\d+(?:\.\d+)?)\s*(km|k|킬로)/i.exec(n||'');if(m)return +m[1];if(/하프/.test(n))return 21.1;if(/마라톤|풀코스/.test(n))return 42.2;return null};
 const isRaceName=n=>/마라톤|하프|대회|레이스|풀코스|\d\s*(km|k|킬로)/i.test(n||'');
 function cBase(st){const g=S.coach.log[st.yd],pl=cPlan(st),dow=(pd(TODAY).getDay()+6)%7,left=7-dow,lk=st.last?kindOf(st,st.last):null;
+ const rc=raceOf(st);if(rc&&rc.dr===0)return{k:'race',r:'raceDay'};if(rc&&rc.dr===1)return{k:'rest',r:'raceEve'};
+ /* 고르지 않은 요일은 첫 달리기 · 아프고 난 뒤보다 먼저 쉰다 */
+ const PP=planOf();if(PP&&!PP.days[dow])return{k:'rest',r:'off'};
  if(!st.P.length)return{k:'easy',r:'first'};
  const il=afterIll(st);if(il)return{k:'easy',r:'after_'+il,f:.6};
- const rc=raceOf(st);if(rc){if(rc.dr===0)return{k:'race',r:'raceDay'};if(rc.dr===1)return{k:'rest',r:'raceEve'};if(rc.dr<=7)return{k:'easy',r:'taper1',f:.7}}
- const PP=planOf();if(PP&&!PP.days[dow])return{k:'rest',r:'off'};
+ if(rc&&rc.dr<=7)return{k:'easy',r:'taper1',f:.7};
  if(!pl.rem.length)return{k:'rest',r:'target'};
  if(st.streak>=3)return{k:'rest',r:'streak'};
  if(st.lastY&&st.lastFl>=6)return{k:'rest',r:'fl6'};
@@ -2477,7 +2514,7 @@ function legsRecent(){const r=partRecent('leg',null);return r?{n:r.p.n,w:r.d===T
 function hardRunRecent(){const p=runP();if(!p)return null;const st=cSt(),L=st.A.filter(e=>e.d>=ydOf()&&e.d<=TODAY);for(let i=L.length-1;i>=0;i--){const e=L[i],k=kindOf(st,e);if(isHard(k)||k==='long'||(e.fl||0)>=5)return{k:isHard(k)||k==='long'?KN[k]:'힘든 달리기',w:e.d===TODAY?'오늘':'어제'}}return null}
 /* 다음 제안 (근력) */
 function sNext(p){const L=xlOf(p.id).filter(e=>setsOf(p,e).length),md=smode(p),R0={p,md};
- if(!L.length)return Object.assign(R0,{t:'첫 기록부터',why:'한 번 남기면 그 기록으로 다음 무게와 횟수를 정해 드려요.',mood:'ok'});
+ if(!L.length)return Object.assign(R0,planOf()?{t:md==='kr'?'가벼운 무게 × 10회 · 3세트':md==='s'?'20~30초 · 3세트':'편하게 되는 만큼 · 3세트',why:'처음엔 2~3회는 더 할 수 있을 만큼 가볍게 시작해요. 한 번 남기면 그 기록으로 다음 무게와 횟수를 정해 드려요.',mood:'ok'}:{t:'첫 기록부터',why:'한 번 남기면 그 기록으로 다음 무게와 횟수를 정해 드려요.',mood:'ok'});
  const e=L[L.length-1],fl=e.fl||0;let o;
  if(md==='kr'){const A=setsOf(p,e).filter(x=>num(x.kg)&&+x.kg>0&&num(x.r)&&+x.r>0);if(!A.length)return Object.assign(R0,{t:'무게와 횟수를 남겨 주세요',why:'세트마다 무게와 횟수가 있어야 다음을 정해요.',mood:'ok'});
   const W=Math.max(...A.map(x=>+x.kg)),R=A.filter(x=>+x.kg===W).map(x=>+x.r),n=R.length,[lo,hi]=repRange(p,L),inc=incOf(p,W),top=x=>{const B=setsOf(p,x).filter(y=>num(y.kg));return B.length?Math.max(...B.map(y=>+y.kg)):null},sumAt=x=>setsOf(p,x).filter(y=>+y.kg===W).reduce((a,y)=>a+(+y.r||0),0);
@@ -2599,15 +2636,15 @@ function exOf(t,L){L=L||strList();const f=t==='F'?L:t==='L'?L.filter(p=>['leg','
 const legsIn=t=>t==='F'||t==='L',ovl=(a,b)=>a==='F'||b==='F'||a===b,cdist=(a,b)=>{const x=Math.abs(a-b);return Math.min(x,7-x)};
 let TPLC=null;
 function weekTpl(P,n,L){P=P||planOf();if(!P)return null;L=L||strList();const av=[0,1,2,3,4,5,6].filter(i=>P.days[i]);n=Math.max(0,Math.min(n||S.coach.n||3,av.length));
- const key=JSON.stringify([P.days,!!P.same,P.str!==false,n,L.map(p=>(p.k||p.id)+':'+partOf(p))]);if(TPLC&&TPLC.k===key)return TPLC.v;
+ const key=JSON.stringify([P.days,!!P.same,P.str!==false,n,P.sx||0,P.sp||'',!!P.noH,L.map(p=>(p.k||p.id)+':'+partOf(p))]);if(TPLC&&TPLC.k===key)return TPLC.v;
  const T=[0,1,2,3,4,5,6].map(()=>({run:null,str:null})),runD=[];
- if(n>0){const K=(PLAN[n]||PLAN[3]).slice();
+ if(n>0){const K=(PLAN[n]||PLAN[3]).map(k=>P.noH&&k==='H'?'easy':k);
   if(K.includes('long')){const ld=P.days[5]?5:P.days[6]?6:av[av.length-1];T[ld].run='long';runD.push(ld)}
   const pick=(bonus)=>{const c=av.filter(i=>!runD.includes(i));if(!c.length)return null;return c.map(i=>({i,s:(runD.length?Math.min(...runD.map(j=>cdist(i,j))):3)*10+(bonus?bonus(i):0)})).sort((a,b)=>b.s-a.s||a.i-b.i)[0].i};
   if(K.includes('H')){const h=pick(i=>i>=1&&i<=3?2:0);if(h!=null){T[h].run='H';runD.push(h)}}
   K.filter(k=>k==='easy').forEach(()=>{const e=pick();if(e!=null){T[e].run='easy';runD.push(e)}})}
- let sp=P.str===false?null:splitOf(L),m=0,note='';
- if(sp){const want=sp==='F'?['F','F']:['L','U','L','U'],cand=av.filter(i=>P.same||!T[i].run),hl=L.some(p=>partOf(p)==='leg'),lg=t=>legsIn(t)&&hl;
+ let sp=P.str===false||!L.length?null:P.sx?(P.sp==='UL'&&splitOf(L)==='UL'?'UL':'F'):splitOf(L),m=0,note='';
+ if(sp){const nx=P.sx?(sp==='F'?Math.min(3,P.sx):Math.min(4,P.sx)):(sp==='F'?2:4),want=sp==='F'?Array(nx).fill('F'):['L','U','L','U'].slice(0,nx),cand=av.filter(i=>P.same||!T[i].run),hl=L.some(p=>partOf(p)==='leg'),lg=t=>legsIn(t)&&hl;
   const legal=(t,i,pl)=>{if(pl.some(x=>x.i===i))return false;if(pl.some(x=>ovl(t,x.t)&&cdist(i,x.i)<2))return false;if(lg(t)){const nx=T[(i+1)%7].run;if(nx==='long'||nx==='H')return false}return true};
   const score=pl=>{let s=0;const has=i=>T[i].run||pl.some(x=>x.i===i);if(![0,1,2,3,4,5,6].some(i=>!has(i)))s+=20;
    pl.forEach(x=>{if(lg(x.t)&&T[(x.i+6)%7].run==='long')s+=3;if(T[x.i].run==='long')s+=4;if(lg(x.t)&&P.same&&runD.some(j=>T[j].run==='H')&&T[x.i].run!=='H')s+=1;if(!lg(x.t)&&T[x.i].run==='H')s+=1});
@@ -2629,8 +2666,6 @@ function strToday(P,W){if(!W||!W.sp)return null;const i=dowOf(TODAY),L=strList()
  if(!t)return null;const ex=exOf(t,L);if(!ex.length)return null;
  const yd=ydOf(),dn=ex.filter(p=>xlOf(p.id).some(e=>e.d===TODAY)),hit=dn.length?null:ex.find(p=>{const pt=partOf(p);return S.tp.some(q=>trk(q)==='str'&&(q.id===p.id||(pt&&partOf(q)===pt))&&xlOf(q.id).some(e=>e.d===yd))});
  return{t,ex,ct,hit,dn}}
-/* 코치 상담 미리 보기용: 아직 담지 않은 종목도 틀에 넣어 본다 */
-function pcList(){return [...PCD.picks].map(x=>x.startsWith('k:')?Object.assign({id:x},catOf(x.slice(2))):tpOf(x)).filter(Boolean)}
 /* ── 운동 탭 맨 위: 오늘의 운동 ── */
 function todayCard(){const P=planOf();if(!P)return pcCTA()+runHero();
  const W=weekTpl(P),i=dowOf(TODAY),rp=runP(),C=rp&&S.coach.tone?cToday():null,ST=strToday(P,W),Z=zones();
@@ -2661,7 +2696,7 @@ function todayCard(){const P=planOf();if(!P)return pcCTA()+runHero();
   else{step({h:'근력 · '+SNM[ST.t],s:(runPlan||runDone)?(P.same?'달리고 나서 해요. 되도록 몇 시간 뒤가 좋아요.':''):'워밍업 5분 · 가볍게 걷기, 첫 종목은 가벼운 무게로 한 세트'});
    ST.ex.forEach(p=>{const L=xlOf(p.id),d=L.filter(e=>e.d===TODAY).pop();if(d){step({t:p.n,s:setsText(p,d)||summE(p,d),open:'xr:'+p.id+'|'+d.id,done:1,tic:p});return}const o=sNext(p);step({t:p.n,s:o.t,open:'xr:'+p.id+'|new||s',tic:p})})}}
  if(R.length)step({t:'마무리 · 정적 스트레칭 5분',s:'종아리 · 허벅지 앞뒤 · 엉덩이 20~30초씩'});
- else{step({t:'가볍게 걷기 20분',s:'하고 싶으면'});step({t:'스트레칭 10분',s:'하고 싶으면'})}
+ else{if(P.g==='lose')step({t:'걷기 30분',s:'살 빼기엔 쉬는 날 걷기가 도움이 돼요'});else step({t:'가볍게 걷기 20분',s:'하고 싶으면'});step({t:'스트레칭 10분',s:'하고 싶으면'})}
  let n=0;const lis=R.map(r=>{if(r.h)return '<li class="tsh"><b>'+esc(r.h)+'</b>'+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</li>';n++;const inner='<i>'+(r.done?'✓':n)+'</i>'+(r.tic?tic(r.tic,'sm'):'')+'<span class="m"><b>'+esc(r.t)+'</b>'+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</span>';
   return '<li class="ts'+(r.done?' done':'')+(r.open?' do':'')+'">'+(r.open?'<button data-open="'+esc(r.open)+'" data-push="1">'+inner+CHEV+'</button>':'<div>'+inner+'</div>')+'</li>'}).join('');
  let btn='';
@@ -2679,36 +2714,169 @@ function weekStrip(P,W){const w=wkStart(TODAY),rp=runP(),L=strList();
   return '<div class="wsd'+(d===TODAY?' now':'')+(off?' off':'')+(d<TODAY?' past':'')+'"><small>'+WDN7[i]+'</small><span class="wr">'+(t.run?'<i class="'+(rd?'ok':'')+'" style="--kc:'+ZC(t.run==='H'?2:KZ[t.run])+'" title="'+(t.run==='H'?'힘든 달리기':KN[t.run])+'"></i>':rd?'<i class="ok x" style="--kc:'+ZC(1)+'"></i>':'')+(t.str?'<em class="'+(sd?'ok':'')+'">'+SNM[t.str]+'</em>':sd?'<em class="ok">근력</em>':'')+'</span>'+(miss?'<b class="ms" aria-label="빠짐">·</b>':'')+'</div>'}).join('');
  const rest=[0,1,2,3,4,5,6].filter(i=>!W.T[i].run&&!W.T[i].str).length;
  return '<div class="wsb"><div class="wsr">'+cells+'</div><p class="fine">달리기 '+W.n+'번'+(W.sp?' · 근력 '+W.m+'번('+(W.sp==='F'?'온몸':'상체 · 하체')+')':'')+' · 쉬는 날 '+rest+'일'+(W.note?' · '+esc(W.note):'')+'</p></div>'}
-function pcCTA(){return '<button class="pcta" data-open="pc">'+AV('ok')+'<span class="m"><b>코치와 상담하고 한 주를 짜요</b><small>요일 · 달리기 횟수 · 근력 종목만 고르면, 날마다 할 일과 순서를 알려 줘요</small></span>'+CHEV+'</button>'}
-/* ── 코치 상담 창 ── */
+
+/* ───── 코치 상담: 한 갈래씩 묻고(가지치기), 코치가 한 주를 설계한다 ─────
+   묻는 순서: 성향 → 목표 → (달리기 실력이면) 대회 → (새 대회면) 날짜 → (기록이 모자라면) 수준 → 아픈 곳 → 요일 → 시간
+             → (근력 기록이 없으면) 장소 → (헬스장이고 기록이 모자라면) 근력 경험 → (요일이 빠듯하고 시간이 되면) 같은 날.
+   이미 아는 것은 묻지 않는다: 고른 성향, 최근 4주 달리기 기록(수준), 최근 8주 근력 기록(장소 · 경험), 앞 답으로 필요 없어진 갈래.
+   설계는 지금 기록과 답만 본다. 앞날의 기록은 점치지 않는다. 정한 뒤 다시 열면 고치기 화면(모든 값을 한 화면에서).
+
+   설계 규칙
+   달리기 횟수: 수준(거의 안 함 3 · 가끔 3 · 주 2~3번 4 · 주 4번 넘게 5)에서 시작해
+     달리기 실력 → 주 2~3번 이상이면 +1, 하프 넘는 대회면 4번은 · 근력 · 근육 → 2번(주 2~3번 이상 3번) · 건강 · 체력 → 4번까지
+     · 무릎 · 발 · 정강이가 아프면 3번까지 · 고른 요일 수와 6번을 넘지 않게, 적어도 2번.
+   힘든 날(템포런 · 인터벌): 근력 · 근육 목표나 하체 통증이면 넣지 않는다. 그 밖엔 날마다의 코치 규칙(최근 4주 6번 넘게)대로.
+   근력: 근력 · 근육 → 주 3번 온몸(처음 · 집 · 요일 4일 미만) 또는 4번 상체 · 하체, 그 밖 → 주 2번 온몸.
+     한 번에 하는 종목 수는 시간으로(30분 3 · 45분 4 · 1시간 5 · 넘게 6). 종목은 자리(하체 · 밀기 · 당기기 · 몸통)마다
+     경험과 장소에 맞는 것 중 최근에 기록한 종목을 먼저, 아픈 곳에 무리가 가는 동작은 뺀다.
+   자리: 같은 날 없이 한 주 틀을 짜 보고, 근력이 다 안 들어가면(그리고 시간이 45분 넘으면) 같은 날을 묻는다.
+     그래도 모자라면 근력 · 근육은 달리기를, 그 밖은 근력을 줄인다(근력이 한 번도 안 들어가면 그때만 달리기를 한 번 줄인다). */
+const GOALN={fit:'건강 · 체력',run:'달리기 실력',lose:'살 빼기',mus:'근력 · 근육'};
+const LVN=['거의 안 달려요','가끔 달려요','주 2~3번 달려요','주 4번 넘게 달려요'];
+const PAINN={no:'아픈 곳 없음',leg:'무릎 · 발 · 정강이',back:'허리',up:'어깨 · 팔'};
+const TMN={30:'30분',45:'45분',60:'1시간',90:'1시간 넘게'};
+const RKM=[[5,'5km 대회'],[10,'10km 대회'],[21.1,'하프 마라톤'],[42.2,'풀코스 마라톤']];
+const LVS=['거의 안 달림','가끔 달림','주 2~3번','주 4번 넘게'],PAINS={leg:'무릎 · 발 아픔',back:'허리 아픔',up:'어깨 · 팔 아픔'};
+/* 기록으로 아는 것 */
+function lvInfer(){if(!runP())return null;const st=cSt();if(st.n28<4)return null;const lg=st.long28||0,tm=st.typMin||0,n=st.n28;return{lv:n>=14&&lg>=10?3:n>=8&&(tm>=25||lg>=5)?2:1,n,lg}}
+function strRec(){const f=addD(TODAY,-56),D=new Set(),W=new Set(),B=new Set();S.tp.filter(p=>trk(p)==='str').forEach(p=>{const md=smode(p);xlOf(p.id).forEach(e=>{if(e.d<f||e.d>=TODAY)return;D.add(e.d);if(md==='kr')W.add(e.d);else if(md==='r')B.add(e.d)})});return{n:D.size,w:W.size,b:B.size}}
+function slInfer(){const r=strRec();return r.n>=16?2:r.n>=6?1:null}
+function eqInfer(){const r=strRec();return r.w>=3?'gym':r.b>=3?'home':null}
+const raceEvs=()=>ddLive().filter(x=>x.d>TODAY&&(isRaceName(x.n)||RACEKM(x.n))).slice(0,3);
+/* 종목 고르기: 자리마다 후보(경험 있음 g · 처음 b · 집 h) */
+const SLOTS={legA:{g:['squat','legp'],b:['legp','squat'],h:['sq0']},legB:{g:['dead','lunge','legp'],b:['lunge','legp'],h:['lunge']},legC:{g:['lunge','legp'],b:['legp','lunge'],h:['lunge']},
+ pushA:{g:['bench','pu'],b:['bench','pu'],h:['pu']},pushB:{g:['ohp','dips'],b:['ohp','pu'],h:[]},pullA:{g:['brow','lat'],b:['lat','brow'],h:[]},pullB:{g:['lat','pull','curl'],b:['curl'],h:[]},
+ core:{g:['plank','su'],b:['plank','su'],h:['plank','su']},core2:{g:['su'],b:['su'],h:['su']},arm:{g:['curl'],b:['curl'],h:[]}};
+const FSL=['legA','pushA','pullA','core','legB','pushB','core2'],LSL=['legA','legB','core','legC','core2'],USL=['pushA','pullA','pushB','pullB','arm'];
+const NOP={leg:['lunge'],back:['dead','brow','squat'],up:['ohp','dips']};
+function pickEx(eq,sl,pain,c,sp){const tier=eq==='home'?'h':sl>=1?'g':'b',ban=NOP[pain]||[],used=new Set(),rec=new Set(),f=addD(TODAY,-56);
+ S.tp.forEach(p=>{if(trk(p)==='str'&&p.k&&xlOf(p.id).some(e=>e.d>=f))rec.add(p.k)});
+ const take=sl2=>{let C=SLOTS[sl2][tier].slice();if(tier==='h'&&/^pull/.test(sl2)&&rec.has('pull'))C=['pull'];C=C.filter(k=>!ban.includes(k)&&!used.has(k));const k=C.find(x=>rec.has(x))||C[0];if(k)used.add(k);return k};
+ const run=(L,cnt)=>{const o=[];for(const x of L){if(o.length>=cnt)break;const k=take(x);if(k)o.push(k)}return o};
+ const ks=sp==='UL'?run(LSL,c).concat(run(USL,c)):run(FSL,c);
+ const L=ks.map(k=>S.tp.find(p=>p.k===k&&trk(p)==='str')||Object.assign({id:'k:'+k},catItem(k)));return{ks,L,ids:L.map(p=>p.id)}}
+/* 설계 */
+function pcDesign(A,days){const D=days.filter(Boolean).length,g=A.g||'fit',lv=A.lv!=null?A.lv:1,pain=A.pain||'no',tm=A.tm||45,eq=A.eq||'gym',sl=A.sl!=null?A.sl:0;
+ const ev=typeof A.rc==='string'&&A.rc.startsWith('ev:')?S.ev[A.rc.slice(3)]||null:null,rk=typeof A.rc==='number'&&A.rc>0?A.rc:ev?RACEKM(ev.t):null,rd=ev?ev.d:A.rd||null;
+ const base=[3,3,4,5][lv]||3;let n=base;
+ if(g==='run'){if(lv>=2)n=base+1;if(rk>=21&&lv>=1)n=Math.max(n,4)}else if(g==='mus')n=lv>=2?3:2;else if(g==='fit')n=Math.min(n,4);
+ if(pain==='leg')n=Math.min(n,3);
+ const want=n;n=Math.max(2,Math.min(n,D,6));
+ const noH=g==='mus'||pain==='leg',sx=g==='mus'?(sl===0||eq==='home'||D<4?3:4):2,sp=sx===4?'UL':'F',c={30:3,45:4,60:5,90:6}[tm]||4,ex=pickEx(eq,sl,pain,c,sp),same=A.same===true&&tm>=45;
+ const tpl=k=>weekTpl({days,same,str:true,sx,sp,noH},k,ex.L),full=W=>!!W.sp&&W.m>=sx;
+ let W=tpl(n),cut='';const short=!full(W);
+ if(short){if(g==='mus'){let k=n;while(k>2&&!full(W)){k--;W=tpl(k)}if(k<n){cut='근력 자리를 내려고 달리기를 주 '+k+'번으로 줄였어요.';n=k}}
+  else if(!W.sp||!W.m){if(n>2){const W2=tpl(n-1);if(W2.sp&&W2.m>0){W=W2;n--;cut='근력이 한 번도 안 들어가서 달리기를 주 '+n+'번으로 줄였어요.'}}}}
+ const m=W.sp?W.m:0,rest=[0,1,2,3,4,5,6].filter(i=>!W.T[i].run&&!W.T[i].str).length,restSel=[0,1,2,3,4,5,6].filter(i=>days[i]&&!W.T[i].run&&!W.T[i].str).length,ul=W.sp==='UL';
+ const rname=ev?ev.t:rk?(RKM.find(r=>r[0]===rk)||[0,fmtKm(rk)+'km 대회'])[1]:'',title=g==='run'?(rname?rname+' 준비':'달리기 실력'):GOALN[g];
+ const lvI=A.lvI||null,st=runP()?cSt():null,hOk=!noH&&st&&st.n28>=6,why=[];
+ const sk=ul?'상체 · 하체 나눠서':'온몸';
+ if(g==='fit')why.push('건강 · 체력이 목표라 무리 없이 꾸준히가 먼저예요. 달리기 '+n+'번은 대부분 편하게'+(m?', 근력 '+m+'번은 '+sk+'으로.':'.'));
+ else if(g==='run')why.push((rname?rname+(rd?'('+mdK(rd)+', '+dd(TODAY,rd)+'일 남음)':'')+'에 맞춰':'달리기 실력이 목표라')+' 달리기 '+n+'번: 롱런 1번'+(noH?'':' · 힘든 날 1번')+', 나머지는 편하게.'+(m?' 근력 '+m+'번은 다치지 않게 버티는 힘을 길러요.':''));
+ else if(g==='lose')why.push('몸무게는 먹는 것이 더 크게 움직여요. 운동은 편한 달리기 '+n+'번으로 양을 쌓고'+(m?', 근력 '+m+'번으로 근육을 지켜요':'')+'. 쉬는 날엔 30분 걷기.');
+ else why.push('근력이 먼저예요: 주 '+m+'번('+sk+'). 달리기는 '+n+'번, 다리가 지치지 않게 편하게만.');
+ why.push((lvI?'최근 4주 '+lvI.n+'번 · 가장 긴 '+fmtKm(lvI.lg)+'km를 보고 수준을 정했어요(묻지 않았어요).':"'"+LVN[lv]+"'에서 시작해요. 2주 꾸준하고 편하면 10% 안쪽으로 조금씩 늘려요.")+(!noH&&!hOk&&n>=3?' 힘든 날은 최근 4주 6번 넘게 달린 뒤부터 넣어요.':'')+(A.eqI&&m?' 근력 기록을 보고 '+(eq==='gym'?'헬스장':'집')+' 종목으로 골랐어요.':''));
+ if(pain!=='no'){const ex0=pickEx(eq,sl,'no',c,sp),gone=ex0.ks.filter(k=>!ex.ks.includes(k)).map(k=>catItem(k).n).slice(0,3);
+  why.push(jo(PAINN[pain],'이','가')+' 아프다고 해서 '+(pain==='leg'?'힘든 달리기를 빼고 달리기는 주 3번까지':'')+(gone.length?(pain==='leg'?', ':'')+gone.join(' · ')+'는 뺐어요':pain==='leg'?'로 했어요':'아픈 동작은 건너뛰어요')+'. 2주 넘게 아프거나 심해지면 진료를 받아요.')}
+ why.push('한 번에 '+TMN[tm]+'이라 근력은 '+(ul?'하체 날 · 상체 날 ':'')+c+'종목씩'+(same?', 같은 날이면 달리기 먼저':'')+'. '+(restSel?'고른 '+D+'일 중 '+restSel+'일은 쉬어요.':'고른 요일을 다 쓰고, 고르지 않은 요일에 쉬어요.')+(n<want&&!cut?' 요일이 '+D+'일이라 달리기는 '+n+'번이에요.':'')+(cut?' '+cut:'')+(W.note?' '+W.note:''));
+ if(rk&&rd&&st&&st.long28){const dr=dd(TODAY,rd),t=raceReady(st,{km:rk,dr,wk:Math.floor(dr/7)});if(t)why.push(t)}
+ else if(rk>=15&&rd)why.push((rk>=40?'풀코스':'하프')+'는 보통 대회 3주 전까지 롱런 '+Math.round(rk*.7)+'km쯤을 달려 봐요. 첫 롱런 기록부터 한 번에 10%씩 늘려 가요.')
+ else if(rk>=21&&lv<=1&&!rd)why.push('지금 수준에서 '+(rk>=40?'풀코스':'하프')+'는 롱런을 꽤 늘려야 해요. 한 번에 10%씩만 늘려 가요.');
+ const sum='달리기 '+n+'번 · 근력 '+m+'번'+(m?'('+(ul?'상체 · 하체':'온몸')+')':'')+' · 쉬는 날 '+rest+'일';
+ return{n,noH,sx,sp,same,m,ex,W,why,title,sum,short,rk,rd,rname,rec:{n,sx}}}
+/* ── 상담 창 상태 ── */
 let PCD=null;
-const PRE={gym:['squat','dead','bench','brow','plank'],home:['sq0','lunge','pu','plank']};
-function pcInit(){const P=planOf(),c=S.coach,L=strList();PCD={tone:c.tone||'b',days:P?P.days.slice():[true,true,false,true,false,true,true],n:c.n||3,same:P?P.same!==false:true,str:P?P.str!==false:L.length>0,picks:new Set(L.map(p=>p.id))}}
-function pcSheet(){if(!PCD)pcInit();const D=PCD,nd=D.days.filter(Boolean).length;
+const PQK={tone:'tone',g:'g',rc:'rc',rd:'rd',lv:'lv',pain:'pain',days:'dd',tm:'tm',eq:'eq',sl:'sl',same:'same'};
+function pcFresh(keepDays){const P=planOf(),A={},li=lvInfer(),ei=eqInfer(),si=slInfer();if(S.coach.tone)A.tone=S.coach.tone;if(li){A.lv=li.lv;A.lvI={n:li.n,lg:li.lg}}if(ei){A.eq=ei;A.eqI=1}if(si!=null){A.sl=si;A.slI=1}
+ PCD={mode:'ask',a:A,hist:[],days:keepDays&&P?P.days.slice():[false,false,false,false,false,false,false],step:null};PCD.step=pqNext(A)}
+function pcInit(){const P=planOf(),c=S.coach,L=strList();if(!P){pcFresh();return}
+ PCD={mode:'edit',tone:c.tone||'b',days:P.days.slice(),n:c.n||3,same:P.same!==false,str:P.str!==false&&L.length>0||P.str!==false&&!!P.g,sx:P.sx||(splitOf(L)==='UL'?4:2),picks:new Set(L.map(p=>p.id)),meta:pcMeta(P)}}
+const pcMeta=P=>{const o={};['g','lv','lvI','sl','pain','tm','eq','noH','rec','why','title','sum'].forEach(k=>{if(P[k]!=null)o[k]=P[k]});return o};
+function pqNext(A){if(!A.tone)return 'tone';if(!A.g)return 'g';if(A.g==='run'&&A.rc==null)return 'rc';if(typeof A.rc==='number'&&A.rc>0&&A.rd==null)return 'rd';if(A.lv==null)return 'lv';if(!A.pain)return 'pain';if(!A.dd)return 'days';if(!A.tm)return 'tm';
+ if(!A.eq)return 'eq';if(A.eq==='gym'&&A.sl==null)return 'sl';if(A.same==null&&A.tm>=45&&pcDesign(Object.assign({},A,{same:false}),PCD.days).short)return 'same';return 'res'}
+/* 남은 질문 수(진행 막대): 남은 갈래를 보통 답으로 채워 보며 센다 */
+function pqLeft(){const B=JSON.parse(JSON.stringify(PCD.a)),F={tone:'b',g:'fit',rc:0,rd:'',lv:1,pain:'no',days:1,tm:30,eq:'home',sl:0,same:false};let n=0,k;while((k=pqNext(B))!=='res'&&n<12){B[PQK[k]]=F[k];n++}return n}
+function pqQ(k){const A=PCD.a,E=k==='rc'?raceEvs():[];
+ if(k==='tone')return{q:'어떤 코치가 좋아요?',h:'말투와 밀어붙이는 정도가 달라요. 나중에 바꿀 수 있어요.',o:['k','b','s'].map(t=>[t,TONE[t],TONED[t]])};
+ if(k==='g')return{q:'운동으로 무엇을 가장 얻고 싶어요?',h:'하나만 골라요. 이걸 기준으로 횟수와 강도를 정해요.',o:[['fit','건강 · 체력','무리 없이 꾸준히, 몸이 가벼워지게'],['run','달리기 실력','더 멀리 · 더 빠르게 · 대회 준비'],['lose','살 빼기','편한 달리기를 꾸준히 쌓고 근육은 지키기'],['mus','근력 · 근육','근력이 먼저, 달리기는 가볍게']]};
+ if(k==='rc')return{q:'나가려는 대회가 있어요?',h:'대회가 있으면 그날에 맞춰 롱런을 늘리고, 대회 주엔 줄여요.',o:E.map(e=>['ev:'+e.id,e.n,mdK(e.d)+' · '+dd(TODAY,e.d)+'일 남음']).concat(RKM.map(r=>[String(r[0]),r[1],''])).concat([['0','아직 없어요','대회 없이 실력만 키워요']])};
+ if(k==='lv')return{q:'요즘 달리기는 어느 정도예요?',h:runP()&&cSt().n28?'최근 4주 기록이 아직 적어서 물어요.':'처음 시작하는 양을 정해요. 기록이 쌓이면 코치가 맞춰 가요.',o:[['0','거의 안 달려요','처음이거나 오래 쉬었어요'],['1','가끔 달려요','한 번에 30분은 아직 힘들어요'],['2','주 2~3번','30분은 편하게 달려요'],['3','주 4번 넘게','10km도 달릴 수 있어요']]};
+ if(k==='pain')return{q:'요즘 아픈 곳이 있어요?',h:'아픈 곳에 무리가 가는 것은 빼고 짜요. 진단은 아니에요.',o:[['no','없어요',''],['leg','무릎 · 발 · 정강이','달릴 때나 계단에서'],['back','허리','숙이거나 들 때'],['up','어깨 · 팔 같은 다른 곳','']]};
+ if(k==='tm')return{q:'한 번에 운동할 수 있는 시간은요?',h:'근력 종목 수와, 같은 날 달리기와 근력을 함께 할 수 있는지를 정해요.',o:[['30','30분',''],['45','45분',''],['60','1시간',''],['90','1시간 넘게','']]};
+ if(k==='eq')return{q:'근력 운동은 어디서 해요?',h:'',o:[['gym','헬스장','기구와 바벨로 무게를 올려요'],['home','집','맨몸으로, 기구 없이']]};
+ if(k==='sl')return{q:'근력 운동은 해 봤어요?',h:'처음이면 다루기 쉬운 기구부터 시작해요.',o:[['0','처음이에요','기구부터 차근차근'],['1','해 봤어요','스쿼트 · 벤치프레스 정도는 알아요'],['2','꾸준히 해요','6개월 넘게']]};
+ if(k==='same'){const mus=A.g==='mus';return{q:'고른 요일로는 달리기와 근력을 다 넣기 빠듯해요. 같은 날 둘 다 해도 될까요?',h:'같은 날이면 달리기를 먼저 하고, 근력은 되도록 몇 시간 뒤에 해요.',o:[['1','돼요','달리기 먼저, 근력은 뒤에'],['0','다른 날로',mus?'대신 달리기를 줄여요':'대신 근력을 줄여요']]}}
+ return null}
+const pqCur=k=>{const v=PCD.a[PQK[k]];return v==null?null:String(v)};
+function pcSheet(){if(!PCD)pcInit();const D=PCD;if(D.mode==='res')return pcResHTML();if(D.mode==='edit')return pcEditHTML();
+ const k=D.step,done=D.hist.length,left=pqLeft(),pct=Math.round(done/Math.max(1,done+left)*100),A=D.a;
+ let h=hd('운동','코치 상담')+'<div class="shb pqs"><div class="pqw2"><div class="pqbar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+Math.max(4,pct)+'%"></i></div>';
+ if(k==='days'){const nd=D.days.filter(Boolean).length;h+=SAY('운동할 수 있는 요일을 모두 골라 주세요.','ok')+'<p class="fine pqh">두 요일 넘게요. 하루는 쉬는 날로 남겨 둘게요.</p><div class="pcd pqd">'+WDN7.map((w,i)=>'<button type="button" data-pcd="'+i+'" class="'+(D.days[i]?'on':'')+'" aria-pressed="'+D.days[i]+'">'+w+'</button>').join('')+'</div><button class="btn pqn" id="pqnext"'+(nd>=2?'':' disabled')+'>다음</button>'}
+ else if(k==='rd'){const v=A.rd||addD(TODAY,56);h+=SAY('대회 날짜는 언제예요?','ok')+'<p class="fine pqh">오늘 화면의 그날에도 올라가요. 대회 2주 전부터 롱런을 줄이고, 대회 주엔 짧고 쉽게 뛰어요.</p><input class="inp pqdt" id="pqdate" type="date" min="'+addD(TODAY,1)+'" value="'+v+'"><button class="btn pqn" id="pqnext">다음</button><button class="btn ghost pqn" data-pqa="">날짜는 아직 몰라요</button>'}
+ else{const Q=pqQ(k),cur=pqCur(k);h+=SAY(Q.q,'ok')+(Q.h?'<p class="fine pqh">'+esc(Q.h)+'</p>':'')+'<div class="pqo'+(Q.o.length>5?' sm':'')+'">'+Q.o.map(o=>'<button type="button" class="pqb'+(cur===o[0]?' on':'')+'" data-pqa="'+esc(o[0])+'"><b>'+esc(o[1])+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</button>').join('')+'</div>'}
+ h+='<div class="pqf">'+(done?'<button class="lk" data-pqback="1">이전</button>':'<span></span>')+'<small>'+(left?'남은 질문 '+left+'개쯤':'')+'</small></div></div></div>';return h}
+function pqAns(v){const D=PCD,k=D.step,A=D.a;if(!k||k==='res')return;haptic();
+ if(k==='rc'){A.rc=v.startsWith('ev:')?v:+v;delete A.rd}else if(k==='rd'){if(v===''||v==null)A.rd='';else{if(!isDate(v)||v<=TODAY){toast('오늘 뒤의 날짜를 골라 주세요');return}A.rd=v}}
+ else if(k==='g'){if(A.g!==v){delete A.rc;delete A.rd}A.g=v}else if(k==='lv'||k==='sl'||k==='tm')A[k]=+v;else if(k==='same')A.same=v==='1';else if(k==='days'){if(D.days.filter(Boolean).length<2)return;A.dd=1;delete A.same}else A[PQK[k]]=v;
+ if(k==='pain'||k==='tm'||k==='eq'||k==='sl')delete A.same;
+ D.hist.push(k);pqGo(1)}
+function pqGo(dir){const D=PCD;D.step=pqNext(D.a);if(D.step==='res'){D.res=pcDesign(D.a,D.days);D.mode='res'}else D.mode='ask';refreshSheet();slideIn($('#shc .pqw2')||$('#shc .pcr'),dir);$('#shc').scrollTop=0}
+function pqBack(){const D=PCD;const k=D.hist.pop();if(!k)return;haptic();const key=PQK[k];if(k==='days')delete D.a.dd;else if(k!=='rd')delete D.a[key];D.mode='ask';D.step=k;refreshSheet();$('#shc').scrollTop=0;slideIn($('#shc .pqw2'),-1)}
+/* ── 코치의 설계 ── */
+function exChips(L,ul){const row=(t,A)=>A.length?'<div class="pcg"><small>'+t+'</small><div class="pcxs">'+A.map(p=>'<span class="pxc">'+tic(Object.assign({c:p.bc||p.c||1},p),'sm')+'<b>'+esc(p.n)+'</b></span>').join('')+'</div></div>':'';
+ const S2=L.slice().sort((a,b)=>exOrd(a)-exOrd(b));return ul?row('하체 날',S2.filter(p=>['leg','core'].includes(partOf(p))))+row('상체 날',S2.filter(p=>!['leg','core'].includes(partOf(p)))):row('근력 날',S2)}
+function pcResHTML(){const R=PCD.res;
+ return hd('운동','코치의 설계')+'<div class="shb pcr">'+SAY('이렇게 가요. 기록이 쌓이면 날마다 맞춰 가요.','good')
+  +'<div class="pcdir2"><b>'+esc(R.title)+'</b><small>'+esc(R.sum)+'</small></div>'+weekStripPrev(R.W,1)
+  +(R.m?exChips(R.ex.L,R.W.sp==='UL'):'')
+  +'<div class="pcwhy"><b>이렇게 정한 이유</b><ul>'+R.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'
+  +'<button class="btn" id="pcgo">이대로 시작하기</button><button class="btn ghost" data-pce="1">고치기</button><button class="lk pcrb" data-pqback="1">이전 질문으로</button><p class="fine">'+SAFE+'</p></div>'}
+/* ── 고치기: 모든 값을 한 화면에서 ── */
+function pcEditHTML(){const D=PCD,nd=D.days.filter(Boolean).length,M=D.meta||{},rec=M.rec||null;
  const strCat=CAT.filter(c=>['하체','가슴 · 어깨','등 · 팔','몸통'].includes(c.th)),mine=S.tp.filter(p=>trk(p)==='str'&&!catOf(p.k||''));
  const pk=(id,n,k,cc)=>{const on=D.picks.has(id)||(k&&S.tp.some(p=>p.k===k&&D.picks.has(p.id)));return '<button type="button" class="pck'+(on?' on':'')+'" data-pck="'+esc(id)+'" aria-pressed="'+on+'"><span class="tic sm" style="--ic:'+col(cc)+'">'+icSVG(k?ICK[k]||'spark':'spark')+'</span><b>'+esc(n)+'</b></button>'};
- const W=weekTpl({days:D.days,same:D.same,str:D.str},D.n,D.str?pcList():[]);
- return hd('운동','코치 상담')+'<div class="shb pcs"><p class="fine">몇 가지만 정하면 한 주를 짜 드려요. 언제든 여기서 다시 바꿀 수 있어요.</p>'
+ const L=D.str?pcList():[],W=weekTpl({days:D.days,same:D.same,str:D.str,sx:D.sx,sp:D.sx===4?'UL':'F',noH:!!M.noH},D.n,L),lvI=M.lvI;
+ const over=rec&&D.n>rec.n?'<p class="fine pcw">코치 추천은 주 '+rec.n+'번이에요. '+(lvI?'최근 4주 '+lvI.n+'번 달렸어요.':M.lv!=null?"수준을 '"+LVN[M.lv]+"'로 답했어요.":'')+' 갑자기 늘리면 다치기 쉬워요. 늘린다면 한 주에 한 번씩 늘려요.</p>':'';
+ const sOver=rec&&D.str&&D.sx>rec.sx?'<p class="fine pcw">코치 추천은 주 '+rec.sx+'번이에요. 같은 부위는 48시간 쉬어야 늘어요. 늘리면 근육통이 길게 갈 수 있어요.</p>':'';
+ const musOff=M.g==='mus'&&!D.str?'<p class="fine pcw">근력 · 근육이 목표인데 근력을 빼면 방향과 맞지 않아요.</p>':'';
+ const dir=M.g?'<div class="pcdir"><span class="m"><b>'+esc(M.title||GOALN[M.g])+'</b><small>'+esc([lvI?'최근 4주 '+lvI.n+'번':M.lv!=null?LVS[M.lv]:'',M.tm?'한 번에 '+TMN[M.tm]:'',M.pain&&M.pain!=='no'?PAINS[M.pain]:''].filter(Boolean).join(' · '))+'</small></span><button class="lk" data-pcre="1">다시 상담</button></div>'
+  :'<button class="pcta pcre" data-pcre="1">'+AV('ok')+'<span class="m"><b>목표부터 다시 상담하기</b><small>하나씩 물어보고 코치가 횟수와 종목을 정해요</small></span>'+CHEV+'</button>';
+ return hd('운동','코치 상담')+'<div class="shb pcs">'+dir
   +'<div class="fl"><span>코치 성향</span><div class="seg" role="group" aria-label="코치 성향">'+['k','b','s'].map(t=>'<button type="button" data-pct="'+t+'" class="'+(D.tone===t?'on':'')+'" aria-pressed="'+(D.tone===t)+'">'+TONE[t]+'</button>').join('')+'</div></div>'
   +'<div class="fl"><span>운동할 수 있는 요일</span><div class="pcd">'+WDN7.map((w,i)=>'<button type="button" data-pcd="'+i+'" class="'+(D.days[i]?'on':'')+'" aria-pressed="'+D.days[i]+'">'+w+'</button>').join('')+'</div></div>'
-  +'<div class="fl"><span>일주일에 달릴 횟수</span><div class="seg" role="group" aria-label="달릴 횟수">'+[2,3,4,5,6].map(n=>'<button type="button" data-pcn="'+n+'" class="'+(D.n===n?'on':'')+(n>nd?' dim':'')+'" aria-pressed="'+(D.n===n)+'">'+n+'번</button>').join('')+'</div>'+(D.n>nd?'<p class="fine pcw">고른 요일이 '+nd+'일이라 '+nd+'번만 넣어요.</p>':'')+'</div>'
-  +'<div class="fl"><span>근력 운동도 할까요?</span><div class="seg" role="group" aria-label="근력">'+[[0,'안 해요'],[1,'해요']].map(o=>'<button type="button" data-pcs="'+o[0]+'" class="'+(+D.str===o[0]?'on':'')+'" aria-pressed="'+(+D.str===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>'
-  +(D.str?'<div class="fl"><span>근력 종목 고르기</span><div class="pcx"><button type="button" class="lk" data-pcx="gym">헬스장 기본으로 채우기</button><button type="button" class="lk" data-pcx="home">맨몸 기본으로 채우기</button></div>'+strCat.map(c=>'<div class="pcg"><small>'+esc(c.th)+'</small><div class="pcks">'+c.it.map(x=>{const t=S.tp.find(p=>p.k===x.k);return pk(t?t.id:'k:'+x.k,x.n,x.k,c.c)}).join('')+'</div></div>').join('')+(mine.length?'<div class="pcg"><small>직접 만든 종목</small><div class="pcks">'+mine.map(p=>pk(p.id,p.n,null,p.c)).join('')+'</div></div>':'')+'</div>'
+  +'<div class="fl"><span>일주일에 달릴 횟수</span><div class="seg" role="group" aria-label="달릴 횟수">'+[2,3,4,5,6].map(n=>'<button type="button" data-pcn="'+n+'" class="'+(D.n===n?'on':'')+(n>nd?' dim':'')+'" aria-pressed="'+(D.n===n)+'">'+n+'번</button>').join('')+'</div>'+(rec?'<p class="fine">코치 추천: 주 '+rec.n+'번</p>':'')+over+(D.n>nd?'<p class="fine pcw">고른 요일이 '+nd+'일이라 '+nd+'번만 넣어요.</p>':'')+'</div>'
+  +'<div class="fl"><span>근력 운동도 할까요?</span><div class="seg" role="group" aria-label="근력">'+[[0,'안 해요'],[1,'해요']].map(o=>'<button type="button" data-pcs="'+o[0]+'" class="'+(+D.str===o[0]?'on':'')+'" aria-pressed="'+(+D.str===o[0])+'">'+o[1]+'</button>').join('')+'</div>'+musOff+'</div>'
+  +(D.str?'<div class="fl"><span>일주일에 근력 횟수</span><div class="seg" role="group" aria-label="근력 횟수">'+[[2,'2번 · 온몸'],[3,'3번 · 온몸'],[4,'4번 · 나눠서']].map(o=>'<button type="button" data-pcsx="'+o[0]+'" class="'+(D.sx===o[0]?'on':'')+'" aria-pressed="'+(D.sx===o[0])+'">'+o[1]+'</button>').join('')+'</div>'+(rec?'<p class="fine">코치 추천: 주 '+rec.sx+'번</p>':'')+sOver+(D.sx===4&&splitOf(L)!=='UL'?'<p class="fine pcw">나눠서 하려면 하체와 상체 종목이 다 있어야 해요(4개 넘게). 지금은 온몸 3번으로 짜요.</p>':'')+'</div>'
+   +'<div class="fl"><span>근력 종목</span><div class="pcx"><button type="button" class="lk" data-pcx="gym">헬스장 기본으로 채우기</button><button type="button" class="lk" data-pcx="home">맨몸 기본으로 채우기</button></div>'+strCat.map(c=>'<div class="pcg"><small>'+esc(c.th)+'</small><div class="pcks">'+c.it.map(x=>{const t=S.tp.find(p=>p.k===x.k);return pk(t?t.id:'k:'+x.k,x.n,x.k,c.c)}).join('')+'</div></div>').join('')+(mine.length?'<div class="pcg"><small>직접 만든 종목</small><div class="pcks">'+mine.map(p=>pk(p.id,p.n,null,p.c)).join('')+'</div></div>':'')+'</div>'
    +'<div class="fl"><span>같은 날 달리기와 근력을 해도 되나요?</span><div class="seg" role="group" aria-label="같은 날">'+[[1,'돼요 · 달리기 먼저'],[0,'다른 날로']].map(o=>'<button type="button" data-pcm="'+o[0]+'" class="'+(+D.same===o[0]?'on':'')+'" aria-pressed="'+(+D.same===o[0])+'">'+o[1]+'</button>').join('')+'</div><p class="fine">같은 날이면 힘든 달리기 날에 하체를 붙여 쉬운 날을 쉽게 지켜요(하드-이지).</p></div>':'')
   +'<div class="fl"><span>이렇게 짰어요</span><div id="pcprev">'+(nd?weekStripPrev(W):'<p class="fine pcw">요일을 하나 넘게 골라 주세요.</p>')+'</div></div>'
-  +'<button class="btn" id="pcsave"'+(nd?'':' disabled')+'>이대로 시작하기</button><p class="fine">'+SAFE+'</p></div>'}
-function weekStripPrev(W){const rest=[0,1,2,3,4,5,6].filter(i=>!W.T[i].run&&!W.T[i].str).length;
- return '<div class="wsr prev">'+[0,1,2,3,4,5,6].map(i=>{const t=W.T[i],off=!PCD.days[i];return '<div class="wsd'+(off?' off':'')+'"><small>'+WDN7[i]+'</small><span class="wr">'+(t.run?'<i style="--kc:'+ZC(t.run==='H'?2:KZ[t.run])+'"></i><u>'+(t.run==='H'?'힘든':KN[t.run])+'</u>':'')+(t.str?'<em>'+SNM[t.str]+'</em>':'')+(!t.run&&!t.str&&!off?'<u>쉬기</u>':'')+'</span></div>'}).join('')+'</div><p class="fine">달리기 '+W.n+'번'+(W.sp?' · 근력 '+W.m+'번('+(W.sp==='F'?'온몸':'상체 · 하체 나눠서')+')':'')+' · 쉬는 날 '+rest+'일'+(W.note?'<br>'+esc(W.note):'')+'</p>'}
+  +'<button class="btn" id="pcsave"'+(nd?'':' disabled')+'>'+(planOf()?'저장하기':'이대로 시작하기')+'</button><p class="fine">'+SAFE+'</p></div>'}
+function weekStripPrev(W,noSum){const rest=[0,1,2,3,4,5,6].filter(i=>!W.T[i].run&&!W.T[i].str).length;
+ return '<div class="wsr prev">'+[0,1,2,3,4,5,6].map(i=>{const t=W.T[i],off=!PCD.days[i];return '<div class="wsd'+(off?' off':'')+'"><small>'+WDN7[i]+'</small><span class="wr">'+(t.run?'<i style="--kc:'+ZC(t.run==='H'?2:KZ[t.run])+'"></i><u>'+(t.run==='H'?'힘든':KN[t.run])+'</u>':'')+(t.str?'<em>'+SNM[t.str]+'</em>':'')+(!t.run&&!t.str&&!off?'<u>쉬기</u>':'')+'</span></div>'}).join('')+'</div>'+(noSum?(W.note?'<p class="fine pcw">'+esc(W.note)+'</p>':''):'<p class="fine">달리기 '+W.n+'번'+(W.sp?' · 근력 '+W.m+'번('+(W.sp==='F'?'온몸':'상체 · 하체 나눠서')+')':'')+' · 쉬는 날 '+rest+'일'+(W.note?'<br>'+esc(W.note):'')+'</p>')}
+const PRE={gym:['squat','dead','bench','brow','plank'],home:['sq0','lunge','pu','plank']};
 function pcTap(D){if(!PCD)pcInit();const P=PCD;haptic();
- if(D.pct)P.tone=D.pct;else if(D.pcd!=null){const i=+D.pcd;P.days[i]=!P.days[i]}else if(D.pcn)P.n=+D.pcn;else if(D.pcs!=null)P.str=D.pcs==='1';else if(D.pcm!=null)P.same=D.pcm==='1';
+ if(D.pct)P.tone=D.pct;else if(D.pcd!=null){const i=+D.pcd;P.days[i]=!P.days[i]}else if(D.pcn)P.n=+D.pcn;else if(D.pcs!=null)P.str=D.pcs==='1';else if(D.pcm!=null)P.same=D.pcm==='1';else if(D.pcsx)P.sx=+D.pcsx;
  else if(D.pck){const id=D.pck;if(P.picks.has(id))P.picks.delete(id);else P.picks.add(id)}
  else if(D.pcx){P.picks=new Set(PRE[D.pcx].map(k=>{const t=S.tp.find(p=>p.k===k);return t?t.id:'k:'+k}))}
  refreshSheet()}
-function pcSave(){const P=PCD;if(!P||!P.days.some(Boolean))return;const nd=P.days.filter(Boolean).length;
- commit(s=>{s.coach.tone=P.tone;s.coach.n=Math.max(2,Math.min(6,Math.min(P.n,Math.max(2,nd))));s.coach.plan={days:P.days.slice(),same:!!P.same,str:!!P.str,at:TODAY};
+/* 설계를 고치기 화면으로 (아직 저장하지 않음) */
+function pcToEdit(){const D=PCD,R=D.res,A=D.a;if(!R)return;haptic();
+ PCD={mode:'edit',tone:A.tone||'b',days:D.days.slice(),n:R.n,same:R.same,str:R.m>0||R.sx>0,sx:R.sx,picks:new Set(R.ex.ids),meta:pcMetaOf(A,R),race:{rc:A.rc,rd:A.rd}};refreshSheet();$('#shc').scrollTop=0;slideIn($('#shc .pcs'),1)}
+const pcMetaOf=(A,R)=>Object.assign({g:A.g,lv:A.lv!=null?A.lv:1,sl:A.sl!=null?A.sl:0,pain:A.pain||'no',tm:A.tm||45,eq:A.eq||'gym',noH:R.noH,rec:R.rec,why:R.why,title:R.title,sum:R.sum},A.lvI?{lvI:A.lvI}:{});
+function pcGo(){const D=PCD,R=D.res,A=D.a;if(!R)return;PCD={mode:'edit',tone:A.tone||'b',days:D.days.slice(),n:R.n,same:R.same,str:R.m>0||R.sx>0,sx:R.sx,picks:new Set(R.ex.ids),meta:pcMetaOf(A,R),race:{rc:A.rc,rd:A.rd}};pcSave()}
+function pcList(){return [...PCD.picks].map(x=>x.startsWith('k:')?Object.assign({id:x},catItem(x.slice(2))):tpOf(x)).filter(Boolean)}
+function pcSave(){const P=PCD;if(!P||!P.days.some(Boolean))return;const nd=P.days.filter(Boolean).length,M=P.meta||{},rc=P.race||{};
+ commit(s=>{s.coach.tone=P.tone;s.coach.n=Math.max(2,Math.min(6,Math.min(P.n,Math.max(2,nd))));
+  s.coach.plan=Object.assign({days:P.days.slice(),same:!!P.same,str:!!P.str,at:TODAY,sx:P.sx===3||P.sx===4?P.sx:2,sp:P.sx===4?'UL':'F'},M);
+  if(!s.tp.some(isRun)){const c=catItem('run');s.tp.unshift({id:uid('p'),k:'run',n:c.n,c:c.bc||2,m:c.m.slice()})}
+  if(rc.rc!=null&&rc.rc!==0){const rp=s.tp.find(isRun),g=Object.assign({},rp.goal||{});
+   if(typeof rc.rc==='string'&&rc.rc.startsWith('ev:')){const id=rc.rc.slice(3),e=s.ev[id];if(e){e.link=true;g.race=id;const km=RACEKM(e.t);if(km)g.km=km}}
+   else if(typeof rc.rc==='number'&&rc.rc>0){g.km=rc.rc;if(rc.rd&&isDate(rc.rd)){const id=uid('g'),nm=(RKM.find(r=>r[0]===rc.rc)||[0,fmtKm(rc.rc)+'km 대회'])[1];s.ev[id]={t:nm,d:rc.rd,ad:true,rep:{f:'n'},loc:'',memo:'',url:'',ex:[],c:5,link:true,at:TODAY};g.race=id}else delete g.race}
+   rp.goal=g}
   if(P.str){[...P.picks].filter(x=>x.startsWith('k:')).forEach(x=>{const c=catItem(x.slice(2));if(c&&!s.tp.some(q=>q.k===c.k))s.tp.push({id:uid('p'),k:c.k,n:c.n,c:c.bc||nextCol(s.tp.map(q=>q.c),TPC),m:c.m.slice()})});
    s.tp.forEach(q=>{if(trk(q)!=='str')return;if(P.picks.has(q.id)||P.picks.has('k:'+q.k))delete q.nc;else q.nc=1})}});
  TPLC=null;PCD=null;haptic();closeSheet(true);toast('한 주를 짰어요 · 오늘 할 일을 맨 위에서 알려 줘요');render();scrollTo({top:0,behavior:RM?'auto':'smooth'})}
+function pcCTA(){return '<button class="pcta" data-open="pc">'+AV('ok')+'<span class="m"><b>코치와 상담하고 한 주를 짜요</b><small>목표 · 요일 · 시간을 하나씩 물어보고, 날마다 할 일과 순서를 정해 드려요</small></span>'+CHEV+'</button>'}
 
 /* ───── 러닝 수업 ─────
    4단원 16강. 강마다 핵심 한 줄 · 무엇 · 왜 · 이렇게 · 내 숫자(내 기록과 심박으로) · 확인 문제 하나. 맞히면 마친 수업이 된다(S.coach.lsn = {강: 마친 날}).
@@ -3094,8 +3262,15 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(D.sdel){setsDel(b);return}
  if(b.id==='xrlast'){setsLast();return}
  if(b.id==='xrsug'){setsSug();return}
- if(D.pct||D.pcd!=null||D.pcn||D.pcs!=null||D.pcm!=null||D.pck||D.pcx){pcTap(D);return}
+ if(D.pct||D.pcd!=null||D.pcn||D.pcs!=null||D.pcm!=null||D.pck||D.pcx||D.pcsx){pcTap(D);return}
  if(b.id==='pcsave'){pcSave();return}
+ /* 코치 상담: 한 갈래씩 */
+ if(D.pqa!=null){pqAns(D.pqa);return}
+ if(D.pqback){pqBack();return}
+ if(b.id==='pqnext'){if(!PCD)return;if(PCD.step==='days')pqAns('1');else if(PCD.step==='rd')pqAns(($('#pqdate')||{}).value||'');return}
+ if(b.id==='pcgo'){pcGo();return}
+ if(D.pce){pcToEdit();return}
+ if(D.pcre){haptic();pcFresh(true);refreshSheet();$('#shc').scrollTop=0;slideIn($('#shc .pqw2'),1);return}
  if(b.dataset.tpnc){const id=b.dataset.tpnc;haptic();commit(s=>{const x=s.tp.find(q=>q.id===id);if(x){if(x.nc)delete x.nc;else x.nc=1}});if(SHEET.length)renderSheet();return}
  if(D.xfl){const on=!b.classList.contains('on');$$('#xrf [data-xfl]').forEach(x=>{const o=on&&x===b;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});haptic();return}
  if(D.rpl){if(RPL!==D.rpl){RPL=D.rpl;haptic();render()}return}
