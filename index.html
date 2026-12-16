@@ -1002,6 +1002,61 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .psr .sgg i{width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--acct)}
 .cat .xrow .tic.sm{margin-right:2px}
 .crw{font-size:13.5px;line-height:1.45;color:var(--sgw);font-weight:600;word-break:keep-all}
+/* 오늘의 운동 */
+.tdc{background:var(--card);border-radius:26px;padding:16px 16px 14px;margin-top:12px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--hi,none),0 12px 28px -18px rgba(60,20,90,.4);--hz:var(--acct)}
+.tdh{display:flex;align-items:center;justify-content:space-between}
+.tdh small{font-size:13px;font-weight:600;color:var(--sub)}
+.tdh .lk{font-size:14px;font-weight:700;color:var(--acct);min-height:36px}
+.tdt{font-size:25px;font-weight:800;letter-spacing:-.6px;line-height:1.2;word-break:keep-all}
+.tdc .csay .cm{background:var(--well);color:var(--ink);font-size:14.5px;line-height:1.5}
+.tdc .csay .cav{box-shadow:0 0 0 2px var(--acct)}
+.tsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tsteps .ts>button,.tsteps .ts>div{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 0;text-align:left;border-bottom:.5px solid var(--sep)}
+.tsteps .ts:last-child>*{border-bottom:0}
+.tsteps .ts i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:var(--acct);background:color-mix(in srgb,var(--acct) 12%,transparent)}
+.tsteps .ts.done i{color:#fff;background:var(--sgg)}
+.tsteps .ts .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tsteps .ts .m b{font-size:16px;font-weight:700;word-break:keep-all}
+.tsteps .ts.do .m b{font-size:16.5px}
+.tsteps .ts .m small{font-size:13px;color:var(--sub);line-height:1.4;word-break:keep-all}
+.tsteps .ts.done .m b{color:var(--sub)}
+.tsteps .ts .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tsteps .ts button:active{background:var(--well)}
+.tsteps .tsh{display:flex;flex-direction:column;gap:2px;padding:12px 0 4px}
+.tsteps .tsh b{font-size:14px;font-weight:800;color:var(--acct)}
+.tsteps .tsh small{font-size:12.5px;color:var(--sub)}
+.tdc .cbs .cb{color:var(--ink);background:var(--well)}.tdc .cbs .cb.pri{color:#fff;background:var(--grad)}
+.tdc .cm2{font-size:14px;line-height:1.5}
+.tdc .cwhy button{background:var(--well);color:var(--ink)}
+.wsb{display:flex;flex-direction:column;gap:6px;padding-top:4px;border-top:.5px solid var(--sep)}
+.wsr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-top:8px}
+.wsd{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:58px;border-radius:12px;padding:5px 2px;position:relative}
+.wsd small{font-size:11.5px;font-weight:700;color:var(--sub)}
+.wsd.now{background:color-mix(in srgb,var(--acct) 12%,transparent)}.wsd.now small{color:var(--acct)}
+.wsd.off{opacity:.38}
+.wsd .wr{display:flex;flex-direction:column;align-items:center;gap:3px}
+.wsd .wr i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--kc);display:block}
+.wsd .wr i.ok{background:var(--kc)}
+.wsd .wr em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--sub);border:1px solid var(--sep);border-radius:6px;padding:0 3px;line-height:1.5}
+.wsd .wr em.ok{color:#fff;background:var(--acct);border-color:var(--acct)}
+.wsd .wr u{text-decoration:none;font-size:10.5px;color:var(--sub);font-weight:600}
+.wsd .ms{position:absolute;top:0;right:4px;color:var(--sgw);font-size:16px;line-height:1}
+.wsr.prev .wsd{background:var(--well)}.wsr.prev .wsd.off{background:transparent}
+.pcta{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--card);text-align:left;box-shadow:var(--hi,none),0 10px 24px -18px rgba(60,20,90,.4);--hz:var(--acct)}
+.pcta .m{flex:1;display:flex;flex-direction:column;gap:3px}.pcta .m b{font-size:17px;font-weight:800}.pcta .m small{font-size:13px;color:var(--sub);line-height:1.4;word-break:keep-all}
+.pcta .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pcd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pcd button{padding:0;min-width:0;min-height:46px;border-radius:14px;background:var(--well);font-size:15px;font-weight:700;color:var(--sub);box-shadow:var(--inset)}
+.pcd button.on{color:#fff;background:var(--grad);box-shadow:var(--gsh)}
+.seg button.dim{opacity:.45}
+.pcw{color:var(--sgw)}
+.pcx{display:flex;gap:14px;flex-wrap:wrap}
+.pcg{display:flex;flex-direction:column;gap:6px;margin-top:6px}.pcg>small{font-size:12.5px;font-weight:700;color:var(--sub)}
+.pcks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pck{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:14px;background:var(--well);text-align:left;box-shadow:inset 0 0 0 1.5px transparent}
+.pck b{font-size:14px;font-weight:600;word-break:keep-all}
+.pck.on{box-shadow:inset 0 0 0 2px var(--acct);background:color-mix(in srgb,var(--acct) 9%,var(--card))}.pck.on b{font-weight:800}
+.pck:not(.on) .tic{filter:grayscale(.85);opacity:.6}
 
 </style>
 </head>
@@ -1070,7 +1125,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='8.10.1',KEY='sys7';
+const VER='8.11.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1142,7 +1197,7 @@ function fixStore(o){const b=blank();if(o&&typeof o==='object'&&o.v===7)o=migrat
  /* 8.1: 아침 · 점심 · 저녁 기본 틀은 없앴다. 챙김(언제까지 무엇을)은 ck */
  o.rt=o.rt.filter(r=>r&&!['bf','lunch','dinner'].includes(r.key));o.day={};/* 8.5: 하루 틀은 체크하지 않는다(예전 체크 기록은 지운다) */o.ck=o.ck.filter(x=>x&&x.id&&isDate(x.d)&&typeof x.t==='string');
  delete o.tmr;if(!o.tp.some(p=>p&&p.k==='run')){const r=runTp(o.tp.map(x=>x.c));if(o.tp.some(p=>p.id==='run'))r.id=uid('p');o.tp.unshift(r)}
- const c=o.coach=o.coach&&typeof o.coach==='object'&&!Array.isArray(o.coach)?o.coach:{};if(!c.log||typeof c.log!=='object'||Array.isArray(c.log))c.log={};if(![2,3,4,5,6].includes(c.n))c.n=3;if(c.tone&&!['k','b','s'].includes(c.tone))delete c.tone;if(c.wp!=null&&!(Array.isArray(c.wp)&&c.wp.length===7&&c.wp.every(k=>['rest','easy','long','tempo','int'].includes(k))))delete c.wp;if(c.lsn!=null){if(typeof c.lsn!=='object'||Array.isArray(c.lsn))delete c.lsn;else for(const k in c.lsn)if(!/^[a-d][1-4]$/.test(k)||!isDate(c.lsn[k]))delete c.lsn[k]}return o}
+ const c=o.coach=o.coach&&typeof o.coach==='object'&&!Array.isArray(o.coach)?o.coach:{};if(!c.log||typeof c.log!=='object'||Array.isArray(c.log))c.log={};if(![2,3,4,5,6].includes(c.n))c.n=3;if(c.tone&&!['k','b','s'].includes(c.tone))delete c.tone;if(c.plan!=null&&!(c.plan&&typeof c.plan==='object'&&Array.isArray(c.plan.days)&&c.plan.days.length===7&&c.plan.days.every(x=>typeof x==='boolean')&&c.plan.days.some(Boolean)))delete c.plan;else if(c.plan){c.plan.same=!!c.plan.same;c.plan.str=c.plan.str!==false;if(!isDate(c.plan.at))c.plan.at=TODAY}if(c.wp!=null&&!(Array.isArray(c.wp)&&c.wp.length===7&&c.wp.every(k=>['rest','easy','long','tempo','int'].includes(k))))delete c.wp;if(c.lsn!=null){if(typeof c.lsn!=='object'||Array.isArray(c.lsn))delete c.lsn;else for(const k in c.lsn)if(!/^[a-d][1-4]$/.test(k)||!isDate(c.lsn[k]))delete c.lsn[k]}return o}
 /* 옮기거나 고친 것이 있으면(옛 판 · 7.5의 러닝 기본 · 코치 칸) 바로 저장한다 */
 function load(){const raw=ls.get(KEY);let o=null;try{o=JSON.parse(raw||'null')}catch(e){o=null}const r=fixStore(o);if(r.prof){const j=JSON.stringify(r);if(j!==raw)ls.set(KEY,j)}return r}
 function save(){ls.set(KEY,JSON.stringify(S))}
@@ -1783,7 +1838,7 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.6 5.4
 const SLID='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>';
 const PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 function renderRec(){const O=tpSorted().filter(p=>!isRun(p));
- let h=runHero()+weekCard();
+ let h=todayCard()+weekCard();
  h+='<div class="sec"><div class="sech"><h2>종목</h2><button class="lk" data-open="cat">+ 종목</button></div>'+(O.length?'<div class="tpg">'+O.map(tpTile).join('')+'</div><p class="what" style="margin-top:8px">별표를 누른 종목이 앞으로 와요.</p>':'<p class="what">러닝 말고 하는 운동도 종목으로 담아요. 기록이 쌓이면 흐름과 최고 기록이 보이고, 큰 그림 달력에 운동한 날이 표시돼요.</p><button class="empty add2" data-open="cat">+ 종목 담기</button>')+'</div>';
  $('#rbody').innerHTML=h}
 function weekCard(){const w=wkStart(TODAY),A=wkAgg(w,addD(w,6)),k=dd(w,TODAY)+1,pw=addD(w,-7),P=wkAgg(pw,addD(pw,k-1)),ds=[0,1,2,3,4,5,6].map(i=>addD(w,i)),cn=ds.map(s=>Object.values(A.day[s]||{}).reduce((a,b)=>a+b,0)),mx=Math.max(2,...cn),dv=A.days.size-P.days.size;
@@ -2169,12 +2224,21 @@ function cBase(st){const g=S.coach.log[st.yd],pl=cPlan(st),dow=(pd(TODAY).getDay
  if(!st.P.length)return{k:'easy',r:'first'};
  const il=afterIll(st);if(il)return{k:'easy',r:'after_'+il,f:.6};
  const rc=raceOf(st);if(rc){if(rc.dr===0)return{k:'race',r:'raceDay'};if(rc.dr===1)return{k:'rest',r:'raceEve'};if(rc.dr<=7)return{k:'easy',r:'taper1',f:.7}}
+ const PP=planOf();if(PP&&!PP.days[dow])return{k:'rest',r:'off'};
  if(!pl.rem.length)return{k:'rest',r:'target'};
  if(st.streak>=3)return{k:'rest',r:'streak'};
  if(st.lastY&&st.lastFl>=6)return{k:'rest',r:'fl6'};
  if(st.lastY&&(st.lastFl>=5||(lk!=='easy'&&st.lastFl>=4)))return{k:'easy',r:'hardY',f:.8};
  if(st.idle>=3)return{k:'easy',r:'gap',f:st.gap>=28?.5:st.gap>=14?.65:.8};
+ /* 코치 상담으로 짠 틀: 고르지 않은 요일은 쉬고, 틀의 그날 종류를 먼저. 틀에 달리기가 없는 날도 남은 계획이 남은 틀 날보다 많으면 채운다 */
+ if(PP){const W=weekTpl(PP),i=dow,tk=W&&W.T[i].run;let lf=0;for(let j=i+1;j<7;j++)if(W.T[j].run)lf++;
+  if(!tk){if(pl.rem.length<=lf)return{k:'rest',r:'planoff'}}
+  else{if(tk==='long'&&pl.rem.includes('long')&&st.long28&&!(legsRecent()&&PP.days.some((x,j)=>x&&j>i)))return{k:'long',r:pl.lt?'light':rc&&rc.dr<=14?'taper2':'long',lt:pl.lt};
+   if(tk==='long'&&pl.rem.includes('long')&&legsRecent())return{k:'easy',r:'legsL',f:.8};
+   const hk2=pl.rem.find(isHard);if(tk==='H'&&hk2&&!(st.lastY&&lk!=='easy')){if(legsRecent())return{k:'easy',r:'legs'};return{k:hk2,r:hk2}}
+   return{k:'easy',r:pl.lt?'light':'easy'}}}
  if(st.lastY&&st.nT<=4&&left-1>=pl.rem.length)return{k:'rest',r:'space'};
+ if(pl.rem.includes('long')&&st.long28&&(dow>=5||pl.rem.length===1||left<=pl.rem.length)&&legsRecent()&&left>1&&(!PP||PP.days.some((x,j)=>x&&j>dow)))return{k:'easy',r:'legsL',f:.8};
  if(pl.rem.includes('long')&&st.long28&&(dow>=5||pl.rem.length===1||left<=pl.rem.length))return{k:'long',r:pl.lt?'light':rc&&rc.dr<=14?'taper2':'long',lt:pl.lt};
  const hk=pl.rem.find(isHard);if(hk&&!(st.lastY&&lk!=='easy')){if(legsRecent())return{k:'easy',r:'legs'};return{k:hk,r:hk}}
  return{k:'easy',r:pl.lt?'light':'easy'}}
@@ -2253,6 +2317,9 @@ const TX={
  target:['이번 주 {n}번을 다 했어요. 잘했어요! 오늘은 푹 쉬어요.','이번 주 계획 {n}번을 채웠어요. 오늘은 쉬는 날이에요.','이번 주 {n}번 끝. 쉬는 것도 훈련이에요.'],
  streak:['{n}일 내리 달렸어요. 오늘은 쉬면서 몸이 따라오게 해 줘요.','{n}일 연속으로 달렸어요. 하루 쉬어야 몸이 적응해요.','{n}일 연속이에요. 오늘은 쉬어요. 회복 없이는 늘지 않아요.'],
  fl6:['어제 아주 힘들었죠. 오늘은 쉬어요.','어제 체감이 \'아주 힘듦\'이었어요. 오늘은 쉬어요.','어제 한계까지 갔어요. 오늘은 쉬어요.'],
+ off:['오늘은 운동하지 않기로 한 요일이에요. 푹 쉬어요.','운동하지 않는 요일이에요. 쉬는 것도 훈련이에요.','오늘은 쉬는 요일이다.'],
+ planoff:['계획대로 오늘은 달리지 않는 날이에요.','오늘은 계획에 달리기가 없어요. 다른 날에 몰아 두었어요.','오늘은 달리기 없음.'],
+ legsL:['{lw} 하체 운동({ln})을 했어요. 롱런은 다리가 회복된 다음 날로 미루고, 오늘은 짧고 편하게 뛰어요.','{lw} 하체 운동({ln})을 했어요. 지친 다리로 오래 달리면 부담만 커요. 롱런은 내일, 오늘은 짧게.','{lw} 하체. 롱런은 내일.'],
  legs:['{lw} 하체 운동({ln})을 했어요. 다리가 회복하게 오늘 힘든 달리기는 하루 미루고, 편하게 이지런으로 가요.','{lw} 하체 운동({ln})을 했어요. 다리가 지친 날의 힘든 달리기는 효과보다 부담이 커요. 오늘은 이지런, 힘든 날은 하루 미뤄요.','{lw} 하체({ln})를 했다. 힘든 달리기는 내일. 오늘은 이지런.'],
  hardY:['어제 힘들게 뛰었으니 오늘은 천천히 몸만 풀어요.','힘든 달리기 다음 날이에요. 쉽게 뛰어야 회복돼요.','어제 세게 뛰었어요. 오늘은 리커버리 런이에요. 천천히.'],
  gap:['{g}일 만이에요. 가볍게 다시 시작해요.','마지막 달리기가 {g}일 전이에요. 평소보다 조금 짧게 다시 시작해요.','{g}일 쉬었어요. 오늘 다시 시작해요.'],
@@ -2291,6 +2358,8 @@ function sesSteps(s,st){if(s.k==='int')return '워밍업 10분 → 3분 빠르�
 const cBtn=(a,t,cls)=>'<button class="cb'+(cls?' '+cls:'')+'" data-ca="'+a+'">'+t+'</button>';
 let CUI=null;
 /* 오늘의 코치 카드: 색은 오늘 할 달리기의 심박 구간 색 */
+/* 코치 문구에 넣는 값 */
+function cRv(st){const rc=raceOf(st),lg=legsRecent();return{n:st.nT,r:cPlan(st).rem.length,g:st.gap,l:st.long28?fmtKm(st.long28):'',rn:rc?rc.n:'대회',rd:rc?rc.dr:'',ln:lg?lg.n:'',lw:lg?lg.w:'어제'}}
 /* 코치 얼굴 + 말풍선: 카드 안에서만, 한 줄 */
 const SAY=(t,mood)=>'<div class="csay">'+AV(mood)+'<p class="cm">'+esc(t)+'</p></div>';
 function coachCard(){const c=S.coach,Z=zones();
@@ -2304,7 +2373,7 @@ function coachCard(){const c=S.coach,Z=zones();
   return '<div class="cc" style="--hz:'+ZC(zr!=null&&zr>=0?zr:1)+'">'+head('오늘 달렸어요')+'<b class="cq">'+esc(summE(st.p,e).split(' · ').slice(0,3).join(' · '))+'</b>'+(zr!=null?'<p class="cz">평균 심박 '+Math.round(h)+(zr>=0?' · 존'+(zr+1):' · 존1 아래')+'</p>':'')+SAY(cs('done'),'good')+L.map(t=>'<p class="cm">'+esc(t)+'</p>').join('')+'</div>'}
  const s=T.ses,col0=ZC(KZ[s.k]),nudge=NUDGE(st)&&T.state==='new'?'<p class="cn">'+esc(cs('nudge',{g:st.gap}))+'</p>':'';
  let h='<div class="cc" style="--hz:'+col0+'">'+head('오늘의 제안')+nudge+'<b class="cq">'+esc(sesTitle(s))+'</b><p class="cz">'+esc(sesSub(s,Z))+'</p>'+(sesSteps(s,st)?'<p class="cs2">'+esc(sesSteps(s,st))+'</p>':'');
- const rc=raceOf(st),lg=legsRecent(),rv={n:st.nT,r:cPlan(st).rem.length,g:st.gap,l:st.long28?fmtKm(st.long28):'',rn:rc?rc.n:'대회',rd:rc?rc.dr:'',ln:lg?lg.n:'',lw:lg?lg.w:'어제'};
+ const rv=cRv(st);
  if(T.state==='rest'){const g=T.g,k=g.x?'anyway':g.why==='plan'?'plan':g.rk||g.why;h+=SAY(cs(k,g.rv||{}),g.why==='hurt'||g.why==='sick'?'warn':'ok')+'<div class="cbs">'+cBtn('undo','바꾸기','sm')+'</div>';return h+'</div>'}
  if(CUI&&CUI.step==='why')return h+'<p class="cm">'+esc(cs('ask'))+'</p><div class="cwhy">'+[['hurt','다쳤거나 아파요'],['sick','몸이 안 좋아요 (감기 등)'],['tired','피곤해요 · 잠을 못 잤어요'],['time','시간이 없어요'],['none','그냥 쉬고 싶어요']].map(o=>'<button data-cw="'+o[0]+'">'+o[1]+'</button>').join('')+'</div><div class="cbs">'+cBtn('cancel','취소','sm')+'</div></div>';
  if(CUI&&CUI.step==='r'){const W=cWhy(T,CUI.why);return h.replace('<b class="cq">'+esc(sesTitle(s))+'</b>','<b class="cq">'+esc(W.ses?sesTitle(W.ses):sesTitle(s))+'</b>')+'<p class="cm">'+esc(cs(W.rk,W.rv))+'</p><div class="cbs">'+cBtn('run','그럼 달릴게요','pri')+cBtn('anyway','그래도 쉴래요')+'</div></div>'}
@@ -2503,6 +2572,132 @@ function tLearnTab(p){const t=trk(p),L=t==='str'?LESSONS.filter(x=>x.u===4):ENDL
  if(t==='end')h+='<p class="fine">러닝 수업 가운데 '+esc(p.n)+'에도 그대로 쓰는 강을 골라 왔어요. 심박 존 · 80/20 · 양 늘리기는 종목이 달라도 같아요.</p>';
  h+='<div class="ql">'+L.map(x=>'<button class="xrow lsr'+(lsDone(x.id)?' done':'')+'" data-open="ls:'+x.id+'" data-push="1"><span class="lno">'+(lsDone(x.id)?'✓':lsNo(x))+'</span><span class="m"><b>'+esc(x.t)+'</b><small>'+esc(x.k)+'</small></span>'+CHEV+'</button>').join('')+'</div>';
  return h+'<div class="ql"><button class="xrow" data-open="terms" data-push="1"><span class="m"><b>용어 사전</b><small>'+TERMS.length+'개</small></span>'+CHEV+'</button></div><p class="fine pfoot">'+SAFE+'</p>'}
+
+/* ───── 오늘의 운동: 코치 상담으로 정한 요일 · 달리기 횟수 · 근력 종목 · 같은 날 여부로 한 주 틀을 짜고, 날마다 할 일과 순서를 알려 준다 ─────
+   S.coach.plan = {days:[월~일 7칸], same:같은 날 달리기 + 근력, str:근력도 할지, at:상담한 날}. 달리기 횟수는 S.coach.n(고른 요일 수까지).
+   짜는 규칙(지킬 것): 고른 요일에만 · 같은 근육 48시간(주를 넘어 일 → 월도) · 하체는 템포런 · 인터벌 · 롱런 전날 안 함 · 같은 날이 안 되면 달리는 날엔 근력 없음.
+   고를 것(점수): 쉬는 날 하루는 남기기 · 롱런 다음 날 하체 피하기 · 롱런 날 근력 피하기 · 하체는 힘든 달리기 날에 붙이기 · 같은 근력은 사흘 간격. */
+const WDN7=['월','화','수','목','금','토','일'];
+const dowOf=d=>(pd(d).getDay()+6)%7;
+const planOf=()=>{const P=S.coach.plan;return P&&Array.isArray(P.days)&&P.days.length===7&&P.days.some(Boolean)?P:null};
+const strList=()=>S.tp.filter(p=>trk(p)==='str'&&!p.nc);
+/* 순서: 무거운 하체 → 무거운 밀기 → 당기기 → 맨몸 → 팔 → 몸통 */
+const EXO={squat:1,dead:2,legp:3,bench:4,ohp:5,lat:6,brow:7,pull:8,dips:9,pu:10,sq0:11,lunge:12,curl:13,plank:14,su:15};
+const exOrd=p=>EXO[p.k]||12.5;
+const SNM={F:'온몸',U:'상체',L:'하체'};
+/* 나누기: 근력 종목이 4개 넘고 상체 · 하체가 다 있으면 상체 · 하체를 나눠 주 4번까지, 아니면 온몸 주 2번 */
+function splitOf(L){if(!L||!L.length)return null;const P=new Set(L.map(partOf));return L.length>=4&&(P.has('push')||P.has('pull'))&&P.has('leg')?'UL':'F'}
+function exOf(t,L){L=L||strList();const f=t==='F'?L:t==='L'?L.filter(p=>['leg','core'].includes(partOf(p))):L.filter(p=>!['leg','core'].includes(partOf(p)));return f.slice().sort((a,b)=>exOrd(a)-exOrd(b))}
+const legsIn=t=>t==='F'||t==='L',ovl=(a,b)=>a==='F'||b==='F'||a===b,cdist=(a,b)=>{const x=Math.abs(a-b);return Math.min(x,7-x)};
+let TPLC=null;
+function weekTpl(P,n,L){P=P||planOf();if(!P)return null;L=L||strList();const av=[0,1,2,3,4,5,6].filter(i=>P.days[i]);n=Math.max(0,Math.min(n||S.coach.n||3,av.length));
+ const key=JSON.stringify([P.days,!!P.same,P.str!==false,n,L.map(p=>(p.k||p.id)+':'+partOf(p))]);if(TPLC&&TPLC.k===key)return TPLC.v;
+ const T=[0,1,2,3,4,5,6].map(()=>({run:null,str:null})),runD=[];
+ if(n>0){const K=(PLAN[n]||PLAN[3]).slice();
+  if(K.includes('long')){const ld=P.days[5]?5:P.days[6]?6:av[av.length-1];T[ld].run='long';runD.push(ld)}
+  const pick=(bonus)=>{const c=av.filter(i=>!runD.includes(i));if(!c.length)return null;return c.map(i=>({i,s:(runD.length?Math.min(...runD.map(j=>cdist(i,j))):3)*10+(bonus?bonus(i):0)})).sort((a,b)=>b.s-a.s||a.i-b.i)[0].i};
+  if(K.includes('H')){const h=pick(i=>i>=1&&i<=3?2:0);if(h!=null){T[h].run='H';runD.push(h)}}
+  K.filter(k=>k==='easy').forEach(()=>{const e=pick();if(e!=null){T[e].run='easy';runD.push(e)}})}
+ let sp=P.str===false?null:splitOf(L),m=0,note='';
+ if(sp){const want=sp==='F'?['F','F']:['L','U','L','U'],cand=av.filter(i=>P.same||!T[i].run),hl=L.some(p=>partOf(p)==='leg'),lg=t=>legsIn(t)&&hl;
+  const legal=(t,i,pl)=>{if(pl.some(x=>x.i===i))return false;if(pl.some(x=>ovl(t,x.t)&&cdist(i,x.i)<2))return false;if(lg(t)){const nx=T[(i+1)%7].run;if(nx==='long'||nx==='H')return false}return true};
+  const score=pl=>{let s=0;const has=i=>T[i].run||pl.some(x=>x.i===i);if(![0,1,2,3,4,5,6].some(i=>!has(i)))s+=20;
+   pl.forEach(x=>{if(lg(x.t)&&T[(x.i+6)%7].run==='long')s+=3;if(T[x.i].run==='long')s+=4;if(lg(x.t)&&P.same&&runD.some(j=>T[j].run==='H')&&T[x.i].run!=='H')s+=1;if(!lg(x.t)&&T[x.i].run==='H')s+=1});
+   pl.forEach((x,a)=>pl.forEach((y,b)=>{if(b>a&&x.t===y.t&&cdist(x.i,y.i)===2)s+=.5}));return s};
+  let best=null,fb=null;const restOk=pl=>[0,1,2,3,4,5,6].some(i=>!T[i].run&&!pl.some(x=>x.i===i));
+  /* 쉬는 날을 하루 남길 수 있으면 근력을 한 번 줄여서라도 남긴다 */
+  for(let k=want.length;k>=1&&!best;k--){const ts=want.slice(0,k);let b0=null;const go=(j,pl)=>{if(j===ts.length){const s=score(pl);if(!b0||s<b0.s)b0={s,pl:pl.slice()};return}for(const i of cand)if(legal(ts[j],i,pl)){pl.push({t:ts[j],i});go(j+1,pl);pl.pop()}};go(0,[]);
+   if(b0){if(restOk(b0.pl)||T.every(t=>t.run))best=b0;else if(!fb)fb=b0}}
+  if(!best&&fb&&!restOk([])) best=fb;
+  if(!best&&fb){sp=null;note='쉬는 날을 하루 남기려고 근력은 넣지 않았어요. 달리기 횟수를 줄이거나 같은 날을 허락하면 넣을 수 있어요.'}
+  else if(best){best.pl.forEach(x=>{T[x.i].str=x.t});m=best.pl.length;if(m<want.length)note='고른 요일로는 근력을 주 '+m+'번까지 넣을 수 있어요'+(P.same?'':' (같은 날 달리기와 근력을 허락하면 더 넣을 수 있어요)')+'.'}
+  else{sp=null;note='고른 요일로는 근력을 넣을 자리가 없어요. 요일을 더 고르거나 같은 날을 허락해 주세요.'}}
+ const v={T,sp,m,n,note};TPLC={k:key,v};return v}
+/* 오늘 근력: 틀대로 · 이번 주 빠진 게 있으면 오늘 채우기(규칙이 허락할 때) · 어제 같은 부위를 했으면 미루기 */
+function strToday(P,W){if(!W||!W.sp)return null;const i=dowOf(TODAY),L=strList(),w=wkStart(TODAY),g=S.coach.log[TODAY];if(g&&g.a==='rest'&&(g.why==='sick'||g.why==='hurt'))return null;
+ let t=W.T[i].str,ct=false;const did=new Set();L.forEach(p=>xlOf(p.id).forEach(e=>{if(e.d>=w&&e.d<TODAY)did.add(e.d)}));
+ const before=[];for(let j=0;j<i;j++)if(W.T[j].str)before.push(j);
+ if(!t&&before.length>did.size&&P.days[i]&&(P.same||!W.T[i].run)){const tt=W.T[before[before.length-1]].str,nx=W.T[(i+1)%7].run,lastAt=[...did].sort().pop(),rp=runP(),rem=rp&&S.coach.tone?cPlan(cSt()).rem:[],keyLeft=rem.includes('long')||rem.some(isHard),legT=legsIn(tt)&&L.some(p=>partOf(p)==='leg');if(!(legT&&(nx==='long'||nx==='H'||(keyLeft&&P.days[(i+1)%7]&&i<6)))&&!(legT&&W.T[i].run==='long')&&!(lastAt&&lastAt===ydOf())){t=tt;ct=true}}
+ if(!t)return null;const ex=exOf(t,L);if(!ex.length)return null;
+ const yd=ydOf(),dn=ex.filter(p=>xlOf(p.id).some(e=>e.d===TODAY)),hit=dn.length?null:ex.find(p=>{const pt=partOf(p);return S.tp.some(q=>trk(q)==='str'&&(q.id===p.id||(pt&&partOf(q)===pt))&&xlOf(q.id).some(e=>e.d===yd))});
+ return{t,ex,ct,hit,dn}}
+/* 코치 상담 미리 보기용: 아직 담지 않은 종목도 틀에 넣어 본다 */
+function pcList(){return [...PCD.picks].map(x=>x.startsWith('k:')?Object.assign({id:x},catOf(x.slice(2))):tpOf(x)).filter(Boolean)}
+/* ── 운동 탭 맨 위: 오늘의 운동 ── */
+function todayCard(){const P=planOf();if(!P)return pcCTA()+runHero();
+ const W=weekTpl(P),i=dowOf(TODAY),rp=runP(),C=rp&&S.coach.tone?cToday():null,ST=strToday(P,W),Z=zones();
+ const runPlan=C&&C.state!=='rest'&&C.state!=='done'&&C.ses&&C.ses.k!=='rest'?C.ses:null,runDone=C&&C.state==='done';
+ const strDone=ST&&ST.dn.length===ST.ex.length,strOn=ST&&!ST.hit;
+ let title,mood='ok',say='';
+ const rn=runPlan?(runPlan.k==='race'?'대회':KN[runPlan.k]):runDone?'달리기 ✓':'',sn=strOn?SNM[ST.t]+(strDone?' ✓':''):'';
+ if((runDone||!runPlan)&&(!strOn||strDone)&&(runDone||strDone)){title='오늘 할 것을 다 했어요';mood='good';say=runDone?cs('done'):'근력까지 마쳤어요. 잘 먹고 푹 자요.'}
+ else if(rn&&sn)title=rn+' + '+sn+' 날이에요';
+ else if(rn)title=rn+' 날이에요';
+ else if(sn)title=sn+' 날이에요';
+ else title=P.days[i]?'쉬는 날이에요':'운동하지 않는 요일이에요';
+ if(!say){if(C&&C.state==='new')say=cs(C.B.r,cRv(C.st));else if(C&&C.state==='rest')say=cs(C.g.x?'anyway':C.g.why==='plan'?'plan':C.g.rk||C.g.why,C.g.rv||{});
+  if(!say&&strOn)say=ST.ct?'이번 주 빠진 '+SNM[ST.t]+' 운동을 오늘 채워요.':'계획대로 '+SNM[ST.t]+' 날이에요.';
+  if(ST&&ST.hit)say=(say?say+' ':'')+'근력은 어제 '+ST.hit.n+'와 같은 부위라 내일로 미뤄요(48시간).';
+  if(!say)say='쉬는 날도 훈련이에요. 가볍게 걷거나 스트레칭 정도면 충분해요.'}
+ if(C&&C.B&&(C.B.r==='legs'||/^after_|hardY|fl6/.test(C.B.r)))mood='warn';
+ /* 순서 */
+ const R=[],step=(o)=>R.push(o);
+ if(runPlan||runDone){const s=runPlan||{k:(S.coach.log[TODAY]||{}).k||'easy'},hard=['tempo','int','race'].includes(s.k);
+  step({t:'워밍업 '+(hard?'10분':'5분'),s:hard?'천천히 달리기 · 다리 흔들기 · 가속주 3~4번':'빠르게 걷기 · 다리 흔들기'});
+  if(runDone){const e=C.st.T[C.st.T.length-1];step({t:'달리기',s:summE(rp,e).split(' · ').slice(0,3).join(' · '),open:'xr:'+rp.id+'|'+e.id,done:1})}
+  else step({t:sesTitle(s),s:sesSub(s,Z)+(s.k==='tempo'||s.k==='int'?' · '+sesSteps(s,C.st).split(' → ').slice(1,-1).join(' → '):''),open:'xr:'+rp.id+'|new',tic:rp});
+  step({t:'쿨다운 5분',s:'천천히 달리거나 걷기'})}
+ if(ST){if(ST.hit)step({t:SNM[ST.t]+' 근력은 내일',s:'어제 같은 부위를 했어요 · 48시간 쉬기'});
+  else{step({h:'근력 · '+SNM[ST.t],s:(runPlan||runDone)?(P.same?'달리고 나서 해요. 되도록 몇 시간 뒤가 좋아요.':''):'워밍업 5분 · 가볍게 걷기, 첫 종목은 가벼운 무게로 한 세트'});
+   ST.ex.forEach(p=>{const L=xlOf(p.id),d=L.filter(e=>e.d===TODAY).pop();if(d){step({t:p.n,s:setsText(p,d)||summE(p,d),open:'xr:'+p.id+'|'+d.id,done:1,tic:p});return}const o=sNext(p);step({t:p.n,s:o.t,open:'xr:'+p.id+'|new||s',tic:p})})}}
+ if(R.length)step({t:'마무리 · 정적 스트레칭 5분',s:'종아리 · 허벅지 앞뒤 · 엉덩이 20~30초씩'});
+ else{step({t:'가볍게 걷기 20분',s:'하고 싶으면'});step({t:'스트레칭 10분',s:'하고 싶으면'})}
+ let n=0;const lis=R.map(r=>{if(r.h)return '<li class="tsh"><b>'+esc(r.h)+'</b>'+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</li>';n++;const inner='<i>'+(r.done?'✓':n)+'</i>'+(r.tic?tic(r.tic,'sm'):'')+'<span class="m"><b>'+esc(r.t)+'</b>'+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</span>';
+  return '<li class="ts'+(r.done?' done':'')+(r.open?' do':'')+'">'+(r.open?'<button data-open="'+esc(r.open)+'" data-push="1">'+inner+CHEV+'</button>':'<div>'+inner+'</div>')+'</li>'}).join('');
+ let btn='';
+ if(C&&CUI&&CUI.step==='why')btn='<p class="cm2">'+esc(cs('ask'))+'</p><div class="cwhy">'+[['hurt','다쳤거나 아파요'],['sick','몸이 안 좋아요 (감기 등)'],['tired','피곤해요 · 잠을 못 잤어요'],['time','시간이 없어요'],['none','그냥 쉬고 싶어요']].map(o=>'<button data-cw="'+o[0]+'">'+o[1]+'</button>').join('')+'</div><div class="cbs">'+cBtn('cancel','취소','sm')+'</div>';
+ else if(C&&CUI&&CUI.step==='r'){const W2=cWhy(C,CUI.why);btn='<p class="cm2">'+esc(cs(W2.rk,W2.rv))+'</p><div class="cbs">'+cBtn('run','그럼 달릴게요','pri')+cBtn('anyway','그래도 쉴래요')+'</div>'}
+ else if(C&&C.state==='new'&&runPlan)btn='<div class="cbs c4">'+cBtn('ok','할게요','pri')+cBtn('easy','더 가볍게')+cBtn('hard','더 세게')+cBtn('rest','오늘은 쉴래요')+'</div>';
+ else if(C&&C.state==='new'&&!runPlan&&strOn&&!strDone)btn='<div class="cbs">'+cBtn('rest','오늘은 쉴래요','sm')+'</div>';
+ else if(C&&C.state==='rest')btn='<div class="cbs">'+cBtn('undo','바꾸기','sm')+'</div>';
+ const d=pd(TODAY);
+ return '<div class="tdc"><div class="tdh"><small>오늘 · '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+WDF[d.getDay()]+'</small><button class="lk" data-open="pc">상담</button></div><b class="tdt">'+esc(title)+'</b>'
+  +'<div class="csay">'+AV(mood)+'<p class="cm">'+esc(say)+'</p></div><ol class="tsteps">'+lis+'</ol>'+btn+weekStrip(P,W)+'</div>'}
+function weekStrip(P,W){const w=wkStart(TODAY),rp=runP(),L=strList();
+ const cells=[0,1,2,3,4,5,6].map(i=>{const d=addD(w,i),t=W.T[i],rd=rp&&xlOf(rp.id).some(e=>e.d===d),sd=L.some(p=>xlOf(p.id).some(e=>e.d===d)),off=!P.days[i],miss=d<TODAY&&((t.run&&!rd)||(t.str&&!sd));
+  return '<div class="wsd'+(d===TODAY?' now':'')+(off?' off':'')+(d<TODAY?' past':'')+'"><small>'+WDN7[i]+'</small><span class="wr">'+(t.run?'<i class="'+(rd?'ok':'')+'" style="--kc:'+ZC(t.run==='H'?2:KZ[t.run])+'" title="'+(t.run==='H'?'힘든 달리기':KN[t.run])+'"></i>':rd?'<i class="ok x" style="--kc:'+ZC(1)+'"></i>':'')+(t.str?'<em class="'+(sd?'ok':'')+'">'+SNM[t.str]+'</em>':sd?'<em class="ok">근력</em>':'')+'</span>'+(miss?'<b class="ms" aria-label="빠짐">·</b>':'')+'</div>'}).join('');
+ const rest=[0,1,2,3,4,5,6].filter(i=>!W.T[i].run&&!W.T[i].str).length;
+ return '<div class="wsb"><div class="wsr">'+cells+'</div><p class="fine">달리기 '+W.n+'번'+(W.sp?' · 근력 '+W.m+'번('+(W.sp==='F'?'온몸':'상체 · 하체')+')':'')+' · 쉬는 날 '+rest+'일'+(W.note?' · '+esc(W.note):'')+'</p></div>'}
+function pcCTA(){return '<button class="pcta" data-open="pc">'+AV('ok')+'<span class="m"><b>코치와 상담하고 한 주를 짜요</b><small>요일 · 달리기 횟수 · 근력 종목만 고르면, 날마다 할 일과 순서를 알려 줘요</small></span>'+CHEV+'</button>'}
+/* ── 코치 상담 창 ── */
+let PCD=null;
+const PRE={gym:['squat','dead','bench','brow','plank'],home:['sq0','lunge','pu','plank']};
+function pcInit(){const P=planOf(),c=S.coach,L=strList();PCD={tone:c.tone||'b',days:P?P.days.slice():[true,true,false,true,false,true,true],n:c.n||3,same:P?P.same!==false:true,str:P?P.str!==false:L.length>0,picks:new Set(L.map(p=>p.id))}}
+function pcSheet(){if(!PCD)pcInit();const D=PCD,nd=D.days.filter(Boolean).length;
+ const strCat=CAT.filter(c=>['하체','가슴 · 어깨','등 · 팔','몸통'].includes(c.th)),mine=S.tp.filter(p=>trk(p)==='str'&&!catOf(p.k||''));
+ const pk=(id,n,k,cc)=>{const on=D.picks.has(id)||(k&&S.tp.some(p=>p.k===k&&D.picks.has(p.id)));return '<button type="button" class="pck'+(on?' on':'')+'" data-pck="'+esc(id)+'" aria-pressed="'+on+'"><span class="tic sm" style="--ic:'+col(cc)+'">'+icSVG(k?ICK[k]||'spark':'spark')+'</span><b>'+esc(n)+'</b></button>'};
+ const W=weekTpl({days:D.days,same:D.same,str:D.str},D.n,D.str?pcList():[]);
+ return hd('운동','코치 상담')+'<div class="shb pcs"><p class="fine">몇 가지만 정하면 한 주를 짜 드려요. 언제든 여기서 다시 바꿀 수 있어요.</p>'
+  +'<div class="fl"><span>코치 성향</span><div class="seg" role="group" aria-label="코치 성향">'+['k','b','s'].map(t=>'<button type="button" data-pct="'+t+'" class="'+(D.tone===t?'on':'')+'" aria-pressed="'+(D.tone===t)+'">'+TONE[t]+'</button>').join('')+'</div></div>'
+  +'<div class="fl"><span>운동할 수 있는 요일</span><div class="pcd">'+WDN7.map((w,i)=>'<button type="button" data-pcd="'+i+'" class="'+(D.days[i]?'on':'')+'" aria-pressed="'+D.days[i]+'">'+w+'</button>').join('')+'</div></div>'
+  +'<div class="fl"><span>일주일에 달릴 횟수</span><div class="seg" role="group" aria-label="달릴 횟수">'+[2,3,4,5,6].map(n=>'<button type="button" data-pcn="'+n+'" class="'+(D.n===n?'on':'')+(n>nd?' dim':'')+'" aria-pressed="'+(D.n===n)+'">'+n+'번</button>').join('')+'</div>'+(D.n>nd?'<p class="fine pcw">고른 요일이 '+nd+'일이라 '+nd+'번만 넣어요.</p>':'')+'</div>'
+  +'<div class="fl"><span>근력 운동도 할까요?</span><div class="seg" role="group" aria-label="근력">'+[[0,'안 해요'],[1,'해요']].map(o=>'<button type="button" data-pcs="'+o[0]+'" class="'+(+D.str===o[0]?'on':'')+'" aria-pressed="'+(+D.str===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>'
+  +(D.str?'<div class="fl"><span>근력 종목 고르기</span><div class="pcx"><button type="button" class="lk" data-pcx="gym">헬스장 기본으로 채우기</button><button type="button" class="lk" data-pcx="home">맨몸 기본으로 채우기</button></div>'+strCat.map(c=>'<div class="pcg"><small>'+esc(c.th)+'</small><div class="pcks">'+c.it.map(x=>{const t=S.tp.find(p=>p.k===x.k);return pk(t?t.id:'k:'+x.k,x.n,x.k,c.c)}).join('')+'</div></div>').join('')+(mine.length?'<div class="pcg"><small>직접 만든 종목</small><div class="pcks">'+mine.map(p=>pk(p.id,p.n,null,p.c)).join('')+'</div></div>':'')+'</div>'
+   +'<div class="fl"><span>같은 날 달리기와 근력을 해도 되나요?</span><div class="seg" role="group" aria-label="같은 날">'+[[1,'돼요 · 달리기 먼저'],[0,'다른 날로']].map(o=>'<button type="button" data-pcm="'+o[0]+'" class="'+(+D.same===o[0]?'on':'')+'" aria-pressed="'+(+D.same===o[0])+'">'+o[1]+'</button>').join('')+'</div><p class="fine">같은 날이면 힘든 달리기 날에 하체를 붙여 쉬운 날을 쉽게 지켜요(하드-이지).</p></div>':'')
+  +'<div class="fl"><span>이렇게 짰어요</span><div id="pcprev">'+(nd?weekStripPrev(W):'<p class="fine pcw">요일을 하나 넘게 골라 주세요.</p>')+'</div></div>'
+  +'<button class="btn" id="pcsave"'+(nd?'':' disabled')+'>이대로 시작하기</button><p class="fine">'+SAFE+'</p></div>'}
+function weekStripPrev(W){const rest=[0,1,2,3,4,5,6].filter(i=>!W.T[i].run&&!W.T[i].str).length;
+ return '<div class="wsr prev">'+[0,1,2,3,4,5,6].map(i=>{const t=W.T[i],off=!PCD.days[i];return '<div class="wsd'+(off?' off':'')+'"><small>'+WDN7[i]+'</small><span class="wr">'+(t.run?'<i style="--kc:'+ZC(t.run==='H'?2:KZ[t.run])+'"></i><u>'+(t.run==='H'?'힘든':KN[t.run])+'</u>':'')+(t.str?'<em>'+SNM[t.str]+'</em>':'')+(!t.run&&!t.str&&!off?'<u>쉬기</u>':'')+'</span></div>'}).join('')+'</div><p class="fine">달리기 '+W.n+'번'+(W.sp?' · 근력 '+W.m+'번('+(W.sp==='F'?'온몸':'상체 · 하체 나눠서')+')':'')+' · 쉬는 날 '+rest+'일'+(W.note?'<br>'+esc(W.note):'')+'</p>'}
+function pcTap(D){if(!PCD)pcInit();const P=PCD;haptic();
+ if(D.pct)P.tone=D.pct;else if(D.pcd!=null){const i=+D.pcd;P.days[i]=!P.days[i]}else if(D.pcn)P.n=+D.pcn;else if(D.pcs!=null)P.str=D.pcs==='1';else if(D.pcm!=null)P.same=D.pcm==='1';
+ else if(D.pck){const id=D.pck;if(P.picks.has(id))P.picks.delete(id);else P.picks.add(id)}
+ else if(D.pcx){P.picks=new Set(PRE[D.pcx].map(k=>{const t=S.tp.find(p=>p.k===k);return t?t.id:'k:'+k}))}
+ refreshSheet()}
+function pcSave(){const P=PCD;if(!P||!P.days.some(Boolean))return;const nd=P.days.filter(Boolean).length;
+ commit(s=>{s.coach.tone=P.tone;s.coach.n=Math.max(2,Math.min(6,Math.min(P.n,Math.max(2,nd))));s.coach.plan={days:P.days.slice(),same:!!P.same,str:!!P.str,at:TODAY};
+  if(P.str){[...P.picks].filter(x=>x.startsWith('k:')).forEach(x=>{const c=catItem(x.slice(2));if(c&&!s.tp.some(q=>q.k===c.k))s.tp.push({id:uid('p'),k:c.k,n:c.n,c:c.bc||nextCol(s.tp.map(q=>q.c),TPC),m:c.m.slice()})});
+   s.tp.forEach(q=>{if(trk(q)!=='str')return;if(P.picks.has(q.id)||P.picks.has('k:'+q.k))delete q.nc;else q.nc=1})}});
+ TPLC=null;PCD=null;haptic();closeSheet(true);toast('한 주를 짰어요 · 오늘 할 일을 맨 위에서 알려 줘요');render();scrollTo({top:0,behavior:RM?'auto':'smooth'})}
 
 /* ───── 러닝 수업 ─────
    4단원 16강. 강마다 핵심 한 줄 · 무엇 · 왜 · 이렇게 · 내 숫자(내 기록과 심박으로) · 확인 문제 하나. 맞히면 마친 수업이 된다(S.coach.lsn = {강: 마친 날}).
@@ -2705,7 +2900,7 @@ const refreshSheet=()=>{if(SHEET.length&&!$('#sheet').hidden)renderSheet(false)}
 function hd(label,title){return '<div class="hd">'+(SHEET.length>1?'<button class="ib bk" id="shback" aria-label="뒤로">'+CHEVL+'</button>':'')+'<div class="tt">'+(label?'<span>'+esc(label)+'</span>':'')+'<h1>'+esc(title)+'</h1></div><button class="ib" id="shx" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'}
 function sheetHTML(k){const [a,b]=[k.split(':')[0],k.slice(k.indexOf(':')+1)];
  switch(a){case 'set':return setSheet();case 'frame':return frameSheet();case 'rt':return rtSheet(b);case 'ev':return evSheet(b);case 'eve':return evSheet(b,true);case 'dd':return ddSheet(b);case 'rate':return rateSheet(b);case 'find':return findSheet();case 'help':return helpSheet();
-  case 'ws':return wsSheet();case 'tpe':return tpEdit(b);case 'cat':return catSheet();case 'xr':return xrSheet(b);case 'wkp':return wkpSheet(b);case 'rg':return rgSheet(b);case 'cs':return csSheet();case 'ls':return lsSheet(b);case 'terms':return termsSheet();case 'ck':return ckSheet(b)}
+  case 'ws':return wsSheet();case 'tpe':return tpEdit(b);case 'cat':return catSheet();case 'xr':return xrSheet(b);case 'wkp':return wkpSheet(b);case 'rg':return rgSheet(b);case 'cs':return csSheet();case 'ls':return lsSheet(b);case 'terms':return termsSheet();case 'pc':return pcSheet();case 'ck':return ckSheet(b)}
  return null}
 
 /* 설정 */
@@ -2818,7 +3013,7 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(D.v&&b.closest('#nav')){go(D.v);return}
  if(D.tp){pushTp(D.tp);return}
  if(b.id==='tpback'){popTp();return}
- if(D.open){if(D.open==='ws')thpReset();openSheet(D.open,!!D.push&&SHEET.length>0);if(D.open==='find')setTimeout(()=>{const q=$('#fq');q&&q.focus()},60);return}
+ if(D.open){if(D.open==='ws')thpReset();if(D.open==='pc')PCD=null;openSheet(D.open,!!D.push&&SHEET.length>0);if(D.open==='find')setTimeout(()=>{const q=$('#fq');q&&q.focus()},60);return}
  if(b.id==='shx'){closeSheet();return}if(b.id==='shback'){backSheet();return}
  if(D.half!=null){HALF={d:TODAY,h:+D.half===1?1:0};renderDial();haptic();return}
  if(D.rate){haptic();if(D.d){setRate(D.rate,D.d,+D.v);backOrClose();refreshSheet();toast(+D.v?'고쳤어요':'지웠어요')}else{const cur=(S.rate[TODAY]||{})[D.rate];setRate(D.rate,TODAY,+cur===+D.v?0:+D.v);popEl($('#trate [data-rate="'+D.rate+'"][data-v="'+D.v+'"]'));const f=$('#trate [data-rate="'+D.rate+'"]');popEl(f&&f.closest('.rti').querySelector('.face'))}return}
@@ -2887,6 +3082,8 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(D.sdel){setsDel(b);return}
  if(b.id==='xrlast'){setsLast();return}
  if(b.id==='xrsug'){setsSug();return}
+ if(D.pct||D.pcd!=null||D.pcn||D.pcs!=null||D.pcm!=null||D.pck||D.pcx){pcTap(D);return}
+ if(b.id==='pcsave'){pcSave();return}
  if(b.dataset.tpnc){const id=b.dataset.tpnc;haptic();commit(s=>{const x=s.tp.find(q=>q.id===id);if(x){if(x.nc)delete x.nc;else x.nc=1}});if(SHEET.length)renderSheet();return}
  if(D.xfl){const on=!b.classList.contains('on');$$('#xrf [data-xfl]').forEach(x=>{const o=on&&x===b;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});haptic();return}
  if(D.rpl){if(RPL!==D.rpl){RPL=D.rpl;haptic();render()}return}
