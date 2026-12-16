@@ -969,7 +969,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='8.7.0',KEY='sys7';
+const VER='8.7.1',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1347,7 +1347,10 @@ function toast(t){const el=document.createElement('div');el.className='toast';el
 let MODALCB=[];
 function modal(title,html,btns){MODALCB=btns||[{t:'확인'}];const m=$('#modal');m.innerHTML='<div class="mb" role="alertdialog" aria-modal="true"><h2>'+esc(title)+'</h2>'+(html?'<div class="mt">'+html+'</div>':'')+'<div class="mbs">'+MODALCB.map((b,i)=>'<button class="btn'+(b.cls?' '+b.cls:'')+'" data-mi="'+i+'" id="'+(i===0?'mok':i===MODALCB.length-1?'mno':'m'+i)+'">'+esc(b.t)+'</button>').join('')+'</div></div>';m.hidden=false}
 function modalClick(i){const b=MODALCB[i];$('#modal').hidden=true;$('#modal').innerHTML='';MODALCB=[];if(b&&b.fn)b.fn()}
-const confirmDel=(what,fn)=>modal(what+' 지울까요?','',[{t:'지우기',cls:'warn',fn},{t:'취소',cls:'ghost'}]);
+/* 지우기 전엔 늘 한 번 묻는다. 기본 문구는 '되돌릴 수 없어요' */
+const confirmDel=(what,fn,note)=>modal('정말 '+what+' 지울까요?',note||'지우면 되돌릴 수 없어요.',[{t:'지우기',cls:'warn',fn},{t:'취소',cls:'ghost'}]);
+/* 'ㅇㅇ'을 / 'ㅇㅇ'를: 이름 끝 글자 받침에 맞춘 조사 */
+const qo=n=>"'"+n+"'"+jo(n,'을','를').slice(n.length);
 
 /* ───── 하늘과 날씨 ─────
    하늘색: 그날 해 뜨고 지는 시각(NOAA 근사식, 날씨를 켜면 Open-Meteo가 준 시각)으로 밤 · 새벽 · 낮 · 노을 · 저녁을 정한다.
@@ -1881,7 +1884,7 @@ function setSumTxt(md,A){const v=setsV(md,(A||[]).map(x=>({kg:+x.kg||0,r:+x.r||0
  return v.sets+'세트'+(md==='s'?' · 최고 '+secTxt(v.sec)+(v.sets>1?' · 모두 '+secTxt(v.ts):''):' · 총 '+v.tr+'회'+(md==='kr'?' · 볼륨 '+fmtV({m:[]},'vol',v.vv)+'kg'+(v.e1?' · 추정 1RM '+fmtKg(Math.round(v.e1*10)/10)+'kg':''):''))}
 function setsRenum(){$$('#xrsets .srow').forEach((r,i)=>{r.querySelector('.sn').textContent=i+1;r.querySelectorAll('[data-sk]').forEach(x=>{x.setAttribute('aria-label',(i+1)+'세트 '+(x.dataset.sk==='kg'?'무게':x.dataset.sk==='r'?'횟수':'버틴 시간'))});r.querySelector('.sdel').setAttribute('aria-label',(i+1)+'세트 지우기')});const g=$('#xrsets');if(g)$('#xrsum').textContent=setSumTxt(g.dataset.md,readSets())}
 function setsAdd(){const g=$('#xrsets');if(!g)return;const R=readSets(),n=R.length;if(n>=30){toast('세트는 30개까지예요');return}g.insertAdjacentHTML('beforeend',setRow(g.dataset.md,n,R[n-1]||{}));setsRenum();haptic();const r=g.lastElementChild;r.animate&&!RM&&r.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});const f=r.querySelector('[data-sk="r"],[data-sk="sec"]');if(f&&!f.value)f.focus()}
-function setsDel(b){const g=$('#xrsets');if(!g)return;const r=b.closest('.srow');if(g.children.length<=1){r.querySelectorAll('input').forEach(i=>i.value='')}else r.remove();setsRenum();haptic()}
+function setsDel(b){const g=$('#xrsets');if(!g)return;const r=b.closest('.srow'),n=[...g.children].indexOf(r)+1;if([...r.querySelectorAll('input')].some(i=>i.value)&&!b.dataset.ok){confirmDel(n+'세트를',()=>{b.dataset.ok=1;setsDel(b)},'아직 남기지 않은 세트예요. 이 줄만 지워져요.');return}if(g.children.length<=1){r.querySelectorAll('input').forEach(i=>i.value='')}else r.remove();setsRenum();haptic()}
 function setsLast(){const f=$('#xrf'),p=tpOf(f.dataset.p),g=$('#xrsets');if(!p||!g)return;const pv=xlOf(p.id).pop();if(!pv)return;g.innerHTML=setsOf(p,pv).map((x,i)=>setRow(g.dataset.md,i,x)).join('');setsRenum();haptic();toast('지난번 세트를 불러왔어요')}
 /* 남긴 뒤 한 줄: 새 최고 기록이면 그것을, 아니면 지난번과 견준 가장 중요한 수치 하나 */
 function runToast(p,e){const st=cSt(),Z=zones(),v=k=>mval(p,k,e.v||{}),g=S.coach.log[e.d],km=v('km'),hr=v('hr'),eff=v('eff'),pc=v('pace');
@@ -2342,8 +2345,8 @@ function evSave(){const f=$('#evf'),id=f.dataset.id,occ=f.dataset.occ,e=evRead()
  if(id==='new'){commit(s=>{s.ev[uid(e.link?'g':'e')]=e});CALD=e.d;CALM=e.d.slice(0,7);closeSheet();toast(e.link?'그날을 정했어요 · 오늘과 선으로 이었어요':'일정을 넣었어요');return}if(old&&old.rep&&old.rep.f!=='n'&&occ!==old.d){modal('반복 일정이에요','이 날만 바꿀까요, 모든 날을 바꿀까요?',[{t:'이 날만',fn:()=>{commit(s=>{const o=s.ev[id];o.ex=(o.ex||[]).concat([occ]);const ne=Object.assign({},e,{rep:{f:'n'}});if(e.d===old.d)ne.d=occ;delete ne.d2;s.ev[uid('e')]=ne});closeSheet();toast('이 날만 바꿨어요')}},{t:'모든 날',cls:'ghost',fn:()=>{commit(s=>{s.ev[id]=Object.assign({ex:old.ex||[]},e)});closeSheet();toast('모든 날을 바꿨어요')}},{t:'취소',cls:'ghost'}]);return}
  commit(s=>{s.ev[id]=Object.assign({ex:(old&&old.ex)||[]},e)});closeSheet();toast('저장했어요')}
 function evDel(){const f=$('#evf'),id=f.dataset.id,occ=f.dataset.occ,e=S.ev[id];if(!e)return;
- if(e.rep&&e.rep.f!=='n')modal('반복 일정이에요','이 날만 지울까요, 모든 날을 지울까요?',[{t:'이 날만 지우기',cls:'warn',fn:()=>{commit(s=>{s.ev[id].ex=(s.ev[id].ex||[]).concat([occ])});closeSheet();toast('이 날만 지웠어요')}},{t:'모든 날 지우기',cls:'warn',fn:()=>{commit(s=>{delete s.ev[id]});closeSheet();toast('지웠어요')}},{t:'취소',cls:'ghost'}]);
- else confirmDel('\''+e.t+'\'을',()=>{commit(s=>{delete s.ev[id];for(const d in s.rate){delete s.rate[d][id];if(!Object.keys(s.rate[d]).length)delete s.rate[d]}});closeSheet();toast('지웠어요')})}
+ if(e.rep&&e.rep.f!=='n')modal('정말 \''+e.t+'\' 반복 일정을 지울까요?','이 날만 지울지, 모든 날을 지울지 골라 주세요. 지우면 되돌릴 수 없어요.',[{t:'이 날만 지우기',cls:'warn',fn:()=>{commit(s=>{s.ev[id].ex=(s.ev[id].ex||[]).concat([occ])});closeSheet();toast('이 날만 지웠어요')}},{t:'모든 날 지우기',cls:'warn',fn:()=>{commit(s=>{delete s.ev[id]});closeSheet();toast('지웠어요')}},{t:'취소',cls:'ghost'}]);
+ else confirmDel(qo(e.t),()=>{commit(s=>{delete s.ev[id];for(const d in s.rate){delete s.rate[d][id];if(!Object.keys(s.rate[d]).length)delete s.rate[d]}});closeSheet();toast('지웠어요')})}
 function icsOf(e){const D=s=>s.replace(/-/g,''),T=m=>pad(Math.floor(m/60))+pad(m%60)+'00',x=s=>String(s||'').replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n');const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//오르다//ko','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+uid('s')+'@system','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'];
  if(e.ad){L.push('DTSTART;VALUE=DATE:'+D(e.d),'DTEND;VALUE=DATE:'+D(addD(e.d2||e.d,1)))}else{L.push('DTSTART;TZID=Asia/Seoul:'+D(e.d)+'T'+T(e.a),'DTEND;TZID=Asia/Seoul:'+D(e.d)+'T'+T(num(e.b)?e.b:e.a+60))}
  const f=(e.rep&&e.rep.f)||'n';if(f!=='n'){const R={d:'FREQ=DAILY',w:'FREQ=WEEKLY',w2:'FREQ=WEEKLY;INTERVAL=2',m:'FREQ=MONTHLY',y:'FREQ=YEARLY'}[f];L.push('RRULE:'+R+(isDate(e.rep.u)?';UNTIL='+D(e.rep.u)+'T235959':''));(e.ex||[]).forEach(s=>L.push(e.ad?'EXDATE;VALUE=DATE:'+D(s):'EXDATE;TZID=Asia/Seoul:'+D(s)+'T'+T(e.a)))}
@@ -2430,7 +2433,7 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
   if(!n){toast('이름을 적어 주세요');$('#rtn').focus();return}if(t==null){toast('시각을 정해 주세요');return}let t2=null;
   if(swOn('rtrg')){t2=parseHM($('#rtt2').value);const len=t2==null?0:((t2-t)%1440+1440)%1440;if(!len||len>720){toast('늦어도 시각은 시작 시각보다 뒤여야 해요 (12시간 안)');return}}
   commit(s=>{const dys=days.length===7?[]:days;if(nw)s.rt.push(Object.assign({id:uid('r'),n,t,days:dys,on:true},t2!=null?{t2}:{}));else{const x=s.rt.find(y=>y.id===id);x.n=n;x.t=t;x.days=dys;if(t2!=null)x.t2=t2;else delete x.t2}});backOrClose();refreshSheet();toast(nw?'루틴을 더했어요':'저장했어요');return}
- if(b.id==='rtdel'){const r=S.rt.find(x=>x.id===D.id);if(!r)return;confirmDel('\''+r.n+'\'을',()=>{commit(s=>{s.rt=s.rt.filter(x=>x.id!==r.id)});backOrClose();refreshSheet();toast('지웠어요')});return}
+ if(b.id==='rtdel'){const r=S.rt.find(x=>x.id===D.id);if(!r)return;confirmDel(qo(r.n),()=>{commit(s=>{s.rt=s.rt.filter(x=>x.id!==r.id)});backOrClose();refreshSheet();toast('지웠어요')});return}
  /* 일정 */
  if(b.id==='evad'){const on=flip(b);$('#evaw').hidden=on;$('#evd2w').hidden=!on;$('#evbw').hidden=on;return}
  if(b.id==='evbon'){const on=flip(b);$('#evbl').hidden=!on;return}
@@ -2441,7 +2444,7 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  /* 날씨 */
  if(b.id==='wxon'){wxEnable();return}
  if(b.id==='wxre'){haptic();if(wxGet().on){toast('날씨를 새로 받고 있어요');wxFetch(true)}return}
- if(b.id==='wxsw'){if(b.classList.contains('on'))wxOff();else wxEnable();return}
+ if(b.id==='wxsw'){if(b.classList.contains('on'))modal('날씨를 끌까요?','저장해 둔 위치와 날씨가 지워져요. 다시 켜면 위치를 새로 물어봐요.',[{t:'끄기',cls:'warn',fn:wxOff},{t:'취소',cls:'ghost'}]);else wxEnable();return}
  /* 러닝 코치 */
  if(D.ctone){commit(s=>{s.coach.tone=D.ctone});haptic();return}
  if(D.ca){cAnswer(D.ca);return}
@@ -2459,7 +2462,7 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
   const ic=picked('ic');if(id==='new'){const cm=[];[1,2,3].forEach(i=>{const m=$('#cum'+i).value.trim();if(m)cm.push({k:'x'+i,n:m.slice(0,10),u:$('#cuu'+i).value.trim().slice(0,6),b:1})});const m=(swOn('tptm')?['min']:[]).concat(cm.map(x=>x.k));if(!m.length){toast('적을 수치를 하나 넣거나 \'들인 시간도 적기\'를 켜 주세요');return}
    commit(s=>{s.tp.push(Object.assign({id:uid('p'),n,c,m},cm.length?{cm}:{},ic?{ic}:{}))});haptic();closeSheet();toast(n+' · 종목을 담았어요');return}
   commit(s=>{const p=s.tp.find(x=>x.id===id);if(p){p.n=n;p.c=c;if(ic)p.ic=ic}});backOrClose();refreshSheet();toast('저장했어요');return}
- if(b.id==='tpdel'){const p=tpOf(D.id);if(!p)return;const nr=(S.xl[p.id]||[]).length;modal('\''+esc(p.n)+'\' 종목을 지울까요?',nr?'기록 '+nr+'개가 함께 지워져요.':'',[{t:'지우기',cls:'warn',fn:()=>{commit(s=>{s.tp=s.tp.filter(x=>x.id!==p.id);delete s.xl[p.id]});backOrClose();refreshSheet();toast('지웠어요')}},{t:'취소',cls:'ghost'}]);return}
+ if(b.id==='tpdel'){const p=tpOf(D.id);if(!p)return;const nr=(S.xl[p.id]||[]).length;modal('정말 \''+p.n+'\' 종목을 지울까요?',(nr?'기록 '+nr+'개가 함께 지워져요. ':'')+'지우면 되돌릴 수 없어요.',[{t:'지우기',cls:'warn',fn:()=>{commit(s=>{s.tp=s.tp.filter(x=>x.id!==p.id);delete s.xl[p.id]});backOrClose();refreshSheet();toast('지웠어요')}},{t:'취소',cls:'ghost'}]);return}
  if(D.take){const c=catItem(D.take);if(!c||S.tp.some(x=>x.k===c.k))return;commit(s=>{s.tp.push({id:uid('p'),k:c.k,n:c.n,c:nextCol(s.tp.map(x=>x.c),TPC),m:c.m.slice()})});haptic();refreshSheet();toast(c.n+' · 종목으로 담았어요');return}
  if(b.id==='xrsave'){xrSave();return}
  if(D.xpl){$$('#xrf [data-xpl]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});haptic();return}
@@ -2472,7 +2475,7 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(D.rgr!=null&&b.closest('.rgr')){$$('#rgf [data-rgr]').forEach(x=>{const o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-checked',o)});const k=$('#rgk');if(D.km&&k&&!k.value)k.value=D.km;haptic();return}
  if(D.rlink){const e=S.ev[D.rlink],p=runP();if(!e||!p)return;const km=RACEKM(e.t);commit(s=>{const x=s.tp.find(y=>y.id===p.id);if(x){x.goal=Object.assign({},x.goal||{},{race:D.rlink});if(km&&!num(x.goal.km))x.goal.km=km}});haptic();toast(jo(e.t,'을','를')+' 대회로 이었어요'+(km?' · 목표 '+fmtKm(km)+'km':''));return}
  if(b.id==='rgdel'){const pid=$('#rgf').dataset.p;confirmDel('목표를',()=>{commit(s=>{const x=s.tp.find(y=>y.id===pid);if(x)delete x.goal});backOrClose();refreshSheet();toast('지웠어요')});return}
- if(b.id==='xrdel'){const f=$('#xrf'),pid=f.dataset.p,rid=f.dataset.r;confirmDel('이 기록을',()=>{commit(s=>{s.xl[pid]=(s.xl[pid]||[]).filter(e=>e.id!==rid);if(!s.xl[pid].length)delete s.xl[pid]});xrDone();toast('지웠어요')});return}
+ if(b.id==='xrdel'){const f=$('#xrf'),pid=f.dataset.p,rid=f.dataset.r;confirmDel(mdK(((S.xl[pid]||[]).find(e=>e.id===rid)||{d:TODAY}).d)+' 기록을',()=>{commit(s=>{s.xl[pid]=(s.xl[pid]||[]).filter(e=>e.id!==rid);if(!s.xl[pid].length)delete s.xl[pid]});xrDone();toast('지웠어요')});return}
  if(D.thper){if(THP.per!==D.thper){THP.per=D.thper;haptic();refreshSheet()}return}
  if(D.thm){const ym=ymAdd(THP.ym,+D.thm),cur=wkYm(wkStart(TODAY));if(ym>cur)return;THP.ym=ym;THP.wk=ym===cur?wkStart(TODAY):monthWeeks(ym)[0];haptic();refreshSheet();return}
  if(D.thw){THP.per='w';THP.wk=D.thw;THP.ym=wkYm(D.thw);haptic();refreshSheet();return}
