@@ -552,7 +552,7 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 .tpm{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;min-height:136px;padding:14px 14px 13px;text-align:left}
 .tpm .tic{margin-bottom:4px}
 .tpm b{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.25;word-break:keep-all;padding-right:22px}
-.tpm small{font-size:12.5px;color:var(--sub);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tpm small{font-size:12.5px;color:var(--sub);line-height:1.4;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .star{position:absolute;top:4px;right:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--sep)}
 .star svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .star.on{color:#F5A800}.star.on svg{fill:currentColor}
@@ -1125,7 +1125,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='8.11.1',KEY='sys7';
+const VER='8.11.2',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1837,7 +1837,7 @@ function wkRow(x){return '<button class="xrow" data-open="xr:'+esc(x.p.id)+'|'+e
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.8l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
 const SLID='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>';
 const PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-function renderRec(){const O=tpSorted().filter(p=>!isRun(p));
+function renderRec(){const T=tpSorted(),O=planOf()?T.filter(isRun).concat(T.filter(p=>!isRun(p))):T.filter(p=>!isRun(p));
  let h=todayCard()+weekCard();
  h+='<div class="sec"><div class="sech"><h2>종목</h2><button class="lk" data-open="cat">+ 종목</button></div>'+(O.length?'<div class="tpg">'+O.map(tpTile).join('')+'</div><p class="what" style="margin-top:8px">별표를 누른 종목이 앞으로 와요.</p>':'<p class="what">러닝 말고 하는 운동도 종목으로 담아요. 기록이 쌓이면 흐름과 최고 기록이 보이고, 큰 그림 달력에 운동한 날이 표시돼요.</p><button class="empty add2" data-open="cat">+ 종목 담기</button>')+'</div>';
  $('#rbody').innerHTML=h}
@@ -2635,11 +2635,13 @@ function todayCard(){const P=planOf();if(!P)return pcCTA()+runHero();
  else if(rn)title=rn+' 날이에요';
  else if(sn)title=sn+' 날이에요';
  else title=P.days[i]?'쉬는 날이에요':'운동하지 않는 요일이에요';
- if(!say){if(C&&C.state==='new')say=cs(C.B.r,cRv(C.st));else if(C&&C.state==='rest')say=cs(C.g.x?'anyway':C.g.why==='plan'?'plan':C.g.rk||C.g.why,C.g.rv||{});
+ const acc=C&&['ok','easy','hard'].includes(C.state);
+ if(!say){if(C&&C.state==='new')say=cs(C.B.r,cRv(C.st));else if(acc)say=C.guard?cs('guard',{why:GUARDW[C.guard]}):cs(C.state==='ok'?'ok':C.state==='easy'?'easyA':'hardA');else if(C&&C.state==='rest')say=cs(C.g.x?'anyway':C.g.why==='plan'?'plan':C.g.rk||C.g.why,C.g.rv||{});
   if(!say&&strOn)say=ST.ct?'이번 주 빠진 '+SNM[ST.t]+' 운동을 오늘 채워요.':'계획대로 '+SNM[ST.t]+' 날이에요.';
   if(ST&&ST.hit)say=(say?say+' ':'')+'근력은 어제 '+ST.hit.n+'와 같은 부위라 내일로 미뤄요(48시간).';
   if(!say)say='쉬는 날도 훈련이에요. 가볍게 걷거나 스트레칭 정도면 충분해요.'}
  if(C&&C.B&&(C.B.r==='legs'||/^after_|hardY|fl6/.test(C.B.r)))mood='warn';
+ if(acc&&!runDone)mood=C.guard?'warn':'good';
  /* 순서 */
  const R=[],step=(o)=>R.push(o);
  if(runPlan||runDone){const s=runPlan||{k:(S.coach.log[TODAY]||{}).k||'easy'},hard=['tempo','int','race'].includes(s.k);
@@ -2658,7 +2660,8 @@ function todayCard(){const P=planOf();if(!P)return pcCTA()+runHero();
  if(C&&CUI&&CUI.step==='why')btn='<p class="cm2">'+esc(cs('ask'))+'</p><div class="cwhy">'+[['hurt','다쳤거나 아파요'],['sick','몸이 안 좋아요 (감기 등)'],['tired','피곤해요 · 잠을 못 잤어요'],['time','시간이 없어요'],['none','그냥 쉬고 싶어요']].map(o=>'<button data-cw="'+o[0]+'">'+o[1]+'</button>').join('')+'</div><div class="cbs">'+cBtn('cancel','취소','sm')+'</div>';
  else if(C&&CUI&&CUI.step==='r'){const W2=cWhy(C,CUI.why);btn='<p class="cm2">'+esc(cs(W2.rk,W2.rv))+'</p><div class="cbs">'+cBtn('run','그럼 달릴게요','pri')+cBtn('anyway','그래도 쉴래요')+'</div>'}
  else if(C&&C.state==='new'&&runPlan)btn='<div class="cbs c4">'+cBtn('ok','할게요','pri')+cBtn('easy','더 가볍게')+cBtn('hard','더 세게')+cBtn('rest','오늘은 쉴래요')+'</div>';
- else if(C&&C.state==='new'&&!runPlan&&strOn&&!strDone)btn='<div class="cbs">'+cBtn('rest','오늘은 쉴래요','sm')+'</div>';
+ else if(C&&C.state==='new'&&!runPlan){const b=(strOn&&!strDone?cBtn('rest','오늘은 쉴래요','sm'):'')+(P.days[i]&&C.B.k==='rest'&&!runDone?cBtn('hard','그래도 달릴래요','sm'):'');if(b)btn='<div class="cbs">'+b+'</div>'}
+ else if(acc&&!runDone)btn='<div class="cbs">'+cBtn('undo','바꾸기','sm')+'</div>';
  else if(C&&C.state==='rest')btn='<div class="cbs">'+cBtn('undo','바꾸기','sm')+'</div>';
  const d=pd(TODAY);
  return '<div class="tdc"><div class="tdh"><small>오늘 · '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+WDF[d.getDay()]+'</small><button class="lk" data-open="pc">상담</button></div><b class="tdt">'+esc(title)+'</b>'
