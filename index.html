@@ -890,6 +890,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .setr .m b{white-space:normal;line-height:1.35}
 .setr .bst{font-style:normal;font-size:11.5px;font-weight:700;color:var(--acct);margin-left:4px;white-space:nowrap}
 
+/* 8.6.1: 상태 표시줄 띠도 날씨를 탄다 (하늘과 같은 막) */
+:root[data-tab="today"][data-wx="part"] #sbar{background:linear-gradient(color-mix(in srgb,var(--wg1) 50%,transparent),color-mix(in srgb,var(--wg1) 50%,transparent)),var(--s1)}
+:root[data-tab="today"][data-wx="cloud"] #sbar,:root[data-tab="today"][data-wx="rain"] #sbar,:root[data-tab="today"][data-wx="snow"] #sbar{background:linear-gradient(var(--wg1),var(--wg1)),var(--s1)}
+:root[data-tab="today"][data-wx="storm"] #sbar{background:linear-gradient(rgba(18,20,34,.66),rgba(18,20,34,.66)),var(--s1)}
+:root[data-tab="today"][data-wx="fog"] #sbar{background:linear-gradient(rgba(200,204,216,.22),rgba(200,204,216,.22)),var(--s1)}
+:root[data-tab="today"][data-sky="n"][data-wx="fog"] #sbar,:root[data-tab="today"][data-sky="e"][data-wx="fog"] #sbar{background:linear-gradient(rgba(90,96,120,.2),rgba(90,96,120,.2)),var(--s1)}
+
 </style>
 </head>
 <body>
@@ -957,7 +964,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='8.6.0',KEY='sys7';
+const VER='8.6.1',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1388,7 +1395,10 @@ const SKYTOP={n:'#0B1030',d:'#5F57B5',a:'#3B78DD',s:'#7B48C2',e:'#1E1A4A'};
 /* 하늘: 해 뜨고 지는 시각으로 다섯 가지, 날씨를 켰으면 구름 · 비 · 눈 · 안개 · 뇌우를 얹는다 */
 let SKYMEMO='';
 function setSky(){const k=skyPhase(physNow().m),r=document.documentElement,w=wxGet(),x=wxFresh(w)?wxKind(w.code)[1]:'',su=sunToday(),mm=su.rise+'|'+su.set+'|'+x;if(mm!==SKYMEMO){SKYMEMO=mm;ls.set('sys7-sun',JSON.stringify({r:su.rise,s:su.set,x,at:Date.now()}))}if(r.dataset.sky!==k)r.dataset.sky=k;if(x){if(r.dataset.wx!==x)r.dataset.wx=x}else if(r.dataset.wx)delete r.dataset.wx;const m=$('#thc');if(m&&m.getAttribute('content')!==SKYTOP[k])m.setAttribute('content',SKYTOP[k])}
-function render(){TODAY=gameDay();const p=S.prof;setSky();document.documentElement.dataset.tab=TAB;
+/* 맨 위 상태 표시줄 띠: 오늘 화면에서 하늘이 그 밑에 깔려 있는 동안은 감추고(하늘 · 날씨가 그대로 이어지게),
+   하늘이 위로 빠져나가는 마지막 48px 동안 서서히 나타난다. 운동 탭에선 늘 보인다 */
+function sbarSync(){const b=$('#sbar');if(!b)return;let o=1;if(TAB==='today'){const k=$('#sky');if(k&&k.offsetParent){const h=b.offsetHeight,y=k.getBoundingClientRect().bottom;o=Math.max(0,Math.min(1,(h+48-y)/48))}}const v=String(Math.round(o*100)/100);if(b.style.opacity!==v)b.style.opacity=v}
+function render(){TODAY=gameDay();const p=S.prof;setSky();document.documentElement.dataset.tab=TAB;requestAnimationFrame(sbarSync);
  const inst=!STANDALONE&&!ls.get('sys7-browser-ok')&&!p;$('#inst').hidden=!inst;$('#reg').hidden=inst||!!p;$('#nav').hidden=!p;if(SUB&&!tpOf(SUB))SUB=null;const sub=TAB==='rec'&&!!SUB;
  ['today','rec'].forEach(v=>{$('#v-'+v).hidden=!p||TAB!==v||(v==='rec'&&sub)});$('#v-tp').hidden=!p||!sub;
  if(!p){if(!inst)renderReg();return}
@@ -2474,6 +2484,7 @@ NAV.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.t
 NAV.addEventListener('touchmove',e=>{if(!LD)return;const t=e.touches[0],dx=t.clientX-LD.x0,W=(LD.r.width-8)/2;if(!LD.on){if(Math.abs(dx)<8)return;LD.on=true}if(e.cancelable)e.preventDefault();LD.px=Math.max(-10,Math.min(W+10,LD.i0*W+dx));lensTo(LD.px,true);const k=LD.px>W/2?1:0;$$('#nav button').forEach((b,j)=>b.classList.toggle('on',j===k))},{passive:false});
 function navEnd(){if(!LD)return;const d=LD;LD=null;if(!d.on)return;SUPPRESS=true;setTimeout(()=>{SUPPRESS=false},80);const W=(d.r.width-8)/2,i=d.px>W/2?1:0;lensTo(i);if(d.i0!==i)go(i?'rec':'today');else haptic()}
 NAV.addEventListener('touchend',navEnd,{passive:true});NAV.addEventListener('touchcancel',navEnd,{passive:true});
+let SBQ=0;addEventListener('scroll',()=>{if(SBQ)return;SBQ=requestAnimationFrame(()=>{SBQ=0;sbarSync()})},{passive:true});
 /* 시계 */
 let LASTDAY=TODAY;
 function tick(){if(document.hidden||!S.prof)return;setSky();wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null;if(!SHEET.length)render();return}
