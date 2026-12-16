@@ -1,7 +1,7 @@
 {
   "name": "오르다",
   "short_name": "오르다",
-  "description": "오늘과 그날을 잇고, 매일 달리게 하는 앱.",
+  "description": "오늘과 목표를 잇는 앱.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
