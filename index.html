@@ -63,7 +63,13 @@ button:disabled{opacity:.3;cursor:default}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 h1,h2,h3,p{margin:0}
 .fine{font-size:13px;color:var(--sub);line-height:1.55}
-#sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--s1);z-index:6;pointer-events:none}
+/* 상태 표시줄 자리: 색 띠 대신 바탕과 같은 빛의 유리. 밑으로 지나가는 내용만 흐리게 하고, 아래쪽은 서서히 사라져 경계선이 없다 */
+#sbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) * 1.35);z-index:6;pointer-events:none;
+ background:transparent;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ -webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+/* 라이트 모드: 상태 표시줄 글자가 흰색이라 밝은 바탕 위에선 안 보이므로, 하늘빛을 깔되 아래로 길게 흐려지게 해 경계선을 없앤다 */
+:root[data-theme="light"] #sbar{height:calc(env(safe-area-inset-top,0px) * 1.7);background:linear-gradient(90deg,var(--s1),var(--s2) 55%,var(--s3));
+ -webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.55) 68%,transparent);mask-image:linear-gradient(#000 45%,rgba(0,0,0,.55) 68%,transparent)}
 main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 44px) max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
 main>section{animation:fade .18s ease-out}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -691,7 +697,6 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 .calsec .lh .act{display:flex;gap:2px;margin-right:-10px}
 .calsec .calbar{margin-top:4px}
 /* 오늘 밖에선 상태 표시줄 띠가 노을빛 가로 그러데이션 */
-:root[data-tab="rec"] #sbar{background:linear-gradient(90deg,var(--s1),var(--s2) 55%,var(--s3))}
 /* ───── 8.1: 챙김 · 최근 기록 고치기 · 시간 따라 바뀌는 바탕 ───── */
 .ckr{display:flex;align-items:center;gap:8px;min-height:56px;border-bottom:.5px solid var(--sep)}
 .ckr:last-child{border-bottom:0}
@@ -890,13 +895,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .setr .m b{white-space:normal;line-height:1.35}
 .setr .bst{font-style:normal;font-size:11.5px;font-weight:700;color:var(--acct);margin-left:4px;white-space:nowrap}
 
-/* 8.6.1: 상태 표시줄 띠도 날씨를 탄다 (하늘과 같은 막) */
-:root[data-tab="today"][data-wx="part"] #sbar{background:linear-gradient(color-mix(in srgb,var(--wg1) 50%,transparent),color-mix(in srgb,var(--wg1) 50%,transparent)),var(--s1)}
-:root[data-tab="today"][data-wx="cloud"] #sbar,:root[data-tab="today"][data-wx="rain"] #sbar,:root[data-tab="today"][data-wx="snow"] #sbar{background:linear-gradient(var(--wg1),var(--wg1)),var(--s1)}
-:root[data-tab="today"][data-wx="storm"] #sbar{background:linear-gradient(rgba(18,20,34,.66),rgba(18,20,34,.66)),var(--s1)}
-:root[data-tab="today"][data-wx="fog"] #sbar{background:linear-gradient(rgba(200,204,216,.22),rgba(200,204,216,.22)),var(--s1)}
-:root[data-tab="today"][data-sky="n"][data-wx="fog"] #sbar,:root[data-tab="today"][data-sky="e"][data-wx="fog"] #sbar{background:linear-gradient(rgba(90,96,120,.2),rgba(90,96,120,.2)),var(--s1)}
-
 </style>
 </head>
 <body>
@@ -964,7 +962,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='8.6.1',KEY='sys7';
+const VER='8.6.2',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
