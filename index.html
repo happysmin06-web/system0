@@ -1252,7 +1252,7 @@ html.lvo body{overflow:hidden}
 .lvr .lrl b{flex:none}
 
 /* ───── 10.1 운동 탭: 코치 한 줄 · 이번 주 한 줄 · 자주 하는 종목 · 접어 둔 종목(범주마다 선) ───── */
-.mot{margin:2px 4px 0;font-size:16px;line-height:1.45;color:var(--sub);word-break:keep-all}
+.mot{margin:2px 4px 0;font-size:16px;line-height:1.45;color:var(--sub);word-break:keep-all;text-wrap:balance}
 .wkl{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:10px 14px;border-radius:16px;background:var(--well);text-align:left;min-height:52px;transition:transform .12s ease}
 .wkl .m{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
 .wkl small{font-size:13px;color:var(--sub);flex:none}
@@ -1350,7 +1350,7 @@ html.lvo body{overflow:hidden}
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.1.0',KEY='sys7';
+const VER='10.1.1',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1846,7 +1846,7 @@ function toggleQuote(){QPAUSE=!QPAUSE;const el=$('#tqt');if(el){el.classList.tog
 function renderToday(){const s=TODAY,d=pd(s);renderQuote();$('#twx').innerHTML=wxHTML();$('#ttitle').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+WDF[d.getDay()];
  const L=todayItems(),ne=L.filter(x=>x.kind==='ev').length+evOn(s).filter(e=>e.ad).length,nr=L.filter(x=>x.kind==='rt').length;
  $('#tsys').textContent=(S.prof.name&&S.prof.name!=='나'?S.prof.name+' · ':'')+'일정 '+ne+'개 · 루틴 '+nr+'개';
- const D=ddSorted();$('#tdd').innerHTML=D.map(x=>{const t=tierOf(ddScore(x).s);return '<button class="ddc" data-open="dd:'+esc(x.id)+'" style="--dc:'+col(x.c)+'">'+face(t,34)+'<span class="m"><b>'+esc(x.n)+'</b><small>'+esc(mdK(x.d))+' · '+(x.d>=TODAY?'요즘 '+TIERS[t].n:'지남')+'</small></span><span class="dn" style="color:'+colT(x.c)+'">'+dLabel(x)+'</span></button>'}).join('')+'<button class="ddc add" data-open="eve:new||g">'+(D.length?'+ 목표':'+ 목표 정하기')+'</button>';
+ const D=ddLive();$('#tdd').innerHTML=D.map(x=>{const t=tierOf(ddScore(x).s);return '<button class="ddc" data-open="dd:'+esc(x.id)+'" style="--dc:'+col(x.c)+'">'+face(t,34)+'<span class="m"><b>'+esc(x.n)+'</b><small>'+esc(mdK(x.d))+' · '+(x.d>=TODAY?'요즘 '+TIERS[t].n:'지남')+'</small></span><span class="dn" style="color:'+colT(x.c)+'">'+dLabel(x)+'</span></button>'}).join('')+'<button class="ddc add" data-open="eve:new||g">'+(D.length?'+ 목표':'+ 목표 정하기')+'</button>';
  renderDial();renderNow();
  const E=evOn(s),tb=$('#tevb');tb.hidden=!E.length;tb.innerHTML=E.length?CALI+'<span>일정 '+E.length+'</span>':'';tb.setAttribute('aria-label','오늘 일정 '+E.length+'개')}
 const CALI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5" width="16.8" height="15.4" rx="3.6"/><path d="M3.6 10h16.8M8 3v4M16 3v4"/></svg>';
@@ -2086,9 +2086,47 @@ const SLID='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4
 const PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 /* ── 운동 탭: 코치 한 줄 · 이번 주 · 자주 하는 종목(최근 4주에 한 것, 큰 칸) · 나머지는 접어 두고 범주마다 선으로 나눈다 ── */
-/* 코치 한 줄: 프로 선수를 키우는 코치처럼. 날마다 하나, 같은 날은 늘 같은 말. 앞날을 점치지 않고 기록을 판정하지 않는다 */
-const MOT=['프로는 기분이 아니라 일정으로 움직여요.','오늘 할 몫을 하면 오늘은 이긴 거예요.','쉬는 것도 훈련이에요. 쉬는 날엔 제대로 쉬어요.','기록은 거짓말을 안 해요. 오늘 것도 남겨요.','하기 싫은 날의 한 번이 실력이 돼요.','대충 열 번보다 제대로 다섯 번이에요.','자세가 먼저, 무게는 그다음이에요.','비교는 남이 아니라 지난 기록이랑 해요.','준비 운동도 훈련이에요. 건너뛰지 마요.','몸 상태부터 읽고, 그다음에 밀어붙여요.','통증은 참는 게 아니라 멈추라는 신호예요.','잘 먹고 잘 자는 것까지가 훈련이에요.','기본기를 지루해하지 않는 선수가 끝까지 가요.','한 세트씩, 끝까지 집중해요.','핑계는 기록에 안 남아요.','오늘 정한 만큼만 해요. 대신 끝까지요.','마지막 한 회가 진짜 훈련이에요.','무리한 하루보다 이어지는 한 주가 강해요.','천천히 가도 돼요. 멈추지만 마요.','좋은 선수는 쉬는 날도 지켜요.','계획대로 했다면 그걸로 잘한 거예요.','오늘도 기본부터 해요.','숨이 차도 자세는 무너지지 않게 버텨요.','어제 한 걸 오늘도 해내면 그게 실력이에요.','강도는 정확하게, 집중은 끝까지요.','목표는 크게, 오늘 할 일은 작게 잡아요.','남이 안 볼 때 한 훈련이 경기에서 보여요.','정리 운동까지 해야 한 번이에요.','기록을 남기는 습관이 선수를 만들어요.','몸은 한 만큼 기억해요.'];
-const motOf=d=>MOT[((Math.round(pd(d).getTime()/864e5)%MOT.length)+MOT.length)%MOT.length];
+/* 코치 한 줄: 지금 상황에 맞춰 하나 고른다. 오늘 했는지 · 며칠째인지 · 며칠 쉬었는지 · 오늘 운동 루틴 시각 · 잘 시간.
+   다듬은 해요체로 짧게. 영어 격언을 옮긴 짜임('A가 아니라 B', '~가 ~를 만든다')은 쓰지 않는다.
+   앞날을 점치거나 기록을 판정하지 않는다. 같은 상황이면 그날은 늘 같은 말 */
+const COACH={
+ first:['시작이 반이에요. 오늘은 가볍게 한 번만 해 봐요.','처음엔 짧게 해도 돼요. 오늘은 몸만 풀어 봐요.'],
+ nowRun:['지금은 {x} 시간이에요. 처음 몇 분은 천천히 몸을 데워요.','지금은 {x} 시간이에요. 숨이 편한 빠르기로 시작해요.'],
+ nowStr:['지금은 {x} 시간이에요. 준비 운동부터 하고 시작해요.','지금은 {x} 시간이에요. 첫 세트는 가볍게 시작해요.'],
+ nowGap:['지금은 {x} 시간이에요. {n} 쉬었으니 천천히 시작해요.','지금은 {x} 시간이에요. {n} 쉬었으니 몸부터 충분히 풀어요.'],
+ nowLong:['지금은 {x} 시간이에요. 오랜만이니 몸부터 충분히 풀어요.','지금은 {x} 시간이에요. 오랜만이니 평소의 절반만 해도 충분해요.'],
+ night:['지금은 잘 시간이에요. 푹 자는 것도 훈련이에요.','자는 동안 몸이 회복돼요. 지금은 푹 자요.'],
+ done:['오늘도 해냈어요. 물 넉넉히 마셔 둬요.','수고했어요. 잘 먹고 푹 쉬어요.','오늘도 했어요. 남은 하루는 몸을 편하게 둬요.','수고했어요. 오늘은 잠을 넉넉히 자 둬요.','오늘도 했어요. 근육은 쉬는 동안 회복돼요.'],
+ done3:['{n}째 운동했어요. 몸이 무거우면 하루 쉬어 가도 돼요.','{n} 연속이에요. 오늘 밤엔 잠을 넉넉히 자 둬요.'],
+ soon:['{x}까지 {m}분 남았어요. 물 한 잔 마셔 둬요.','{m}분 뒤에 {x이} 있어요. 운동복부터 갈아입어요.','{x}까지 {m}분 남았어요. 배부르게 먹지는 말아요.'],
+ later:['오늘 {t}에 {x이} 있어요. 그 전에 가볍게 먹어 둬요.','{t}에 {x이} 있어요. 그때까지 컨디션 잘 챙겨요.','오늘은 {t}에 {x을} 해요. 미리 시간 비워 둬요.'],
+ rest3:['어제까지 {n} 연속이었어요. 오늘은 쉬어 가도 괜찮아요.','{n} 내리 했어요. 오늘은 가볍게 풀기만 해도 돼요.'],
+ rest3x:['어제까지 {n} 연속이었어요. 오늘 {x은} 가볍게 해도 돼요.','{n} 내리 했어요. 오늘 {x은} 평소보다 살살 해요.'],
+ gapx:['{n} 쉬었어요. {t} {x은} 가볍게 시작해요.','{n} 쉬었어요. {t} {x은} 평소보다 조금만 해도 돼요.'],
+ longx:['오랜만이에요. {t} {x은} 평소의 절반만 해도 충분해요.','오랜만이에요. {t} {x은} 무리하지 말고 몸부터 풀어요.'],
+ gap:['{n} 쉬었어요. 오늘은 가볍게라도 몸을 움직여 봐요.','{n} 쉬었어요. 오늘은 평소보다 조금만 해도 돼요.'],
+ long:['오랜만이에요. 오늘은 평소의 절반만 해도 충분해요.','오랜만이에요. 무리하지 말고 몸부터 풀어요.'],
+ base:['자세가 먼저예요. 무게는 그다음이고요.','시작 전에 몸 상태부터 살펴요.','아프면 바로 멈춰요. 참는다고 느는 게 아니에요.','준비 운동은 꼭 하고 시작해요.','어제만큼만 해도 충분해요.','남 말고 내 지난 기록이랑 비교해요.','기본기는 지겨워도 매번 챙겨요.','숨이 차도 자세는 끝까지 지켜요.','마지막 세트일수록 자세를 더 신경 써요.','대충 열 개보다 제대로 다섯 개가 나아요.','잘 먹고 잘 자는 것도 훈련이에요.','하기 싫은 날엔 짧게라도 해요.','몸이 무거운 날은 강도를 낮춰도 돼요.','기록은 끝나자마자 남겨요. 미루면 잊어버려요.','물은 목마르기 전에 마셔요.','세트 사이엔 숨부터 고르고 다음으로 가요.','욕심나는 날일수록 정한 만큼만 해요.','정리 운동까지 하고 끝내요.','오늘 할 것만 생각해요.','느려도 괜찮아요. 꾸준히만 해요.']};
+/* 운동 루틴 알아보기: 이름에 운동 낱말이 있으면. '운동(러닝)' → '러닝', '운동(근력)' → '근력 운동' */
+const RTW=/운동|러닝|달리기|조깅|헬스|근력|웨이트|수영|요가|필라테스|자전거|등산|스트레칭|크로스핏|축구|농구|테니스|배드민턴|클라이밍|줄넘기/;
+const rtWName=n=>{const m=String(n).match(/^\s*운동\s*[(（]\s*(.+?)\s*[)）]\s*$/),x=(m?m[1]:String(n)).trim();return /^(근력|유산소|상체|하체|전신|코어|가슴|등|어깨|팔|다리|웨이트)$/.test(x)?x+' 운동':x};
+const dayW=n=>({1:'하루',2:'이틀',3:'사흘',4:'나흘'})[n]||n+'일';
+const RTC=/러닝|달리기|조깅|걷기|자전거|수영|등산|줄넘기/;
+function coachCtx(){const D=new Set();S.tp.filter(p=>!isBody(p)).forEach(p=>(S.xl[p.id]||[]).forEach(e=>{if(e.d<=TODAY)D.add(e.d)}));
+ if(!D.size)return{k:'first'};
+ const a=nowA(),L=todayItems(),done=D.has(TODAY),R=L.filter(x=>x.kind==='rt'&&!S.rt.some(r=>r.id===x.id&&r.key)&&RTW.test(x.n));
+ let st=0,s=done?TODAY:addD(TODAY,-1);while(D.has(s)){st++;s=addD(s,-1)}
+ const gap=done?0:dd([...D].sort().pop(),TODAY),rest=gap-1;
+ const cur=R.find(x=>a>=x.A&&a<(x.B!=null&&x.B>x.A?x.B:x.A+60));
+ if(cur){const x=rtWName(cur.n);return rest>=7?{k:'nowLong',x}:rest>=2?{k:'nowGap',x,n:dayW(rest)}:{k:RTC.test(x)?'nowRun':'nowStr',x}}
+ if(sleepNow(L,a))return{k:'night'};
+ if(done)return st>=3?{k:'done3',n:dayW(st)}:{k:'done'};
+ const nx=R.find(x=>x.A>a);
+ if(nx){const x=rtWName(nx.n),t=hm(nx.A);if(gap===1&&st>=3)return{k:'rest3x',x,n:dayW(st)};if(rest>=7)return{k:'longx',x,t};if(rest>=2)return{k:'gapx',x,t,n:dayW(rest)};return nx.A-a<=60?{k:'soon',x,m:nx.A-a}:{k:'later',x,t}}
+ if(gap===1&&st>=3)return{k:'rest3',n:dayW(st)};
+ if(rest>=7)return{k:'long'};if(rest>=2)return{k:'gap',n:dayW(rest)};return{k:'base'}}
+function coachLine(){const c=coachCtx(),L=COACH[c.k],i=((Math.round(pd(TODAY).getTime()/864e5)%L.length)+L.length)%L.length,x=c.x||'';
+ return L[i].replace('{x이}',x&&jo(x,'이','가')).replace('{x을}',x&&jo(x,'을','를')).replace('{x은}',x&&jo(x,'은','는')).replace('{x}',x).replace('{n}',c.n||'').replace('{m}',c.m!=null?c.m:'').replace('{t}',c.t||'')}
 let RECMORE=false;
 /* 타일 한 줄: 세트로 적은 종목은 세트 그대로(긴 건 앞 세트 몇 개만), 나머지는 앞 수치 두 개 */
 function tileSumm(p,e){if(smode(p)&&setsOf(p,e).length){const A=setsOf(p,e),md=smode(p);if(md==='kr'){const t=setsText(p,e);return t.length>16?fmtKg(A[0].kg)+'kg × '+A[0].r+' 외 '+(A.length-1)+'세트':t}if(md==='r')return A.length>4?A.slice(0,4).map(x=>x.r).join(' · ')+'회 외 '+(A.length-4)+'세트':setsText(p,e);return A.length>1?'최고 '+secTxt(Math.max(...A.map(x=>+x.sec||0)))+' · '+A.length+'세트':setsText(p,e)}
@@ -2108,7 +2146,7 @@ function tpTile(p){const L=xlOf(p.id),e=L[L.length-1],B=e?tileBig(p,e):null;retu
 function tpRow(p){const L=xlOf(p.id),e=L[L.length-1];return '<button class="tpr" data-tp="'+esc(p.id)+'">'+tic(p,'sm')+'<b>'+esc(p.n)+'</b>'+(e?'<small>'+esc(agoK(e.d))+'</small>':'')+CHEV+'</button>'}
 /* 접어 둔 종목: 범주(담기 목록 순서)마다 이름을 작게 달고 선으로 나눈다 */
 function tpList(ps){const G=[];ps.forEach(p=>{const t=catTh(p),g=G.find(x=>x.t===t);if(g)g.ps.push(p);else G.push({t,ps:[p]})});return '<div class="tpls">'+G.map(g=>'<div class="tpgp"><p class="tpc">'+esc(g.t)+'</p>'+g.ps.map(tpRow).join('')+'</div>').join('')+'</div>'}
-function renderRec(){const all=tpSorted(),g=GRPF?grpOf(GRPF):null;let h='<p class="mot">'+esc(motOf(TODAY))+'</p>'+weekLine(),top,rest;
+function renderRec(){const all=tpSorted(),g=GRPF?grpOf(GRPF):null;let h='<p class="mot">'+esc(coachLine())+'</p>'+weekLine(),top,rest;
  if(g){top=g.ps.map(tpOf).filter(Boolean);rest=[]}
  else{top=all.filter(p=>tpN28(p));if(!top.length)top=all.filter(p=>xlOf(p.id).length).sort((a,b)=>{const x=xlOf(a.id).pop().d,y=xlOf(b.id).pop().d;return x<y?1:x>y?-1:0}).slice(0,4);rest=all.filter(p=>!top.includes(p))}
  const go=S.live?'<button class="btn sm" id="lvgo">'+PLAY+'운동 이어 하기</button>':g?(g.ps.some(id=>liveOK(tpOf(id)))?'<button class="btn sm" data-lgrp="'+esc(g.id)+'">'+PLAY+'운동 시작</button>':''):all.some(liveOK)?'<button class="btn sm" data-open="lplan">'+PLAY+'운동하기</button>':'';
@@ -2988,7 +3026,7 @@ function setSheet(){const p=S.prof,lb=ls.get('sys7-lastbackup'),th=S.cfg.theme||
  +'<div class="sub2">백업</div><p class="fine">마지막 백업 · '+(lb?esc(mdK(lb))+' ('+dd(lb,TODAY)+'일 전)':'없음')+'</p><p class="fine">기록은 이 기기 안에만 있어요. 앱을 지우면 기록도 사라지니, 백업 파일을 파일 앱(아이클라우드 드라이브)에 저장해 두세요.</p><button class="btn" id="exp">백업 파일 저장</button><button class="btn ghost" data-import>백업 가져오기</button>'
  +'<div class="sub2">도움말</div><div class="ql"><button class="xrow" data-open="help" data-push="1"><span class="m"><b>쓰는 법</b><small>오늘, 달력, 목표, 운동, 해설, 수업</small></span>'+CHEV+'</button></div>'
  +'<button class="btn warn" id="wipe">처음부터 다시 시작</button><p class="fine ctr" style="text-align:center">오르다 · 버전 '+VER+'</p></div>'}
-function helpSheet(){const L=['아래 탭은 오늘 · 달력 · 운동 셋이에요. 탭 막대를 좌우로 밀어도 바뀌고, 지금 탭을 다시 누르면 맨 위로 가요.','오늘 탭 맨 위의 하늘은 해 뜨고 지는 시각에 맞춘 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이에요. 설정에서 날씨를 켜면 기온과 날씨가 하늘에 얹혀요. 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있고, 아래에 목표 카드가 있어요.','오늘 일정이 있으면 시계판 오른쪽 아래에 \'일정\' 단추가 생겨요. 누르면 오늘 일정만 모아 봐요(루틴은 빼고).','달력 탭은 월 · 년 · 목록으로 봐요. 월 보기에서 날짜를 누르면 그날 일정 · 할 일 · 운동이 나와요. 맨 위 +를 누르면 일정 · 할 일 · 운동 중에 골라 바로 적어요(월 보기에서 고른 날, 아니면 오늘).','년 보기는 액자 안을 위아래로 끝없이 넘기며 오늘부터 목표까지 이어진 선을 봐요. 달을 누르면 그 달로 들어가요.','일정에서 \'목표로 삼기\'를 켜면 목표가 돼요. 달력에 오늘부터 그 날까지 선이 그어지고, 그날까지 날마다 달력 탭 아래에서 오늘 한 일이 목표에 가까워졌는지 4단계로 골라요. 최근 평가 세 번의 합으로 요즘 상태(빛남 · 맑음 · 보통 · 흐림 · 어둠)가 정해지고, 평가하지 않은 날은 그대로예요.','할 일은 \'언제까지 무엇을\' 해 둘 일이에요. 달력 탭의 \'할 일\'과 그 날짜에 보이고, 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소 · 메모 · 링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.','루틴은 하루의 뼈대라 체크하지 않아요. 시계판에 점으로 보이고 \'지금\'과 \'다음\'에 나와요. 시작 시각만 정하고, \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 기본은 기상과 취침이고, 설정의 루틴에서 고쳐요.','하루는 자정에 바뀌어요.','운동 탭 맨 위엔 날마다 바뀌는 코치 한 줄과 이번 주 기록이 있어요. 최근 4주에 한 종목은 큰 칸으로 위에 나오고, 나머지는 \'종목 몇 개 더\' 아래에 범주별로 접혀 있어요. 종목을 누르면 통계 · 수업 화면이 열리고(수업은 설정에서 끌 수 있어요), 왼쪽 가장자리를 밀면 돌아가요.','접어 둔 종목을 펼치면 맨 아래 \'+ 묶음 만들기\'로 종목을 묶어요(예: 상체 하는 날). 묶음이 생기면 종목 칸 위에 나오고, 묶음을 고르면 그 종목만 보이고, \'운동 시작\'을 누르면 넣은 순서대로 운동해요.','운동하면서 적기: 세트를 마칠 때마다 \'적고 쉬기\'를 누르면 그 세트가 바로 기록되고 쉬는 시간이 돌아요. 쉬는 시간은 종목마다 기억해요(끔 · 60초 · 90초 · 2분 · 3분). 소리와 진동 없이, 끝나면 화면 색으로 알려요. 아래로 접으면 탭 위에 작은 막대로 남아요. 기록 창의 \'운동하면서 적기\'로 한 종목만 시작할 수도 있어요.','근력(벤치프레스 · 스쿼트 등)은 세트마다 무게 × 횟수를, 맨몸(팔굽혀펴기 · 턱걸이 등)은 횟수를, 플랭크는 버틴 시간을 적어요. 기록 창의 \'+ 세트 더하기\'는 앞 세트를 그대로 가져오고, \'그대로 불러오기\'는 지난번 세트를 통째로 가져와요. 볼륨 · 총 횟수 · 추정 1RM은 저절로 계산돼요.','해설가는 날마다 할 일을 정해 주지 않아요. 기록을 남긴 뒤에만, 그 기록과 지난 기록만 보고 한마디 해요: 첫 기록 · 신기록(가장 먼 거리 · 가장 빠른 페이스 · 가장 무거운 무게 · 최다 횟수 · 가장 오래 버틴 시간), 이번 주 몇 번째 · 몇 주째 이어짐, 최근 4번 평균과의 차이.','주의는 근거가 있을 때만 해요: 한 번 달린 거리가 최근 30일 가장 긴 거리보다 10% 넘게 김(3km 넘을 때), 편해야 할 빠르기에 평균 심박이 존2 위끝(손목 오차 2 포함)을 넘음, 최근 7일이 평소 한 주(4주 평균과 최근 8주 가장 많은 주의 80% 중 큰 쪽)의 1.5배를 넘음(기록이 5주 넘게 쌓였을 때), 체감 \'아주 힘듦\', 무게를 든 같은 부위를 전날에도 함. 몸무게 같은 몸 기록은 좋다 나쁘다 하지 않아요.','브리핑은 최근 4주를 그 전 4주와 비교해 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 근력 종목은 무게와 횟수로 계산한 추정 1RM으로 힘이 늘었는지 봐요.','근력 해설은 이중 진행을 따라요: 모든 세트가 횟수 범위의 위쪽을 채우면 \'다음엔 무게를 올려 볼 만해요\', 같은 무게에서 4번 내리 횟수가 늘지 않으면 \'한 번 10% 가볍게 다지고 다시\'. 맨몸은 한 세트 횟수가 많아지면 더 어려운 동작을, 버티기는 2분을 넘으면 어렵게 하는 자세를 알려 줘요.','수업은 5단원 22강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기 · 근력 기초). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 러닝 화면 오른쪽 위에서 고쳐요. 해설과 통계는 일반적인 운동 안내이고 의학적 조언이 아니에요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 한 번 누르면 멈추고, 한 번 더 누르면 다시 넘어가요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','고르는 단추(월 · 년 · 목록, 통계 · 수업 같은 것)는 유리 렌즈가 고른 칸으로 미끄러져요. 렌즈를 잡고 좌우로 밀어도 바뀌어요.'];
+function helpSheet(){const L=['아래 탭은 오늘 · 달력 · 운동 셋이에요. 탭 막대를 좌우로 밀어도 바뀌고, 지금 탭을 다시 누르면 맨 위로 가요.','오늘 탭 맨 위의 하늘은 해 뜨고 지는 시각에 맞춘 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이에요. 설정에서 날씨를 켜면 기온과 날씨가 하늘에 얹혀요. 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있고, 아래에 목표 카드가 있어요. 날짜가 지난 목표는 다음 날부터 달력에만 남아요.','오늘 일정이 있으면 시계판 오른쪽 아래에 \'일정\' 단추가 생겨요. 누르면 오늘 일정만 모아 봐요(루틴은 빼고).','달력 탭은 월 · 년 · 목록으로 봐요. 월 보기에서 날짜를 누르면 그날 일정 · 할 일 · 운동이 나와요. 맨 위 +를 누르면 일정 · 할 일 · 운동 중에 골라 바로 적어요(월 보기에서 고른 날, 아니면 오늘).','년 보기는 액자 안을 위아래로 끝없이 넘기며 오늘부터 목표까지 이어진 선을 봐요. 달을 누르면 그 달로 들어가요.','일정에서 \'목표로 삼기\'를 켜면 목표가 돼요. 달력에 오늘부터 그 날까지 선이 그어지고, 그날까지 날마다 달력 탭 아래에서 오늘 한 일이 목표에 가까워졌는지 4단계로 골라요. 최근 평가 세 번의 합으로 요즘 상태(빛남 · 맑음 · 보통 · 흐림 · 어둠)가 정해지고, 평가하지 않은 날은 그대로예요.','할 일은 \'언제까지 무엇을\' 해 둘 일이에요. 달력 탭의 \'할 일\'과 그 날짜에 보이고, 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소 · 메모 · 링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.','루틴은 하루의 뼈대라 체크하지 않아요. 시계판에 점으로 보이고 \'지금\'과 \'다음\'에 나와요. 시작 시각만 정하고, \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 기본은 기상과 취침이고, 설정의 루틴에서 고쳐요.','하루는 자정에 바뀌어요.','운동 탭 맨 위엔 지금 상황(오늘 했는지 · 며칠 쉬었는지 · 오늘 운동 루틴 시각)에 맞춘 코치 한 줄과 이번 주 기록이 있어요. 최근 4주에 한 종목은 큰 칸으로 위에 나오고, 나머지는 \'종목 몇 개 더\' 아래에 범주별로 접혀 있어요. 종목을 누르면 통계 · 수업 화면이 열리고(수업은 설정에서 끌 수 있어요), 왼쪽 가장자리를 밀면 돌아가요.','접어 둔 종목을 펼치면 맨 아래 \'+ 묶음 만들기\'로 종목을 묶어요(예: 상체 하는 날). 묶음이 생기면 종목 칸 위에 나오고, 묶음을 고르면 그 종목만 보이고, \'운동 시작\'을 누르면 넣은 순서대로 운동해요.','운동하면서 적기: 세트를 마칠 때마다 \'적고 쉬기\'를 누르면 그 세트가 바로 기록되고 쉬는 시간이 돌아요. 쉬는 시간은 종목마다 기억해요(끔 · 60초 · 90초 · 2분 · 3분). 소리와 진동 없이, 끝나면 화면 색으로 알려요. 아래로 접으면 탭 위에 작은 막대로 남아요. 기록 창의 \'운동하면서 적기\'로 한 종목만 시작할 수도 있어요.','근력(벤치프레스 · 스쿼트 등)은 세트마다 무게 × 횟수를, 맨몸(팔굽혀펴기 · 턱걸이 등)은 횟수를, 플랭크는 버틴 시간을 적어요. 기록 창의 \'+ 세트 더하기\'는 앞 세트를 그대로 가져오고, \'그대로 불러오기\'는 지난번 세트를 통째로 가져와요. 볼륨 · 총 횟수 · 추정 1RM은 저절로 계산돼요.','해설가는 날마다 할 일을 정해 주지 않아요. 기록을 남긴 뒤에만, 그 기록과 지난 기록만 보고 한마디 해요: 첫 기록 · 신기록(가장 먼 거리 · 가장 빠른 페이스 · 가장 무거운 무게 · 최다 횟수 · 가장 오래 버틴 시간), 이번 주 몇 번째 · 몇 주째 이어짐, 최근 4번 평균과의 차이.','주의는 근거가 있을 때만 해요: 한 번 달린 거리가 최근 30일 가장 긴 거리보다 10% 넘게 김(3km 넘을 때), 편해야 할 빠르기에 평균 심박이 존2 위끝(손목 오차 2 포함)을 넘음, 최근 7일이 평소 한 주(4주 평균과 최근 8주 가장 많은 주의 80% 중 큰 쪽)의 1.5배를 넘음(기록이 5주 넘게 쌓였을 때), 체감 \'아주 힘듦\', 무게를 든 같은 부위를 전날에도 함. 몸무게 같은 몸 기록은 좋다 나쁘다 하지 않아요.','브리핑은 최근 4주를 그 전 4주와 비교해 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 근력 종목은 무게와 횟수로 계산한 추정 1RM으로 힘이 늘었는지 봐요.','근력 해설은 이중 진행을 따라요: 모든 세트가 횟수 범위의 위쪽을 채우면 \'다음엔 무게를 올려 볼 만해요\', 같은 무게에서 4번 내리 횟수가 늘지 않으면 \'한 번 10% 가볍게 다지고 다시\'. 맨몸은 한 세트 횟수가 많아지면 더 어려운 동작을, 버티기는 2분을 넘으면 어렵게 하는 자세를 알려 줘요.','수업은 5단원 22강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기 · 근력 기초). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 러닝 화면 오른쪽 위에서 고쳐요. 해설과 통계는 일반적인 운동 안내이고 의학적 조언이 아니에요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 한 번 누르면 멈추고, 한 번 더 누르면 다시 넘어가요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','고르는 단추(월 · 년 · 목록, 통계 · 수업 같은 것)는 유리 렌즈가 고른 칸으로 미끄러져요. 렌즈를 잡고 좌우로 밀어도 바뀌어요.'];
  return hd('설정','쓰는 법')+'<ol class="fine" style="font-size:15px;color:var(--ink);padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:0">'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="fine" style="margin-top:16px">화면 점검 · '+innerWidth+'×'+innerHeight+' · 기기 '+screen.width+'×'+screen.height+(window.visualViewport?' · 보이는 '+Math.round(visualViewport.height):'')+' · 문서 '+document.documentElement.scrollHeight+(STANDALONE?' · 홈 화면 앱':'')+'</p>'}
 
 /* 하루 틀 */
