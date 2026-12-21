@@ -1283,6 +1283,42 @@ html.lvo body{overflow:hidden}
 .tfoot .lk{min-height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--acct)}
 .gedit{display:block;margin:6px auto 0;min-height:44px;padding:0 8px;font-size:14px;font-weight:600;color:var(--acct)}
 
+/* ───── 10.3 젤리 유리: 투명한 겉 안에 매끈하게 빛나는 속. 보라 · 파랑 · 민트 ─────
+   카드: 윗가장자리가 빛을 받고 아래가 살짝 눌린 말랑한 덩어리. 큰 칸 · 해설 · 한눈에 안엔 흐린 빛 알맹이.
+   단추: 보라에서 파랑으로, 아래 모서리에 민트가 비치는 젤리. 되돌리려면 이 묶음만 지우면 된다 */
+:root{
+ --acc:#6B5BFF;--acct:#5140E0;--accs:#ECE9FF;
+ --grad:radial-gradient(70% 100% at 90% 105%,rgba(120,236,206,.8),rgba(120,236,206,0) 60%),radial-gradient(60% 80% at 8% 0%,rgba(200,176,255,.85),rgba(200,176,255,0) 70%),linear-gradient(135deg,#7A55FF 0%,#5A62FF 52%,#4583F2 100%);
+ --gsh:0 12px 22px -10px rgba(84,80,255,.6);
+ --soft:linear-gradient(170deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0) 42%),radial-gradient(110% 80% at 100% 112%,rgba(112,132,255,.14),rgba(112,132,255,0) 58%),radial-gradient(70% 60% at 104% -8%,rgba(104,224,196,.14),rgba(104,224,196,0) 62%);
+ --hi:inset 0 2px 1px #fff,inset 0 0 0 1px rgba(255,255,255,.8),inset 0 -5px 12px rgba(110,96,240,.13);
+ --sh1:0 0 0 .5px rgba(90,80,200,.07),0 2px 4px rgba(70,60,170,.05),0 18px 34px -18px rgba(96,86,240,.4);
+ --card:#FDFCFF;--core:.5}
+:root[data-theme="dark"]{
+ --acc:#A08CFF;--acct:#B9A9FF;--accs:#2E2860;
+ --soft:linear-gradient(170deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 44%),radial-gradient(110% 80% at 100% 112%,rgba(124,104,255,.22),rgba(124,104,255,0) 58%),radial-gradient(70% 60% at 104% -8%,rgba(86,214,196,.1),rgba(86,214,196,0) 62%);
+ --hi:inset 0 1.5px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -6px 14px rgba(8,4,36,.4);
+ --sh1:0 0 0 .5px rgba(160,140,255,.1),0 18px 36px -18px rgba(0,0,12,.88),0 10px 30px -20px rgba(110,90,255,.5);
+ --card:#241E47;--core:.62}
+main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .imp li,#tpb .ins li,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.wkl{background-color:var(--card);background-image:var(--soft);box-shadow:var(--hi),var(--sh1)}
+.ddc{box-shadow:inset 3px 0 0 var(--dc,transparent),var(--hi),var(--sh1)}
+.tpt{border-radius:26px}
+/* 빛 알맹이: 가운데 짙은 보라 → 파랑 → 하늘 → 가장자리 민트, 흐리게 */
+.tpt,.talk,.gl{position:relative;overflow:hidden;isolation:isolate}
+.tpt::after,.talk::after,.gl::after{content:"";position:absolute;right:-22%;bottom:-46%;width:86%;height:112%;border-radius:50%;z-index:-1;pointer-events:none;
+ background:radial-gradient(closest-side,#6A3DFF 0%,#566BFF 34%,#59C4F0 62%,rgba(120,236,206,.85) 78%,rgba(120,236,206,0) 100%);filter:blur(22px);opacity:var(--core)}
+.talk::after,.gl::after{width:56%;height:96%;bottom:-52%;right:-16%;opacity:calc(var(--core) * .6)}
+.tpt>*,.talk>*,.gl>*{position:relative}
+/* 단추: 매끈한 젤리. 윗부분 반사광 · 아래 눌림 */
+.btn{text-shadow:0 1px 2px rgba(30,20,120,.28);box-shadow:inset 0 2px 1px rgba(255,255,255,.5),inset 0 -6px 12px -4px rgba(36,26,170,.4),0 1px 2px rgba(60,50,180,.18),var(--gsh)}
+.btn:not(.ghost):not(.warn){position:relative;overflow:hidden;isolation:isolate}
+.btn:not(.ghost):not(.warn)::after{content:"";position:absolute;left:10%;right:10%;top:3px;height:42%;border-radius:20px;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+#nav{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),inset 0 -12px 22px -16px rgba(110,100,255,.35),0 16px 34px -14px rgba(80,70,220,.45)}
+:root[data-theme="dark"] #nav{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -12px 22px -16px rgba(140,120,255,.5),0 14px 34px -12px rgba(5,0,20,.9)}
+#nav .lens{background:radial-gradient(80% 100% at 85% 110%,rgba(120,236,206,.4),rgba(120,236,206,0) 60%),radial-gradient(70% 90% at 10% 0%,rgba(200,176,255,.4),rgba(200,176,255,0) 65%),linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.46))}
+:root[data-theme="dark"] #nav .lens{background:radial-gradient(80% 100% at 85% 110%,rgba(120,236,206,.22),rgba(120,236,206,0) 60%),radial-gradient(70% 90% at 15% 0%,rgba(170,150,255,.34),rgba(170,150,255,0) 70%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))}
+@media (prefers-reduced-transparency:reduce){.tpt::after,.talk::after,.gl::after{display:none}}
+
 </style>
 </head>
 <body>
@@ -1351,7 +1387,7 @@ html.lvo body{overflow:hidden}
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.2.0',KEY='sys7';
+const VER='10.3.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
