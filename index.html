@@ -1361,10 +1361,6 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 .tsc *{vector-effect:non-scaling-stroke}
 .tsc .t{opacity:.45}.tsc .s{stroke-width:1.6}.tsc .f{fill:currentColor;fill-opacity:.12;stroke:none}.tsc .g{fill:currentColor;fill-opacity:.55;stroke:none}
 .tsc .d{stroke-dasharray:3 5}.tsc .o{stroke-width:4.4;stroke-dasharray:0 8}.tsc .w{stroke-width:5;opacity:.5}.tsc .f2{stroke-dasharray:2 2.6}
-/* 종목 화면 머리: 같은 자리가 오른쪽 위에 옅게 */
-.pt{position:relative;isolation:isolate}
-.pt .tsc{inset:auto;top:-34px;right:-16px;width:260px;height:150px;opacity:.3;-webkit-mask-image:radial-gradient(75% 70% at 100% 30%,#000 25%,transparent 80%);mask-image:radial-gradient(75% 70% at 100% 30%,#000 25%,transparent 80%)}
-:root[data-theme="dark"] .pt .tsc{opacity:.36}
 /* 목록 줄: 오른쪽 끝에 조그맣게 */
 .tpr{position:relative;isolation:isolate;overflow:hidden}
 .tpr>*{position:relative}
@@ -1372,10 +1368,37 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 :root[data-theme="dark"] .tpr .tsc{opacity:.34}
 @media (prefers-reduced-transparency:reduce){.tsc{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.wkl,.ddc{background:var(--card)}}
 
+/* ───── 10.6 고정된 바탕 위를 지나가는 유리 ─────
+   바탕(#bgx)은 화면에 붙어 있고, 카드는 그 위를 흐린 유리로 지나간다. 지나갈 때 카드 속 빛이 바뀐다 */
+#bgx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#bgx>i{position:absolute;border-radius:50%;width:110vmax;height:110vmax;opacity:var(--bo,.55)}
+#bgx>i:nth-child(1){right:-62vmax;top:-58vmax;background:radial-gradient(closest-side,#B7A3FF,rgba(183,163,255,0))}
+#bgx>i:nth-child(2){left:-66vmax;top:calc(46% - 55vmax);background:radial-gradient(closest-side,#9EC8FF,rgba(158,200,255,0))}
+#bgx>i:nth-child(3){right:-60vmax;bottom:-64vmax;background:radial-gradient(closest-side,#A3EAD6,rgba(163,234,214,0))}
+:root[data-theme="dark"] #bgx{--bo:.5}
+:root[data-theme="dark"] #bgx>i:nth-child(1){background:radial-gradient(closest-side,#5B3CD6,rgba(91,60,214,0))}
+:root[data-theme="dark"] #bgx>i:nth-child(2){background:radial-gradient(closest-side,#2C4FB8,rgba(44,79,184,0))}
+:root[data-theme="dark"] #bgx>i:nth-child(3){background:radial-gradient(closest-side,#16786E,rgba(22,120,110,0))}
+/* 종목 화면: 그 운동의 자리가 위쪽에 크게 */
+#bgx .bsc{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:0;width:min(100%,560px);aspect-ratio:180/124;height:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--ic);opacity:.5;
+ -webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
+:root[data-theme="dark"] #bgx .bsc{color:color-mix(in srgb,var(--ic) 70%,#fff);opacity:.55}
+#bgx .bsc *{vector-effect:non-scaling-stroke}
+#bgx .t{opacity:.45}#bgx .s{stroke-width:2.2}#bgx .f{fill:currentColor;fill-opacity:.14;stroke:none}#bgx .g{fill:currentColor;fill-opacity:.55;stroke:none}
+#bgx .d{stroke-dasharray:4 7}#bgx .o{stroke-width:6;stroke-dasharray:0 11}#bgx .w{stroke-width:7;opacity:.5}#bgx .f2{stroke-dasharray:3 3.6}
+/* 카드: 바탕을 흐리게 비추는 유리. 카드 안의 카드는 흐림 없이 옅은 면만(겹 흐림은 무겁다) */
+main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.wkl,.lvr{
+ -webkit-backdrop-filter:blur(12px) saturate(1.8);backdrop-filter:blur(12px) saturate(1.8)}
+:root{--gl:rgba(255,255,255,.45)}
+:root[data-theme="dark"]{--gl:rgba(255,255,255,.06)}
+.gl .gl,.gl .ql,#tpb .imp li,#tpb .ins li,.ccard .ccard{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-reduced-transparency:reduce){#bgx{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.wkl,.ddc,#tpb .lastc,#tpb .chart{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
+
 </style>
 </head>
 <body>
 <div id="sbar" aria-hidden="true"></div>
+<div id="bgx" aria-hidden="true"><i></i><i></i><i></i></div>
 <main id="app">
 
 <section id="inst" class="gate" hidden>
@@ -1440,7 +1463,7 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.5.0',KEY='sys7';
+const VER='10.6.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1689,6 +1712,10 @@ const SCN={spark:'<path class="t" d="M92 108 L112 84 L136 94 L152 64 L174 76"/><
  tape:'<path class="f" d="M88 150 A108 108 0 0 1 196 42 L196 58 A92 92 0 0 0 104 150 Z"/><path class="s" d="M104 150 A92 92 0 0 1 196 58"/><path class="s" d="M88 150 A108 108 0 0 1 196 42"/><path d="M88 150 L97 150"/><path class="t" d="M88.1 146.2 L93.1 146.4"/><path class="t" d="M88.3 142.5 L93.3 142.8"/><path class="t" d="M88.6 138.7 L93.6 139.2"/><path class="t" d="M89.1 135 L94 135.7"/><path d="M89.6 131.2 L98.5 132.8"/><path class="t" d="M90.4 127.5 L95.3 128.6"/><path class="t" d="M91.2 123.9 L96.1 125.1"/><path class="t" d="M92.2 120.2 L97 121.6"/><path class="t" d="M93.3 116.6 L98 118.2"/><path d="M94.5 113.1 L103 116.1"/><path class="t" d="M95.9 109.5 L100.5 111.4"/><path class="t" d="M97.3 106.1 L101.9 108.1"/><path class="t" d="M98.9 102.7 L103.4 104.8"/><path class="t" d="M100.6 99.3 L105.1 101.6"/><path d="M102.5 96 L110.3 100.5"/><path class="t" d="M104.4 92.8 L108.7 95.4"/><path class="t" d="M106.5 89.6 L110.6 92.4"/><path class="t" d="M108.6 86.5 L112.7 89.5"/><path class="t" d="M110.9 83.5 L114.8 86.6"/><path d="M113.3 80.6 L120.2 86.4"/><path class="t" d="M115.7 77.7 L119.5 81.1"/><path class="t" d="M118.3 75 L121.9 78.5"/><path class="t" d="M121 72.3 L124.5 75.9"/><path class="t" d="M123.7 69.7 L127.1 73.5"/><path d="M126.6 67.3 L132.4 74.2"/><path class="t" d="M129.5 64.9 L132.6 68.8"/><path class="t" d="M132.5 62.6 L135.5 66.7"/><path class="t" d="M135.6 60.5 L138.4 64.6"/><path class="t" d="M138.8 58.4 L141.4 62.7"/><path d="M142 56.5 L146.5 64.3"/><path class="t" d="M145.3 54.6 L147.6 59.1"/><path class="t" d="M148.7 52.9 L150.8 57.4"/><path class="t" d="M152.1 51.3 L154.1 55.9"/><path class="t" d="M155.5 49.9 L157.4 54.5"/><path d="M159.1 48.5 L162.1 57"/><path class="t" d="M162.6 47.3 L164.2 52"/><path class="t" d="M166.2 46.2 L167.6 51"/><path class="t" d="M169.9 45.2 L171.1 50.1"/><path class="t" d="M173.5 44.4 L174.6 49.3"/><path d="M177.2 43.6 L178.8 52.5"/><path class="t" d="M181 43.1 L181.7 48"/><path class="t" d="M184.7 42.6 L185.2 47.6"/><path class="t" d="M188.5 42.3 L188.8 47.3"/><path class="t" d="M192.2 42.1 L192.4 47.1"/><path d="M196 42 L196 51"/>'};
 SCN.brow=SCN.dead;
 const scn=(p,row)=>'<svg class="tsc" viewBox="0 0 180 124" preserveAspectRatio="xMax'+(row?'YMid':'YMax')+' slice" aria-hidden="true">'+(SCN[icOf(p)]||SCN.spark)+'</svg>';
+/* 뒤에 고정된 바탕: 빛 세 덩이(늘) + 종목 화면에선 그 운동의 자리를 크게. 화면은 그 위를 유리처럼 지나간다 */
+let BGK='';
+function bgScene(p){const b=$('#bgx');if(!b)return;const k=p?icOf(p)+'|'+p.c:'';if(k===BGK)return;BGK=k;const o=b.querySelector('.bsc');if(o)o.remove();b.style.removeProperty('--ic');
+ if(p){b.style.setProperty('--ic',col(p.c));b.insertAdjacentHTML('beforeend','<svg class="bsc" viewBox="0 0 180 124" preserveAspectRatio="xMaxYMin meet">'+(SCN[icOf(p)]||SCN.spark)+'</svg>')}}
 const tic=(p,cls)=>'<span class="tic'+(cls?' '+cls:'')+'" style="--ic:'+col(p.c)+'">'+icSVG(icOf(p))+'</span>';
 /* 종목 범주: 담기 목록의 갈래. 직접 만든 종목은 거리 · 시간을 재면 지구력, 아니면 '직접 만든 종목' */
 const catTh=p=>{const c=p&&p.k?catItem(p.k):null;return c?c.th:trk(p)==='end'?CAT[0].th:'직접 만든 종목'};
@@ -1947,7 +1974,7 @@ function render(){TODAY=gameDay();const p=S.prof;setSky();if(LIVEO&&p){LIVED=tru
  $$('#nav button').forEach(b=>{const on=b.dataset.v===TAB;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});lensTo(Math.max(0,TABS.indexOf(TAB)));
  const lb=ls.get('sys7-lastbackup'),need=dd(p.d,TODAY)>=7&&(!lb||dd(lb,TODAY)>=14);$$('.gear').forEach(b=>b.classList.toggle('dot',need));
 
- if(TAB==='today')renderToday();else if(TAB==='cal')renderCalTab();else if(sub)renderTp();else renderRec();if(LIVEO)renderLive();liveBar()}
+ bgScene(sub?tpOf(SUB):null);if(TAB==='today')renderToday();else if(TAB==='cal')renderCalTab();else if(sub)renderTp();else renderRec();if(LIVEO)renderLive();liveBar()}
 
 /* ── 오늘 ── */
 /* 취침을 범위로 정했으면 B = 늦어도 시각(자정을 넘으면 +1440) */
@@ -2286,7 +2313,7 @@ function weekLine(){const w=wkStart(TODAY),A=wkAgg(w,addD(w,6)),ds=[0,1,2,3,4,5,
 /* ── 종목 화면: 꽉 찬 화면으로 밀려 들어온다. 왼쪽 가장자리를 밀거나 '운동'을 누르면 돌아간다 ── */
 function renderTp(){const p=tpOf(SUB);if(!p)return;const run=isRun(p);
  $('#tpact').innerHTML='<button class="ib" data-open="xr:'+esc(p.id)+'|new" aria-label="기록 남기기">'+PLUS+'</button>'+(run?'<button class="ib" data-open="cs" aria-label="심박 설정">'+SLID+'</button>':'');
- $('#tpb').innerHTML='<div class="pt" style="--ic:'+col(p.c)+'">'+scn(p)+tic(p,'lg')+'<h1>'+esc(p.n)+'</h1></div>'+(run?runPage(p):tpPage(p))}
+ $('#tpb').innerHTML='<div class="pt">'+tic(p,'lg')+'<h1>'+esc(p.n)+'</h1></div>'+(run?runPage(p):tpPage(p))}
 function pushTp(id){if(!tpOf(id))return;RECY=TAB==='rec'&&!SUB?scrollY:0;TAB='rec';SUB=id;const p=tpOf(id);TPV=onlyMin(p)?'w':'r';XRN=10;DETX=false;RPL='a';RTAB='s';haptic();closeSheet(true);render();scrollTo(0,0);slideIn($('#v-tp'),1)}
 function popTp(){if(!SUB)return;SUB=null;haptic();render();scrollTo(0,RECY);slideIn($('#v-rec'),-1)}
 const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
