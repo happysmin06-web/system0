@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/o-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/o-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/o-180.png">
-<script>try{var o=JSON.parse(localStorage.getItem('sys7')||'{}'),t=o&&o.cfg&&o.cfg.theme;if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var R=420,T=1080,x='',n=JSON.parse(localStorage.getItem('sys7-sun')||'null'),d=new Date(),m=d.getHours()*60+d.getMinutes();if(n&&typeof n.r==='number'){R=n.r;T=n.s;if(n.x&&Date.now()-n.at<108e5)x=n.x}document.documentElement.setAttribute('data-sky',m<R-60||m>=T+90?'n':m<R+45?'d':m<T-75?'a':m<T+20?'s':'e');if(x)document.documentElement.setAttribute('data-wx',x);}catch(e){}</script>
+<script>try{var R=420,T=1080,x='',n=JSON.parse(localStorage.getItem('sys7-sun')||'null'),d=new Date(),m=d.getHours()*60+d.getMinutes();if(n&&typeof n.r==='number'){R=n.r;T=n.s;if(n.x&&Date.now()-n.at<108e5)x=n.x}document.documentElement.setAttribute('data-sky',m<R-60||m>=T+90?'n':m<R+45?'d':m<T-75?'a':m<T+20?'s':'e');if(x)document.documentElement.setAttribute('data-wx',x);}catch(e){}</script>
 <style>
 /* system 7 · 오늘과 그날을 잇는 도구. 7.5부터 입체: 바닥 위에 뜬 카드(--hi 윗빛 + --sh 그림자), 안으로 파인 칸(--inset), 누르면 눌려 들어간다 */
 :root{--bg:#FFF6F2;--card:#FFFFFF;--well:#F8F1F4;--fill:#F1E6EC;--ink:#22172C;--sub:#76687E;--sep:#ECDCE5;--line:#F2E6EC;--sig:#FF3B5C;--sigt:#C81E4A;--acc:#EE4F7E;--acct:#C2305E;--accs:#FFE4EC;
@@ -71,7 +71,7 @@ h1,h2,h3,p{margin:0}
 :root[data-theme="light"] #sbar{height:calc(env(safe-area-inset-top,0px) * 1.7);background:linear-gradient(90deg,var(--s1),var(--s2) 55%,var(--s3));
  -webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.55) 68%,transparent);mask-image:linear-gradient(#000 45%,rgba(0,0,0,.55) 68%,transparent)}
 main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 44px) max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
-main>section{animation:fade .18s ease-out}
+/* 탭을 바꿀 때 화면을 흐렸다 밝히지 않는다: 부모가 반투명해지는 동안 유리 카드가 바탕을 못 비춰 번쩍인다(10.9) */
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -1343,7 +1343,7 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 #shc .chips button,#shc .feel button,#shc .pk,#shc .stp{background:var(--gl2)}
 .chips button.on,.feel button.on{background:var(--grad);color:#fff;font-weight:700;text-shadow:none;box-shadow:inset 0 .5px 0 rgba(255,255,255,.4),0 6px 14px -8px rgba(84,80,255,.6)}
 .sw{background:rgba(120,110,160,.2);box-shadow:none}
-:root[data-theme="dark"] .sw{background:rgba(255,255,255,.16)}
+:root[data-theme="dark"] .sw:not(.on){background:rgba(255,255,255,.12)}
 .sw.on{background:var(--acc);box-shadow:none}
 .sw::after{background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.04),0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06)}
 .cols button:not(.dflt){box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3)}
@@ -1392,6 +1392,9 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 :root{--gl:rgba(255,255,255,.45)}
 :root[data-theme="dark"]{--gl:rgba(255,255,255,.06)}
 .gl .gl,.gl .ql,#tpb .imp li,#tpb .ins li,.ccard .ccard{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* ───── 10.9 스위치: 켜면 강조색 바탕 · 손잡이 오른쪽, 끄면 옅은 바탕 · 흐린 손잡이 왼쪽 ───── */
+.sw.on,:root[data-theme="dark"] .sw.on{background:var(--acc);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25)}
+.sw:not(.on)::after{opacity:.72}
 /* ───── 10.8 여러 날 종일 일정: 칸을 넘어 이어지는 띠(형광펜). 이름은 줄마다 첫 칸에서 띠 길이만큼 ───── */
 .cdy{overflow:visible}
 .cdy .el.sp,.cdy .el.sp0{height:15px;padding:0;margin:0 -1px;border-radius:0;position:relative;overflow:visible}
@@ -1481,7 +1484,7 @@ svg.tpc text.cx2{font-size:11px;opacity:.75}
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.8.0',KEY='sys7';
+const VER='10.9.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -2201,10 +2204,10 @@ function drawMonth(){const w=$('#mwrap'),ov=$('#mov'),g0=$('#calg');if(!w||!ov||
 /* 년 ↔ 월: 시점이 다가가고 물러나듯 */
 const EASE='cubic-bezier(.2,.8,.2,1)';
 function zoomToMonth(el,ym){const r0=el?el.getBoundingClientRect():null;CALV='m';CALM=ym;CALD=ym===TODAY.slice(0,7)?TODAY:ym+'-01';render();calTop();if(!r0||!$('#calg').animate)return;
- const g=$('#mwrap'),r1=g.getBoundingClientRect();try{g.animate([{transformOrigin:'0 0',transform:'translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px) scale('+(r0.width/r1.width)+','+(r0.height/r1.height)+')',opacity:.35},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:380,easing:EASE}).onfinish=()=>{if(CALV==='m')drawMonth()};const dl=$('#dayl');dl&&dl.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:320,delay:120,easing:EASE,fill:'backwards'})}catch(e){}}
+ const g=$('#mwrap'),r1=g.getBoundingClientRect();try{g.animate([{transformOrigin:'0 0',transform:'translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px) scale('+(r0.width/r1.width)+','+(r0.height/r1.height)+')'},{transformOrigin:'0 0',transform:'none'}],{duration:380,easing:EASE}).onfinish=()=>{if(CALV==='m')drawMonth()};const dl=$('#dayl');dl&&dl.animate([{transform:'translateY(16px)'},{transform:'none'}],{duration:320,delay:120,easing:EASE,fill:'backwards'})}catch(e){}}
 function zoomToYear(){const g0=$('#mwrap'),r0=g0?g0.getBoundingClientRect():null,ym=CALM;CALV='y';YFOC=ym;render();calTop();const C=$('#mapw'),m=C&&C.querySelector('[data-ym="'+ym+'"]');if(!m||!r0)return;
  const r1=m.getBoundingClientRect(),Cr=C.getBoundingClientRect(),s=r0.width/r1.width,ox=r1.left-Cr.left,oy=r1.top-Cr.top,tx=r0.left-Cr.left-s*ox,ty=r0.top-Cr.top-s*oy;
- try{const an=C.animate([{transformOrigin:'0 0',transform:'translate('+tx+'px,'+ty+'px) scale('+s+')',opacity:.5},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:420,easing:EASE});an.onfinish=()=>{if(CALV==='y'){drawMap();markStuck()}}}catch(e){}}
+ try{const an=C.animate([{transformOrigin:'0 0',transform:'translate('+tx+'px,'+ty+'px) scale('+s+')'},{transformOrigin:'0 0',transform:'none'}],{duration:420,easing:EASE});an.onfinish=()=>{if(CALV==='y'){drawMap();markStuck()}}}catch(e){}}
 
 /* ── 챙김: 언제까지 무엇을 해 둘 일. 오늘 화면의 '챙길 것'과 달력의 그 날짜에 보인다 ── */
 const ckOn=s=>S.ck.filter(x=>x.d===s);
@@ -2353,7 +2356,7 @@ function renderTp(){const p=tpOf(SUB);if(!p)return;const run=isRun(p);
 function pushTp(id){if(!tpOf(id))return;RECY=TAB==='rec'&&!SUB?scrollY:0;TAB='rec';SUB=id;const p=tpOf(id);TPV=onlyMin(p)?'w':'r';XRN=10;DETX=false;RPL='a';RTAB='s';haptic();closeSheet(true);render();scrollTo(0,0);slideIn($('#v-tp'),1)}
 function popTp(){if(!SUB)return;SUB=null;haptic();render();scrollTo(0,RECY);slideIn($('#v-rec'),-1)}
 const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
-function slideIn(el,dir){if(RM||!el||!el.animate)return;try{el.animate([{transform:'translateX('+(dir>0?'44px':'-28px')+')',opacity:dir>0?0:.5},{transform:'none',opacity:1}],{duration:dir>0?320:260,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}}
+function slideIn(el,dir){if(RM||!el||!el.animate)return;try{el.animate([{transform:'translateX('+(dir>0?'44px':'-28px')+')'},{transform:'none'}],{duration:dir>0?320:260,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}}
 
 /* ── 운동 통계: 주(1~5주차) · 월 ── */
 function barsHTML(cols,ps){const mx=Math.max(1,...cols.map(c=>c.tot));return '<div class="bars">'+cols.map(c=>{const sg=ps.filter(p=>c.v[p.id]).map(p=>'<i style="height:'+(c.v[p.id]/mx*100).toFixed(2)+'%;background:'+col(p.c)+'"></i>').join(''),inner='<span class="bv">'+(c.tot?c.lbl:'')+'</span><span class="bk">'+sg+'</span><span class="bl">'+c.l+'</span>',cl='bc'+(c.on?' on':'')+(c.dim?' dim':'');
@@ -3240,9 +3243,9 @@ function sheetHTML(k){const [a,b]=[k.split(':')[0],k.slice(k.indexOf(':')+1)];
  return null}
 
 /* 설정 */
-function setSheet(){const p=S.prof,lb=ls.get('sys7-lastbackup'),th=S.cfg.theme||document.documentElement.getAttribute('data-theme');
+function setSheet(){const p=S.prof,lb=ls.get('sys7-lastbackup');
  return hd('','설정')+'<div class="shb"><div class="sub2">나</div><label class="fl"><span>이름</span><input class="inp" id="stname" maxlength="16" value="'+esc(p.name)+'"></label><label class="fl"><span>생일 · 넣으면 달력에 나이가 나와요</span><input class="inp" id="stbd" type="date" max="'+TODAY+'" value="'+esc(p.bd||'')+'"></label><button class="btn ghost" id="stsave">저장</button>'
- +'<div class="sub2">화면</div><div class="seg" role="radiogroup" aria-label="화면 모드">'+[['light','라이트'],['dark','다크']].map(o=>'<button role="radio" data-theme="'+o[0]+'" class="'+(th===o[0]?'on':'')+'" aria-checked="'+(th===o[0])+'">'+o[1]+'</button>').join('')+'</div>'
+ 
  +'<div class="sub2">주차</div><div class="seg" role="radiogroup" aria-label="주차 세기">'+[['m','그달 몇째 주'],['y','올해 몇째 주']].map(o=>'<button role="radio" data-wkn="'+o[0]+'" class="'+(wkn()===o[0]?'on':'')+'" aria-checked="'+(wkn()===o[0])+'">'+o[1]+'</button>').join('')+'</div><p class="fine">달력 줄 옆과 주간 그래프에 붙어요. 지금은 '+esc(wkLab(TODAY,1))+'예요.</p>'+'<div class="sub2">수업</div><div class="rowsw"><span class="m"><b>수업 보기</b><span>러닝 · 근력 종목 화면에 수업 탭을 둬요. 통계의 ? 단추도 수업으로 이어져요.</span></span><button class="sw'+(lsOn()?' on':'')+'" role="switch" aria-checked="'+lsOn()+'" id="lsonsw" aria-label="수업 보기"></button></div>'
  +'<div class="sub2">날씨</div><div class="rowsw"><span class="m"><b>날씨 보기</b><span>지금 날씨를 하늘에 띄우고, 하늘과 바탕을 날씨에 맞춰 바꿔요. 대략적인 위치만 이 기기에 두고, 끄면 지워요.</span></span><button class="sw'+(wxGet().on?' on':'')+'" role="switch" aria-checked="'+!!wxGet().on+'" id="wxsw" aria-label="날씨 보기"></button></div>'
  +'<div class="sub2">하루</div><div class="ql"><button class="xrow" data-open="frame" data-push="1"><span class="m"><b>루틴</b><small>'+S.rt.filter(r=>r.on!==false).length+'개 · 기상 · 취침 · 내 루틴</small></span>'+CHEV+'</button></div>'
@@ -3317,7 +3320,8 @@ function setRate(id,d,v){commit(s=>{const r=s.rate[d]=Object.assign({},s.rate[d]
 /* ───── 손 동작 ───── */
 const swOn=id=>{const b=$('#'+id);return !!b&&b.classList.contains('on')};
 function flip(b){const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-checked',on);return on}
-function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const m=$('#thc');if(m)m.setAttribute('content',t==='dark'?'#000000':'#F2F2F7')}
+/* 화면은 어두운 한 가지(10.9). 밝기는 시간 · 날씨에 따라 바탕이 알아서 바꾼다 */
+function applyTheme(){document.documentElement.setAttribute('data-theme','dark');const m=$('#thc');if(m)m.setAttribute('content','#000000')}
 /* 지금 탭을 다시 누르면: 종목 화면이면 운동 탭으로, 아니면 맨 위로 */
 function go(v){if(TAB===v&&v==='rec'&&SUB){closeSheet(true);popTp();return}if(TAB===v){closeSheet(true);scrollTo({top:0,behavior:RM?'auto':'smooth'});return}if(TAB!==v)haptic();TAB=v;closeSheet(true);render();scrollTo(0,0)}
 /* 진동: 아이폰 사파리 18부터 스위치를 누르면 가볍게 진동한다. 숨긴 스위치를 눌러 손끝에 '눌린 맛'을 준다 */
@@ -3325,7 +3329,7 @@ const HAP=(()=>{try{const i=document.createElement('input'),l=document.createEle
 function haptic(){try{if(!HAP)return;HAP.click();const i=$('#hapx');if(document.activeElement===i)i.blur()}catch(e){}}
 function popEl(el){try{el&&el.animate&&el.animate([{transform:'scale(.86)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})}catch(e){}}
 function calShift(n,anim){if(CALV!=='m')return;const t=pd(CALM+'-01');t.setMonth(t.getMonth()+n);CALM=ymd(t).slice(0,7);CALD=CALM===TODAY.slice(0,7)?TODAY:CALM+'-01';render();haptic();
- const g=$('#mwrap');if(g&&g.animate&&anim!==false)try{g.animate([{transform:'translateX('+(n>0?60:-60)+'%)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:EASE})}catch(e){}}
+ const g=$('#mwrap');if(g&&g.animate&&anim!==false)try{g.animate([{transform:'translateX('+(n>0?24:-24)+'%)'},{transform:'none'}],{duration:280,easing:EASE})}catch(e){}}
 function exportBackup(){const name='오르다 백업 '+TODAY+'.json';download(name,JSON.stringify({app:'오르다',v:9,at:new Date().toISOString(),data:S}),'application/json');ls.set('sys7-lastbackup',TODAY);toast('백업 파일을 저장했어요');render();refreshSheet()}
 /* 백업 가져오기: 아이폰은 화면에 붙어 있지 않은 파일 칸의 '골랐어요' 알림을 놓치므로, 화면에 늘 붙어 있는 숨은 칸(#impf)을 쓴다.
    같은 파일을 다시 골라도 알림이 오게 고르기 전에 비운다 */
@@ -3334,7 +3338,7 @@ function importFile(f){if(!f)return;toast('백업 파일을 읽고 있어요');c
  r.onerror=()=>toast('파일을 읽지 못했어요. 파일 앱에서 다시 골라 주세요');
  r.onload=()=>{let o=null;try{o=JSON.parse(String(r.result).replace(/^﻿/,''))}catch(e){}
  if(!o||(o.app!=='오르다'&&o.app!=='system')){toast('오르다 백업 파일이 아니에요');return}if(![7,8,9].includes(o.v)||!o.data){toast('예전 버전 백업은 새 버전에서 쓸 수 없어요');return}
- const apply=()=>{S=fixStore(o.data);if(!S.prof)S.prof={name:'나',bd:'',d:TODAY,at:new Date().toISOString()};save();dropOld();REG=null;closeSheet(true);TAB='today';if(S.cfg.theme)applyTheme(S.cfg.theme);render();toast('백업을 가져왔어요')};
+ const apply=()=>{S=fixStore(o.data);if(!S.prof)S.prof={name:'나',bd:'',d:TODAY,at:new Date().toISOString()};save();dropOld();REG=null;closeSheet(true);TAB='today';render();toast('백업을 가져왔어요')};
  if(S.prof)modal('백업 가져오기','지금 기록을 이 백업('+esc(String(o.at||'').slice(0,10))+')으로 바꿀까요?',[{t:'바꾸기',fn:apply},{t:'취소',cls:'ghost'}]);else apply()};r.readAsText(f)}
 {const i=$('#impf'),h=()=>{const f=i.files&&i.files[0];if(f&&i.dataset.busy!==f.name+f.size+f.lastModified){i.dataset.busy=f.name+f.size+f.lastModified;setTimeout(()=>{delete i.dataset.busy},1500);importFile(f)}};i.addEventListener('change',h);i.addEventListener('input',h)}
 function onClick(e){if(SUPPRESS)return;const t=e.target;
@@ -3366,11 +3370,10 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(b.id==='ckdel'){const id=$('#ckf').dataset.id,x=S.ck.find(y=>y.id===id);if(!x)return;confirmDel('\''+x.t+'\' 할 일을',()=>{commit(s=>{s.ck=s.ck.filter(y=>y.id!==id)});closeSheet();toast('지웠어요')});return}
  if(b.id==='ckdone'){flip(b);return}
  if(D.calv){if(D.calv===CALV)return;haptic();if(CALV==='m'&&D.calv==='y'){zoomToYear();return}if(CALV==='y'&&D.calv==='m'){zoomToMonth($('#mapw [data-ym="'+CALM+'"]'),CALM);return}CALV=D.calv;render();if($('#v-cal').getBoundingClientRect().top<0)calTop();return}
- if(D.cal==='today'){haptic();const was=CALM;CALD=TODAY;CALM=TODAY.slice(0,7);if(CALV==='y'){frameTo(CALM,true);return}if(CALV==='l'){calTop(true);return}render();if(was!==CALM){const g=$('#mwrap');g&&g.animate&&g.animate([{transform:'translateX('+(was>CALM?-60:60)+'%)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:EASE})}return}
+ if(D.cal==='today'){haptic();const was=CALM;CALD=TODAY;CALM=TODAY.slice(0,7);if(CALV==='y'){frameTo(CALM,true);return}if(CALV==='l'){calTop(true);return}render();if(was!==CALM){const g=$('#mwrap');g&&g.animate&&g.animate([{transform:'translateX('+(was>CALM?-24:24)+'%)'},{transform:'none'}],{duration:280,easing:EASE})}return}
  if(D.calnav){calShift(+D.calnav);return}
- if(D.cday){const out=D.cday.slice(0,7)!==CALM;if(out){calShift(D.cday>CALM?1:-1);CALD=D.cday;render();return}CALD=D.cday;haptic();const y=scrollY;render();scrollTo(0,y);const dl=$('#dayl');dl&&dl.animate&&dl.animate([{opacity:.4},{opacity:1}],{duration:200});return}
+ if(D.cday){const out=D.cday.slice(0,7)!==CALM;if(out){calShift(D.cday>CALM?1:-1);CALD=D.cday;render();return}CALD=D.cday;haptic();const y=scrollY;render();scrollTo(0,y);return}
  if(D.ym){haptic();zoomToMonth(b,D.ym);return}
- if(D.theme){commit(s=>{s.cfg.theme=D.theme});applyTheme(D.theme);refreshSheet();return}
  if(D.wkn){commit(s=>{s.cfg.wkn=D.wkn==='y'?'y':'m'});refreshSheet();render();return}
  if(b.id==='stsave'){const n=$('#stname').value.trim(),bd=$('#stbd').value;commit(s=>{s.prof.name=n||'나';s.prof.bd=isDate(bd)&&bd<=TODAY?bd:''});toast('저장했어요');refreshSheet();return}
  if(b.id==='exp'){exportBackup();return}
@@ -3501,7 +3504,7 @@ setInterval(tick,20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null}if(!SHEET.length)render()}});
 let RZT=0;addEventListener('resize',()=>{clearTimeout(RZT);RZT=setTimeout(()=>{if(TAB==='today')renderDial();if(TAB==='cal'){if(CALV==='y'){fitFrame();drawMap()}if(CALV==='m')drawMonth()}},120)});
 /* 시작 */
-S=load();if(S.prof&&S.cfg.theme)applyTheme(S.cfg.theme);if(S.prof)dropOld();render();segSync();if(S.prof)wxFetch();if(S.prof&&S.live&&S.live.t>Date.now()-1800e3)liveOpen();else liveTick();
+applyTheme();S=load();if(S.prof)dropOld();render();segSync();if(S.prof)wxFetch();if(S.prof&&S.live&&S.live.t>Date.now()-1800e3)liveOpen();else liveTick();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 </script>
