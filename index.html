@@ -1392,6 +1392,13 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 :root{--gl:rgba(255,255,255,.45)}
 :root[data-theme="dark"]{--gl:rgba(255,255,255,.06)}
 .gl .gl,.gl .ql,#tpb .imp li,#tpb .ins li,.ccard .ccard{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* ───── 10.8 여러 날 종일 일정: 칸을 넘어 이어지는 띠(형광펜). 이름은 줄마다 첫 칸에서 띠 길이만큼 ───── */
+.cdy{overflow:visible}
+.cdy .el.sp,.cdy .el.sp0{height:15px;padding:0;margin:0 -1px;border-radius:0;position:relative;overflow:visible}
+.cdy .el.sp0{background:none;visibility:hidden}
+.cdy .el.sp.s0{margin-left:1px;border-top-left-radius:4px;border-bottom-left-radius:4px}
+.cdy .el.sp.e0{margin-right:1px;border-top-right-radius:4px;border-bottom-right-radius:4px}
+.cdy .el.sp>b{position:absolute;left:3px;top:0;z-index:2;width:calc(var(--sw,1) * 100% - 6px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;line-height:15px;pointer-events:none}
 /* ───── 10.7 주차 · 이름표 ───── */
 /* 렌즈를 끄는 동안: 손가락 밑 칸만 강조, 원래 칸은 잠시 보통 글자 */
 .seg.dragging>button.on:not(.hl){color:inherit;font-weight:inherit}
@@ -1474,7 +1481,7 @@ svg.tpc text.cx2{font-size:11px;opacity:.75}
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.7.1',KEY='sys7';
+const VER='10.8.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -2118,10 +2125,21 @@ const isHol=s=>!!holOf(s);
 function marksOn(s){const o=[];const bd=S.prof&&S.prof.bd;if(isDate(bd)&&bd.slice(5)===s.slice(5)&&s>bd)o.push({t:'생일 · 만 '+ageOn(bd,s)+'살',bd:true});const hl=holOf(s);if(hl)o.push({t:hl,hol:true});return o}
 const evRowOpen=e=>isG(e)?'dd:'+esc(e.id):'ev:'+esc(e.id)+'|'+e.st;
 /* 월 보기: 운동한 날은 종목 이름이 색 점과 함께 칸에 보인다 */
+/* 여러 날 종일 일정: 한 줄(주) 안에서 겹치지 않게 층(lane)을 나눈다. 같은 일정은 그 줄 내내 같은 높이에 있어야 띠가 이어진다.
+   a · b = 그 줄에서 시작 · 끝 칸(0~6), s0 · e0 = 진짜 시작 · 끝이 이 줄 안인지(둥근 끝), j = 층 */
+function spanLanes(r0){const r6=addD(r0,6),seen={},L=[];
+ for(let k=0;k<7;k++)evOn(addD(r0,k)).forEach(e=>{if(isG(e)||!spanOf(e))return;const key=e.id+'|'+e.st;if(seen[key])return;const en=addD(e.st,spanOf(e));
+  seen[key]=1;L.push({e,a:Math.max(0,dd(r0,e.st)),b:Math.min(6,dd(r0,en)),s0:e.st>=r0,e0:en<=r6})});
+ L.sort((x,y)=>x.a-y.a||(y.b-y.a)-(x.b-x.a)||String(x.e.t).localeCompare(String(y.e.t)));const end=[];
+ L.forEach(x=>{let j=0;while(end[j]!=null&&end[j]>=x.a)j++;x.j=j;end[j]=x.b});return L}
+function spanEls(RL,k){const ln=[];RL.forEach(x=>{if(x.a<=k&&k<=x.b)ln[x.j]=x});const o=[];
+ for(let j=0;j<ln.length;j++){const x=ln[j];if(!x){o.push('<i class="el sp0" aria-hidden="true"></i>');continue}const st=k===x.a,c=evCol(x.e);
+  o.push('<i class="el sp'+(st&&x.s0?' s0':'')+(k===x.b&&x.e0?' e0':'')+'" style="background:'+colS(c)+';color:'+colT(c)+(st?';--sw:'+(x.b-x.a+1):'')+'">'+(st?'<b>'+esc(x.e.t)+'</b>':'')+'</i>')}
+ return o}
 function monthHTML(){const f=CALM+'-01',st=wkStart(f),WK=wkMap(st,addD(st,41));let h='<div class="calg" id="calg"><div class="wd wkh" aria-hidden="true"></div>'+'월화수목금토일'.split('').map((w,i)=>'<div class="wd"'+(i===6?' style="color:var(--sigt)"':'')+'>'+w+'</div>').join('');
- for(let i=0;i<42;i++){const s=addD(st,i);if(i===35&&s.slice(0,7)!==CALM)break;if(i%7===0){const w=wkNum(s,CALM+'-01');h+='<div class="wkn" aria-label="'+esc(wkLab(s,1,CALM+'-01'))+'">'+w.n+'주</div>'}const out=s.slice(0,7)!==CALM,E=evOn(s),M=marksOn(s),dw=pd(s).getDay(),g=E.find(e=>isG(e)&&e.d===s);
+ let RL=[];for(let i=0;i<42;i++){const s=addD(st,i);if(i===35&&s.slice(0,7)!==CALM)break;if(i%7===0){RL=spanLanes(s);const w=wkNum(s,CALM+'-01');h+='<div class="wkn" aria-label="'+esc(wkLab(s,1,CALM+'-01'))+'">'+w.n+'주</div>'}const out=s.slice(0,7)!==CALM,E=evOn(s),M=marksOn(s),dw=pd(s).getDay(),g=E.find(e=>isG(e)&&e.d===s);
   const W=WK[s]||[],wn=[...new Map(W.map(x=>[x.p.id,x.p])).values()];
-  const els=E.filter(isG).map(e=>'<i class="el dd" style="color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>').concat(ckOn(s).map(x=>'<i class="el ckel'+(x.done?' done':'')+'">'+esc(x.t)+'</i>'),M.filter(m=>!m.hol).map(m=>'<i class="el">'+esc(m.t)+'</i>'),wn.map(p=>'<i class="el wk" style="--wc:'+col(p.c)+'">'+esc(tpShort(p))+'</i>'),E.filter(e=>!isG(e)).map(e=>'<i class="el" style="background:'+colS(evCol(e))+';color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>'));
+  const els=spanEls(RL,i%7).concat(E.filter(isG).map(e=>'<i class="el dd" style="color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>').concat(ckOn(s).map(x=>'<i class="el ckel'+(x.done?' done':'')+'">'+esc(x.t)+'</i>'),M.filter(m=>!m.hol).map(m=>'<i class="el">'+esc(m.t)+'</i>'),wn.map(p=>'<i class="el wk" style="--wc:'+col(p.c)+'">'+esc(tpShort(p))+'</i>'),E.filter(e=>!isG(e)&&!spanOf(e)).map(e=>'<i class="el" style="background:'+colS(evCol(e))+';color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>')));
   h+='<button class="cdy'+(out?' out':'')+(s===TODAY?' now':'')+(s===CALD&&s!==TODAY?' sel':'')+(dw===0||isHol(s)?' sun':'')+(g?' gd':'')+(W.length?' wo':'')+'" data-cday="'+s+'" data-md="'+s+'" aria-label="'+esc(mdK(s))+'"><span class="dn"'+(g&&s!==TODAY?' style="box-shadow:inset 0 0 0 2px '+col(evCol(g))+'"':'')+'>'+pd(s).getDate()+'</span>'+els.slice(0,3).join('')+(els.length>3?'<i class="el more">+'+(els.length-3)+'</i>':'')+'</button>'}
  return h+'</div>'}
 function evRow(e){const G=isG(e);return '<button class="xrow" data-open="'+evRowOpen(e)+'"><span class="tm">'+(G?'목표':e.ad?'종일':esc(hm(e.a)))+'</span><span class="cbar" style="background:'+col(evCol(e))+'"></span><span class="m"><b>'+esc(e.t)+'</b><small>'+esc((G?[dLabel(gOf(e.id)),'요즘 '+TIERS[tierOf(ddScore(gOf(e.id)).s)].n]:[e.ad&&spanOf(e)?evTime(e):num(e.b)?'~ '+hm(e.b):'',e.loc,e.rep&&e.rep.f!=='n'?repName(e.rep.f):'']).filter(Boolean).join(' · ')||'일정')+'</small></span>'+CHEV+'</button>'}
