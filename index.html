@@ -1319,6 +1319,58 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 :root[data-theme="dark"] #nav .lens{background:radial-gradient(80% 100% at 85% 110%,rgba(120,236,206,.22),rgba(120,236,206,0) 60%),radial-gradient(70% 90% at 15% 0%,rgba(170,150,255,.34),rgba(170,150,255,0) 70%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))}
 @media (prefers-reduced-transparency:reduce){.tpt::after,.talk::after,.gl::after{display:none}}
 
+/* ───── 10.3.1 젤리 유리 마저: 창 · 입력 칸 · 고르는 칸 · 칩 · 스위치 · 종목 그림 · 운동 중 화면 ─────
+   솟은 것(단추 · 칩 · 고른 칸의 렌즈)은 윗면이 빛나고 아래가 눌린 젤리, 패인 것(입력 칸 · 고르는 칸 바닥)은 안으로 오목하게 */
+:root{
+ --jr-bg:linear-gradient(180deg,#FFFFFF,#F2EFFF);
+ --jr-sh:inset 0 1.5px 0 #fff,inset 0 -3px 7px rgba(110,96,240,.13),0 1px 2px rgba(70,60,170,.08),0 6px 12px -8px rgba(96,86,240,.36);
+ --jp-bg:linear-gradient(180deg,#ECE8FB,#F5F3FE);
+ --jp-sh:inset 0 2px 4px rgba(90,70,200,.15),inset 0 0 0 1px rgba(120,100,220,.06),inset 0 -1px 0 rgba(255,255,255,.95);
+ --sheet:radial-gradient(80% 140px at 100% 0%,rgba(104,224,196,.14),rgba(104,224,196,0) 70%),radial-gradient(90% 160px at 0% 0%,rgba(176,156,255,.2),rgba(176,156,255,0) 70%),linear-gradient(180deg,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 90px)}
+:root[data-theme="dark"]{
+ --jr-bg:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+ --jr-sh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 8px rgba(8,4,36,.38),inset 0 0 0 1px rgba(255,255,255,.04),0 6px 14px -8px rgba(0,0,10,.75);
+ --jp-bg:linear-gradient(180deg,rgba(6,2,30,.38),rgba(255,255,255,.03));
+ --jp-sh:inset 0 2px 5px rgba(0,0,14,.48),inset 0 0 0 1px rgba(255,255,255,.04),inset 0 -1px 0 rgba(255,255,255,.07);
+ --sheet:radial-gradient(80% 140px at 100% 0%,rgba(86,214,196,.12),rgba(86,214,196,0) 70%),radial-gradient(90% 160px at 0% 0%,rgba(140,110,255,.26),rgba(140,110,255,0) 70%),linear-gradient(180deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 90px)}
+/* 아래에서 올라오는 창 */
+#shp{background-color:var(--card);background-image:var(--sheet);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),0 -18px 44px -20px rgba(40,20,120,.45)}
+:root[data-theme="dark"] #shp{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 -18px 44px -18px rgba(0,0,10,.8)}
+#shc .ql,#shc .ccard,#shc .chart{background-color:var(--card);background-image:var(--soft);box-shadow:var(--hi),var(--sh1)}
+/* 입력 칸: 오목하게 */
+.inp,.lstp{background:var(--jp-bg);box-shadow:var(--jp-sh)}
+.inp{border-radius:14px}
+/* 고르는 칸: 바닥은 오목, 고른 칸은 솟은 젤리 */
+.seg{background:var(--jp-bg);box-shadow:var(--jp-sh)}
+:root[data-theme="dark"] .seg{background:var(--jp-bg);box-shadow:var(--jp-sh)}
+.seg>.slens{background:radial-gradient(80% 110% at 88% 120%,rgba(120,236,206,.38),rgba(120,236,206,0) 60%),var(--jr-bg);box-shadow:var(--jr-sh)}
+:root[data-theme="dark"] .seg>.slens{background:radial-gradient(80% 110% at 88% 120%,rgba(120,236,206,.18),rgba(120,236,206,0) 60%),radial-gradient(70% 100% at 15% 0%,rgba(170,150,255,.3),rgba(170,150,255,0) 70%),var(--jr-bg);box-shadow:var(--jr-sh)}
+.seg button.on,.seg button.hl{color:var(--acct)}
+/* 하늘 위 고르는 칸 · 지금 카드는 하늘에 비치는 유리 그대로, 윗면 빛만 */
+:root .sky .seg{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 3px rgba(30,0,40,.2),inset 0 -1px 0 rgba(255,255,255,.18)}
+:root .sky .seg>.slens{background:linear-gradient(180deg,#fff,rgba(255,255,255,.86));box-shadow:inset 0 1.5px 0 #fff,inset 0 -3px 6px rgba(110,96,240,.14),0 3px 10px -3px rgba(20,0,40,.45)}
+.sky .nowc{background-image:linear-gradient(170deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 46%),radial-gradient(70% 90% at 100% 115%,rgba(120,236,206,.22),rgba(120,236,206,0) 60%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -12px 24px -16px rgba(255,255,255,.3),0 16px 30px -20px rgba(40,10,90,.55)}
+/* 칩 · 체감 · 고르는 알약 */
+.chips button,.feel button,.pk{background:var(--jr-bg);box-shadow:var(--jr-sh)}
+.chips button.on,.feel button.on{background:var(--grad);color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(30,20,120,.28);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -4px 8px -2px rgba(36,26,170,.4),0 6px 14px -8px rgba(84,80,255,.7)}
+/* 스위치: 바닥은 오목, 켜면 젤리, 손잡이는 반짝이는 구슬 */
+.sw{background:var(--jp-bg);box-shadow:var(--jp-sh)}
+.sw.on{background:var(--grad);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -3px 6px rgba(36,26,170,.35)}
+.sw::after{background:radial-gradient(70% 70% at 35% 28%,#fff,#F1EEFF 70%,#E2DCFF);box-shadow:inset 0 -2px 3px rgba(110,96,240,.18),0 2px 5px rgba(40,20,120,.3)}
+/* 색 고르기: 반짝이는 구슬 */
+.cols button:not(.dflt){box-shadow:inset 0 2px 2px rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.18),0 4px 8px -4px rgba(0,0,0,.35)}
+.cols button.on{box-shadow:inset 0 2px 2px rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.18),0 0 0 3px var(--card),0 0 0 5px var(--acc)}
+/* 종목 그림: 젤리 사탕 — 윗면 반사광 · 아래 눌림 */
+.tic{border-radius:15px;background:radial-gradient(110% 60% at 30% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 62%),linear-gradient(160deg,color-mix(in srgb,var(--ic) 72%,#fff),var(--ic) 58%,color-mix(in srgb,var(--ic) 84%,#000));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.16),0 6px 12px -7px color-mix(in srgb,var(--ic) 70%,transparent)}
+/* 세트 기록 +/− · 쉬는 시간 카드 */
+.stp{background:var(--jr-bg);box-shadow:var(--jr-sh)}
+.lvr{background-color:var(--card);background-image:var(--soft);box-shadow:var(--hi),var(--sh1)}
+/* 창 머리: 맨 위에선 투명, 내용이 밑으로 지나가면 흐린 유리 */
+.hd{background:transparent;transition:background-color .2s}
+#shp.sc .hd{background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+/* 밝은 화면 바탕: 복숭아빛 → 연보라빛 흰색(운동 중 화면 · 창 뒤 · 끝까지 당겼을 때) */
+:root:not([data-theme="dark"]){--bg:#F7F5FF}
+
 </style>
 </head>
 <body>
@@ -1387,7 +1439,7 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.3.0',KEY='sys7';
+const VER='10.3.1',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -3082,7 +3134,7 @@ function closeSheet(now){const w=$('#sheet');SHEET=[];if(w.hidden)return;w.class
 function backSheet(){SHEET.pop();if(!SHEET.length){closeSheet();return}renderSheet(true)}
 const backOrClose=()=>SHEET.length>1?backSheet():closeSheet();
 const sTop=()=>SHEET[SHEET.length-1]||'';
-function renderSheet(top){const k=sTop();if(!k)return false;const h=sheetHTML(k);if(h==null){SHEET.pop();if(SHEET.length)return renderSheet(true);closeSheet(true);return false}
+function renderSheet(top){const k=sTop();if(top)$('#shp').classList.remove('sc');if(!k)return false;const h=sheetHTML(k);if(h==null){SHEET.pop();if(SHEET.length)return renderSheet(true);closeSheet(true);return false}
  const c=$('#shc'),sc=c.scrollTop;c.innerHTML=h;c.scrollTop=top?0:sc;$('#shp').setAttribute('aria-label',(c.querySelector('h1')||{}).textContent||'창');return true}
 const refreshSheet=()=>{if(SHEET.length&&!$('#sheet').hidden)renderSheet(false)};
 let NOHD=false;
@@ -3340,6 +3392,8 @@ NAV.addEventListener('touchmove',e=>{if(!LD)return;const t=e.touches[0],dx=t.cli
 function navEnd(){if(!LD)return;const d=LD;LD=null;if(!d.on)return;SUPPRESS=true;setTimeout(()=>{SUPPRESS=false},80);const W=d.r.width/NT,i=navK(d.px,W);lensTo(i);if(d.i0!==i)go(TABS[i]);else haptic()}
 NAV.addEventListener('touchend',navEnd,{passive:true});NAV.addEventListener('touchcancel',navEnd,{passive:true});
 let SBQ=0;addEventListener('scroll',()=>{if(SBQ)return;SBQ=requestAnimationFrame(()=>{SBQ=0;sbarSync()})},{passive:true});
+/* 창 머리: 맨 위에선 창 바탕이 그대로 비치고, 내용이 밑으로 지나가면 흐린 유리가 깔린다(10.3.1) */
+$('#shc').addEventListener('scroll',()=>{$('#shp').classList.toggle('sc',$('#shc').scrollTop>2)},{passive:true});
 /* 시계 */
 let LASTDAY=TODAY;
 function tick(){if(document.hidden||!S.prof)return;setSky();wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null;if(!SHEET.length)render();return}
