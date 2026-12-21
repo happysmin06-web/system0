@@ -1392,6 +1392,18 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 :root{--gl:rgba(255,255,255,.45)}
 :root[data-theme="dark"]{--gl:rgba(255,255,255,.06)}
 .gl .gl,.gl .ql,#tpb .imp li,#tpb .ins li,.ccard .ccard{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* ───── 10.7 주차 · 이름표 ───── */
+/* 렌즈를 끄는 동안: 손가락 밑 칸만 강조, 원래 칸은 잠시 보통 글자 */
+.seg.dragging>button.on:not(.hl){color:inherit;font-weight:inherit}
+#nav .in.dragging button.on:not(.hl){color:var(--sub)}
+#nav .in.dragging button.hl{color:var(--acct)}
+.calg{grid-template-columns:25px repeat(7,minmax(0,1fr))}
+.calg .wkn{border-top:.5px solid var(--line);padding-top:10px;font-size:11px;line-height:1.2;font-weight:600;color:var(--sub);text-align:center;letter-spacing:-.02em;font-variant-numeric:tabular-nums;opacity:.85}
+.calg .wkn.out{opacity:.4}
+svg.tpc .ctg rect{fill:var(--fill);stroke:var(--sub);stroke-width:.6;stroke-opacity:.5}
+svg.tpc .ctg text{font-size:11px;font-weight:600;fill:var(--sub)}
+.tile em.eq{color:var(--sub);font-style:normal}
+svg.tpc text.cx2{font-size:11px;opacity:.75}
 @media (prefers-reduced-transparency:reduce){#bgx{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.wkl,.ddc,#tpb .lastc,#tpb .chart{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
 
 </style>
@@ -1463,7 +1475,7 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.6.0',KEY='sys7';
+const VER='10.7.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1740,8 +1752,12 @@ const secTxt=x=>{x=Math.round(x);return x<60?x+'초':Math.floor(x/60)+'분'+(x%6
 function fmtV(it,k,x){if(x==null)return '–';const d=mdef(it,k);if(d.fmt==='sec')return secTxt(x);if(d.fmt==='d2')return (Math.round(x*100)/100).toFixed(2);if(d.fmt==='km2')return String(Math.round(x*100)/100);if(d.fmt==='pace'){const t=Math.round(x*60);return Math.floor(t/60)+':'+pad(t%60)}const a=Math.abs(x);return a>=1000?Math.round(x).toLocaleString('ko-KR'):a>=100?String(Math.round(x)):String(Math.round(x*10)/10)}
 const xlOf=id=>(S.xl[id]||[]).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.at||'')<(b.at||'')?-1:1);
 const wkStart=s=>addD(s,-((pd(s).getDay()+6)%7));
+/* 주차: 월요일에 시작하는 한 주는 그 주 목요일이 있는 달(해)에 속한다. 설정에서 그달 몇째 주(m, 기본) · 올해 몇째 주(y) */
+const wkn=()=>S&&S.cfg&&S.cfg.wkn==='y'?'y':'m';
+function wkNum(s){const t=pd(addD(wkStart(s),3));if(wkn()==='y')return{m:0,n:Math.floor(Math.round((t-new Date(t.getFullYear(),0,1))/864e5)/7)+1};return{m:t.getMonth()+1,n:Math.floor((t.getDate()-1)/7)+1}}
+const wkLab=(s,full)=>{const w=wkNum(s);return (w.m?w.m+'월 ':'')+w.n+'주'+(full?'차':'')};
 /* 주차: 월요일에 시작하고, 그 주의 목요일이 있는 달의 몇째 주인지로 센다(한 달은 4~5주) */
-const wkYm=w=>addD(w,3).slice(0,7),wkNo=w=>Math.ceil(+addD(w,3).slice(8)/7);
+const wkYm=w=>addD(w,3).slice(0,7);
 function monthWeeks(ym){let w=wkStart(ym+'-01');if(wkYm(w)!==ym)w=addD(w,7);const o=[];while(wkYm(w)===ym){o.push(w);w=addD(w,7)}return o}
 const ymAdd=(ym,n)=>{const t=pd(ym+'-01');t.setMonth(t.getMonth()+n);return ymd(t).slice(0,7)};
 /* 명언: 꾸준함 · 노력 · 열정 · 결과 · 일관성 · 회복 탄력성. 동서양 고전 · 속담 · 운동선수의 말 가운데 출처가 분명한 것만 골라 우리말로 옮겼다 */
@@ -2100,8 +2116,8 @@ const isHol=s=>!!holOf(s);
 function marksOn(s){const o=[];const bd=S.prof&&S.prof.bd;if(isDate(bd)&&bd.slice(5)===s.slice(5)&&s>bd)o.push({t:'생일 · 만 '+ageOn(bd,s)+'살',bd:true});const hl=holOf(s);if(hl)o.push({t:hl,hol:true});return o}
 const evRowOpen=e=>isG(e)?'dd:'+esc(e.id):'ev:'+esc(e.id)+'|'+e.st;
 /* 월 보기: 운동한 날은 종목 이름이 색 점과 함께 칸에 보인다 */
-function monthHTML(){const f=CALM+'-01',st=addD(f,-pd(f).getDay()),WK=wkMap(st,addD(st,41));let h='<div class="calg" id="calg">'+'일월화수목금토'.split('').map((w,i)=>'<div class="wd"'+(i===0?' style="color:var(--sigt)"':'')+'>'+w+'</div>').join('');
- for(let i=0;i<42;i++){const s=addD(st,i);if(i===35&&s.slice(0,7)!==CALM)break;const out=s.slice(0,7)!==CALM,E=evOn(s),M=marksOn(s),dw=pd(s).getDay(),g=E.find(e=>isG(e)&&e.d===s);
+function monthHTML(){const f=CALM+'-01',st=wkStart(f),WK=wkMap(st,addD(st,41)),cm=+CALM.slice(5);let h='<div class="calg" id="calg"><div class="wd wkh" aria-hidden="true"></div>'+'월화수목금토일'.split('').map((w,i)=>'<div class="wd"'+(i===6?' style="color:var(--sigt)"':'')+'>'+w+'</div>').join('');
+ for(let i=0;i<42;i++){const s=addD(st,i);if(i===35&&s.slice(0,7)!==CALM)break;if(i%7===0){const w=wkNum(s);h+='<div class="wkn'+(w.m&&w.m!==cm?' out':'')+'" aria-label="'+esc(wkLab(s,1))+'">'+w.n+'주</div>'}const out=s.slice(0,7)!==CALM,E=evOn(s),M=marksOn(s),dw=pd(s).getDay(),g=E.find(e=>isG(e)&&e.d===s);
   const W=WK[s]||[],wn=[...new Map(W.map(x=>[x.p.id,x.p])).values()];
   const els=E.filter(isG).map(e=>'<i class="el dd" style="color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>').concat(ckOn(s).map(x=>'<i class="el ckel'+(x.done?' done':'')+'">'+esc(x.t)+'</i>'),M.filter(m=>!m.hol).map(m=>'<i class="el">'+esc(m.t)+'</i>'),wn.map(p=>'<i class="el wk" style="--wc:'+col(p.c)+'">'+esc(tpShort(p))+'</i>'),E.filter(e=>!isG(e)).map(e=>'<i class="el" style="background:'+colS(evCol(e))+';color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>'));
   h+='<button class="cdy'+(out?' out':'')+(s===TODAY?' now':'')+(s===CALD&&s!==TODAY?' sel':'')+(dw===0||isHol(s)?' sun':'')+(g?' gd':'')+(W.length?' wo':'')+'" data-cday="'+s+'" data-md="'+s+'" aria-label="'+esc(mdK(s))+'"><span class="dn"'+(g&&s!==TODAY?' style="box-shadow:inset 0 0 0 2px '+col(evCol(g))+'"':'')+'>'+pd(s).getDate()+'</span>'+els.slice(0,3).join('')+(els.length>3?'<i class="el more">+'+(els.length-3)+'</i>':'')+'</button>'}
@@ -2123,7 +2139,7 @@ function listHTML(){let h='<div class="lst">',n=0;const seen=new Set();for(let i
 /* 년: 고정 크기 액자. 안에서 위아래로 끝없이 넘어가고, 오늘에서 그날까지 선이 이어진다 */
 const gMap=()=>{const o={};GD().forEach(x=>{o[x.d]=x});return o};
 function yearBlock(y,DD){const ym=TODAY.slice(0,7),CK=new Set(S.ck.filter(x=>!x.done).map(x=>x.d));let h='<div class="yb" data-y="'+y+'"><div class="yr">'+y+'년</div><div class="mapg">';
- for(let m=0;m<12;m++){const k=y+'-'+pad(m+1),st=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate();let c='';for(let i=0;i<st;i++)c+='<i></i>';
+ for(let m=0;m<12;m++){const k=y+'-'+pad(m+1),st=(new Date(y,m,1).getDay()+6)%7,nd=new Date(y,m+1,0).getDate();let c='';for(let i=0;i<st;i++)c+='<i></i>';
   for(let d=1;d<=nd;d++){const s=k+'-'+pad(d),x=DD[s],r=pd(s).getDay()===0||isHol(s),ev=!x&&s!==TODAY&&(CK.has(s)||evOn(s).length>0);c+='<i data-md="'+s+'" class="'+(s===TODAY?'td':x?'dd':(r?'r':'')+(ev?' ev':''))+(s<TODAY?' pa':'')+'"'+(x&&s!==TODAY?' style="background:'+col(x.c)+'"':'')+'>'+d+'</i>'}
   h+='<button class="ym'+(k===ym?' cur':'')+(k<ym?' past':'')+'" data-ym="'+k+'" aria-label="'+y+'년 '+(m+1)+'월"><b>'+(m+1)+'월'+(k===ym?' · 오늘':'')+'</b><div class="yd">'+c+'</div></button>'}
  return h+'</div></div>'}
@@ -2157,7 +2173,7 @@ function drawMap(){const w=$('#mapw'),ov=$('#mapov');if(!w||!ov)return;ov.setAtt
 /* 월: 이 달 안에서 이어지는 선은 진하게, 바깥 달로 나가거나 들어오는 선은 흐리게 */
 function drawMonth(){const w=$('#mwrap'),ov=$('#mov'),g0=$('#calg');if(!w||!ov||!g0)return;const R=w.getBoundingClientRect(),G=g0.getBoundingClientRect(),k=R.width?w.offsetWidth/R.width:1,k2=R.height?w.offsetHeight/R.height:1,WW=w.offsetWidth,HH=w.offsetHeight;ov.setAttribute('width',WW);ov.setAttribute('height',HH);ov.setAttribute('viewBox','0 0 '+WW+' '+HH);
  const at=s=>{const e=w.querySelector('.cdy[data-md="'+s+'"] .dn');if(!e)return null;const r=e.getBoundingClientRect();return[(r.left-R.left+r.width/2)*k,(r.top-R.top+r.height/2)*k2]};
- const first=CALM+'-01',st=addD(first,-pd(first).getDay()),last=addD(st,g0.querySelectorAll('.cdy').length-1),colX=s=>(G.left-R.left)*k+(pd(s).getDay()+.5)*G.width*k/7,top=(G.top-R.top)*k2+30,bot=(G.bottom-R.top)*k2-4;let g='';
+ const first=CALM+'-01',st=wkStart(first),C0=g0.querySelectorAll('.cdy'),last=addD(st,C0.length-1),colX=s=>{const r=C0[(pd(s).getDay()+6)%7].getBoundingClientRect();return (r.left-R.left+r.width/2)*k},top=(G.top-R.top)*k2+30,bot=(G.bottom-R.top)*k2-4;let g='';
  ddSorted().filter(x=>x.d>TODAY).forEach((x,i)=>{const inT=TODAY>=st&&TODAY<=last,inD=x.d>=st&&x.d<=last;if(!inT&&!inD&&!(TODAY<st&&x.d>last))return;
   let a=inT?at(TODAY):[colX(TODAY),top],b=inD?at(x.d):[colX(x.d),bot+6];if(!a||!b)return;const op=inT&&inD?.92:.28;
   g+='<path data-mdp="'+esc(x.id)+'" data-full="'+(inT&&inD)+'" d="'+curve(a,b,i,inT?15:0,inD?15:0)+'" stroke="'+col(x.c)+'" opacity="'+op+'"'+(inT&&inD?'':' stroke-dasharray="1 7"')+'/>'});
@@ -2332,14 +2348,14 @@ function wsSheet(){if(!THP.wk)thpReset();const per=THP.per,R=wsRange(),A=wkAgg(R
  let h=hd('운동','운동 통계')+'<div class="shb">';
  h+='<div class="seg" role="group" aria-label="기간">'+[['w','주'],['m','월']].map(o=>'<button data-thper="'+o[0]+'" class="'+(per===o[0]?'on':'')+'" aria-pressed="'+(per===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
  h+='<div class="calh sm"><button class="ib" data-thm="-1" aria-label="이전 달">'+CHEVL+'</button><b>'+(+THP.ym.slice(0,4))+'년 '+(+THP.ym.slice(5))+'월</b><button class="ib" data-thm="1" aria-label="다음 달"'+(THP.ym>=curYm?' disabled':'')+'>'+CHEVR+'</button></div>';
- if(per==='w')h+='<div class="wks">'+monthWeeks(THP.ym).map(w=>{const X=wkAgg(w,addD(w,6)),on=THP.wk===w;return '<button data-thw="'+w+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'"'+(w>TODAY?' disabled':'')+'><b>'+wkNo(w)+'주차</b><span>'+mdS(w)+'~</span><em>'+(X.days.size?X.days.size+'일':'–')+'</em></button>'}).join('')+'</div>';
+ if(per==='w')h+='<div class="wks">'+monthWeeks(THP.ym).map(w=>{const X=wkAgg(w,addD(w,6)),on=THP.wk===w;return '<button data-thw="'+w+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'"'+(w>TODAY?' disabled':'')+'><b>'+wkNum(w).n+'주차</b><span>'+mdS(w)+'~</span><em>'+(X.days.size?X.days.size+'일':'–')+'</em></button>'}).join('')+'</div>';
  h+='<p class="rng">'+esc(mdK(R.a))+' – '+esc(mdK(R.b))+(R.a<=TODAY&&TODAY<=R.b?' · 지금':'')+'</p>';
  h+='<div class="stc"><div class="st3"><div><span>운동한 날</span><b>'+A.days.size+'일</b><small>'+(n?n+'일 중':'')+'</small></div><div><span>기록</span><b>'+A.n+'번</b></div><div><span>운동 시간</span><b>'+(A.min?fmtMin(A.min):'–')+'</b></div></div>';
  /* 지난주 · 지난달은 그 기간을 앱으로 다 기록했을 때만 견준다(쓰기 전 날을 0으로 세지 않게) */
  if(n&&firstWo()&&firstWo()<=R.pa){const dv=A.days.size-P.days.size,dn=A.n-P.n;h+='<p class="cmp">'+R.lab+' '+(dv===0&&dn===0?'<em>같아요</em>':'<em class="'+(dv>0||(dv===0&&dn>0)?'up':'dn2')+'">'+(dv?(dv>0?'▲ ':'▼ ')+Math.abs(dv)+'일':(dn>0?'▲ ':'▼ ')+Math.abs(dn)+'번')+'</em>')+'</p>'}
  h+='</div>';
  const cols=per==='w'?[0,1,2,3,4,5,6].map(i=>{const s=addD(R.a,i),v=A.day[s]||{},t=Object.values(v).reduce((a,b)=>a+b,0);return{l:'월화수목금토일'[i],v,tot:t,lbl:t+'번',on:s===TODAY,dim:s>TODAY}})
-  :monthWeeks(THP.ym).map(w=>{const X=wkAgg(w,addD(w,6));return{l:wkNo(w)+'주차',v:X.tpn,tot:X.n,lbl:X.days.size+'일',on:w<=TODAY&&TODAY<=addD(w,6),dim:w>TODAY,attr:w>TODAY?'disabled':'data-thw="'+w+'" aria-label="'+wkNo(w)+'주차 보기"'}});
+  :monthWeeks(THP.ym).map(w=>{const X=wkAgg(w,addD(w,6));return{l:wkNum(w).n+'주차',v:X.tpn,tot:X.n,lbl:X.days.size+'일',on:w<=TODAY&&TODAY<=addD(w,6),dim:w>TODAY,attr:w>TODAY?'disabled':'data-thw="'+w+'" aria-label="'+wkNum(w).n+'주차 보기"'}});
  h+='<div class="chart2"><div class="hd2"><b>'+(per==='w'?'요일별':'주차별')+'</b><span>'+(per==='m'?'막대를 누르면 그 주를 봐요':'종목별로 쌓아요')+'</span></div>'+barsHTML(cols,S.tp)+'</div>';
  h+='<div class="sub2">종목별</div>'+shareHTML(A);
  return h+'</div>'}
@@ -2372,7 +2388,7 @@ const covWin=(L,b0)=>{if(!L.length)return 0;const s=L[0].d>b0?L[0].d:b0,e=addD(b
 function earlyV(L,A,run){const n=L.length?dd(L[0].d,TODAY)+1:0;if(n&&n<21)return{s:'n',h:'시작한 지 '+n+'일째예요',a:'3주쯤 쌓이면 흐름을 판정해요.'};if(A.length<3)return{s:'n',h:'최근 4주에 '+A.length+'번 '+(run?'달렸어요':'했어요'),a:'4주 안에 3번 넘게 쌓이면 흐름을 판정해요.'};return null}
 function lastHTML(p,L,ks){ks=ks||p.m;const e=L[L.length-1],run=isRun(p),st=run?cSt():null,kd=run?kindOf(st,e):null,bp=run&&bothPl(L),P=run?L.slice(0,-1).filter(x=>kindOf(st,x)===kd&&isT(x)===isT(e)).slice(-10):L.slice(Math.max(0,L.length-11),-1);let h='<div class="lastc"><div class="lh2"><b>최근'+(run?' · '+KN[kd]:'')+'</b><span class="lr">'+esc(mdK(e.d))+' · '+agoK(e.d)+(isRun(p)&&isT(e)?' · 트레드밀':'')+'<button class="lk" data-open="xr:'+esc(p.id)+'|'+esc(e.id)+'">고치기</button></span></div>'+(e.fl?'<span class="flb f'+e.fl+'">체감 · '+esc(FEEL[e.fl-1])+'</span>':'')+(smode(p)&&setsOf(p,e).length?'<div class="setc">'+setsOf(p,e).map((x,i)=>'<span><i>'+(i+1)+'</i>'+esc(smode(p)==='kr'?fmtKg(x.kg)+'kg × '+x.r:smode(p)==='r'?x.r+'회':secTxt(x.sec))+'</span>').join('')+'</div>':'')+'<div class="tiles">';
  ks.forEach(k=>{const d=mdef(p,k),y=mval(p,k,e.v||{});if(y==null)return;const ps=P.map(x=>mval(p,k,x.v||{})).filter(v=>v!=null);let dl='';
-  if(ps.length&&d.b!==0){const dv=y-avg(ps);if(Math.abs(dv)>1e-9){const good=(dv>0)===(d.b>0);dl='<em class="'+(good?'up':'dn2')+'">'+(dv>0?'▲ ':'▼ ')+esc(big(p,k,Math.abs(dv)))+'</em>'}}
+  if(ps.length&&d.b!==0){const dv=y-avg(ps);const bs=big(p,k,Math.abs(dv));if(Math.abs(dv)>1e-9&&/[1-9]/.test(bs)){const good=(dv>0)===(d.b>0);dl='<em class="'+(good?'up':'dn2')+'">'+(dv>0?'▲ ':'▼ ')+esc(bs)+'</em>'}else dl='<em class="eq">그대로</em>'}
   h+='<div class="tile"><span>'+esc(d.n)+'</span><b>'+esc(big(p,k,y))+'<small>'+esc(unitOf(p,k))+'</small></b>'+dl+'</div>'});
  return h+'</div>'+(P.length&&ks.some(k=>mdef(p,k).b!==0)?'<p class="fine">▲▼는 그 전 '+(bp?plW(isT(e))+' ':'')+(run?KN[kd]+' ':'')+P.length+'번 평균과 비교해요. 초록은 좋아진 쪽이에요.</p>':'')+(e.memo?'<p class="fine">'+esc(e.memo)+'</p>':'')+'</div>'}
 const UPW=(k,dv,agg)=>k==='pace'||k==='p100'?(dv<0?'빨라졌어요':'느려졌어요'):k==='spd'?(dv>0?'빨라졌어요':'느려졌어요'):agg==='sum'?(dv>0?'늘었어요':'줄었어요'):(dv>0?'높아졌어요':'낮아졌어요');
@@ -2385,27 +2401,27 @@ function tpChart(p,k,pts,o){o=o||{};const d=mdef(p,k),W=320,H=132,x0=12,x1=W-12,
  if(o.ov){const vs=o.ov.map(q=>q.y).filter(v=>v!=null);if(vs.length){let a=Math.min(...vs),b=Math.max(...vs);if(a===b){a-=5;b+=5}const pad2=(b-a)*.2,A=a-pad2,B=b+pad2,YO=v=>y1-(y1-y0)*(v-A)/(B-A);let pth='';o.ov.forEach((q,i)=>{if(q.y==null)return;pth+=(pth?'L':'M')+f(X(i))+' '+f(YO(q.y))});g+='<path d="'+pth+'" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-dasharray="4 3" opacity=".8"/>';o.ov.forEach((q,i)=>{if(q.y!=null)g+='<circle cx="'+f(X(i))+'" cy="'+f(YO(q.y))+'" r="2" fill="var(--sub)"/>'});const oi=o.ov.map(q=>q.y!=null).lastIndexOf(true);if(oi>=0)g+='<text x="'+f(Math.min(x1,X(oi)+4))+'" y="'+f(Math.min(y1-2,YO(o.ov[oi].y)+13))+'" text-anchor="end" class="co">심박 '+Math.round(o.ov[oi].y)+'</text>'}}
  if(bar){const bw=Math.min(22,sw*.62);pts.forEach((q,i)=>{if(q.y==null||q.y<=0)return;const yy=Y(q.y);g+='<rect x="'+f(X(i)-bw/2)+'" y="'+f(yy)+'" width="'+f(bw)+'" height="'+f(Math.max(1.5,y1-yy))+'" rx="3" fill="'+c+'" opacity="'+(q.t?.28:i===li?1:.55)+'"'+(q.t?' stroke="'+c+'" stroke-dasharray="2 2"':'')+'/>'})}
  else{let path='';pts.forEach((q,i)=>{if(q.y==null)return;path+=(path?'L':'M')+f(X(i))+' '+f(Y(q.y))});g+='<path d="'+path+'" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';pts.forEach((q,i)=>{if(q.y!=null)g+='<circle cx="'+f(X(i))+'" cy="'+f(Y(q.y))+'" r="'+(i===li?4.2:3)+'" fill="'+(i===li&&!q.t?c:'var(--card)')+'" stroke="'+c+'" stroke-width="2"'+(q.t?' stroke-dasharray="2 1.6"':'')+'/>'})}
- if(o.dim)o.dim.forEach((y,i)=>{if(y!=null)g+='<circle cx="'+f(X(i))+'" cy="'+f(Y(y))+'" r="3" fill="none" stroke="var(--sub)" stroke-width="1.6" opacity=".7"/>'});
+ if(o.dim)o.dim.forEach((y,i)=>{if(y==null)return;const cy=Y(y),t=o.dimT&&o.dimT[i];g+='<circle cx="'+f(X(i))+'" cy="'+f(cy)+'" r="3.2" fill="var(--card)" stroke="var(--sub)" stroke-width="1.6"/>';if(t){const w=t.length*11.5+12,tx=Math.min(x1-w/2,Math.max(x0+w/2,X(i))),ty=cy-21<1?cy+7:cy-21;g+='<g class="ctg"><rect x="'+f(tx-w/2)+'" y="'+f(ty)+'" width="'+f(w)+'" height="16" rx="8"/><text x="'+f(tx)+'" y="'+f(ty+12)+'" text-anchor="middle">'+esc(t)+'</text></g>'}});
  if(ys.length>1){const ya=Y(av);g+='<path d="M'+x0+' '+f(ya)+'H'+x1+'" stroke="var(--sub)" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>'}
  if(o.ref!=null){const yr=Y(o.ref);g+='<path d="M'+x0+' '+f(yr)+'H'+x1+'" stroke="var(--sub)" stroke-width="1.2" stroke-dasharray="1 3"/><text x="'+(x0+2)+'" y="'+f(yr-4)+'" class="cr">'+esc(lab(p,k,o.ref))+'</text>'}
  if(o.goal!=null){const yg=Y(o.goal);g+='<path d="M'+x0+' '+f(yg)+'H'+x1+'" stroke="#30B355" stroke-width="1.6" stroke-dasharray="6 4"/><text x="'+(x0+2)+'" y="'+f(yg-4)+'" class="cg">목표 '+esc(lab(p,k,o.goal))+'</text>'}
  const tag=(i,t)=>{const yy=Y(pts[i].y)-(bar?6:9);return '<text x="'+f(Math.min(x1-4,Math.max(x0+4,X(i))))+'" y="'+f(Math.max(11,yy))+'" text-anchor="middle" class="cv">'+esc(t)+'</text>'};
  if(bi>=0&&bi!==li)g+=tag(bi,'최고 '+lab(p,k,pts[bi].y));if(li>=0)g+=tag(li,lab(p,k,pts[li].y));
- const st2=n<=7?1:Math.ceil(n/6),xl=[];for(let i=n-1;i>=0;i-=st2)xl.unshift(i);xl.forEach(i=>{g+='<text x="'+f(X(i))+'" y="'+(H-14)+'" text-anchor="middle" class="cx">'+esc(pts[i].l)+'</text>'});
- return '<svg class="tpc" viewBox="0 0 '+W+' '+(H-4)+'" role="img" aria-label="'+esc(d.n)+' 변화">'+g+'</svg>'}
+ const st2=n<=7?1:Math.ceil(n/6),xl=[],two=pts.some(q=>q.l2);let pm='';for(let i=n-1;i>=0;i-=st2)xl.unshift(i);xl.forEach(i=>{g+='<text x="'+f(X(i))+'" y="'+(H-14)+'" text-anchor="middle" class="cx">'+esc(pts[i].l)+'</text>';if(two&&pts[i].l2&&pts[i].l2!==pm){pm=pts[i].l2;g+='<text x="'+f(X(i))+'" y="'+(H)+'" text-anchor="middle" class="cx cx2">'+esc(pm)+'</text>'}});
+ return '<svg class="tpc" viewBox="0 0 '+W+' '+(H-4+(two?10:0))+'" role="img" aria-label="'+esc(d.n)+' 변화">'+g+'</svg>'}
 function seriesL(it,k,per,n,L){const d=mdef(it,k),keys=[];let cur=per==='w'?wkStart(TODAY):TODAY.slice(0,7)+'-01';
  for(let i=0;i<n;i++){keys.unshift(cur);cur=per==='w'?addD(cur,-7):ymAdd(cur.slice(0,7),-1)+'-01'}
  return keys.map((st,i)=>{const en=i<keys.length-1?keys[i+1]:'9999',vs=L.filter(e=>e.d>=st&&e.d<en).map(e=>mval(it,k,e.v||{})).filter(v=>v!=null);let y=null;
   if(vs.length)y=d.agg==='sum'?vs.reduce((a,b)=>a+b,0):d.agg==='max'?Math.max(...vs):vs.reduce((a,b)=>a+b,0)/vs.length;
-  const t=pd(st);return{st,y,l:per==='w'?(t.getMonth()+1)+'/'+t.getDate():(t.getMonth()+1)+'월'}})}
+  const t=pd(st);if(per!=='w')return{st,y,l:(t.getMonth()+1)+'월'};const w=wkNum(st);return{st,y,l:w.n+'주',l2:w.m?w.m+'월':''}})}
 const CNOTE={e1rm:'무게와 횟수로 계산한, 한 번에 들 수 있는 최대 무게예요. 횟수가 달라도 힘이 늘었는지 비교할 수 있어요. 실제로 들어 보라는 뜻은 아니에요.',n:'주마다(달마다) 몇 번 했는지예요. 꾸준함이 보여요.',eff:'심박 한 번에 가는 거리예요. 편하게 달린 날끼리만 이어서, 더 멀리 갈수록 체력이 좋아진 거예요.',pace:'위로 갈수록 빨라요. 회색 점선은 평균 심박이에요.',cad:'점선은 170이에요. 보통 170 언저리가 효율적이라고 해요.'};
 function flowHTML(p,L,ks){ks=ks||p.m;const v=TPV,V=[['r','회마다'],['w','주'],['m','월']],g={};let h='<div class="row2"><div class="sub2" style="margin:0">변화</div><div class="seg" style="width:180px">'+V.map(o=>'<button data-tpv="'+o[0]+'" class="'+(v===o[0]?'on':'')+'" aria-pressed="'+(v===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>';
  const st=isRun(p)?cSt():null,ez=e=>!isHard(kindOf(st,e));
  h+=ks.filter(k=>!(k==='n'&&v==='r')).map(k=>{const d=mdef(p,k),EZ=isRun(p)&&k==='eff',pts=v==='r'?L.slice(-12).map(e=>({y:EZ&&!ez(e)?null:mval(p,k,e.v||{}),l:mdS(e.d),t:isT(e)})):seriesL(p,k,v,12,EZ?L.filter(ez):L),o={};
-  if(EZ&&v==='r'){const dm=L.slice(-12).map(e=>ez(e)?null:mval(p,k,e.v||{}));if(dm.some(y=>y!=null))o.dim=dm}
+  if(EZ&&v==='r'){const R=L.slice(-12),dm=R.map(e=>ez(e)?null:mval(p,k,e.v||{}));if(dm.some(y=>y!=null)){o.dim=dm;o.dimT=R.map(e=>ez(e)?null:KN[kindOf(st,e)])}}
   if(isRun(p)){if(k==='km'&&v==='r'&&num(g.km))o.goal=+g.km;if(k==='pace'&&num(g.pace))o.goal=+g.pace;if(k==='cad')o.ref=170;if(k==='pace')o.ov=v==='r'?L.slice(-12).map(e=>({y:mval(p,'hr',e.v||{})})):seriesL(p,'hr',v,12,L)}
   const sv=tpChart(p,k,pts,o),ys=pts.map(q=>q.y).filter(y=>y!=null);if(!sv)return '';const an=v==='r'?'한 번마다':k==='n'?(v==='w'?'주마다':'달마다'):(v==='w'?'주 ':'월 ')+(d.agg==='sum'?'합계':d.agg==='max'?'최고':'평균');
-  return '<div class="chart"><div class="hd2"><b>'+esc(d.n)+' <span>· '+an+'</span></b><span>'+(ys.length>1?'평균 '+esc(lab(p,k,avg(ys)))+' ':'')+esc(unitOf(p,k))+'</span></div>'+(CNOTE[k]&&(isRun(p)||k==='e1rm'||k==='n')?'<p class="cnote">'+CNOTE[k]+(o.dim?' 빠르게 달린 날은 이 값이 저절로 커져서 흐린 점으로만 보여요.':'')+'</p>':'')+sv+'</div>'}).join('');
+  return '<div class="chart"><div class="hd2"><b>'+esc(d.n)+' <span>· '+an+'</span></b><span>'+(ys.length>1?'평균 '+esc(lab(p,k,avg(ys)))+' ':'')+esc(unitOf(p,k))+'</span></div>'+(CNOTE[k]&&(isRun(p)||k==='e1rm'||k==='n')?'<p class="cnote">'+CNOTE[k]+(o.dim?' 빠르게 달린 날은 이 값이 저절로 커져서, 이름표를 단 점으로 따로 보여요.':'')+'</p>':'')+sv+'</div>'}).join('');
  return h+(isRun(p)&&v==='r'&&L.some(isT)?'<p class="fine">속이 빈 점과 옅은 막대는 트레드밀 기록이에요.</p>':'')}
 function bestHTML(p,L,ks){ks=ks||p.m;const st=isRun(p)?cSt():null;const R=ks.map(k=>{const d=mdef(p,k);if(d.b===0)return null;let be=null;(isRun(p)&&k==='eff'?L.filter(e=>!isHard(kindOf(st,e))):L).forEach(e=>{const y=mval(p,k,e.v||{});if(y!=null&&(!be||(d.b>0?y>be.y:y<be.y)))be={y,d:e.d,t:isT(e)}});return be?{k,d,be}:null}).filter(Boolean);if(!R.length)return '';const bp=isRun(p)&&bothPl(L);
  return '<div class="sub2">최고 기록</div><div class="tiles">'+R.map(r=>'<div class="tile"><span>'+(r.k==='km'?'가장 긴 ':r.d.fmt==='pace'?'가장 빠른 ':r.d.b<0?'가장 낮은 ':'최고 ')+esc(shortN(p,r.k))+'</span><b>'+esc(lab(p,r.k,r.be.y))+'<small>'+esc(unitOf(p,r.k))+'</small></b><em>'+esc(mdK(r.be.d))+(bp&&['pace','eff'].includes(r.k)?' · '+plW(r.be.t):'')+'</em></div>').join('')+'</div>'}
@@ -3207,7 +3223,7 @@ function sheetHTML(k){const [a,b]=[k.split(':')[0],k.slice(k.indexOf(':')+1)];
 function setSheet(){const p=S.prof,lb=ls.get('sys7-lastbackup'),th=S.cfg.theme||document.documentElement.getAttribute('data-theme');
  return hd('','설정')+'<div class="shb"><div class="sub2">나</div><label class="fl"><span>이름</span><input class="inp" id="stname" maxlength="16" value="'+esc(p.name)+'"></label><label class="fl"><span>생일 · 넣으면 달력에 나이가 나와요</span><input class="inp" id="stbd" type="date" max="'+TODAY+'" value="'+esc(p.bd||'')+'"></label><button class="btn ghost" id="stsave">저장</button>'
  +'<div class="sub2">화면</div><div class="seg" role="radiogroup" aria-label="화면 모드">'+[['light','라이트'],['dark','다크']].map(o=>'<button role="radio" data-theme="'+o[0]+'" class="'+(th===o[0]?'on':'')+'" aria-checked="'+(th===o[0])+'">'+o[1]+'</button>').join('')+'</div>'
- +'<div class="sub2">수업</div><div class="rowsw"><span class="m"><b>수업 보기</b><span>러닝 · 근력 종목 화면에 수업 탭을 둬요. 통계의 ? 단추도 수업으로 이어져요.</span></span><button class="sw'+(lsOn()?' on':'')+'" role="switch" aria-checked="'+lsOn()+'" id="lsonsw" aria-label="수업 보기"></button></div>'
+ +'<div class="sub2">주차</div><div class="seg" role="radiogroup" aria-label="주차 세기">'+[['m','그달 몇째 주'],['y','올해 몇째 주']].map(o=>'<button role="radio" data-wkn="'+o[0]+'" class="'+(wkn()===o[0]?'on':'')+'" aria-checked="'+(wkn()===o[0])+'">'+o[1]+'</button>').join('')+'</div><p class="fine">달력 줄 옆과 주간 그래프에 붙어요. 지금은 '+esc(wkLab(TODAY,1))+'예요.</p>'+'<div class="sub2">수업</div><div class="rowsw"><span class="m"><b>수업 보기</b><span>러닝 · 근력 종목 화면에 수업 탭을 둬요. 통계의 ? 단추도 수업으로 이어져요.</span></span><button class="sw'+(lsOn()?' on':'')+'" role="switch" aria-checked="'+lsOn()+'" id="lsonsw" aria-label="수업 보기"></button></div>'
  +'<div class="sub2">날씨</div><div class="rowsw"><span class="m"><b>날씨 보기</b><span>지금 날씨를 하늘에 띄우고, 하늘과 바탕을 날씨에 맞춰 바꿔요. 대략적인 위치만 이 기기에 두고, 끄면 지워요.</span></span><button class="sw'+(wxGet().on?' on':'')+'" role="switch" aria-checked="'+!!wxGet().on+'" id="wxsw" aria-label="날씨 보기"></button></div>'
  +'<div class="sub2">하루</div><div class="ql"><button class="xrow" data-open="frame" data-push="1"><span class="m"><b>루틴</b><small>'+S.rt.filter(r=>r.on!==false).length+'개 · 기상 · 취침 · 내 루틴</small></span>'+CHEV+'</button></div>'
  +'<div class="sub2">백업</div><p class="fine">마지막 백업 · '+(lb?esc(mdK(lb))+' ('+dd(lb,TODAY)+'일 전)':'없음')+'</p><p class="fine">기록은 이 기기 안에만 있어요. 앱을 지우면 기록도 사라지니, 백업 파일을 파일 앱(아이클라우드 드라이브)에 저장해 두세요.</p><button class="btn" id="exp">백업 파일 저장</button><button class="btn ghost" data-import>백업 가져오기</button>'
@@ -3335,6 +3351,7 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(D.cday){const out=D.cday.slice(0,7)!==CALM;if(out){calShift(D.cday>CALM?1:-1);CALD=D.cday;render();return}CALD=D.cday;haptic();const y=scrollY;render();scrollTo(0,y);const dl=$('#dayl');dl&&dl.animate&&dl.animate([{opacity:.4},{opacity:1}],{duration:200});return}
  if(D.ym){haptic();zoomToMonth(b,D.ym);return}
  if(D.theme){commit(s=>{s.cfg.theme=D.theme});applyTheme(D.theme);refreshSheet();return}
+ if(D.wkn){commit(s=>{s.cfg.wkn=D.wkn==='y'?'y':'m'});refreshSheet();render();return}
  if(b.id==='stsave'){const n=$('#stname').value.trim(),bd=$('#stbd').value;commit(s=>{s.prof.name=n||'나';s.prof.bd=isDate(bd)&&bd<=TODAY?bd:''});toast('저장했어요');refreshSheet();return}
  if(b.id==='exp'){exportBackup();return}
  if(b.id==='wipe'){modal('처음부터 다시 시작할까요?','모든 기록이 지워져요. 먼저 백업 파일을 저장해 두면 되돌릴 수 있어요.',[{t:'모두 지우기',cls:'warn',fn:()=>{ls.del(KEY);S=blank();REG=null;closeSheet(true);TAB='today';render();scrollTo(0,0)}},{t:'취소',cls:'ghost'}]);return}
@@ -3431,25 +3448,28 @@ function segSync(){$$('.seg').forEach(g=>{if(g.classList.contains('dragging'))re
  if(fresh&&SEGPOS[k]!=null&&SEGPOS[k]!==i&&SEGPOS[k]<n&&!RM){l.style.transition='none';l.style.transform='translateX('+SEGPOS[k]*100+'%)';void l.offsetWidth;l.style.transition='';}
  l.style.transform='translateX('+i*100+'%)';SEGPOS[k]=i})}
 let SEGQ=0;new MutationObserver(()=>{if(SEGQ)return;SEGQ=requestAnimationFrame(()=>{SEGQ=0;segSync()})}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
-let SG=null;
-document.addEventListener('touchstart',e=>{SG=null;if(e.touches.length!==1)return;const g=e.target.closest&&e.target.closest('.seg');if(!g)return;const B=[...g.querySelectorAll(':scope>button')],l=g.querySelector(':scope>.slens'),i=B.findIndex(b=>b.classList.contains('on'));if(B.length<2||!l||i<0)return;
- const t=e.touches[0],w=l.getBoundingClientRect().width;SG={g,B,l,i0:i,x0:t.clientX,y0:t.clientY,w,px:i*w,on:false}},{passive:true});
-document.addEventListener('touchmove',e=>{if(!SG)return;const t=e.touches[0],dx=t.clientX-SG.x0,dy=t.clientY-SG.y0;
- if(!SG.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){SG.on=true;SG.g.classList.add('dragging');SG.l.classList.add('drag')}else if(Math.abs(dy)>8){SG=null;return}else return}
- if(e.cancelable)e.preventDefault();const mx=(SG.B.length-1)*SG.w;SG.px=Math.max(-6,Math.min(mx+6,SG.i0*SG.w+dx));SG.l.style.transform='translateX('+SG.px+'px) scale(1.06,1.08)';
- const k=Math.max(0,Math.min(SG.B.length-1,Math.round(SG.px/SG.w)));SG.B.forEach((b,j)=>b.classList.toggle('hl',j===k))},{passive:false});
-function sgEnd(){if(!SG)return;const s=SG;SG=null;if(!s.on)return;const k=Math.max(0,Math.min(s.B.length-1,Math.round(s.px/s.w)));
- s.B.forEach(b=>b.classList.remove('hl'));s.g.classList.remove('dragging');s.l.classList.remove('drag');s.l.style.transform='translateX('+k*100+'%)';SEGPOS[segKey(s.g)]=k;
- if(k!==s.i0)s.B[k].click();else haptic();SUPPRESS=true;setTimeout(()=>{SUPPRESS=false},80)}
-document.addEventListener('touchend',sgEnd,{passive:true});document.addEventListener('touchcancel',sgEnd,{passive:true});
-/* 아래 탭: 유리 렌즈. 누르면 그 탭으로 미끄러지고, 탭 바를 좌우로 밀면 렌즈가 손가락을 따라오다 놓은 쪽 탭으로 간다 */
+/* 렌즈 끌기 — 고르는 칸(.seg)과 아래 탭(#nav)이 같은 규칙을 쓴다(10.7).
+   지금 고른 칸(렌즈 밑)에서 누르기 시작했을 때만 렌즈가 손가락을 따라오고, 놓은 쪽 칸으로 간다.
+   다른 칸에서 시작하면 렌즈는 꿈쩍하지 않고, 그 칸을 누른 것으로만 친다. 세로로 밀면 끌기가 아니다 */
 function lensTo(i,drag){const l=$('#nav .lens');if(!l)return;l.classList.toggle('drag',!!drag);l.style.transform='translateX('+(drag?i+'px':i*100+'%')+')'+(drag?' scale(1.1,1.06)':'')}
-let LD=null;const NAV=$('#nav');
-const NT=TABS.length,navK=(px,W)=>Math.max(0,Math.min(NT-1,Math.round(px/W)));
-NAV.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0],r=NAV.querySelector('.in').getBoundingClientRect();LD={x0:t.clientX,r,i0:Math.max(0,TABS.indexOf(TAB)),on:false,px:0}},{passive:true});
-NAV.addEventListener('touchmove',e=>{if(!LD)return;const t=e.touches[0],dx=t.clientX-LD.x0,W=LD.r.width/NT;if(!LD.on){if(Math.abs(dx)<8)return;LD.on=true}if(e.cancelable)e.preventDefault();LD.px=Math.max(-10,Math.min(W*(NT-1)+10,LD.i0*W+dx));lensTo(LD.px,true);const k=navK(LD.px,W);$$('#nav button').forEach((b,j)=>b.classList.toggle('on',j===k))},{passive:false});
-function navEnd(){if(!LD)return;const d=LD;LD=null;if(!d.on)return;SUPPRESS=true;setTimeout(()=>{SUPPRESS=false},80);const W=d.r.width/NT,i=navK(d.px,W);lensTo(i);if(d.i0!==i)go(TABS[i]);else haptic()}
-NAV.addEventListener('touchend',navEnd,{passive:true});NAV.addEventListener('touchcancel',navEnd,{passive:true});
+const NAV=$('#nav'),NT=TABS.length;
+function lensBox(t){const nv=t.closest&&t.closest('#nav .in');if(nv){const B=[...nv.querySelectorAll(':scope>button')],l=nv.querySelector('.lens');return{nav:true,box:nv,B,l,i:Math.max(0,TABS.indexOf(TAB))}}
+ const g=t.closest&&t.closest('.seg');if(!g)return null;const B=[...g.querySelectorAll(':scope>button')];return{nav:false,box:g,B,l:g.querySelector(':scope>.slens'),i:B.findIndex(b=>b.classList.contains('on'))}}
+let LG=null;
+document.addEventListener('touchstart',e=>{LG=null;if(e.touches.length!==1)return;const x=lensBox(e.target);if(!x||x.B.length<2||!x.l||x.i<0)return;
+ const b=e.target.closest('button');if(!b||x.B.indexOf(b)!==x.i)return;const t=e.touches[0],w=x.box.getBoundingClientRect().width/x.B.length;
+ if(x.nav&&!x.l.getBoundingClientRect().width)return;LG=Object.assign(x,{x0:t.clientX,y0:t.clientY,w,px:x.i*w,on:false})},{passive:true});
+document.addEventListener('touchmove',e=>{if(!LG)return;const t=e.touches[0],dx=t.clientX-LG.x0,dy=t.clientY-LG.y0;
+ if(!LG.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){LG.on=true;LG.box.classList.add('dragging');if(!LG.nav)LG.l.classList.add('drag')}else if(Math.abs(dy)>8){LG=null;return}else return}
+ if(e.cancelable)e.preventDefault();const n=LG.B.length;LG.px=Math.max(-8,Math.min((n-1)*LG.w+8,LG.i*LG.w+dx));
+ if(LG.nav)lensTo(LG.px,true);else LG.l.style.transform='translateX('+LG.px+'px) scale(1.06,1.08)';
+ const k=Math.max(0,Math.min(n-1,Math.round(LG.px/LG.w)));LG.B.forEach((b,j)=>b.classList.toggle('hl',j===k))},{passive:false});
+function lgEnd(){if(!LG)return;const s=LG;LG=null;if(!s.on)return;const k=Math.max(0,Math.min(s.B.length-1,Math.round(s.px/s.w)));
+ s.B.forEach(b=>b.classList.remove('hl'));s.box.classList.remove('dragging');
+ if(s.nav){lensTo(k);if(k!==s.i)go(TABS[k]);else haptic()}
+ else{s.l.classList.remove('drag');s.l.style.transform='translateX('+k*100+'%)';SEGPOS[segKey(s.box)]=k;if(k!==s.i)s.B[k].click();else haptic()}
+ SUPPRESS=true;setTimeout(()=>{SUPPRESS=false},80)}
+document.addEventListener('touchend',lgEnd,{passive:true});document.addEventListener('touchcancel',lgEnd,{passive:true});
 let SBQ=0;addEventListener('scroll',()=>{if(SBQ)return;SBQ=requestAnimationFrame(()=>{SBQ=0;sbarSync()})},{passive:true});
 /* 창 머리: 맨 위에선 창 바탕이 그대로 비치고, 내용이 밑으로 지나가면 흐린 유리가 깔린다(10.3.1) */
 $('#shc').addEventListener('scroll',()=>{$('#shp').classList.toggle('sc',$('#shc').scrollTop>2)},{passive:true});
