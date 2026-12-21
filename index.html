@@ -13,9 +13,9 @@
 <script>try{if(navigator.standalone)document.documentElement.classList.add("sa")}catch(e){}</script>
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/o-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/o-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/o-180.png">
 <script>try{var o=JSON.parse(localStorage.getItem('sys7')||'{}'),t=o&&o.cfg&&o.cfg.theme;if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var R=420,T=1080,x='',n=JSON.parse(localStorage.getItem('sys7-sun')||'null'),d=new Date(),m=d.getHours()*60+d.getMinutes();if(n&&typeof n.r==='number'){R=n.r;T=n.s;if(n.x&&Date.now()-n.at<108e5)x=n.x}document.documentElement.setAttribute('data-sky',m<R-60||m>=T+90?'n':m<R+45?'d':m<T-75?'a':m<T+20?'s':'e');if(x)document.documentElement.setAttribute('data-wx',x);}catch(e){}</script>
 <style>
 /* system 7 · 오늘과 그날을 잇는 도구. 7.5부터 입체: 바닥 위에 뜬 카드(--hi 윗빛 + --sh 그림자), 안으로 파인 칸(--inset), 누르면 눌려 들어간다 */
@@ -1439,7 +1439,7 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.3.1',KEY='sys7';
+const VER='10.4.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
