@@ -1399,7 +1399,6 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 #nav .in.dragging button.hl{color:var(--acct)}
 .calg{grid-template-columns:25px repeat(7,minmax(0,1fr))}
 .calg .wkn{border-top:.5px solid var(--line);padding-top:10px;font-size:11px;line-height:1.2;font-weight:600;color:var(--sub);text-align:center;letter-spacing:-.02em;font-variant-numeric:tabular-nums;opacity:.85}
-.calg .wkn.out{opacity:.4}
 svg.tpc .ctg rect{fill:var(--fill);stroke:var(--sub);stroke-width:.6;stroke-opacity:.5}
 svg.tpc .ctg text{font-size:11px;font-weight:600;fill:var(--sub)}
 .tile em.eq{color:var(--sub);font-style:normal}
@@ -1475,7 +1474,7 @@ svg.tpc text.cx2{font-size:11px;opacity:.75}
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.7.0',KEY='sys7';
+const VER='10.7.1',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1752,13 +1751,16 @@ const secTxt=x=>{x=Math.round(x);return x<60?x+'초':Math.floor(x/60)+'분'+(x%6
 function fmtV(it,k,x){if(x==null)return '–';const d=mdef(it,k);if(d.fmt==='sec')return secTxt(x);if(d.fmt==='d2')return (Math.round(x*100)/100).toFixed(2);if(d.fmt==='km2')return String(Math.round(x*100)/100);if(d.fmt==='pace'){const t=Math.round(x*60);return Math.floor(t/60)+':'+pad(t%60)}const a=Math.abs(x);return a>=1000?Math.round(x).toLocaleString('ko-KR'):a>=100?String(Math.round(x)):String(Math.round(x*10)/10)}
 const xlOf=id=>(S.xl[id]||[]).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.at||'')<(b.at||'')?-1:1);
 const wkStart=s=>addD(s,-((pd(s).getDay()+6)%7));
-/* 주차: 월요일에 시작하는 한 주는 그 주 목요일이 있는 달(해)에 속한다. 설정에서 그달 몇째 주(m, 기본) · 올해 몇째 주(y) */
+/* 주차: 그 달(해)의 1일이 든 주가 1주, 달력 줄 그대로 센다. 두 달에 걸친 주는 앞 달에선 마지막 주, 새 달에선 1주 — 새 달이 이어받는다.
+   ctx = 어느 달(해)로 셀지 정하는 날. 달력은 보고 있는 달, 하루의 주차는 그날, 그래프의 한 주는 그 주에서 이미 지난 마지막 날(지난 주는 일요일, 이번 주는 오늘).
+   설정에서 그달 몇째 주(m, 기본) · 올해 몇째 주(y) */
 const wkn=()=>S&&S.cfg&&S.cfg.wkn==='y'?'y':'m';
-function wkNum(s){const t=pd(addD(wkStart(s),3));if(wkn()==='y')return{m:0,n:Math.floor(Math.round((t-new Date(t.getFullYear(),0,1))/864e5)/7)+1};return{m:t.getMonth()+1,n:Math.floor((t.getDate()-1)/7)+1}}
-const wkLab=(s,full)=>{const w=wkNum(s);return (w.m?w.m+'월 ':'')+w.n+'주'+(full?'차':'')};
+const ymEnd=ym=>{const t=pd(ym.slice(0,7)+'-01');return ymd(new Date(t.getFullYear(),t.getMonth()+1,0))};
+function wkNum(s,ctx){const w=wkStart(s);if(!ctx){const e=addD(w,6);ctx=e<=TODAY||TODAY<w?e:TODAY}const y=wkn()==='y',r=y?ctx.slice(0,4)+'-01-01':ctx.slice(0,7)+'-01';return{m:y?0:+ctx.slice(5,7),n:Math.round(dd(wkStart(r),w)/7)+1}}
+const wkLab=(s,full,ctx)=>{const w=wkNum(s,ctx||s);return (w.m?w.m+'월 ':'')+w.n+'주'+(full?'차':'')};
 /* 주차: 월요일에 시작하고, 그 주의 목요일이 있는 달의 몇째 주인지로 센다(한 달은 4~5주) */
-const wkYm=w=>addD(w,3).slice(0,7);
-function monthWeeks(ym){let w=wkStart(ym+'-01');if(wkYm(w)!==ym)w=addD(w,7);const o=[];while(wkYm(w)===ym){o.push(w);w=addD(w,7)}return o}
+/* 한 달의 주: 그 달 날짜가 하루라도 든 주 모두(달력 줄과 같다) */
+function monthWeeks(ym){const o=[],e=ymEnd(ym);let w=wkStart(ym+'-01');while(w<=e){o.push(w);w=addD(w,7)}return o}
 const ymAdd=(ym,n)=>{const t=pd(ym+'-01');t.setMonth(t.getMonth()+n);return ymd(t).slice(0,7)};
 /* 명언: 꾸준함 · 노력 · 열정 · 결과 · 일관성 · 회복 탄력성. 동서양 고전 · 속담 · 운동선수의 말 가운데 출처가 분명한 것만 골라 우리말로 옮겼다 */
 const QUOTES=[
@@ -2116,8 +2118,8 @@ const isHol=s=>!!holOf(s);
 function marksOn(s){const o=[];const bd=S.prof&&S.prof.bd;if(isDate(bd)&&bd.slice(5)===s.slice(5)&&s>bd)o.push({t:'생일 · 만 '+ageOn(bd,s)+'살',bd:true});const hl=holOf(s);if(hl)o.push({t:hl,hol:true});return o}
 const evRowOpen=e=>isG(e)?'dd:'+esc(e.id):'ev:'+esc(e.id)+'|'+e.st;
 /* 월 보기: 운동한 날은 종목 이름이 색 점과 함께 칸에 보인다 */
-function monthHTML(){const f=CALM+'-01',st=wkStart(f),WK=wkMap(st,addD(st,41)),cm=+CALM.slice(5);let h='<div class="calg" id="calg"><div class="wd wkh" aria-hidden="true"></div>'+'월화수목금토일'.split('').map((w,i)=>'<div class="wd"'+(i===6?' style="color:var(--sigt)"':'')+'>'+w+'</div>').join('');
- for(let i=0;i<42;i++){const s=addD(st,i);if(i===35&&s.slice(0,7)!==CALM)break;if(i%7===0){const w=wkNum(s);h+='<div class="wkn'+(w.m&&w.m!==cm?' out':'')+'" aria-label="'+esc(wkLab(s,1))+'">'+w.n+'주</div>'}const out=s.slice(0,7)!==CALM,E=evOn(s),M=marksOn(s),dw=pd(s).getDay(),g=E.find(e=>isG(e)&&e.d===s);
+function monthHTML(){const f=CALM+'-01',st=wkStart(f),WK=wkMap(st,addD(st,41));let h='<div class="calg" id="calg"><div class="wd wkh" aria-hidden="true"></div>'+'월화수목금토일'.split('').map((w,i)=>'<div class="wd"'+(i===6?' style="color:var(--sigt)"':'')+'>'+w+'</div>').join('');
+ for(let i=0;i<42;i++){const s=addD(st,i);if(i===35&&s.slice(0,7)!==CALM)break;if(i%7===0){const w=wkNum(s,CALM+'-01');h+='<div class="wkn" aria-label="'+esc(wkLab(s,1,CALM+'-01'))+'">'+w.n+'주</div>'}const out=s.slice(0,7)!==CALM,E=evOn(s),M=marksOn(s),dw=pd(s).getDay(),g=E.find(e=>isG(e)&&e.d===s);
   const W=WK[s]||[],wn=[...new Map(W.map(x=>[x.p.id,x.p])).values()];
   const els=E.filter(isG).map(e=>'<i class="el dd" style="color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>').concat(ckOn(s).map(x=>'<i class="el ckel'+(x.done?' done':'')+'">'+esc(x.t)+'</i>'),M.filter(m=>!m.hol).map(m=>'<i class="el">'+esc(m.t)+'</i>'),wn.map(p=>'<i class="el wk" style="--wc:'+col(p.c)+'">'+esc(tpShort(p))+'</i>'),E.filter(e=>!isG(e)).map(e=>'<i class="el" style="background:'+colS(evCol(e))+';color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>'));
   h+='<button class="cdy'+(out?' out':'')+(s===TODAY?' now':'')+(s===CALD&&s!==TODAY?' sel':'')+(dw===0||isHol(s)?' sun':'')+(g?' gd':'')+(W.length?' wo':'')+'" data-cday="'+s+'" data-md="'+s+'" aria-label="'+esc(mdK(s))+'"><span class="dn"'+(g&&s!==TODAY?' style="box-shadow:inset 0 0 0 2px '+col(evCol(g))+'"':'')+'>'+pd(s).getDate()+'</span>'+els.slice(0,3).join('')+(els.length>3?'<i class="el more">+'+(els.length-3)+'</i>':'')+'</button>'}
@@ -2209,7 +2211,7 @@ function ckToggle(id){const x=S.ck.find(y=>y.id===id);if(!x)return;const on=!x.d
 
 /* ───── 운동: 러닝(코치) · 종목 · 통계 (지난 기록은 큰 그림 달력에서 본다) ───── */
 let THP={per:'w',wk:null,ym:null},TPV='r',XRN=10,RPL='a',RTAB='s',RECY=0;
-function thpReset(){const w=wkStart(TODAY);THP={per:'w',wk:w,ym:wkYm(w)}}
+function thpReset(){THP={per:'w',wk:wkStart(TODAY),ym:TODAY.slice(0,7)}}
 const unitOf=(p,k)=>k==='min'?'':mdef(p,k).u;
 const big=(p,k,y)=>y==null?'–':k==='min'?(secT(p)?fmtMS(y):fmtMin(y)):fmtV(p,k,y);
 const lab=(p,k,y)=>y==null?'–':k==='min'?(secT(p)?hms(y):hmn(y)):fmtV(p,k,y);
@@ -2342,20 +2344,20 @@ function donut(parts){const R=42,C=2*Math.PI*R;let off=0,g='<circle r="'+R+'" cx
 function shareHTML(A){const P=S.tp.filter(p=>A.tpn[p.id]).sort((a,b)=>A.tpn[b.id]-A.tpn[a.id]);if(!A.n)return '<p class="empty" style="margin-top:10px">이 기간엔 운동 기록이 없어요.</p>';
  return '<div class="share">'+donut(P.map(p=>({f:A.tpn[p.id]/A.n,c:col(p.c)})))+'<div class="lg2">'+P.map(p=>'<div><i style="background:'+col(p.c)+'"></i><b>'+esc(p.n)+'</b><span>'+A.tpn[p.id]+'번'+(A.tp[p.id]?' · '+hmn(A.tp[p.id]):'')+' · '+Math.round(A.tpn[p.id]/A.n*100)+'%</span></div>').join('')+'</div></div>'}
 function wsRange(){if(THP.per==='w'){const a=THP.wk,b=addD(a,6),cur=a<=TODAY&&TODAY<=b,k=cur?dd(a,TODAY)+1:7,pa=addD(a,-7);return{a,b,pa,pb:addD(pa,k-1),lab:cur?'지난주 같은 때보다':'지난주보다'}}
- const W=monthWeeks(THP.ym),P=monthWeeks(ymAdd(THP.ym,-1)),a=W[0],b=addD(W[W.length-1],6),cur=a<=TODAY&&TODAY<=b,pa=P[0],pl=dd(pa,addD(P[P.length-1],6))+1,k=cur?dd(a,TODAY)+1:pl;return{a,b,pa,pb:addD(pa,Math.min(k,pl)-1),lab:cur?'지난달 같은 때보다':'지난달보다'}}
+ const a=THP.ym+'-01',b=ymEnd(a),cur=a<=TODAY&&TODAY<=b,pa=ymAdd(THP.ym,-1)+'-01',pl=dd(pa,ymEnd(pa))+1,k=cur?dd(a,TODAY)+1:pl;return{a,b,pa,pb:addD(pa,Math.min(k,pl)-1),lab:cur?'지난달 같은 때보다':'지난달보다'}}
 const firstWo=()=>{let f=null;S.tp.forEach(p=>{if(isBody(p))return;(S.xl[p.id]||[]).forEach(e=>{if(!f||e.d<f)f=e.d})});return f};
-function wsSheet(){if(!THP.wk)thpReset();const per=THP.per,R=wsRange(),A=wkAgg(R.a,R.b),P=wkAgg(R.pa,R.pb),n=nDays(R.a,R.b),curYm=wkYm(wkStart(TODAY));
+function wsSheet(){if(!THP.wk)thpReset();const per=THP.per,R=wsRange(),A=wkAgg(R.a,R.b),P=wkAgg(R.pa,R.pb),n=nDays(R.a,R.b),curYm=TODAY.slice(0,7),wc=THP.ym+'-01';
  let h=hd('운동','운동 통계')+'<div class="shb">';
  h+='<div class="seg" role="group" aria-label="기간">'+[['w','주'],['m','월']].map(o=>'<button data-thper="'+o[0]+'" class="'+(per===o[0]?'on':'')+'" aria-pressed="'+(per===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
  h+='<div class="calh sm"><button class="ib" data-thm="-1" aria-label="이전 달">'+CHEVL+'</button><b>'+(+THP.ym.slice(0,4))+'년 '+(+THP.ym.slice(5))+'월</b><button class="ib" data-thm="1" aria-label="다음 달"'+(THP.ym>=curYm?' disabled':'')+'>'+CHEVR+'</button></div>';
- if(per==='w')h+='<div class="wks">'+monthWeeks(THP.ym).map(w=>{const X=wkAgg(w,addD(w,6)),on=THP.wk===w;return '<button data-thw="'+w+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'"'+(w>TODAY?' disabled':'')+'><b>'+wkNum(w).n+'주차</b><span>'+mdS(w)+'~</span><em>'+(X.days.size?X.days.size+'일':'–')+'</em></button>'}).join('')+'</div>';
+ if(per==='w')h+='<div class="wks">'+monthWeeks(THP.ym).map(w=>{const X=wkAgg(w,addD(w,6)),on=THP.wk===w;return '<button data-thw="'+w+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'"'+(w>TODAY?' disabled':'')+'><b>'+wkNum(w,wc).n+'주차</b><span>'+mdS(w)+'~</span><em>'+(X.days.size?X.days.size+'일':'–')+'</em></button>'}).join('')+'</div>';
  h+='<p class="rng">'+esc(mdK(R.a))+' – '+esc(mdK(R.b))+(R.a<=TODAY&&TODAY<=R.b?' · 지금':'')+'</p>';
  h+='<div class="stc"><div class="st3"><div><span>운동한 날</span><b>'+A.days.size+'일</b><small>'+(n?n+'일 중':'')+'</small></div><div><span>기록</span><b>'+A.n+'번</b></div><div><span>운동 시간</span><b>'+(A.min?fmtMin(A.min):'–')+'</b></div></div>';
  /* 지난주 · 지난달은 그 기간을 앱으로 다 기록했을 때만 견준다(쓰기 전 날을 0으로 세지 않게) */
  if(n&&firstWo()&&firstWo()<=R.pa){const dv=A.days.size-P.days.size,dn=A.n-P.n;h+='<p class="cmp">'+R.lab+' '+(dv===0&&dn===0?'<em>같아요</em>':'<em class="'+(dv>0||(dv===0&&dn>0)?'up':'dn2')+'">'+(dv?(dv>0?'▲ ':'▼ ')+Math.abs(dv)+'일':(dn>0?'▲ ':'▼ ')+Math.abs(dn)+'번')+'</em>')+'</p>'}
  h+='</div>';
  const cols=per==='w'?[0,1,2,3,4,5,6].map(i=>{const s=addD(R.a,i),v=A.day[s]||{},t=Object.values(v).reduce((a,b)=>a+b,0);return{l:'월화수목금토일'[i],v,tot:t,lbl:t+'번',on:s===TODAY,dim:s>TODAY}})
-  :monthWeeks(THP.ym).map(w=>{const X=wkAgg(w,addD(w,6));return{l:wkNum(w).n+'주차',v:X.tpn,tot:X.n,lbl:X.days.size+'일',on:w<=TODAY&&TODAY<=addD(w,6),dim:w>TODAY,attr:w>TODAY?'disabled':'data-thw="'+w+'" aria-label="'+wkNum(w).n+'주차 보기"'}});
+  :monthWeeks(THP.ym).map(w=>{const X=wkAgg(w<R.a?R.a:w,addD(w,6)>R.b?R.b:addD(w,6));return{l:wkNum(w,wc).n+'주차',v:X.tpn,tot:X.n,lbl:X.days.size+'일',on:w<=TODAY&&TODAY<=addD(w,6),dim:w>TODAY,attr:w>TODAY?'disabled':'data-thw="'+w+'" aria-label="'+wkNum(w,wc).n+'주차 보기"'}});
  h+='<div class="chart2"><div class="hd2"><b>'+(per==='w'?'요일별':'주차별')+'</b><span>'+(per==='m'?'막대를 누르면 그 주를 봐요':'종목별로 쌓아요')+'</span></div>'+barsHTML(cols,S.tp)+'</div>';
  h+='<div class="sub2">종목별</div>'+shareHTML(A);
  return h+'</div>'}
@@ -3403,8 +3405,8 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(D.rpl){if(RPL!==D.rpl){RPL=D.rpl;haptic();render()}return}
  if(b.id==='xrdel'){const f=$('#xrf'),pid=f.dataset.p,rid=f.dataset.r;confirmDel(mdK(((S.xl[pid]||[]).find(e=>e.id===rid)||{d:TODAY}).d)+' 기록을',()=>{commit(s=>{s.xl[pid]=(s.xl[pid]||[]).filter(e=>e.id!==rid);if(!s.xl[pid].length)delete s.xl[pid]});xrDone();toast('지웠어요')});return}
  if(D.thper){if(THP.per!==D.thper){THP.per=D.thper;haptic();refreshSheet()}return}
- if(D.thm){const ym=ymAdd(THP.ym,+D.thm),cur=wkYm(wkStart(TODAY));if(ym>cur)return;THP.ym=ym;THP.wk=ym===cur?wkStart(TODAY):monthWeeks(ym)[0];haptic();refreshSheet();return}
- if(D.thw){THP.per='w';THP.wk=D.thw;THP.ym=wkYm(D.thw);haptic();refreshSheet();return}
+ if(D.thm){const ym=ymAdd(THP.ym,+D.thm),cur=TODAY.slice(0,7);if(ym>cur)return;THP.ym=ym;THP.wk=ym===cur?wkStart(TODAY):monthWeeks(ym)[0];haptic();refreshSheet();return}
+ if(D.thw){THP.per='w';THP.wk=D.thw;haptic();refreshSheet();return}
  if(D.tpv){if(TPV!==D.tpv){TPV=D.tpv;haptic();render()}return}
  if(b.id==='xrmore'){XRN+=40;render();return}
  if(b.id==='dtx'){DETX=!DETX;haptic();render();return}}
