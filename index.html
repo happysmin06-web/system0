@@ -51,11 +51,11 @@
  --z0:#4338CA;--z1:#64748B;--z2:#2563EB;--z3:#15803D;--z4:#C9480B;--z5:#DC2626;
  /* 하늘(오늘 화면 맨 위 · 상태 표시줄 띠): 지금 시각에 따라 */
  --s1:#7B48C2;--s2:#E2577F;--s3:#F48A62}
-:root[data-sky="n"]{--s1:#0B1030;--s2:#151B48;--s3:#262C64;--glw:rgba(170,190,255,.2);--stars:.85}
-:root[data-sky="d"]{--s1:#5F57B5;--s2:#C76C9E;--s3:#F2A07E;--glw:rgba(255,226,170,.42);--stars:0}
-:root[data-sky="a"]{--s1:#3B78DD;--s2:#7C7FE4;--s3:#C68BC8;--glw:rgba(255,240,200,.45);--stars:0}
-:root[data-sky="s"]{--s1:#7B48C2;--s2:#E2577F;--s3:#F48A62;--glw:rgba(255,214,150,.5);--stars:0}
-:root[data-sky="e"]{--s1:#1E1A4A;--s2:#48307A;--s3:#8C4D8E;--glw:rgba(200,170,255,.2);--stars:.45}
+:root[data-sky="n"]{--s1:#0B1030;--s2:#151B48;--s3:#262C64;--glw:rgba(170,190,255,.2)}
+:root[data-sky="d"]{--s1:#5F57B5;--s2:#C76C9E;--s3:#F2A07E;--glw:rgba(255,226,170,.42)}
+:root[data-sky="a"]{--s1:#3B78DD;--s2:#7C7FE4;--s3:#C68BC8;--glw:rgba(255,240,200,.45)}
+:root[data-sky="s"]{--s1:#7B48C2;--s2:#E2577F;--s3:#F48A62;--glw:rgba(255,214,150,.5)}
+:root[data-sky="e"]{--s1:#1E1A4A;--s2:#48307A;--s3:#8C4D8E;--glw:rgba(200,170,255,.2)}
 /* 어두울 땐 검정 대신 보랏빛 저녁 하늘 */
 :root[data-theme="dark"]{--bg:#191331;--card:#261E40;--well:#30274F;--fill:#3A305C;--ink:#F7F1FF;--sub:#B4A7D3;--sep:#3F3462;--line:#30284F;--sig:#FF5C7A;--sigt:#FF8098;--acc:#FF6F9D;--acct:#FF93B6;--accs:#4A2346;
  --bgg:radial-gradient(120% 55% at 0% 0%,rgba(240,90,140,.24),transparent 62%),radial-gradient(90% 45% at 100% 0%,rgba(120,90,230,.3),transparent 62%),linear-gradient(180deg,#24173F 0%,#1B1435 48%,#151029 100%);
@@ -747,11 +747,7 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 /* ───── 8.2: 날씨 · 해에 맞춘 하늘 · 유리 탭 ───── */
 .sky>*{position:relative;z-index:1}
 .sky>.wxl{position:absolute;inset:0;z-index:0;pointer-events:none}
-/* 별: 밤과 저녁, 맑을 때만 */
-.sky::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--stars,0);transition:opacity .6s;
- background:radial-gradient(1.2px 1.2px at 8% 14%,#fff,transparent),radial-gradient(1px 1px at 19% 31%,#fff,transparent),radial-gradient(1.4px 1.4px at 31% 9%,#fff,transparent),radial-gradient(1px 1px at 44% 24%,#fff,transparent),radial-gradient(1.2px 1.2px at 57% 12%,#fff,transparent),radial-gradient(1px 1px at 66% 35%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 8%,#fff,transparent),radial-gradient(1px 1px at 92% 18%,#fff,transparent),radial-gradient(1px 1px at 13% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 38% 46%,#fff,transparent),radial-gradient(1px 1px at 84% 44%,#fff,transparent),radial-gradient(1px 1px at 52% 58%,#fff,transparent),radial-gradient(1.1px 1.1px at 4% 72%,#fff,transparent),radial-gradient(1px 1px at 96% 66%,#fff,transparent)}
-:root[data-wx="cloud"] .sky::before,:root[data-wx="fog"] .sky::before,:root[data-wx="rain"] .sky::before,:root[data-wx="snow"] .sky::before,:root[data-wx="storm"] .sky::before{opacity:0}
-:root[data-wx="part"] .sky::before{opacity:calc(var(--stars,0) * .5)}
+/* 10.14: 하늘 판의 꾸밈 별은 뺐다. 이제 별은 하나하나가 기록한 날(sky.js)이라, 뜻 없는 별을 섞지 않는다 */
 /* 날씨 막: 낮엔 잿빛, 밤엔 먹빛 */
 :root{--wg1:rgba(96,104,126,.74);--wg2:rgba(148,154,174,.64)}
 :root[data-sky="n"],:root[data-sky="e"]{--wg1:rgba(14,16,28,.5);--wg2:rgba(54,58,78,.42)}
@@ -1517,13 +1513,48 @@ html.spl #splash.out img{transform:translate(-50%,-50%) scale(1.04);transition:t
 #splash .spfx .tl{stroke:#FFE3A3;stroke-linecap:butt}
 #splash .spfx .hc{fill:#FFF6DC}
 /* 10.13 산 움직임: 빛(지금 = 노랑) · 꼬리(지나온 길 = 민트) · 꼭대기 반짝임. 자리와 투명도만 움직인다 */
-#bgx .mfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#bgx .mfx i{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
-#bgx .mfx .mh{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#FFF6DC 0 15%,rgba(255,227,163,.62) 30%,rgba(255,217,138,.16) 52%,rgba(255,217,138,0) 70%)}
-#bgx .mfx .mt{width:54px;height:1.6px;border-radius:1px;transform-origin:0 0;background:linear-gradient(90deg,rgba(125,242,207,0),rgba(125,242,207,.8))}
+#bgx .mfx,#bgx .tfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#bgx .mfx i,#bgx .tfx i{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
+#bgx .mfx .mt,#bgx .tfx .mt{width:54px;height:1.6px;border-radius:1px;transform-origin:0 0;background:linear-gradient(90deg,rgba(125,242,207,0),rgba(125,242,207,.8))}
 #bgx .mfx .ms{width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z' fill='%23FFF6DC'/%3E%3C/svg%3E") center/contain no-repeat}
-html.gate #bgx .mfx{display:none}
-@media (prefers-reduced-motion:reduce){#bgx .mfx{display:none}}
+html.gate #bgx .mfx,html.gate #bgx .tfx{display:none}
+@media (prefers-reduced-motion:reduce){#bgx .mfx,#bgx .tfx{display:none}}
+/* ── 10.14 쌓이는 하늘 ── 기록한 날마다 산 위 하늘에 별 하나(.stars) · 기록하는 순간 누른 자리에서 빛이 올라가 별이 된다(#rise) */
+#bgx .stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#bgx .stars svg{position:absolute;left:0;top:0;fill:none;stroke:#fff;stroke-linecap:round}
+#bgx .stars .tw{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:radial-gradient(circle,#fff 0 11%,rgba(255,255,255,.34) 27%,rgba(255,255,255,0) 64%);opacity:0;animation:tw 7s ease-in-out infinite;will-change:transform,opacity}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.95;transform:scale(1)}}
+#bgx .stars .tds{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFF6DC 0 15%,rgba(255,227,163,.6) 31%,rgba(255,217,138,.16) 54%,rgba(255,217,138,0) 72%);animation:tds 1.9s ease-in-out infinite alternate}
+@keyframes tds{from{opacity:.7;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+html.gate #bgx .stars{display:none}
+#rise{position:fixed;inset:0;z-index:2900;pointer-events:none;overflow:hidden}
+#rise i,#rise b{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
+#rise .mh,#bgx .mfx .mh,#bgx .tfx .mh{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#FFF6DC 0 15%,rgba(255,227,163,.62) 30%,rgba(255,217,138,.16) 52%,rgba(255,217,138,0) 70%)}
+#rise .mt{width:70px;height:2px;border-radius:1px;transform-origin:0 0;background:linear-gradient(90deg,rgba(125,242,207,0),rgba(125,242,207,.9))}
+#rise .ms{width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z' fill='%23FFF6DC'/%3E%3C/svg%3E") center/contain no-repeat}
+#rise .rp{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.6px #FFD98A}
+#rise .rlb{font-size:12.5px;line-height:1.2;font-weight:700;color:#FFE7B0;padding:6px 10px;border-radius:11px;background:rgba(24,22,66,.78);box-shadow:0 0 0 .5px rgba(255,255,255,.14),0 6px 18px -8px rgba(0,0,0,.6);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 화면을 열 때 한 번: 막대는 바닥에서 쌓이고, 선은 왼쪽부터, 점은 따라서, 값 글자는 끝에 */
+.tpc.rise .br{transform-box:fill-box;transform-origin:50% 100%;animation:barup .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*34ms)}
+@keyframes barup{from{transform:scaleY(0)}}
+.tpc.rise .ln{animation:drawln .72s cubic-bezier(.4,0,.2,1) both}
+@keyframes drawln{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.tpc.rise .pt{transform-box:fill-box;transform-origin:center;animation:popin .3s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes popin{from{transform:scale(0);opacity:0}}
+.tpc.rise .lb{animation:fade .32s ease both;animation-delay:.5s}
+.sgbar i.rise{animation:barw .62s cubic-bezier(.2,.8,.2,1) both}
+@keyframes barw{from{width:0}}
+@media (prefers-reduced-motion:reduce){#bgx .stars .tw{display:none}#bgx .stars .tds,.tpc.rise *,.sgbar i.rise{animation:none}}
+/* 10.14 탭 막대도 더 맑은 유리로: 뒤가 산 · 하늘뿐이면 맑게(능선과 빛이 그대로 비침), 글 · 칸이 지나가면(.ov) 살짝 짙게. 겹쳐도 읽히게 이름 · 그림에 옅은 그늘 */
+:root[data-theme="dark"] #nav{background:color-mix(in srgb,var(--card) 16%,transparent);-webkit-backdrop-filter:blur(4px) saturate(1.7) brightness(1.03);backdrop-filter:blur(4px) saturate(1.7) brightness(1.03);
+ box-shadow:var(--rim),inset 0 -.5px 0 rgba(255,255,255,.08),0 14px 34px -14px rgba(5,0,20,.8);transition:background-color .3s ease}
+:root[data-theme="dark"] #nav.ov{background:color-mix(in srgb,var(--card) 44%,transparent);-webkit-backdrop-filter:blur(7px) saturate(1.7) brightness(1.02);backdrop-filter:blur(7px) saturate(1.7) brightness(1.02)}
+#nav button{text-shadow:0 0 6px rgba(20,16,56,.55),0 1px 2px rgba(20,16,56,.5)}
+#nav button svg{filter:drop-shadow(0 0 3px rgba(20,16,56,.5))}
+@media (prefers-reduced-transparency:reduce){:root[data-theme="dark"] #nav{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* 10.14 달력 칸 글자: 칸을 넘칠 때만(.cut) 끝이 부드럽게 흐려진다 — 글자가 반쪽으로 잘려 보이지 않게 */
+.cdy .el .tx{display:block;overflow:hidden;white-space:nowrap}
+.cdy .el .tx.cut{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 11px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 11px),transparent)}
 
 </style>
 </head>
@@ -1595,7 +1626,7 @@ html.gate #bgx .mfx{display:none}
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.13.0',KEY='sys7';
+const VER='10.14.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1680,7 +1711,7 @@ function pruneTp(o){const has=id=>o.tp.some(p=>p&&p.id===id),setm=id=>{const p=o
 /* 옮기거나 고친 것이 있으면(옛 판 · 7.5의 러닝 기본 · 코치 칸) 바로 저장한다 */
 function load(){const raw=ls.get(KEY);let o=null;try{o=JSON.parse(raw||'null')}catch(e){o=null}const r=fixStore(o);if(r.prof){const j=JSON.stringify(r);if(j!==raw)ls.set(KEY,j)}return r}
 function save(){ls.set(KEY,JSON.stringify(S))}
-function commit(fn){fn(S);REV++;save();render()}
+function commit(fn){fn(S);REV++;save();render();skyAfter()}
 /* 예전 버전(6.x)의 기록은 쓰지 않는다: 새로 시작 */
 function dropOld(){try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sys-'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(e){}}
 
@@ -1847,7 +1878,7 @@ const scn=(p,row)=>'<svg class="tsc" viewBox="0 0 180 124" preserveAspectRatio="
 /* 뒤에 고정된 바탕: 빛 세 덩이(늘) + 종목 화면에선 그 운동의 자리를 크게. 화면은 그 위를 유리처럼 지나간다 */
 let BGK='';
 function bgScene(p){const b=$('#bgx');if(!b)return;const k=p?icOf(p)+'|'+p.c:'';if(k===BGK)return;BGK=k;const o=b.querySelector('.bsc');if(o)o.remove();b.style.removeProperty('--ic');
- if(p){b.style.setProperty('--ic',col(p.c));b.insertAdjacentHTML('beforeend','<svg class="bsc" viewBox="0 0 180 124" preserveAspectRatio="xMaxYMin meet">'+(SCN[icOf(p)]||SCN.spark)+'</svg>')}}
+ if(p){b.style.setProperty('--ic',col(p.c));b.insertAdjacentHTML('beforeend','<svg class="bsc" viewBox="0 0 180 124" preserveAspectRatio="xMaxYMin meet">'+(SCN[icOf(p)]||SCN.spark)+'</svg>')}requestAnimationFrame(trackRun)}
 const tic=(p,cls)=>'<span class="tic'+(cls?' '+cls:'')+'" style="--ic:'+col(p.c)+'">'+icSVG(icOf(p))+'</span>';
 /* 종목 범주: 담기 목록의 갈래. 직접 만든 종목은 거리 · 시간을 재면 지구력, 아니면 '직접 만든 종목' */
 const catTh=p=>{const c=p&&p.k?catItem(p.k):null;return c?c.th:trk(p)==='end'?CAT[0].th:'직접 만든 종목'};
@@ -2106,7 +2137,7 @@ function sbarSync(){const b=$('#sbar');if(!b)return;let o=1;if(TAB==='today'){co
 const TABS=['today','cal','rec'];
 /* 운동 중 화면이 덮고 있는 동안은 그 화면만 다시 그리고, 접을 때 한 번에 그린다 */
 let LIVED=false;
-function render(){TODAY=gameDay();const p=S.prof;setSky();if(LIVEO&&p){LIVED=true;renderLive();liveBar();return}document.documentElement.dataset.tab=TAB;requestAnimationFrame(sbarSync);requestAnimationFrame(mtnSync);
+function render(){TODAY=gameDay();const p=S.prof;setSky();if(LIVEO&&p){LIVED=true;renderLive();liveBar();return}document.documentElement.dataset.tab=TAB;requestAnimationFrame(sbarSync);requestAnimationFrame(bgSync);
  const inst=!STANDALONE&&!ls.get('sys7-browser-ok')&&!p;document.documentElement.classList.toggle('gate',inst);$('#inst').hidden=!inst;$('#reg').hidden=inst||!!p;$('#nav').hidden=!p;if(SUB&&!tpOf(SUB))SUB=null;const sub=TAB==='rec'&&!!SUB;
  TABS.forEach(v=>{$('#v-'+v).hidden=!p||TAB!==v||(v==='rec'&&sub)});$('#v-tp').hidden=!p||!sub;
  if(!p){if(!inst)renderReg();liveBar();return}
@@ -2237,7 +2268,9 @@ function renderCal(){let h='<div class="calbar"><div class="seg" role="group" ar
  else h+=listHTML();
  $('#calv').innerHTML=h;
  if(CALV==='y'){fitFrame();const w=$('#mapw');if(YSC!=null&&!YFOC)w.scrollTop=YSC;else{frameTo(YFOC||TODAY.slice(0,7),false);YFOC=null}YSC=w.scrollTop;drawMap();markStuck();w.addEventListener('scroll',onMapScroll,{passive:true})}
- if(CALV==='m')drawMonth()}
+ if(CALV==='m'){drawMonth();fitChips()}}
+/* 칸을 넘치는 글자만 끝을 흐리게(한꺼번에 재고 한꺼번에 칠한다) */
+function fitChips(){const L=[...$$('#calg .el .tx')];const O=L.map(e=>e.scrollWidth>e.clientWidth+1);L.forEach((e,i)=>e.classList.toggle('cut',O[i]))}
 const isHol=s=>!!holOf(s);
 function marksOn(s){const o=[];const bd=S.prof&&S.prof.bd;if(isDate(bd)&&bd.slice(5)===s.slice(5)&&s>bd)o.push({t:'생일 · 만 '+ageOn(bd,s)+'살',bd:true});const hl=holOf(s);if(hl)o.push({t:hl,hol:true});return o}
 const evRowOpen=e=>isG(e)?'dd:'+esc(e.id):'ev:'+esc(e.id)+'|'+e.st;
@@ -2256,7 +2289,7 @@ function spanEls(RL,k){const ln=[];RL.forEach(x=>{if(x.a<=k&&k<=x.b)ln[x.j]=x});
 function monthHTML(){const f=CALM+'-01',st=wkStart(f),WK=wkMap(st,addD(st,41));let h='<div class="calg" id="calg"><div class="wd wkh" aria-hidden="true"></div>'+'월화수목금토일'.split('').map((w,i)=>'<div class="wd"'+(i===6?' style="color:var(--sigt)"':'')+'>'+w+'</div>').join('');
  let RL=[];for(let i=0;i<42;i++){const s=addD(st,i);if(i===35&&s.slice(0,7)!==CALM)break;if(i%7===0){RL=spanLanes(s);const w=wkNum(s,CALM+'-01');h+='<div class="wkn" aria-label="'+esc(wkLab(s,1,CALM+'-01'))+'">'+w.n+'주</div>'}const out=s.slice(0,7)!==CALM,E=evOn(s),M=marksOn(s),dw=pd(s).getDay(),g=E.find(e=>isG(e)&&e.d===s);
   const W=WK[s]||[],wn=[...new Map(W.map(x=>[x.p.id,x.p])).values()];
-  const els=spanEls(RL,i%7).concat(E.filter(e=>isG(e)&&!spanOf(e)).map(e=>'<i class="el dd" style="color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>').concat(ckOn(s).map(x=>'<i class="el ckel'+(x.done?' done':'')+'">'+esc(x.t)+'</i>'),M.filter(m=>!m.hol).map(m=>'<i class="el">'+esc(m.t)+'</i>'),wn.map(p=>'<i class="el wk" style="--wc:'+col(p.c)+'">'+esc(tpShort(p))+'</i>'),E.filter(e=>!isG(e)&&!spanOf(e)).map(e=>'<i class="el" style="background:'+colS(evCol(e))+';color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>')));
+  const els=spanEls(RL,i%7).concat(E.filter(e=>isG(e)&&!spanOf(e)).map(e=>'<i class="el dd" style="color:'+colT(evCol(e))+'"><span class="tx">'+esc(e.t)+'</span></i>').concat(ckOn(s).map(x=>'<i class="el ckel'+(x.done?' done':'')+'"><span class="tx">'+esc(x.t)+'</span></i>'),M.filter(m=>!m.hol).map(m=>'<i class="el"><span class="tx">'+esc(m.t)+'</span></i>'),wn.map(p=>'<i class="el wk" style="--wc:'+col(p.c)+'"><span class="tx">'+esc(tpShort(p))+'</span></i>'),E.filter(e=>!isG(e)&&!spanOf(e)).map(e=>'<i class="el" style="background:'+colS(evCol(e))+';color:'+colT(evCol(e))+'"><span class="tx">'+esc(e.t)+'</span></i>')));
   h+='<button class="cdy'+(out?' out':'')+(s===TODAY?' now':'')+(s===CALD&&s!==TODAY?' sel':'')+(dw===0||isHol(s)?' sun':'')+(g?' gd':'')+(W.length?' wo':'')+'" data-cday="'+s+'" data-md="'+s+'" aria-label="'+esc(mdK(s))+'"><span class="dn"'+(g&&s!==TODAY?' style="box-shadow:inset 0 0 0 2px '+col(evCol(g))+'"':'')+'>'+pd(s).getDate()+'</span>'+els.slice(0,3).join('')+(els.length>3?'<i class="el more">+'+(els.length-3)+'</i>':'')+'</button>'}
  return h+'</div>'}
 function evRow(e){const G=isG(e);return '<button class="xrow" data-open="'+evRowOpen(e)+'"><span class="tm">'+(G?'목표':e.ad?'종일':esc(hm(e.a)))+'</span><span class="cbar" style="background:'+col(evCol(e))+'"></span><span class="m"><b>'+esc(e.t)+'</b><small>'+esc((G?[dLabel(gOf(e.id)),'요즘 '+TIERS[tierOf(ddScore(gOf(e.id)).s)].n]:[e.ad&&spanOf(e)?evTime(e):num(e.b)?'~ '+hm(e.b):'',e.loc,e.rep&&e.rep.f!=='n'?repName(e.rep.f):'']).filter(Boolean).join(' · ')||'일정')+'</small></span>'+CHEV+'</button>'}
@@ -2467,7 +2500,7 @@ function weekLine(){const w=wkStart(TODAY),A=wkAgg(w,addD(w,6)),ds=[0,1,2,3,4,5,
 function renderTp(){const p=tpOf(SUB);if(!p)return;const run=isRun(p);
  $('#tpact').innerHTML='<button class="ib" data-open="xr:'+esc(p.id)+'|new" aria-label="기록 남기기">'+PLUS+'</button>'+(run?'<button class="ib" data-open="cs" aria-label="심박 설정">'+SLID+'</button>':'');
  $('#tpb').innerHTML='<div class="pt">'+tic(p,'lg')+'<h1>'+esc(p.n)+'</h1></div>'+(run?runPage(p):tpPage(p))}
-function pushTp(id){if(!tpOf(id))return;RECY=TAB==='rec'&&!SUB?scrollY:0;TAB='rec';SUB=id;const p=tpOf(id);TPV=onlyMin(p)?'w':'r';XRN=10;DETX=false;RPL='a';RTAB='s';haptic();closeSheet(true);render();scrollTo(0,0);slideIn($('#v-tp'),1)}
+function pushTp(id){if(!tpOf(id))return;RECY=TAB==='rec'&&!SUB?scrollY:0;TAB='rec';SUB=id;const p=tpOf(id);TPV=onlyMin(p)?'w':'r';XRN=10;DETX=false;RPL='a';RTAB='s';haptic();closeSheet(true);render();scrollTo(0,0);slideIn($('#v-tp'),1);riseIn($('#v-tp'),'tp:'+id)}
 function popTp(){if(!SUB)return;SUB=null;haptic();render();scrollTo(0,RECY);slideIn($('#v-rec'),-1)}
 const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 function slideIn(el,dir){if(RM||!el||!el.animate)return;try{el.animate([{transform:'translateX('+(dir>0?'44px':'-28px')+')'},{transform:'none'}],{duration:dir>0?320:260,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}}
@@ -2557,7 +2590,7 @@ function flowHTML(p,L,ks){ks=ks||p.m;const v=TPV,V=[['r','회마다'],['w','주'
  h+=ks.filter(k=>!(k==='n'&&v==='r')).map(k=>{const d=mdef(p,k),EZ=isRun(p)&&k==='eff',pts=v==='r'?L.slice(-12).map(e=>({y:EZ&&!ez(e)?null:mval(p,k,e.v||{}),l:mdS(e.d),t:isT(e)})):seriesL(p,k,v,12,EZ?L.filter(ez):L),o={};
   if(EZ&&v==='r'){const R=L.slice(-12),dm=R.map(e=>ez(e)?null:mval(p,k,e.v||{}));if(dm.some(y=>y!=null)){o.dim=dm;o.dimT=R.map(e=>ez(e)?null:KN[kindOf(st,e)])}}
   if(isRun(p)){if(k==='km'&&v==='r'&&num(g.km))o.goal=+g.km;if(k==='pace'&&num(g.pace))o.goal=+g.pace;if(k==='cad')o.ref=170;if(k==='pace')o.ov=v==='r'?L.slice(-12).map(e=>({y:mval(p,'hr',e.v||{})})):seriesL(p,'hr',v,12,L)}
-  const sv=tpChart(p,k,pts,o),ys=pts.map(q=>q.y).filter(y=>y!=null);if(!sv)return '';const an=v==='r'?'한 번마다':k==='n'?(v==='w'?'주마다':'달마다'):(v==='w'?'주 ':'월 ')+(d.agg==='sum'?'합계':d.agg==='max'?'최고':'평균');
+  const sv=tpChart(p,k,pts,o),ys=pts.map(q=>q.y).filter(y=>y!=null);if(!sv)return EZ&&o.dim?'<div class="chart"><div class="hd2"><b>'+esc(d.n)+'</b><span>'+esc(unitOf(p,k))+'</span></div><p class="cnote">'+CNOTE.eff+'</p><p class="empty">편하게 달린 날이 하나 생기면 여기서부터 이어 보여요. 지금까지는 모두 힘든 날이에요.</p></div>':'';const an=v==='r'?'한 번마다':k==='n'?(v==='w'?'주마다':'달마다'):(v==='w'?'주 ':'월 ')+(d.agg==='sum'?'합계':d.agg==='max'?'최고':'평균');
   return '<div class="chart"><div class="hd2"><b>'+esc(d.n)+' <span>· '+an+'</span></b><span>'+(ys.length>1?'평균 '+esc(lab(p,k,avg(ys)))+' ':'')+esc(unitOf(p,k))+'</span></div>'+(CNOTE[k]&&(isRun(p)||k==='e1rm'||k==='n')?'<p class="cnote">'+CNOTE[k]+(o.dim?' 빠르게 달린 날은 이 값이 저절로 커져서, 이름표를 단 점으로 따로 보여요.':'')+'</p>':'')+sv+'</div>'}).join('');
  return h+(isRun(p)&&v==='r'&&L.some(isT)?'<p class="fine">속이 빈 점과 옅은 막대는 트레드밀 기록이에요.</p>':'')}
 function bestHTML(p,L,ks){ks=ks||p.m;const st=isRun(p)?cSt():null;const R=ks.map(k=>{const d=mdef(p,k);if(d.b===0)return null;let be=null;(isRun(p)&&k==='eff'?L.filter(e=>!isHard(kindOf(st,e))):L).forEach(e=>{const y=mval(p,k,e.v||{});if(y!=null&&(!be||(d.b>0?y>be.y:y<be.y)))be={y,d:e.d,t:isT(e)}});return be?{k,d,be}:null}).filter(Boolean);if(!R.length)return '';const bp=isRun(p)&&bothPl(L);
@@ -3382,7 +3415,7 @@ function setSheet(){const p=S.prof,lb=ls.get('sys7-lastbackup');
  +'<div class="sub2">백업</div><p class="fine">마지막 백업 · '+(lb?esc(mdK(lb))+' ('+dd(lb,TODAY)+'일 전)':'없음')+'</p><p class="fine">기록은 이 기기 안에만 있어요. 앱을 지우면 기록도 사라지니, 백업 파일을 파일 앱(아이클라우드 드라이브)에 저장해 두세요.</p><button class="btn" id="exp">백업 파일 저장</button><button class="btn ghost" data-import>백업 가져오기</button>'
  +'<div class="sub2">도움말</div><div class="ql"><button class="xrow" data-open="help" data-push="1"><span class="m"><b>쓰는 법</b><small>오늘, 달력, 목표, 운동, 해설, 수업</small></span>'+CHEV+'</button></div>'
  +'<button class="btn warn" id="wipe">처음부터 다시 시작</button><p class="fine ctr ver"><img src="icons/o-180.png" alt="" width="18" height="18">오르다 · 버전 '+VER+'</p></div>'}
-function helpSheet(){const L=['아래 탭은 오늘 · 달력 · 운동 셋이에요. 탭 막대를 좌우로 밀어도 바뀌고, 지금 탭을 다시 누르면 맨 위로 가요.','오늘 탭 맨 위의 하늘은 해 뜨고 지는 시각에 맞춘 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이에요. 설정에서 날씨를 켜면 기온과 날씨가 하늘에 얹혀요. 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있고, 아래에 목표 카드가 있어요. 날짜가 지난 목표는 다음 날부터 달력에만 남아요.','오늘 일정이 있으면 시계판 오른쪽 아래에 \'일정\' 단추가 생겨요. 누르면 오늘 일정만 모아 봐요(루틴은 빼고).','달력 탭은 월 · 년 · 목록으로 봐요. 월 보기에서 날짜를 누르면 그날 일정 · 할 일 · 운동이 나와요. 맨 위 +를 누르면 일정 · 할 일 · 운동 중에 골라 바로 적어요(월 보기에서 고른 날, 아니면 오늘).','년 보기는 액자 안을 위아래로 끝없이 넘기며 오늘부터 목표까지 이어진 선을 봐요. 달을 누르면 그 달로 들어가요.','일정에서 \'목표로 삼기\'를 켜면 목표가 돼요. 달력에 오늘부터 그 날까지 선이 그어지고, 그날까지 날마다 달력 탭 아래에서 오늘 한 일이 목표에 가까워졌는지 4단계로 골라요. 최근 평가 세 번의 합으로 요즘 상태(빛남 · 맑음 · 보통 · 흐림 · 어둠)가 정해지고, 평가하지 않은 날은 그대로예요.','할 일은 \'언제까지 무엇을\' 해 둘 일이에요. 달력 탭의 \'할 일\'과 그 날짜에 보이고, 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소 · 메모 · 링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.','루틴은 하루의 뼈대라 체크하지 않아요. 시계판에 점으로 보이고 \'지금\'과 \'다음\'에 나와요. 시작 시각만 정하고, \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 기본은 기상과 취침이고, 설정의 루틴에서 고쳐요.','하루는 자정에 바뀌어요.','운동 탭 맨 위엔 지금 상황(오늘 했는지 · 며칠 쉬었는지 · 오늘 운동 루틴 시각)에 맞춘 코치 한 줄과 이번 주 기록이 있어요. 최근 4주에 한 종목은 큰 칸으로 위에 나오고, 나머지는 \'종목 몇 개 더\' 아래에 범주별로 접혀 있어요. 종목을 누르면 통계 · 수업 화면이 열리고(수업은 설정에서 끌 수 있어요), 왼쪽 가장자리를 밀면 돌아가요.','접어 둔 종목을 펼치면 맨 아래 \'+ 묶음 만들기\'로 종목을 묶어요(예: 상체 하는 날). 묶음이 생기면 종목 칸 위에 나오고, 묶음을 고르면 그 종목만 보이고, \'운동 시작\'을 누르면 넣은 순서대로 운동해요.','운동하면서 적기: 세트를 마칠 때마다 \'적고 쉬기\'를 누르면 그 세트가 바로 기록되고 쉬는 시간이 돌아요. 쉬는 시간은 종목마다 기억해요(끔 · 60초 · 90초 · 2분 · 3분). 소리와 진동 없이, 끝나면 화면 색으로 알려요. 아래로 접으면 탭 위에 작은 막대로 남아요. 기록 창의 \'운동하면서 적기\'로 한 종목만 시작할 수도 있어요.','근력(벤치프레스 · 스쿼트 등)은 세트마다 무게 × 횟수를, 맨몸(팔굽혀펴기 · 턱걸이 등)은 횟수를, 플랭크는 버틴 시간을 적어요. 기록 창의 \'+ 세트 더하기\'는 앞 세트를 그대로 가져오고, \'그대로 불러오기\'는 지난번 세트를 통째로 가져와요. 볼륨 · 총 횟수 · 추정 1RM은 저절로 계산돼요.','해설가는 날마다 할 일을 정해 주지 않아요. 기록을 남긴 뒤에만, 그 기록과 지난 기록만 보고 한마디 해요: 첫 기록 · 신기록(가장 먼 거리 · 가장 빠른 페이스 · 가장 무거운 무게 · 최다 횟수 · 가장 오래 버틴 시간), 이번 주 몇 번째 · 몇 주째 이어짐, 최근 4번 평균과의 차이.','주의는 근거가 있을 때만 해요: 한 번 달린 거리가 최근 30일 가장 긴 거리보다 10% 넘게 김(3km 넘을 때), 편해야 할 빠르기에 평균 심박이 존2 위끝(손목 오차 2 포함)을 넘음, 최근 7일이 평소 한 주(4주 평균과 최근 8주 가장 많은 주의 80% 중 큰 쪽)의 1.5배를 넘음(기록이 5주 넘게 쌓였을 때), 체감 \'아주 힘듦\', 무게를 든 같은 부위를 전날에도 함. 몸무게 같은 몸 기록은 좋다 나쁘다 하지 않아요.','브리핑은 최근 4주를 그 전 4주와 비교해 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 근력 종목은 무게와 횟수로 계산한 추정 1RM으로 힘이 늘었는지 봐요.','비교는 늘 같은 것끼리 해요. 달리기의 페이스 · 심박당 거리 · 케이던스는 편하게 달린 날끼리, 트레드밀과 야외도 따로 봐요. 횟수와 합계는 그 종목을 시작한 날부터 세서, 시작한 지 4주가 안 되면 4주로 나누지 않아요. 시작한 지 3주가 안 됐거나 최근 4주 기록이 3번 아래면 \'잘하고 있다\'는 판정은 아끼고, 주의할 것만 말해요.','근력 해설은 이중 진행을 따라요: 모든 세트가 횟수 범위의 위쪽을 채우면 \'다음엔 무게를 올려 볼 만해요\', 같은 무게에서 4번 내리 횟수가 늘지 않으면 \'한 번 10% 가볍게 다지고 다시\'. 맨몸은 한 세트 횟수가 많아지면 더 어려운 동작을, 버티기는 2분을 넘으면 어렵게 하는 자세를 알려 줘요.','수업은 5단원 22강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기 · 근력 기초). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 러닝 화면 오른쪽 위에서 고쳐요. 해설과 통계는 일반적인 운동 안내이고 의학적 조언이 아니에요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 한 번 누르면 멈추고, 한 번 더 누르면 다시 넘어가요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','고르는 단추(월 · 년 · 목록, 통계 · 수업 같은 것)는 유리 렌즈가 고른 칸으로 미끄러져요. 렌즈를 잡고 좌우로 밀어도 바뀌어요.'];
+function helpSheet(){const L=['아래 탭은 오늘 · 달력 · 운동 셋이에요. 탭 막대를 좌우로 밀어도 바뀌고, 지금 탭을 다시 누르면 맨 위로 가요.','오늘 탭 맨 위의 하늘은 해 뜨고 지는 시각에 맞춘 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이에요. 설정에서 날씨를 켜면 기온과 날씨가 하늘에 얹혀요. 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있고, 아래에 목표 카드가 있어요. 날짜가 지난 목표는 다음 날부터 달력에만 남아요.','오늘 일정이 있으면 시계판 오른쪽 아래에 \'일정\' 단추가 생겨요. 누르면 오늘 일정만 모아 봐요(루틴은 빼고).','달력 탭은 월 · 년 · 목록으로 봐요. 월 보기에서 날짜를 누르면 그날 일정 · 할 일 · 운동이 나와요. 맨 위 +를 누르면 일정 · 할 일 · 운동 중에 골라 바로 적어요(월 보기에서 고른 날, 아니면 오늘).','년 보기는 액자 안을 위아래로 끝없이 넘기며 오늘부터 목표까지 이어진 선을 봐요. 달을 누르면 그 달로 들어가요.','일정에서 \'목표로 삼기\'를 켜면 목표가 돼요. 달력에 오늘부터 그 날까지 선이 그어지고, 그날까지 날마다 달력 탭 아래에서 오늘 한 일이 목표에 가까워졌는지 4단계로 골라요. 최근 평가 세 번의 합으로 요즘 상태(빛남 · 맑음 · 보통 · 흐림 · 어둠)가 정해지고, 평가하지 않은 날은 그대로예요.','할 일은 \'언제까지 무엇을\' 해 둘 일이에요. 달력 탭의 \'할 일\'과 그 날짜에 보이고, 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소 · 메모 · 링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.','산 위의 별 하나는 기록한 날 하루예요. 운동을 적거나, 할 일을 끝내거나, 목표를 평가하면 누른 자리에서 빛이 올라가 그날의 별이 돼요. 오늘 별은 노랑이고 하루에 여러 번 적으면 커져요. 쓸수록 하늘이 채워져요.','루틴은 하루의 뼈대라 체크하지 않아요. 시계판에 점으로 보이고 \'지금\'과 \'다음\'에 나와요. 시작 시각만 정하고, \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 기본은 기상과 취침이고, 설정의 루틴에서 고쳐요.','하루는 자정에 바뀌어요.','운동 탭 맨 위엔 지금 상황(오늘 했는지 · 며칠 쉬었는지 · 오늘 운동 루틴 시각)에 맞춘 코치 한 줄과 이번 주 기록이 있어요. 최근 4주에 한 종목은 큰 칸으로 위에 나오고, 나머지는 \'종목 몇 개 더\' 아래에 범주별로 접혀 있어요. 종목을 누르면 통계 · 수업 화면이 열리고(수업은 설정에서 끌 수 있어요), 왼쪽 가장자리를 밀면 돌아가요.','접어 둔 종목을 펼치면 맨 아래 \'+ 묶음 만들기\'로 종목을 묶어요(예: 상체 하는 날). 묶음이 생기면 종목 칸 위에 나오고, 묶음을 고르면 그 종목만 보이고, \'운동 시작\'을 누르면 넣은 순서대로 운동해요.','운동하면서 적기: 세트를 마칠 때마다 \'적고 쉬기\'를 누르면 그 세트가 바로 기록되고 쉬는 시간이 돌아요. 쉬는 시간은 종목마다 기억해요(끔 · 60초 · 90초 · 2분 · 3분). 소리와 진동 없이, 끝나면 화면 색으로 알려요. 아래로 접으면 탭 위에 작은 막대로 남아요. 기록 창의 \'운동하면서 적기\'로 한 종목만 시작할 수도 있어요.','근력(벤치프레스 · 스쿼트 등)은 세트마다 무게 × 횟수를, 맨몸(팔굽혀펴기 · 턱걸이 등)은 횟수를, 플랭크는 버틴 시간을 적어요. 기록 창의 \'+ 세트 더하기\'는 앞 세트를 그대로 가져오고, \'그대로 불러오기\'는 지난번 세트를 통째로 가져와요. 볼륨 · 총 횟수 · 추정 1RM은 저절로 계산돼요.','해설가는 날마다 할 일을 정해 주지 않아요. 기록을 남긴 뒤에만, 그 기록과 지난 기록만 보고 한마디 해요: 첫 기록 · 신기록(가장 먼 거리 · 가장 빠른 페이스 · 가장 무거운 무게 · 최다 횟수 · 가장 오래 버틴 시간), 이번 주 몇 번째 · 몇 주째 이어짐, 최근 4번 평균과의 차이.','주의는 근거가 있을 때만 해요: 한 번 달린 거리가 최근 30일 가장 긴 거리보다 10% 넘게 김(3km 넘을 때), 편해야 할 빠르기에 평균 심박이 존2 위끝(손목 오차 2 포함)을 넘음, 최근 7일이 평소 한 주(4주 평균과 최근 8주 가장 많은 주의 80% 중 큰 쪽)의 1.5배를 넘음(기록이 5주 넘게 쌓였을 때), 체감 \'아주 힘듦\', 무게를 든 같은 부위를 전날에도 함. 몸무게 같은 몸 기록은 좋다 나쁘다 하지 않아요.','브리핑은 최근 4주를 그 전 4주와 비교해 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 근력 종목은 무게와 횟수로 계산한 추정 1RM으로 힘이 늘었는지 봐요.','비교는 늘 같은 것끼리 해요. 달리기의 페이스 · 심박당 거리 · 케이던스는 편하게 달린 날끼리, 트레드밀과 야외도 따로 봐요. 횟수와 합계는 그 종목을 시작한 날부터 세서, 시작한 지 4주가 안 되면 4주로 나누지 않아요. 시작한 지 3주가 안 됐거나 최근 4주 기록이 3번 아래면 \'잘하고 있다\'는 판정은 아끼고, 주의할 것만 말해요.','근력 해설은 이중 진행을 따라요: 모든 세트가 횟수 범위의 위쪽을 채우면 \'다음엔 무게를 올려 볼 만해요\', 같은 무게에서 4번 내리 횟수가 늘지 않으면 \'한 번 10% 가볍게 다지고 다시\'. 맨몸은 한 세트 횟수가 많아지면 더 어려운 동작을, 버티기는 2분을 넘으면 어렵게 하는 자세를 알려 줘요.','수업은 5단원 22강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기 · 근력 기초). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 러닝 화면 오른쪽 위에서 고쳐요. 해설과 통계는 일반적인 운동 안내이고 의학적 조언이 아니에요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 한 번 누르면 멈추고, 한 번 더 누르면 다시 넘어가요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','고르는 단추(월 · 년 · 목록, 통계 · 수업 같은 것)는 유리 렌즈가 고른 칸으로 미끄러져요. 렌즈를 잡고 좌우로 밀어도 바뀌어요.'];
  return hd('설정','쓰는 법')+'<ol class="fine" style="font-size:15px;color:var(--ink);padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:0">'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="fine" style="margin-top:16px">화면 점검 · '+innerWidth+'×'+innerHeight+' · 기기 '+screen.width+'×'+screen.height+(window.visualViewport?' · 보이는 '+Math.round(visualViewport.height):'')+' · 문서 '+document.documentElement.scrollHeight+(STANDALONE?' · 홈 화면 앱':'')+'</p>'}
 
 /* 하루 틀 */
@@ -3447,13 +3480,127 @@ function rateSheet(arg){const[id,d]=arg.split('|'),x=gOf(id);if(!x||!isDate(d))r
 function setRate(id,d,v){commit(s=>{const r=s.rate[d]=Object.assign({},s.rate[d]);if(!v||(+r[id]===+v&&d===TODAY&&!SHEET.length))delete r[id];else r[id]=+v;if(!Object.keys(r).length)delete s.rate[d]})}
 
 
+/* ───── 쌓이는 하늘(10.14) ─────
+   "매일 쓸수록(기록할수록) '쌓이고 있구나'가 보이게".
+   기록한 날마다 산 위 하늘에 별 하나. 기록 = 운동 기록 · 끝낸 할 일 · 목표의 그날 평가. 하루에 여러 번이면 그날 별이 커진다(4단계).
+   오늘 별은 노랑(지금), 지난 별은 흰빛. 기록하는 순간 누른 자리에서 빛이 올라가 그날의 별이 된다.
+   별 자리는 날짜로만 정해져(고르게 퍼지는 수열) 늘 같은 곳에 있고, 산 가까이에 더 촘촘하다. 별이 많아질수록 하나하나는 작아져 은하수처럼 보인다 */
+/* 그림 좌표 → 화면 픽셀(x' = a·x + e, y' = d·y + f): 브라우저마다 다를 수 있는 getScreenCTM 대신 그림 상자와 viewBox로 셈한다 */
+function svgMap(sv){const r=sv.getBoundingClientRect(),v=(sv.getAttribute('viewBox')||'0 0 1 1').trim().split(/[\s,]+/).map(Number),p=sv.getAttribute('preserveAspectRatio')||'xMidYMid meet';
+ if(p==='none'){const a=r.width/v[2],d=r.height/v[3];return{a,d,e:r.left-v[0]*a,f:r.top-v[1]*d}}
+ const k=(p.includes('slice')?Math.max:Math.min)(r.width/v[2],r.height/v[3]),fx=p.includes('xMin')?0:p.includes('xMax')?1:.5,fy=p.includes('YMin')?0:p.includes('YMax')?1:.5;
+ return{a:k,d:k,e:r.left+(r.width-v[2]*k)*fx-v[0]*k,f:r.top+(r.height-v[3]*k)*fy-v[1]*k}}
+const frac=x=>x-Math.floor(x);
+/* 날짜 → 그날 기록 수 */
+function recMap(){const M=new Map(),add=(d,n)=>{if(isDate(d)&&d<=TODAY)M.set(d,(M.get(d)||0)+n)};if(!S)return M;
+ for(const id in S.xl)(Array.isArray(S.xl[id])?S.xl[id]:[]).forEach(e=>{if(e)add(e.d,1)});
+ (S.ck||[]).forEach(x=>{if(x&&x.done)add(String(x.done).slice(0,10),1)});
+ for(const d in S.rate){const r=S.rate[d];if(r&&typeof r==='object'&&Object.keys(r).length)add(d,1)}
+ return M}
+/* 별이 놓일 자리: 산등성이(화면 픽셀, 가로 4픽셀마다) 위로 HS 픽셀까지 */
+function skyGeo(){const bg=$('#bgx'),sv=bg&&bg.querySelector('.mtn'),rd=sv&&sv.querySelector('.mr');
+ if(!rd||!rd.getTotalLength||document.documentElement.classList.contains('gate')||sv.clientHeight<20)return null;
+ const M=svgMap(sv),B=bg.getBoundingClientRect();if(!B.width)return null;const W=B.width,H=B.height,L=rd.getTotalLength(),yr=new Array(Math.ceil(W/4)+1).fill(1e9);
+ for(let s=0;s<=L;s+=.5){const q=rd.getPointAtLength(s),i=Math.round((M.a*q.x+M.e-B.left)/4),y=M.d*q.y+M.f-B.top;if(i>=0&&i<yr.length&&y<yr[i])yr[i]=y}
+ for(let i=1;i<yr.length;i++)if(yr[i]>1e8)yr[i]=yr[i-1];for(let i=yr.length-2;i>=0;i--)if(yr[i]>1e8)yr[i]=yr[i+1];
+ return{W,H,yr,hs:Math.min(H*.46,440)}}
+/* 수열만 쓰면 별이 많아졌을 때 바둑판처럼 줄이 선다 → 날짜 글자로 정한 만큼 조금씩 흩는다 */
+const dHash=d=>{let q=2166136261;for(let i=0;i<d.length;i++){q^=d.charCodeAt(i);q=Math.imul(q,16777619)>>>0}q^=q>>>13;return Math.imul(q,2654435761)>>>0};
+function starAt(d,G){const n=dd('2026-01-01',d),q=dHash(d),u=frac(.5+n*.7548776662466927),v=frac(.5+n*.5698402909980532),x=Math.max(12,Math.min(G.W-12,12+u*(G.W-24)+((q&1023)/1023-.5)*26)),y0=G.yr[Math.max(0,Math.min(G.yr.length-1,Math.round(x/4)))];
+ return[x,Math.max(16,Math.min(y0-9,y0-10-Math.pow(v,2)*G.hs+(((q>>>10)&1023)/1023-.5)*26))]}
+let SKM=null,SKK='',SKFLY=0;
+const skySig=M=>{let n=0;for(const v of M.values())n+=v;return M.size+'|'+n+'|'+TODAY};
+function skyDraw(){const bg=$('#bgx');if(!bg)return;let el=bg.querySelector('.stars');const G=skyGeo();if(!G||!S||!S.prof){if(el)el.remove();SKM=S?recMap():null;return}
+ const M=SKM=recMap(),D=[...M.keys()].sort(),n=D.length,f1=v=>v.toFixed(1);SKK=mtnKey()+'|'+skySig(M);
+ if(!el){el=document.createElement('div');el.className='stars';bg.insertBefore(el,bg.querySelector('.mtn'))}
+ /* 크기: 그날 기록 수(1~4) × 별이 많아질수록 조금씩 작아지는 배율 */
+ const sc=Math.max(.62,Math.min(1.25,1.3-.22*Math.log10(Math.max(1,n)))),R=[],past=D.filter(d=>d!==TODAY);
+ past.forEach(d=>{const c=Math.min(4,M.get(d)),[x,y]=starAt(d,G);(R[c]=R[c]||{r:(.95+.35*(c-1))*sc,p:''}).p+='M'+f1(x)+' '+f1(y)+'h.01'});
+ let h='<svg width="'+f1(G.W)+'" height="'+f1(G.H)+'" viewBox="0 0 '+f1(G.W)+' '+f1(G.H)+'">';
+ /* 번짐은 고르게 옅은 원 하나면 테두리처럼 보인다 → 네 겹으로 부드럽게 옅어지게. 마지막이 알맹이 */
+ R.forEach((b,c)=>{if(b)[[7.6,.022],[5.6,.03],[4,.045],[2.8,.075],[2,[0,.6,.7,.8,.9][c]]].forEach(([k,o])=>h+='<path d="'+b.p+'" stroke-width="'+(b.r*k).toFixed(2)+'" stroke-opacity="'+o+'"/>')});
+ h+='</svg>';
+ /* 반짝임: 지난 별 가운데 많아야 아홉 개, 날짜로 정해진 박자로 저마다 다르게 */
+ const hash=dHash;
+ past.slice().sort((a,b)=>hash(a)-hash(b)).slice(0,9).forEach(d=>{const q=hash(d),[x,y]=starAt(d,G),T=5+(q%45)/10;h+='<i class="tw" style="left:'+f1(x)+'px;top:'+f1(y)+'px;animation-duration:'+T.toFixed(1)+'s;animation-delay:-'+((q>>8)%100/100*T).toFixed(2)+'s"></i>'});
+ if(M.has(TODAY)){const c=Math.min(4,M.get(TODAY)),[x,y]=starAt(TODAY,G),w=15+4*(c-1);h+='<i class="tds" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+w+'px;height:'+w+'px;margin:-'+w/2+'px 0 0 -'+w/2+'px"></i>'}
+ el.innerHTML=h}
+/* 화면이 다시 그려질 때마다: 크기 · 날짜 · 기록 수가 바뀌었을 때만 새로 */
+function bgSync(){mtnSync();if(SKFLY)return;if(SKK!==mtnKey()+'|'+(S?skySig(recMap()):''))skyDraw()}
+/* 누른 자리(빛이 떠오르는 곳) */
+let LTAP=[0,0,0];addEventListener('pointerup',e=>{LTAP=[e.clientX,e.clientY,Date.now()]},{capture:true,passive:true});
+/* commit 뒤: 기록이 늘어난 날이 하루면 그 별로 빛이 올라간다. 여러 날(되돌리기 · 가져오기)이면 하늘만 새로 */
+function skyAfter(){if(!SKM||!S||!S.prof)return;const M=recMap(),up=[];for(const [d,c] of M)if(c>(SKM.get(d)||0))up.push(d);
+ if(skySig(M)===skySig(SKM)&&!up.length)return;
+ const G=up.length===1&&!RM&&LTAP[2]&&Date.now()-LTAP[2]<3000?skyGeo():null;
+ if(G)starRise(up[0],SKM.has(up[0]),M,G);else skyDraw()}
+function starRise(d,had,M,G){let L=$('#rise');if(L)L.remove();L=document.createElement('div');L.id='rise';L.setAttribute('aria-hidden','true');L.innerHTML='<i class="mt"></i><i class="mh"></i><i class="ms"></i><i class="rp"></i><b class="rlb"></b>';document.body.appendChild(L);SKFLY=Date.now();SKM=M;
+ const [tl,hd,st,rp,lb]=L.children,[x0,y0]=LTAP,[x1,y1]=starAt(d,G),mx=x1+(x1<innerWidth/2?1:-1)*Math.min(44,Math.abs(y1-y0)*.14),my=y0+(y1-y0)*.38;/* 옆으로 살짝 휘며 떠올라 별에는 아래에서 위로 닿는다 */
+ const P=u=>[(1-u)*(1-u)*x0+2*(1-u)*u*mx+u*u*x1,(1-u)*(1-u)*y0+2*(1-u)*u*my+u*u*y1];let len=0;for(let i=0,a=P(0);i<24;i++){const b=P((i+1)/24);len+=Math.hypot(b[0]-a[0],b[1]-a[1]);a=b}
+ const T=Math.round(Math.max(560,Math.min(980,len*1.25))),E=cbz(.35,0,.2,1),N=40,kh=[],kt=[];
+ for(let i=0;i<=N;i++){const t=i/N,u=E(t),[x,y]=P(u),q=P(Math.min(1,u+.02)),r=P(Math.max(0,u-.02)),a=Math.atan2(q[1]-r[1],q[0]-r[0])*180/Math.PI,op=Math.min(1,t*6),k=Math.max(0,Math.min(1,(1-t)*7));
+  kh.push({offset:t,opacity:op,transform:'translate('+(x-9).toFixed(1)+'px,'+(y-9).toFixed(1)+'px)'});kt.push({offset:t,opacity:op,transform:'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+a.toFixed(1)+'deg) scaleX('+k.toFixed(3)+') translate(-100%,-50%)'})}
+ const o={duration:T,fill:'forwards'};tl.animate(kt,o);const go=hd.animate(kh,o);
+ const land=()=>{if(!L.isConnected)return;SKFLY=0;skyDraw();const c=Math.min(4,M.get(d)||1),s=1+.12*(c-1),at='translate('+(x1-8).toFixed(1)+'px,'+(y1-8).toFixed(1)+'px)';
+  hd.animate([{opacity:1,transform:kh[N].transform},{opacity:0,transform:kh[N].transform+' scale(1.6)'}],{duration:320,easing:'ease-out',fill:'forwards'});tl.style.display='none';
+  st.animate([{opacity:0,transform:at+' scale(.2) rotate(0deg)'},{opacity:1,transform:at+' scale('+(1.15*s).toFixed(2)+') rotate(14deg)',offset:.32},{opacity:0,transform:at+' scale(.5) rotate(34deg)'}],{duration:760,easing:'ease-out',fill:'forwards'});
+  const r0='translate('+(x1-10).toFixed(1)+'px,'+(y1-10).toFixed(1)+'px)';rp.animate([{opacity:.8,transform:r0+' scale(.4)'},{opacity:0,transform:r0+' scale(2.8)'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
+  /* 이름표: 새 별이면 며칠째 기록인지, 있던 별이면 그날 몇 번째인지 */
+  const n=M.size,cnt=M.get(d)||1;lb.textContent=had?(d===TODAY?'오늘':mdK(d))+' 기록 '+cnt+'개':'기록한 날 '+n+'일째';
+  const w=lb.offsetWidth,hh=lb.offsetHeight,lx=Math.max(12,Math.min(innerWidth-w-12,x1-w/2)),ly=y1-20-hh<70?y1+20:y1-20-hh;
+  lb.style.transform='translate('+lx.toFixed(1)+'px,'+ly.toFixed(1)+'px)';
+  lb.animate([{opacity:0,transform:'translate('+lx.toFixed(1)+'px,'+(ly+5).toFixed(1)+'px)'},{opacity:1,transform:'translate('+lx.toFixed(1)+'px,'+ly.toFixed(1)+'px)',offset:.12},{opacity:1,offset:.84,transform:'translate('+lx.toFixed(1)+'px,'+ly.toFixed(1)+'px)'},{opacity:0,transform:'translate('+lx.toFixed(1)+'px,'+(ly-3).toFixed(1)+'px)'}],{duration:2100,easing:'ease',fill:'forwards'}).finished.then(()=>L.remove(),()=>{})};
+ go.finished.then(land,()=>{});setTimeout(()=>{if(SKFLY){SKFLY=0;skyDraw()}if(L.isConnected)L.remove()},T+4200)}
+
+/* ───── 화면을 열 때 한 번(10.14) ─────
+   막대는 바닥에서 쌓여 오르고, 선은 왼쪽부터 그려지고, 숫자는 차오른다. 매분 다시 그려질 때는 하지 않는다 */
+function cntUp(el){const tn=[...el.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.nodeValue));if(!tn)return;const s=tn.nodeValue;let v,fmt,m;
+ /* 자릿수를 지켜 옆 글자가 밀리지 않게: 두 자리 넘는 수는 그 자릿수의 첫 수부터(163 → 100부터), 한 자리는 0부터 */
+ const lead=x=>{const k=String(Math.floor(x)).length;return k>1?Math.max(x*.35,Math.pow(10,k-1)):0};
+ if(m=s.match(/^(\s*)(?:(\d+)시간 ?)?(?:(\d+)분)?(?: ?(\d+)초)?(\s*)$/)){if(!m[2]&&!m[3]&&!m[4])return;v=(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0);const hh=m[2]!=null,mm=m[3]!=null,ss=m[4]!=null;fmt=x=>{const t=Math.round(x),a=Math.floor(t/3600),b=Math.floor(t%3600/60),c=t%60;return m[1]+(hh?a+'시간':'')+(mm?(hh?' ':'')+(hh?String(b).padStart(m[3].length,'0'):b)+'분':'')+(ss?(hh||mm?' ':'')+(mm||hh?String(c).padStart(m[4].length,'0'):c)+'초':'')+m[5]}}
+ else if((m=s.match(/^(.*?)([\d,]*\d(?:\.\d+)?)(\D*)$/))&&!/[:\d]$/.test(m[1])){const raw=m[2].replace(/,/g,''),dec=(raw.split('.')[1]||'').length,cm=m[2].includes(',');v=+raw;fmt=x=>m[1]+(cm?Math.round(x).toLocaleString('ko-KR'):x.toFixed(dec))+m[3]}
+ else return;if(!(v>0))return;
+ const v0=lead(v),t0=performance.now(),D=680;el.style.fontVariantNumeric='tabular-nums';el.dataset.cnt='1';
+ const f=t=>{if(!tn.isConnected)return;const u=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-u,3);if(u<1){tn.nodeValue=fmt(v0+(v-v0)*e);requestAnimationFrame(f)}else{tn.nodeValue=s;delete el.dataset.cnt}};tn.nodeValue=fmt(v0);requestAnimationFrame(f)}
+/* 같은 화면을 다시 열 때마다 되풀이하면 거슬린다 → 켠 뒤 처음 열 때와 그 화면에 새 기록이 생겼을 때만 */
+const RISEN={};
+function riseIn(root,key){if(RM||!root)return;if(key){const ids=key==='rec'?Object.keys(S.xl):[key.slice(3)],sig=ids.map(id=>{const L=S.xl[id]||[];return id+':'+L.length+':'+(L.length?L[L.length-1].at||L[L.length-1].id:'')}).join('|');if(RISEN[key]===sig)return;RISEN[key]=sig}
+ root.querySelectorAll('svg.tpc').forEach(sv=>{if(sv.classList.contains('rise'))return;const Q=[...sv.children],B=Q.filter(e=>e.tagName==='rect'),ln=Q.find(e=>e.tagName==='path'&&e.getAttribute('stroke-width')==='2.4'),C=Q.filter(e=>e.tagName==='circle');
+  B.forEach((r,i)=>{r.style.setProperty('--i',i);r.classList.add('br')});
+  if(ln&&ln.getTotalLength){const L=ln.getTotalLength();if(L>1){ln.style.strokeDasharray=L+' '+L;ln.style.setProperty('--len',L);ln.classList.add('ln');ln.addEventListener('animationend',()=>{ln.style.strokeDasharray='';ln.classList.remove('ln')},{once:true})}}
+  const x0=Math.min(...C.map(c=>+c.getAttribute('cx')),1e9),x1=Math.max(...C.map(c=>+c.getAttribute('cx')),-1e9);C.forEach(c=>{c.style.setProperty('--d',(x1>x0?(+c.getAttribute('cx')-x0)/(x1-x0)*.62:0).toFixed(3)+'s');c.classList.add('pt')});
+  Q.filter(e=>e.tagName==='text'&&e.classList.contains('cv')||e.classList.contains('ctg')).forEach(e=>e.classList.add('lb'));sv.classList.add('rise')});
+ root.querySelectorAll('.sgbar i:first-child').forEach(i=>i.classList.add('rise'));
+ root.querySelectorAll('.tpt .tpv,.lastc .tile b,.gl .sgv').forEach(cntUp)}
+
+/* ───── 러닝 화면 트랙(10.14): 바탕의 트랙 레인을 노란 빛이 돈다(되풀이). 화면 아래 카드 뒤에서 나와 곡선을 돌아 오른쪽으로 나간다 */
+let TRK='';
+function trackRun(){TRK=mtnKey();const bg=$('#bgx');let fx=bg&&bg.querySelector('.tfx');const sv=bg&&bg.querySelector('.bsc');if(fx)fx.remove();
+ if(!sv||!SUB||icOf(tpOf(SUB)||{})!=='run'||RM||document.documentElement.classList.contains('gate')||!bg.animate)return;
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M43 160 A107 107 0 0 1 150 53 H190');p.setAttribute('fill','none');p.setAttribute('stroke','none');sv.appendChild(p);
+ const M=svgMap(sv),B=bg.getBoundingClientRect(),L=p.getTotalLength();if(!L){p.remove();return}
+ const xy=s=>{const q=p.getPointAtLength(Math.max(0,Math.min(L,s)));return[M.a*q.x+M.e-B.left,M.d*q.y+M.f-B.top]};
+ let s0=0;while(s0<L&&p.getPointAtLength(s0).y>124)s0+=.5;
+ fx=document.createElement('div');fx.className='tfx';fx.setAttribute('aria-hidden','true');fx.innerHTML='<i class="mt"></i><i class="mh"></i>';sv.after(fx);
+ const R=lightLoop(fx,xy,s0,L,{sp:66,min:3600,max:9000,rest:3200,E:cbz(.3,.1,.45,1)});p.remove();window.TRKI={T:R.T,C:R.C,pl:R.pl,s0,L}}
+
+/* ───── 탭 막대 유리(10.14): 뒤가 산 · 하늘뿐이면 맑게(산과 빛이 그대로 비친다), 글이나 칸이 지나가면 살짝 짙게(글자가 겹쳐도 읽히게).
+   맑아질 때만 잠깐 기다려, 칸 사이 틈을 지날 때 깜빡이지 않는다 */
+let NVQ=0,NVT=0;
+function navLook(){NVQ=0;const n=$('#nav');if(!n||n.hidden||!document.elementsFromPoint)return;const r=n.getBoundingClientRect();if(!r.width)return;
+ const vis=e=>{if(!e.closest||!e.closest('#app')||e.closest('#bgx'))return false;for(const c of e.childNodes)if(c.nodeType===3&&c.nodeValue.trim())return true;if(e.tagName==='svg'||e.tagName==='IMG')return true;const cs=getComputedStyle(e),m=cs.backgroundColor.match(/[\d.]+/g),al=m&&m.length>3?+m[3]:cs.backgroundColor==='transparent'?0:1;return al>.04||cs.backgroundImage!=='none'||(cs.backdropFilter&&cs.backdropFilter!=='none')};
+ let hit=false;for(const [u,q] of [[.07,.5],[.27,.35],[.27,.65],[.5,.35],[.5,.65],[.73,.35],[.73,.65],[.93,.5]]){for(const e of document.elementsFromPoint(r.left+r.width*u,r.top+r.height*q)){if(e===document.documentElement||e===document.body||n.contains(e))continue;if(vis(e)){hit=true;break}}if(hit)break}
+ if(hit){clearTimeout(NVT);NVT=0;if(!n.classList.contains('ov'))n.classList.add('ov')}else if(n.classList.contains('ov')&&!NVT)NVT=setTimeout(()=>{NVT=0;n.classList.remove('ov')},380)}
+const navSoon=()=>{if(!NVQ)NVQ=requestAnimationFrame(navLook)};
+addEventListener('scroll',navSoon,{passive:true,capture:true});
+
 /* ───── 손 동작 ───── */
 const swOn=id=>{const b=$('#'+id);return !!b&&b.classList.contains('on')};
 function flip(b){const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-checked',on);return on}
 /* 화면은 어두운 한 가지(10.9). 밝기는 시간 · 날씨에 따라 바탕이 알아서 바꾼다 */
 function applyTheme(){document.documentElement.setAttribute('data-theme','dark');const m=$('#thc');if(m)m.setAttribute('content','#000000')}
 /* 지금 탭을 다시 누르면: 종목 화면이면 운동 탭으로, 아니면 맨 위로 */
-function go(v){if(TAB===v&&v==='rec'&&SUB){closeSheet(true);popTp();return}if(TAB===v){closeSheet(true);scrollTo({top:0,behavior:RM?'auto':'smooth'});return}if(TAB!==v)haptic();TAB=v;closeSheet(true);render();scrollTo(0,0)}
+function go(v){if(TAB===v&&v==='rec'&&SUB){closeSheet(true);popTp();return}if(TAB===v){closeSheet(true);scrollTo({top:0,behavior:RM?'auto':'smooth'});return}if(TAB!==v)haptic();TAB=v;closeSheet(true);render();scrollTo(0,0);if(v==='rec')riseIn($('#v-rec'),'rec')}
 /* 진동: 아이폰 사파리 18부터 스위치를 누르면 가볍게 진동한다. 숨긴 스위치를 눌러 손끝에 '눌린 맛'을 준다 */
 const HAP=(()=>{try{const i=document.createElement('input'),l=document.createElement('label');i.type='checkbox';i.setAttribute('switch','');i.id='hapx';i.tabIndex=-1;i.setAttribute('aria-hidden','true');l.htmlFor='hapx';l.setAttribute('aria-hidden','true');const css='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';i.style.cssText=css;l.style.cssText=css;document.body.append(i,l);return l}catch(e){return null}})();
 function haptic(){try{if(!HAP)return;HAP.click();const i=$('#hapx');if(document.activeElement===i)i.blur()}catch(e){}}
@@ -3560,7 +3707,7 @@ function onClick(e){if(SUPPRESS)return;const t=e.target;
  if(D.thw){THP.per='w';THP.wk=D.thw;haptic();refreshSheet();return}
  if(D.tpv){if(TPV!==D.tpv){TPV=D.tpv;haptic();render()}return}
  if(b.id==='xrmore'){XRN+=40;render();return}
- if(b.id==='dtx'){DETX=!DETX;haptic();render();return}}
+ if(b.id==='dtx'){DETX=!DETX;haptic();render();if(DETX)riseIn($('#tpb .dtb'));return}}
 document.addEventListener('click',onClick);
 document.addEventListener('input',e=>{const g=e.target.closest&&e.target.closest('#xrsets');if(g)$('#xrsum').textContent=setSumTxt(g.dataset.md,readSets())});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='fq'){const q=t.value.trim();$('#fres').innerHTML=q?'<div style="margin-top:12px">'+searchHTML(q,false)+'</div>':''}});
@@ -3634,7 +3781,7 @@ function nextMin(){return 60000-Date.now()%60000+15}
 function schedMin(){clearTimeout(MINT);MINT=setTimeout(()=>{tick();schedMin()},nextMin())}
 schedMin();
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(MINT);return}wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null}if(!SHEET.length)render();schedMin()});
-let RZT=0;addEventListener('resize',()=>{clearTimeout(RZT);RZT=setTimeout(()=>{mtnSync();if(TAB==='today')renderDial();if(TAB==='cal'){if(CALV==='y'){fitFrame();drawMap()}if(CALV==='m')drawMonth()}},120)});
+let RZT=0;addEventListener('resize',()=>{clearTimeout(RZT);RZT=setTimeout(()=>{bgSync();if(TAB==='today')renderDial();if(TAB==='cal'){if(CALV==='y'){fitFrame();drawMap()}if(CALV==='m'){drawMonth();fitChips()}}},120)});
 /* 시작 */
 /* 여는 화면(10.12): 홈 화면 앱으로 켤 때만. 아이폰이 띄운 여는 그림(splash/)과 똑같은 모습에서 시작한다.
    브라우저에선 바로 치운다. ?splash 는 여는 그림을 만들 때 쓰는 자리라 걷지 않는다. force = 움직임 없이 바로 걷기
@@ -3688,26 +3835,29 @@ function splashPlay(el){try{
    쉬었다가 다시 화면 왼쪽 밖에서 들어온다. 처음과 끝이 모두 보이지 않아(투명) 이음매 없이 되풀이한다.
    빠르기는 화면 위 길이로 맞춘다(초당 약 52픽셀): 기기 크기가 달라도 같은 걸음. 빛 · 꼬리 · 반짝임은 위치(transform)와 투명도만 움직여 합성기가 돌린다.
    움직임 줄이기 · 설치 안내 화면에선 없음 */
+/* 빛 하나가 길(xy: 길 위 거리 → 화면 픽셀)을 s0에서 s1까지 가는 되풀이. 노란 머리(지금)와 민트 꼬리(지나온 길).
+   star: 끝에서 멈춰 별처럼 반짝이고 사라짐(산 꼭대기) · 아니면 끝에서 달리는 채로 옅어지며 화면을 나감(트랙). 처음과 끝이 모두 투명해 이음매가 없다 */
+function lightLoop(fx,xy,s0,s1,o){const [tl,hd,st]=fx.children;let pl=0;for(let s=s0,a=xy(s0);s<s1;s+=2){const b=xy(Math.min(s1,s+2));pl+=Math.hypot(b[0]-a[0],b[1]-a[1]);a=b}
+ const C=Math.round(Math.max(o.min||3800,Math.min(o.max||9000,pl/(o.sp||52)*1000))),HO=o.star?1100:0,T=C+HO+(o.rest||2600),E=o.E||cbz(.32,0,.28,1),N=56,kh=[],kt=[],ks=[],at=t=>+(t/T).toFixed(5);
+ const ang=s=>{const a=xy(s-3),b=xy(s+3);return Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI};
+ for(let i=0;i<=N;i++){const t=C*i/N,u=E(i/N),s=s0+(s1-s0)*u,[x,y]=xy(s),op=Math.min(1,t/420,o.star?1:Math.max(0,(1-i/N)/.14)),sc=o.star?Math.max(0,Math.min(1,(1-u)*6)):1;
+  kh.push({offset:at(t),opacity:op,transform:'translate('+(x-9).toFixed(1)+'px,'+(y-9).toFixed(1)+'px)'});
+  kt.push({offset:at(t),opacity:op,transform:'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+ang(s).toFixed(2)+'deg) scaleX('+sc.toFixed(3)+') translate(-100%,-50%)'})}
+ const [xT,yT]=xy(s1),hT='translate('+(xT-9).toFixed(1)+'px,'+(yT-9).toFixed(1)+'px)',tT='translate('+xT.toFixed(1)+'px,'+yT.toFixed(1)+'px) rotate('+ang(s1).toFixed(2)+'deg) scaleX(0) translate(-100%,-50%)',sP='translate('+(xT-8).toFixed(1)+'px,'+(yT-8).toFixed(1)+'px)';
+ if(o.star){kh.push({offset:at(C+240),opacity:1,transform:hT},{offset:at(C+HO),opacity:0,transform:hT});kt.push({offset:at(C+HO),opacity:0,transform:tT});
+  ks.push({offset:0,opacity:0,transform:sP+' scale(.2) rotate(0deg)'},{offset:at(C-60),opacity:0,transform:sP+' scale(.2) rotate(0deg)'},{offset:at(C+200),opacity:1,transform:sP+' scale(1) rotate(15deg)'},{offset:at(C+HO),opacity:0,transform:sP+' scale(.6) rotate(35deg)'},{offset:1,opacity:0,transform:sP+' scale(.6) rotate(35deg)'})}
+ kh.push({offset:1,opacity:0,transform:hT});kt.push({offset:1,opacity:0,transform:o.star?tT:kt[kt.length-1].transform});
+ const op={duration:T,iterations:Infinity},A=[hd.animate(kh,op),tl.animate(kt,op)];if(o.star&&st)A.push(st.animate(ks,op));return{A,T,C,HO,pl,top:[xT,yT]}}
 let MTA=[],MTK='';
 function mtnRun(){MTA.forEach(a=>a.cancel());MTA=[];MTK='';const bg=$('#bgx'),sv=bg&&bg.querySelector('.mtn'),rd=sv&&sv.querySelector('.mr');let fx=bg&&bg.querySelector('.mfx');
  if(!rd||!rd.getTotalLength||!bg.animate||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('gate')||sv.clientHeight<20){if(fx)fx.remove();return}
- const M=sv.getScreenCTM(),B=bg.getBoundingClientRect();if(!M)return;
+ const M=svgMap(sv),B=bg.getBoundingClientRect();
  if(!fx){fx=document.createElement('div');fx.className='mfx';fx.setAttribute('aria-hidden','true');fx.innerHTML='<i class="mt"></i><i class="mh"></i><i class="ms"></i>';sv.after(fx)}
- const [tl,hd,st]=fx.children,L=rd.getTotalLength(),xy=s=>{const q=rd.getPointAtLength(Math.max(0,Math.min(L,s)));return[M.a*q.x+M.e-B.left,M.d*q.y+M.f-B.top]};
+ const L=rd.getTotalLength(),xy=s=>{const q=rd.getPointAtLength(Math.max(0,Math.min(L,s)));return[M.a*q.x+M.e-B.left,M.d*q.y+M.f-B.top]};
  let sT=0,yT=1e9;for(let s=0;s<=L;s+=.5){const y=rd.getPointAtLength(s).y;if(y<yT){yT=y;sT=s}}
- let pl=0;for(let s=0,a=xy(0);s<sT;s+=2){const b=xy(Math.min(sT,s+2));pl+=Math.hypot(b[0]-a[0],b[1]-a[1]);a=b}
- const C=Math.round(Math.max(3800,Math.min(9000,pl/52*1000))),HO=1100,T=C+HO+2600,E=cbz(.32,0,.28,1),N=56,TL=54,kh=[],kt=[],ks=[];
- const ang=s=>{const a=xy(s-3),b=xy(s+3);return Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI},o=t=>+(t/T).toFixed(5);
- for(let i=0;i<=N;i++){const t=C*i/N,s=sT*E(i/N),[x,y]=xy(s),op=Math.min(1,t/420),sc=Math.max(0,Math.min(1,(1-E(i/N))*6));
-  kh.push({offset:o(t),opacity:op,transform:'translate('+(x-9).toFixed(1)+'px,'+(y-9).toFixed(1)+'px)'});
-  kt.push({offset:o(t),opacity:op,transform:'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+ang(s).toFixed(2)+'deg) scaleX('+sc.toFixed(3)+') translate(-100%,-50%)'})}
- const [xT,yTp]=xy(sT),hT='translate('+(xT-9).toFixed(1)+'px,'+(yTp-9).toFixed(1)+'px)',tT='translate('+xT.toFixed(1)+'px,'+yTp.toFixed(1)+'px) rotate('+ang(sT).toFixed(2)+'deg) scaleX(0) translate(-100%,-50%)',sP='translate('+(xT-8).toFixed(1)+'px,'+(yTp-8).toFixed(1)+'px)';
- kh.push({offset:o(C+240),opacity:1,transform:hT},{offset:o(C+HO),opacity:0,transform:hT},{offset:1,opacity:0,transform:hT});
- kt.push({offset:o(C+HO),opacity:0,transform:tT},{offset:1,opacity:0,transform:tT});
- ks.push({offset:0,opacity:0,transform:sP+' scale(.2) rotate(0deg)'},{offset:o(C-60),opacity:0,transform:sP+' scale(.2) rotate(0deg)'},{offset:o(C+200),opacity:1,transform:sP+' scale(1) rotate(15deg)'},{offset:o(C+HO),opacity:0,transform:sP+' scale(.6) rotate(35deg)'},{offset:1,opacity:0,transform:sP+' scale(.6) rotate(35deg)'});
- const op={duration:T,iterations:Infinity};MTA=[hd.animate(kh,op),tl.animate(kt,op),st.animate(ks,op)];MTK=mtnKey();window.MTN={T,C,HO,sT,pl,top:[xT,yTp]}}
+ const R=lightLoop(fx,xy,0,sT,{star:true});MTA=R.A;MTK=mtnKey();window.MTN={T:R.T,C:R.C,HO:R.HO,sT,pl:R.pl,top:R.top}}
 const mtnKey=()=>innerWidth+'x'+innerHeight+(document.documentElement.classList.contains('gate')?'g':'');
-function mtnSync(){if(MTK!==mtnKey()||!MTA.length)mtnRun()}
+function mtnSync(){navSoon();if(MTK!==mtnKey()||!MTA.length)mtnRun();if(TRK!==mtnKey()||!document.querySelector('#bgx .tfx'))trackRun()}
 function splashOut(force){const el=$('#splash');if(!el)return;if(!document.documentElement.classList.contains('spl')){el.remove();return}if(/[?&]splash/.test(location.search)&&!force)return;
  if(!force&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&splashPlay(el)){setTimeout(()=>el.isConnected&&el.remove(),4000);return}
  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),480)},force?0:Math.max(0,650-performance.now()))}
