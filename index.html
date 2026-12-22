@@ -36,6 +36,7 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/810x1080@2.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/768x1024@2.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/744x1133@2.png">
+<script>try{var b=localStorage.getItem('sys7-bg');b=/^(space|aurora|cloud|dusk)$/.test(b)?b:'space';var h=document.documentElement;h.setAttribute('data-bg',b);h.setAttribute('data-theme',b==='cloud'?'light':'dark')}catch(e){}</script>
 <script>try{var R=420,T=1080,x='',n=JSON.parse(localStorage.getItem('sys7-sun')||'null'),d=new Date(),m=d.getHours()*60+d.getMinutes();if(n&&typeof n.r==='number'){R=n.r;T=n.s;if(n.x&&Date.now()-n.at<108e5)x=n.x}document.documentElement.setAttribute('data-sky',m<R-60||m>=T+90?'n':m<R+45?'d':m<T-75?'a':m<T+20?'s':'e');if(x)document.documentElement.setAttribute('data-wx',x);}catch(e){}</script>
 <style>
 /* system 7 · 오늘과 그날을 잇는 도구. 7.5부터 입체: 바닥 위에 뜬 카드(--hi 윗빛 + --sh 그림자), 안으로 파인 칸(--inset), 누르면 눌려 들어간다 */
@@ -105,7 +106,7 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .btn.sm{min-height:40px;width:auto;padding:0 15px;border-radius:20px;font-size:14px}
 .btn.sm.tall{min-height:44px;border-radius:22px;padding:0 16px}
 .big{font-size:28px;font-weight:700;line-height:1.22;letter-spacing:-.02em}
-.empty{font-size:13px;color:var(--sub);padding:20px 14px;text-align:center;background:var(--card);border-radius:14px}
+.empty{font-size:13px;color:var(--sub);padding:20px 14px;text-align:center;background:var(--gc);border-radius:14px}
 .tag{font-size:12px;font-weight:600;line-height:22px;padding:0 9px;border-radius:11px;background:var(--fill);color:var(--ink);flex:none;white-space:nowrap}
 .tag.inv{background:var(--ink);color:var(--card)}
 /* 머리 */
@@ -121,8 +122,8 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .sech h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .sech .lk{min-height:44px;padding:0 4px;font-size:15px;font-weight:600;color:var(--acct)}
 .what{font-size:13px;color:var(--sub);padding:0 4px 8px;line-height:1.5}
-.card{background:var(--card);border-radius:16px}
-.ql{background:var(--card);border-radius:16px;padding:0 14px}
+.card{background:var(--gc);border-radius:16px}
+.ql{background:var(--gc);border-radius:16px;padding:0 14px}
 .xrow{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border-bottom:.5px solid var(--sep);text-align:left;font-size:15px}
 .xrow:last-child{border-bottom:0}
 .xrow .m{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -176,7 +177,7 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .th .ib{margin-right:-10px}
 .ddst{display:flex;gap:10px;overflow-x:auto;margin:6px -16px 0;padding:6px 16px 16px;scrollbar-width:none}
 .ddst::-webkit-scrollbar{display:none}
-.ddc{flex:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px 8px 10px;border-radius:18px;background:var(--card);text-align:left;max-width:78vw;box-shadow:inset 3px 0 0 var(--dc,transparent),var(--hi),var(--sh1)}
+.ddc{flex:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px 8px 10px;border-radius:18px;background:var(--gc);text-align:left;max-width:78vw;box-shadow:inset 3px 0 0 var(--dc,transparent),var(--hi),var(--sh1)}
 .ddc .m{display:flex;flex-direction:column;min-width:0}
 .ddc b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ddc small{font-size:13px;color:var(--sub);white-space:nowrap}
@@ -203,7 +204,7 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .hand circle{fill:var(--sig)}
 .dclk{font-size:34px;font-weight:700;fill:var(--ink);text-anchor:middle;letter-spacing:-.02em}
 .dsub{font-size:13px;fill:var(--sub);text-anchor:middle}
-.nowc{margin-top:14px;background:var(--card);border-radius:18px;padding:4px 16px}
+.nowc{margin-top:14px;background:var(--gc);border-radius:18px;padding:4px 16px}
 .nrow{display:flex;align-items:center;gap:10px;min-height:56px}
 .nrow+.nrow{border-top:.5px solid var(--sep)}
 .nrow .m{flex:1;display:flex;flex-direction:column;min-width:0}
@@ -215,7 +216,7 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .lh .lk{min-height:44px;padding:0 4px;font-size:15px;font-weight:600;color:var(--acct)}
 .chiprow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .chiprow:empty{display:none}
-.adc{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;font-size:14px;background:var(--card)}
+.adc{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;font-size:14px;background:var(--gc)}
 .qr{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:.5px solid var(--sep)}
 .qr:last-child{border-bottom:0}
 .qr .tm{font-size:14px;color:var(--sub);width:72px;flex:none;white-space:nowrap}
@@ -230,7 +231,7 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .qr.done .ck i svg{opacity:1}
 .qr .evb{width:4px;height:28px;border-radius:2px;flex:none;margin-right:-2px}
 /* 평판 */
-.rtc{margin-top:26px;background:var(--card);border-radius:18px;padding:14px 16px 6px}
+.rtc{margin-top:26px;background:var(--gc);border-radius:18px;padding:14px 16px 6px}
 .rtc h2{font-size:17px;font-weight:700}
 .rtc>p{font-size:13px;color:var(--sub);margin-top:2px}
 .rti{padding:12px 0;border-bottom:.5px solid var(--sep)}
@@ -277,7 +278,7 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .calh{display:flex;align-items:center;gap:2px;margin-top:8px}
 .calh b{flex:1;font-size:18px;font-weight:700;text-align:center}
 .calh .ib svg{width:20px;height:20px}
-.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:4px;background:var(--card);border-radius:16px;padding:2px 4px 6px;overflow:hidden;touch-action:pan-y}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:4px;background:var(--gc);border-radius:16px;padding:2px 4px 6px;overflow:hidden;touch-action:pan-y}
 .calg .wd{text-align:center;font-size:12px;color:var(--sub);padding:6px 0 4px}
 .cdy{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:66px;padding:3px 1px 4px;border-top:.5px solid var(--line);text-align:left;overflow:hidden}
 .cdy .dn{font-size:14px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;margin-left:1px;flex:none}
@@ -290,7 +291,7 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .cdy .el.dd{background:none;box-shadow:inset 0 0 0 1.4px currentColor;font-weight:700}
 .dayl{margin-top:14px}
 .dayl>b{display:block;font-size:15px;font-weight:700;padding:0 4px 8px}
-.yg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:8px;background:var(--card);border-radius:16px;padding:14px 10px}
+.yg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:8px;background:var(--gc);border-radius:16px;padding:14px 10px}
 .ym{display:flex;flex-direction:column;gap:3px;text-align:left}
 .ym b{font-size:14px;font-weight:700;padding-left:2px}
 .ym.cur b{color:var(--acct)}
@@ -299,7 +300,7 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .ym .yd i.r{color:var(--sigt)}
 .ym .yd i.ev{font-weight:700}
 .ym .yd i.td{background:var(--acc);color:#fff;font-weight:700}
-.dv{position:relative;margin-top:8px;background:var(--card);border-radius:16px;padding:8px 8px 8px 62px}
+.dv{position:relative;margin-top:8px;background:var(--gc);border-radius:16px;padding:8px 8px 8px 62px}
 .dv .hr{position:relative;height:52px;border-top:.5px solid var(--line)}
 .dv .hr span{position:absolute;left:-58px;top:-9px;font-size:11px;color:var(--sub);width:52px;text-align:right;white-space:nowrap}
 .dv .evx{position:absolute;border-radius:8px;padding:3px 7px;font-size:13px;line-height:1.3;overflow:hidden;text-align:left;border-left:3px solid}
@@ -332,7 +333,7 @@ mark{background:var(--c7s);color:var(--c7t);border-radius:3px;padding:0 1px}
 .ym .yd i.pa{opacity:.55}
 #ydd{margin-top:12px}
 /* 년 보기 액자: 크기는 고정, 안에서 위아래로 끝없이 */
-.yframe{margin-top:10px;background:var(--card);border-radius:18px;overflow:hidden;position:relative;height:420px}
+.yframe{margin-top:10px;background:var(--gc);border-radius:18px;overflow:hidden;position:relative;height:420px}
 .yframe::before,.yframe::after{content:"";position:absolute;left:0;right:0;height:14px;z-index:2;pointer-events:none}
 .yframe::before{top:0;background:linear-gradient(var(--card),transparent)}
 .yframe::after{bottom:0;background:linear-gradient(transparent,var(--card))}
@@ -346,7 +347,7 @@ mark{background:var(--c7s);color:var(--c7t);border-radius:3px;padding:0 1px}
 .mapw svg.ov{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:4}
 .mapw .ov path{fill:none;stroke-width:3;stroke-linecap:round}
 /* 기록 */
-.tmr{margin-top:14px;padding:14px 16px;background:var(--card);border-radius:18px;display:flex;flex-direction:column;gap:12px}
+.tmr{margin-top:14px;padding:14px 16px;background:var(--gc);border-radius:18px;display:flex;flex-direction:column;gap:12px}
 .tmr .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tmr .top .m{display:flex;flex-direction:column;min-width:0}
 .tmr .top .m small{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px}
@@ -355,7 +356,7 @@ mark{background:var(--c7s);color:var(--c7t);border-radius:3px;padding:0 1px}
 .tmr .top .r{font-size:15px;color:var(--sub);font-weight:500;white-space:nowrap}
 /* 이번 주 카드 */
 .ths{display:flex;flex-direction:column;gap:10px}
-.thc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px 12px 12px;background:var(--card);border-radius:18px;text-align:left;min-height:84px}
+.thc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px 12px 12px;background:var(--gc);border-radius:18px;text-align:left;min-height:84px}
 .thc .cbar{margin:2px 0}
 .thc .m{flex:1;display:flex;flex-direction:column;min-width:0}
 .thc .m small{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -410,7 +411,7 @@ button.bc{min-height:44px}
 .lh2 b{font-size:15px;font-weight:700}
 .lh2 span{font-size:13px;color:var(--sub)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tile{background:var(--card);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.tile{background:var(--gc);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
 .shb>.tiles .tile{background:var(--well)}
 .tile span{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile b{font-size:20px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
@@ -447,8 +448,8 @@ svg.tpc text.cv{fill:var(--ink);font-weight:600}
 .chart .hd2 em{font-style:normal;font-weight:700;font-size:13px}
 .chart svg{display:block;width:100%;height:96px;margin-top:6px;overflow:visible}
 .chart svg text{font-size:11px;fill:var(--sub)}
-.up{color:#1E9E46}.dn2{color:var(--sigt)}
-:root[data-theme="dark"] .up{color:#30D158}
+.up{color:var(--up)}.dn2{color:var(--sigt)}
+:root[data-theme="dark"] .up{color:var(--up)}
 .cat h3{font-size:15px;font-weight:700;margin:18px 4px 6px}
 .lday{margin-top:16px}
 .lday>b{display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:0 4px 6px}
@@ -460,8 +461,9 @@ svg.tpc text.cv{fill:var(--ink);font-weight:600}
 #shp{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:calc(100% - env(safe-area-inset-top,0px) - 14px);display:flex;flex-direction:column;background:var(--card);border-radius:24px 24px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 -14px 40px -18px rgba(0,0,0,.35);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 #sheet.open #shp{transform:none}
 #shp .grab{width:38px;height:5px;border-radius:3px;background:var(--sep);margin:8px auto 0;flex:none}
-#shc{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 20px calc(24px + env(safe-area-inset-bottom,0px))}
-.hd{display:flex;align-items:flex-start;gap:6px;padding:8px 0 14px;position:sticky;top:-4px;background:var(--card);z-index:2}
+#shc{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(transparent,#000 13px);mask-image:linear-gradient(transparent,#000 13px);padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.hd{display:flex;align-items:flex-start;gap:6px;padding:12px 0 4px}
+#shh{flex:none;padding:0 20px}
 .hd .tt{flex:1;display:flex;flex-direction:column;min-width:0;padding-top:4px}
 .hd .tt span{font-size:13px;color:var(--sub)}
 .hd .tt h1{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.25;word-break:keep-all}
@@ -487,7 +489,7 @@ svg.tpc text.cv{fill:var(--ink);font-weight:600}
 .stepd i.on{background:var(--ink)}
 .rgnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .rgnav .skip{grid-column:1/-1;min-height:44px;font-size:15px;font-weight:600;color:var(--acct);text-align:center}
-.rgl{background:var(--card);border-radius:16px;padding:4px 14px}
+.rgl{background:var(--gc);border-radius:16px;padding:4px 14px}
 .rgr{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:.5px solid var(--sep)}
 .rgr:last-child{border-bottom:0}
 .rgr b{flex:1;font-size:16px;font-weight:600}
@@ -522,14 +524,14 @@ button.bc:active{transform:scale(.92)}
 .feel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .feel button{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;background:var(--well);font-size:14px;font-weight:500;color:var(--ink)}
 .feel button.on{background:var(--ink);color:var(--card);font-weight:700}
-.flb{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--card);color:var(--sub);margin-top:-4px}
+.flb{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--gc);color:var(--sub);margin-top:-4px}
 .goalc{background:var(--well);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .goalc .gs{font-size:15px;font-weight:600;margin-top:-4px}
 .grow{display:flex;flex-direction:column;gap:4px}
 .grow .gh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
 .grow .gh span{font-size:13px;color:var(--sub);font-weight:600}
-.grow .gh span.ok,.gall.ok{color:#1E9E46}
-:root[data-theme="dark"] .grow .gh span.ok,:root[data-theme="dark"] .gall.ok{color:#30D158}
+.grow .gh span.ok,.gall.ok{color:var(--up)}
+:root[data-theme="dark"] .grow .gh span.ok,:root[data-theme="dark"] .gall.ok{color:var(--up)}
 .grow p{font-size:13px;color:var(--sub);line-height:1.4}
 .grow p b{color:var(--ink);font-weight:600}
 .gb{display:block;height:6px;border-radius:3px;background:var(--trk);overflow:hidden}
@@ -615,20 +617,20 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 #tpb{display:flex;flex-direction:column;gap:14px}
 .pt{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
 .pt h1{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15;word-break:keep-all}
-#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way{background:var(--card);border-radius:20px}
+#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way{background:var(--gc);border-radius:20px}
 #tpb .lastc .tile{background:var(--well);box-shadow:var(--inset)}
-#tpb .imp li,#tpb .ins li{background:var(--card);border-radius:14px}
+#tpb .imp li,#tpb .ins li{background:var(--gc);border-radius:14px}
 #tpb .sub2{font-size:17px;font-weight:700;margin:8px 4px -4px}
 #tpb .wkl,#tpb .cmp,#tpb>.fine{padding:0 4px}
 #tpb .chart{padding:12px 14px 10px}
 #tpb .row2{padding:0 0 0 4px;margin-top:6px}
 #tpb .row2 .sub2{margin:0}
 .pfoot{margin-top:4px}
-.ccard{background:var(--card);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.ccard{background:var(--gc);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .lh2 .lk{min-height:44px;margin:-12px -4px;padding:0 4px;font-size:14px;font-weight:600;color:var(--acct)}
 .plan{display:flex;flex-wrap:wrap;gap:6px}
 .pk{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--well);color:var(--sub);box-shadow:var(--inset)}
-.pk.on{background:color-mix(in srgb,var(--kc) 14%,var(--card));color:var(--kc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kc) 30%,transparent)}
+.pk.on{background:color-mix(in srgb,var(--kc) 14%,var(--gc));color:var(--kc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kc) 30%,transparent)}
 :root[data-theme="dark"] .pk.on{color:color-mix(in srgb,var(--kc) 55%,#fff)}
 .way{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .way>b{font-size:15px;font-weight:700}
@@ -799,23 +801,23 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 #nav button.on svg{stroke-width:1.9}
 @media (prefers-reduced-motion:reduce){#nav .lens{transition:none}}
 /* ───── 8.3: 브리핑 · 코치 한 줄 · 러닝 수업 ───── */
-.brf{background:var(--card);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--hi,none),0 10px 24px -18px rgba(60,20,90,.35)}
+.brf{background:var(--gc);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--hi,none),0 10px 24px -18px rgba(60,20,90,.35)}
 .brf .bh{font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
 .brws{display:flex;flex-direction:column}
 .brw{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;padding:9px 0;border-top:.5px solid var(--sep)}
 .brw span{font-size:13px;color:var(--sub);grid-column:1;grid-row:1}
 .brw b{font-size:17px;font-weight:700;letter-spacing:-.01em;grid-column:1;grid-row:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brw em{font-style:normal;font-size:13.5px;font-weight:700;grid-column:2;grid-row:1/3;align-self:center;text-align:right;white-space:nowrap;color:var(--sub)}
-.brw em.up{color:#1E9E46}.brw em.dn2{color:var(--sigt)}
-:root[data-theme="dark"] .brw em.up{color:#30D158}
+.brw em.up{color:var(--up)}.brw em.dn2{color:var(--sigt)}
+:root[data-theme="dark"] .brw em.up{color:var(--up)}
 .bmix .zbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}
 .bmix .zbar i{display:block}
 .bmix .fine{margin-top:6px}
 .bfirst{font-size:14px;line-height:1.5;background:var(--well);border-radius:12px;padding:9px 12px}
 .bfirst em{font-style:normal;font-weight:700}
 .bnb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.bnb li{font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#30B355 12%,var(--card));color:var(--ink)}
-.cstr{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:18px;background:var(--card);text-align:left;box-shadow:0 8px 20px -16px rgba(60,20,90,.4)}
+.bnb li{font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#30B355 12%,var(--gc));color:var(--ink)}
+.cstr{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:18px;background:var(--gc);text-align:left;box-shadow:0 8px 20px -16px rgba(60,20,90,.4)}
 .cstr>i{width:10px;align-self:stretch;border-radius:5px;background:var(--hz);flex:none}
 .cstr .m{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
 .cstr .m b{font-size:17px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -824,7 +826,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .cstr:active{transform:scale(.985)}
 .cc .cpat{font-size:13.5px;line-height:1.5;background:rgba(0,0,0,.18);border-radius:12px;padding:8px 11px}
 .cc .cpat .lk{color:#fff;text-decoration:underline;font-weight:700;min-height:0;margin:0;padding:0}
-.lpr{background:var(--card);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.lpr{background:var(--gc);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .lpr .btn{margin:0}
 .lno{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--accs);color:var(--acct)}
 .lsr.done .lno{background:var(--grad);color:#fff}
@@ -839,18 +841,18 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .lmy>b+.lmr{border-top:0}
 .lmr span{color:var(--sub)}
 .lmr b{font-weight:700;text-align:right}
-.lq{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 0 1.5px var(--accs)}
+.lq{background:var(--gc);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 0 1.5px var(--accs)}
 .lq>b{font-size:13px;font-weight:700;color:var(--acct)}
 .lq>p{font-size:16px;font-weight:700;line-height:1.45;word-break:keep-all}
 .lqo{display:flex;flex-direction:column;gap:8px}
 .lqo button{min-height:48px;padding:10px 14px;border-radius:14px;background:var(--well);font-size:15px;font-weight:600;text-align:left;line-height:1.4;word-break:keep-all}
-.lqo button.ok{background:color-mix(in srgb,#30B355 18%,var(--card));box-shadow:inset 0 0 0 1.5px #30B355}
-.lqo button.no{background:color-mix(in srgb,var(--sig) 12%,var(--card));box-shadow:inset 0 0 0 1.5px var(--sig)}
+.lqo button.ok{background:color-mix(in srgb,#30B355 18%,var(--gc));box-shadow:inset 0 0 0 1.5px #30B355}
+.lqo button.no{background:color-mix(in srgb,var(--sig) 12%,var(--gc));box-shadow:inset 0 0 0 1.5px var(--sig)}
 .lqo button:disabled{opacity:1;color:var(--ink)}
 .lqo button:active{transform:scale(.98)}
 .lqa{font-size:14.5px;line-height:1.55;font-weight:600}
-.lqa.ok{color:#1E9E46}.lqa.no{color:var(--sigt)}
-:root[data-theme="dark"] .lqa.ok{color:#30D158}
+.lqa.ok{color:var(--up)}.lqa.no{color:var(--sigt)}
+:root[data-theme="dark"] .lqa.ok{color:var(--up)}
 
 /* ───── 8.4: 유리 렌즈 분절 단추 (아래 탭과 같은 재질) ───── */
 .seg{position:relative;isolation:isolate;--sp:3px;--lr:9px;background:color-mix(in srgb,var(--fill) 70%,transparent);box-shadow:inset 0 1px 2px rgba(60,20,90,.1),inset 0 0 0 .5px rgba(120,80,150,.08)}
@@ -895,7 +897,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .setc span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:999px;background:var(--well);font-size:13.5px;font-weight:600}
 .setc i{font-style:normal;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:var(--accs);color:var(--acct)}
 .rpr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.rpr>div{background:var(--card);border-radius:12px;padding:8px 8px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:var(--hi),var(--sh1)}
+.rpr>div{background:var(--gc);border-radius:12px;padding:8px 8px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:var(--hi),var(--sh1)}
 .rpr b{font-size:16px;font-weight:800;letter-spacing:-.01em}
 .rpr b small{font-size:11px;font-weight:600;color:var(--sub);margin-left:1px}
 .rpr span{font-size:14px;font-weight:700;color:var(--acct)}
@@ -903,8 +905,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .setr .m b{white-space:normal;line-height:1.35}
 .setr .bst{font-style:normal;font-size:11.5px;font-weight:700;color:var(--acct);margin-left:4px;white-space:nowrap}
 /* ───── 8.7 ───── */
-.bwarn{font-size:13.5px;line-height:1.5;font-weight:600;color:var(--sigt);background:color-mix(in srgb,var(--sig) 9%,var(--card));border-radius:12px;padding:8px 11px;margin-top:6px}
-.rsug{background:var(--card);border-radius:18px;padding:13px 15px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--hi),var(--sh1)}
+.bwarn{font-size:13.5px;line-height:1.5;font-weight:600;color:var(--sigt);background:color-mix(in srgb,var(--sig) 9%,var(--gc));border-radius:12px;padding:8px 11px;margin-top:6px}
+.rsug{background:var(--gc);border-radius:18px;padding:13px 15px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--hi),var(--sh1)}
 .rsug>span{font-size:14px;color:var(--sub)}.rsug>span b{color:var(--ink);font-size:16px}
 .rsug .fine{margin:0}.rsug .btn{margin:0;align-self:flex-start}
 .grace,.crace{font-size:13.5px;font-weight:700;color:var(--acct);margin:2px 0 0}
@@ -917,23 +919,23 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .wp{background:var(--well);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .wp>b{font-size:13px;font-weight:700;color:var(--acct)}
 .wpg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.wpg button{min-height:64px;border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;box-shadow:inset 0 3px 0 var(--kc);transition:transform .12s}
+.wpg button{min-height:64px;border-radius:12px;background:var(--gc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;box-shadow:inset 0 3px 0 var(--kc);transition:transform .12s}
 .wpg button:active{transform:scale(.94)}
 .wpg button small{font-size:11px;color:var(--sub);font-weight:600}
 .wpg button b{font-size:11.5px;font-weight:700;letter-spacing:-.3px;word-break:keep-all;text-align:center;line-height:1.2}
 .wpg button.rest{background:transparent;box-shadow:inset 0 0 0 1px var(--sep)}
 .wpg button.rest b{color:var(--sub);font-weight:600}
-.wpv{font-size:15px;font-weight:700}.wpv.ok{color:#1E9E46}.wpv.no{color:var(--sigt)}
-:root[data-theme="dark"] .wpv.ok{color:#30D158}
+.wpv{font-size:15px;font-weight:700}.wpv.ok{color:var(--up)}.wpv.no{color:var(--sigt)}
+:root[data-theme="dark"] .wpv.ok{color:var(--up)}
 .wpc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
 .wpc li{font-size:13.5px;line-height:1.45;padding-left:20px;position:relative;word-break:keep-all}
 .wpc li::before{position:absolute;left:0;top:0;font-weight:800}
-.wpc li.ok::before{content:'✓';color:#1E9E46}.wpc li.no::before{content:'!';color:var(--sigt);left:4px}
+.wpc li.ok::before{content:'✓';color:var(--up)}.wpc li.no::before{content:'!';color:var(--sigt);left:4px}
 .wp .lk{align-self:flex-start}
 /* 한눈에 */
-:root{--sgg:#1E9E46;--sgw:#D98A00;--sgb:var(--sigt)}
-:root[data-theme="dark"]{--sgg:#30D158;--sgw:#FFB340}
-.gl{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--hi,none),0 10px 24px -18px rgba(60,20,90,.35)}
+:root{--sgg:var(--up);--sgw:#D98A00;--sgb:var(--sigt)}
+:root[data-theme="dark"]{--sgg:var(--up);--sgw:#FFB340}
+.gl{background:var(--gc);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--hi,none),0 10px 24px -18px rgba(60,20,90,.35)}
 .glh{display:flex;flex-direction:column;gap:4px}
 .glh small{font-size:12.5px;font-weight:600;color:var(--sub)}
 .glh b{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.25;word-break:keep-all}
@@ -989,7 +991,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .csay .cm{position:relative;flex:1;background:rgba(255,255,255,.2);border-radius:4px 14px 14px 14px;padding:8px 11px}
 .cstr .cav{width:36px;height:36px}
 .tcc{display:flex;align-items:flex-start;gap:10px;margin-top:12px;--hz:var(--acct)}
-.tcc .bub{flex:1;min-width:0;background:var(--card);border-radius:4px 18px 18px 18px;padding:11px 14px 12px;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 20px -16px rgba(60,20,90,.4)}
+.tcc .bub{flex:1;min-width:0;background:var(--gc);border-radius:4px 18px 18px 18px;padding:11px 14px 12px;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 20px -16px rgba(60,20,90,.4)}
 .tcc .bub small{font-size:12.5px;color:var(--sub);font-weight:600;display:flex;gap:6px;align-items:center}
 .tcc .bub small em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--acct);background:color-mix(in srgb,var(--acct) 12%,transparent);border-radius:8px;padding:1px 7px}
 .tcc .bub b{font-size:19px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;word-break:keep-all}
@@ -1011,7 +1013,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .cat .xrow .tic.sm{margin-right:2px}
 .crw{font-size:13.5px;line-height:1.45;color:var(--sgw);font-weight:600;word-break:keep-all}
 /* 오늘의 운동 */
-.tdc{background:var(--card);border-radius:26px;padding:16px 16px 14px;margin-top:12px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--hi,none),0 12px 28px -18px rgba(60,20,90,.4);--hz:var(--acct)}
+.tdc{background:var(--gc);border-radius:26px;padding:16px 16px 14px;margin-top:12px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--hi,none),0 12px 28px -18px rgba(60,20,90,.4);--hz:var(--acct)}
 .tdh{display:flex;align-items:center;justify-content:space-between}
 .tdh small{font-size:13px;font-weight:600;color:var(--sub)}
 .tdh .lk{font-size:14px;font-weight:700;color:var(--acct);min-height:36px}
@@ -1050,11 +1052,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .wsd .wr u{text-decoration:none;font-size:10.5px;color:var(--sub);font-weight:600}
 .wsd .ms{position:absolute;top:0;right:4px;color:var(--sgw);font-size:16px;line-height:1}
 .wsr.prev .wsd{background:var(--well)}.wsr.prev .wsd.off{background:transparent}
-.pcta{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--card);text-align:left;box-shadow:var(--hi,none),0 10px 24px -18px rgba(60,20,90,.4);--hz:var(--acct)}
+.pcta{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--gc);text-align:left;box-shadow:var(--hi,none),0 10px 24px -18px rgba(60,20,90,.4);--hz:var(--acct)}
 .pcta .m{flex:1;display:flex;flex-direction:column;gap:3px}.pcta .m b{font-size:17px;font-weight:800}.pcta .m small{font-size:13px;color:var(--sub);line-height:1.4;word-break:keep-all}
 .pcta .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* 해설가 */
-.talk{display:flex;align-items:flex-start;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--card);text-align:left;box-shadow:var(--hi,none),0 10px 24px -18px rgba(60,20,90,.4)}
+.talk{display:flex;align-items:flex-start;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--gc);text-align:left;box-shadow:var(--hi,none),0 10px 24px -18px rgba(60,20,90,.4)}
 #v-tp .talk{margin:4px 0 12px}
 .talk .cav,.ttoast .cav{width:36px;height:36px;flex:none;box-shadow:0 0 0 2px var(--acct)}
 .talk .m,.ttoast .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -1079,7 +1081,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .pcks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .pck{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:14px;background:var(--well);text-align:left;box-shadow:inset 0 0 0 1.5px transparent}
 .pck b{font-size:14px;font-weight:600;word-break:keep-all}
-.pck.on{box-shadow:inset 0 0 0 2px var(--acct);background:color-mix(in srgb,var(--acct) 9%,var(--card))}.pck.on b{font-weight:800}
+.pck.on{box-shadow:inset 0 0 0 2px var(--acct);background:color-mix(in srgb,var(--acct) 9%,var(--gc))}.pck.on b{font-weight:800}
 .pck:not(.on) .tic{filter:grayscale(.85);opacity:.6}
 /* 코치 상담: 한 갈래씩 */
 .pqw2{display:flex;flex-direction:column;min-height:min(620px,calc(100dvh - 210px))}
@@ -1095,7 +1097,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .pqb b{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .pqb small{font-size:13.5px;color:var(--sub);line-height:1.4;word-break:keep-all}
 .pqb:active{transform:scale(.98)}
-.pqb.on{box-shadow:inset 0 0 0 2px var(--acct);background:color-mix(in srgb,var(--acct) 9%,var(--card))}
+.pqb.on{box-shadow:inset 0 0 0 2px var(--acct);background:color-mix(in srgb,var(--acct) 9%,var(--gc))}
 .pqo.sm{gap:8px}.pqo.sm .pqb{min-height:54px;padding:9px 16px}.pqo.sm .pqb b{font-size:16px}
 .pqd{margin-top:18px}.pqn{margin-top:14px}.pqdt{margin-top:18px}
 .pqf{display:flex;justify-content:space-between;align-items:center;margin-top:16px;min-height:32px}
@@ -1157,7 +1159,7 @@ html.lvo body{overflow:hidden}
 .lvend{min-height:40px;padding:0 14px;border-radius:20px;font-size:15px;font-weight:700;color:var(--acct);background:var(--accs)}
 .lvps{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 0;padding:4px 16px 8px;scrollbar-width:none}
 .lvps::-webkit-scrollbar{display:none}
-.lvps button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--card);font-size:14.5px;font-weight:600;box-shadow:var(--hi),var(--sh1);white-space:nowrap;max-width:62vw;overflow:hidden;text-overflow:ellipsis}
+.lvps button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--gc);font-size:14.5px;font-weight:600;box-shadow:var(--hi),var(--sh1);white-space:nowrap;max-width:62vw;overflow:hidden;text-overflow:ellipsis}
 .lvps button span{min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;background:var(--accs);color:var(--acct)}
 .lvps button.on{background:var(--grad);color:#fff}
 .lvps button.on span{background:rgba(255,255,255,.28);color:#fff}
@@ -1181,18 +1183,18 @@ html.lvo body{overflow:hidden}
 .lvr.over .lrb i{background:#fff}
 .lvr.over .btn.ghost{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
 .lvr.over .btn:not(.ghost){background:#fff;color:#A8264F;text-shadow:none}
-.lvs{background:var(--card);border-radius:18px;padding:4px 8px 4px 14px;margin-bottom:12px;box-shadow:var(--hi),var(--sh1)}
+.lvs{background:var(--gc);border-radius:18px;padding:4px 8px 4px 14px;margin-bottom:12px;box-shadow:var(--hi),var(--sh1)}
 .lvsr{display:flex;align-items:center;gap:12px;min-height:48px}
 .lvsr+.lvsr{border-top:.5px solid var(--sep)}
 .lvsr .sn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;background:var(--accs);color:var(--acct);flex:none}
 .lvsr b{flex:1;font-size:17px;font-weight:700}
 .lvsr .sdel{width:40px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:var(--sub)}
 .lvsr .sdel svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.lvin{background:var(--card);border-radius:20px;padding:14px 14px 12px;box-shadow:var(--hi),var(--sh1)}
+.lvin{background:var(--gc);border-radius:20px;padding:14px 14px 12px;box-shadow:var(--hi),var(--sh1)}
 .lvn{font-size:15px;font-weight:700;color:var(--acct);margin:0 2px 10px}
 .lvf{display:grid;gap:10px}
 .lstp{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:6px;background:var(--well);border-radius:18px;padding:6px}
-.stp{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:28px;font-weight:500;line-height:1;color:var(--ink);background:var(--card);box-shadow:var(--hi),0 1px 2px rgba(18,24,40,.12)}
+.stp{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:28px;font-weight:500;line-height:1;color:var(--ink);background:var(--gc);box-shadow:var(--hi),0 1px 2px rgba(18,24,40,.12)}
 .stp:active{transform:scale(.92)}
 .lsv{display:flex;align-items:baseline;justify-content:center;gap:4px;min-width:0}
 .lsv input{width:4.4ch;min-width:0;border:0;background:transparent;text-align:right;font:inherit;font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ink);padding:0;-webkit-user-select:text;user-select:text}
@@ -1205,12 +1207,12 @@ html.lvo body{overflow:hidden}
 .lvrest .chips{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
 .lvrest .chips::-webkit-scrollbar{display:none}
 .lvrest .chips button{min-height:34px;padding:0 11px;font-size:13.5px;flex:none}
-.lvnx{padding:0 12px 0 16px;margin-top:12px;background:var(--card);border-radius:18px;box-shadow:var(--hi),var(--sh1)}
+.lvnx{padding:0 12px 0 16px;margin-top:12px;background:var(--gc);border-radius:18px;box-shadow:var(--hi),var(--sh1)}
 .lvnx .m small{font-size:12.5px;color:var(--sub)}
 .lvdone{text-align:center;margin:28px 0 22px}
 .lvdone h1{font-size:34px;font-weight:800;letter-spacing:-.03em}
 .lvdone p{margin-top:4px;font-size:16px;color:var(--sub)}
-.lvsum{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--hi),var(--sh1)}
+.lvsum{display:flex;gap:12px;align-items:flex-start;background:var(--gc);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--hi),var(--sh1)}
 .lvsum .m{display:flex;flex-direction:column;min-width:0;gap:2px}
 .lvsum .m b{font-size:16px}
 .lvsum .m small{font-size:14px;color:var(--sub)}
@@ -1220,7 +1222,7 @@ html.lvo body{overflow:hidden}
 .live>.btn{margin-top:16px}
 .grpc{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px 4px;scrollbar-width:none}
 .grpc::-webkit-scrollbar{display:none}
-.grpc button{flex:none;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:40px;background:var(--card);box-shadow:var(--hi),var(--sh1)}
+.grpc button{flex:none;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:40px;background:var(--gc);box-shadow:var(--hi),var(--sh1)}
 .grpc .gadd{color:var(--acct);font-weight:600;background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 35%,var(--sep))}
 .grph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
 .grph .btn.sm{display:inline-flex;align-items:center;gap:6px}
@@ -1279,7 +1281,7 @@ html.lvo body{overflow:hidden}
 .wkl .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sech .btn.sm{display:inline-flex;align-items:center;gap:6px;flex:none}
 .sech .btn svg{width:15px;height:15px;fill:currentColor}
-.tpt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-width:0;min-height:124px;padding:14px;border-radius:22px;background:var(--card);text-align:left;transition:transform .12s ease,box-shadow .12s ease}
+.tpt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-width:0;min-height:124px;padding:14px;border-radius:22px;background:var(--gc);text-align:left;transition:transform .12s ease,box-shadow .12s ease}
 .tph{display:flex;align-items:center;gap:8px;margin-bottom:auto;min-width:0;max-width:100%}
 .tph b{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tpv{margin-top:14px;max-width:100%;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1287,7 +1289,7 @@ html.lvo body{overflow:hidden}
 .tmore{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:10px;border-radius:16px;color:var(--sub);font-size:14px;font-weight:600}
 .tmore svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .tmore.on svg{transform:rotate(180deg)}
-.tpls{margin-top:4px;border-radius:18px;background:var(--card);overflow:hidden}
+.tpls{margin-top:4px;border-radius:18px;background:var(--gc);overflow:hidden}
 .tpgp+.tpgp{border-top:1px solid var(--sep)}
 .tpc{padding:12px 16px 2px;font-size:12.5px;font-weight:600;color:var(--sub)}
 .tpr{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 14px 0 16px;text-align:left}
@@ -1342,8 +1344,6 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 /* 창 */
 #shp{background:var(--card);background-image:linear-gradient(180deg,color-mix(in srgb,var(--acc) 7%,transparent),transparent 120px);box-shadow:inset 0 .5px 0 rgba(255,255,255,.9),0 -18px 44px -20px rgba(40,20,120,.4)}
 :root[data-theme="dark"] #shp{box-shadow:inset 0 .5px 0 rgba(255,255,255,.16),0 -18px 44px -18px rgba(0,0,10,.8)}
-.hd{background:transparent;transition:background-color .2s}
-#shp.sc .hd{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
 /* 입력 칸 · 고르는 칸 · 칩 · 스위치: 얇은 유리 */
 .inp,.lstp{background:var(--gl);box-shadow:inset 0 0 0 .5px var(--hair)}
 #shc .inp,#shc .lstp{background:var(--gl2)}
@@ -1588,21 +1588,134 @@ html.gate #bgx .stars{display:none}
 .calg .wkn{opacity:1}
 svg.tpc text.cx2{opacity:1}
 .inp::placeholder,.srch input::placeholder{color:var(--sub);opacity:.86}
-/* 창 제목: 넘겨도 네모난 띠가 보이지 않게. 창과 똑같은 바탕을 창 너비로 깔고, 아래 끝은 서서히 옅어져 글이 스며들듯 사라진다 */
-.hd{margin:0 -20px;padding:8px 20px 14px}
-#shp.sc .hd{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-/* 양옆 4픽셀은 비운다: 창 모서리가 둥글어서, 끝까지 깔면 모서리 밖으로 삐져나온다(글은 20픽셀 안쪽이라 지나가지 않는다) */
-.hd::before{content:"";position:absolute;z-index:-1;left:4px;right:4px;top:0;bottom:-12px;opacity:0;transition:opacity .2s;pointer-events:none;
- background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 7%,transparent),transparent 120px) 0 -9px/100% calc(100% + 9px) no-repeat,var(--card);
- -webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent);mask-image:linear-gradient(#000 calc(100% - 20px),transparent)}
-#shp.sc .hd::before{opacity:1}
+/* ── 10.16 유리 방울 ── 그래픽 칩이 그리는 투명한 판(.drop) 한 장을 만진 막대 위에 겹친다. 방울이 떠 있는 동안(.drp)만 진짜 단추를 감춘다(누름 · 읽어 주기는 그대로 진짜 단추가 받는다) */
+.drop{position:fixed;left:0;top:0;z-index:30;display:none;pointer-events:none;transform-origin:50% 50%}
+#nav.drp .in,.seg.drp>*{opacity:0}
+#nav.drp .lens,.seg.drp>.slens{transition:none!important}
+/* 고르는 칸도 아래 막대와 같은 알약 모양: 떠오른 방울과 모양이 이어진다 */
+.seg,.calbar .seg{border-radius:999px;--lr:999px}
+.seg button,.calbar .seg button{border-radius:999px}
+.seg,.seg>button{touch-action:pan-y}
+.seg>button{transition:color .25s}
+.seg>button:active{transform:none}
+
+/* ═════ 11.0 배경 네 장과 맑은 유리 ═════
+   화면 전체가 그림 한 장(#bgx .wall)이고, 그 위에 카드 · 막대 · 창이 맑은 유리로 떠 있다. 오늘 화면의 따로 잘린 하늘 판은 없앴다(둥근 경계에서 끊겨 보였다).
+   배경은 '오르다'의 높이 순서다: 산(해 질 녘) → 구름 위(아침) → 오로라 → 우주. 모두 계산해서 그린 그림이라 가져온 사진은 없다
+   유리: 뒤가 또렷이 비치고(거의 흐리지 않음), 테두리에 빛이 맺히고(왼쪽 위 · 오른쪽 아래), 밑에 그림자가 져서 배경에서 떠 보인다 */
+:root{--gc:var(--gl);--halo:var(--card);--up:#1E9E46}
+:root[data-theme="dark"]{--up:#6BF0A6;--sigt:#FFB7BF}
+:root[data-bg]{
+ --bgg:none;--gc:var(--gl);
+ --well:rgba(255,255,255,.075);--fill:rgba(255,255,255,.12);--sep:rgba(255,255,255,.15);--line:rgba(255,255,255,.115);--gl2:rgba(255,255,255,.075);--hair:rgba(255,255,255,.15);--accs:rgba(125,242,207,.2);
+ --gl:rgba(255,255,255,.045);--dim:.58;--shg:rgba(10,12,24,.34);--shd:.66;--halo:rgba(6,8,18,.5);
+ --bf:blur(2.5px) saturate(1.45) brightness(var(--dim));
+ --rim:inset .9px .9px .5px -.4px rgba(255,255,255,.82),inset -.9px -.9px .5px -.4px rgba(255,255,255,.44),inset 0 0 0 .5px rgba(255,255,255,.13),inset 5px 6px 14px -9px rgba(255,255,255,.42),inset -5px -6px 14px -9px rgba(255,255,255,.22);
+ --sh1:0 0 0 .5px rgba(0,0,0,.30),0 3px 7px -2px rgba(0,0,0,.34),0 18px 34px -12px rgba(0,0,0,.62)}
+:root[data-bg="space"]{--bg:#000;--card:#0C0F1C;--ink:#FFF;--sub:#C6CCE2;--wall:url(bg/space.webp)}
+:root[data-bg="aurora"]{--bg:#05120F;--card:#0A2322;--ink:#FFF;--sub:#D6EAE4;--dim:.60;--back:.26;--shg:rgba(4,20,20,.34);--shd:.60;--halo:rgba(2,20,18,.5);--wall:url(bg/aurora.webp)}
+:root[data-bg="dusk"]{--bg:#1B1033;--card:#2A1846;--ink:#FFF;--sub:#EFE4FA;--dim:.55;--back:.3;--shg:rgba(32,14,56,.36);--shd:.58;--halo:rgba(34,14,56,.5);--wall:url(bg/dusk.webp)}
+:root[data-bg="cloud"]{--bg:#A9C1E2;--card:#F1F6FF;--ink:#0C1430;--sub:#1D2A4C;--on:#FFF;--now:#FFC53D;--nowt:#3A2905;--sigt:#8E0A2C;--up:#0A5A27;--c1t:#863B00;--c2t:#3937A4;--c3t:#125A28;--c4t:#005364;--c5t:#9C0014;--c6t:#9C0B2E;--c7t:#624A00;--c8t:#3E3E45;
+ --well:rgba(255,255,255,.44);--fill:rgba(255,255,255,.52);--sep:rgba(30,50,100,.2);--line:rgba(30,50,100,.17);--gl2:rgba(255,255,255,.42);--hair:rgba(255,255,255,.62);--accs:rgba(82,66,220,.15);--acct:#2F21B0;
+ --gl:rgba(255,255,255,.33);--dim:1.08;--shg:rgba(238,245,255,.44);--shd:1.05;--halo:rgba(255,255,255,.72);
+ --rim:inset 1px 1px .6px -.4px #fff,inset -1px -1px .6px -.4px rgba(255,255,255,.92),inset 0 0 0 .5px rgba(255,255,255,.52),inset 6px 7px 15px -9px rgba(255,255,255,.95),inset -5px -6px 14px -9px rgba(255,255,255,.6);
+ --sh1:0 0 0 .5px rgba(30,50,110,.16),0 3px 7px -3px rgba(30,50,110,.26),0 18px 32px -14px rgba(30,50,110,.46);--wall:url(bg/cloud.webp)}
+@media (min-aspect-ratio:62/100){:root[data-bg="space"]{--wall:url(bg/space-w.webp)}:root[data-bg="aurora"]{--wall:url(bg/aurora-w.webp)}:root[data-bg="dusk"]{--wall:url(bg/dusk-w.webp)}:root[data-bg="cloud"]{--wall:url(bg/cloud-w.webp)}}
+:root[data-bg] body::before,:root[data-bg] body::after{display:none}
+:root[data-bg] #bgx>i{display:none}
+#bgx .wall{position:absolute;inset:0;background:var(--wall) 50% 100%/cover no-repeat}
+/* 기록한 날의 별은 금빛(그림 속 별은 흰빛이라 섞이지 않는다) */
+:root[data-bg] #bgx .stars svg{stroke:#FFDF9E}
+:root[data-bg] #bgx .stars .tw{background:radial-gradient(circle,#FFF3D2 0 11%,rgba(255,223,158,.4) 27%,rgba(255,223,158,0) 64%)}
+/* 배경이 한 걸음 물러난다: 오늘은 배경이 주인공, 글이 많은 화면(달력 · 운동 · 종목)에선 조금 어둡게 해 글이 또렷하다 */
+#bgx::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .4s ease}
+:root[data-bg][data-theme="dark"][data-tab="cal"] #bgx::after,:root[data-bg][data-theme="dark"][data-tab="rec"] #bgx::after{opacity:var(--back,.2)}
+:root[data-bg="cloud"] #bgx::after{opacity:1;background:linear-gradient(rgba(28,58,122,.62),rgba(28,58,122,.4) 38px,rgba(28,58,122,0) 74px)}
+#bgx .wall.pv{transition:opacity .6s ease}
+#bgx .wall.pv.out{opacity:0}
+#bgx .mtn{left:0;top:0;bottom:0;width:100%;height:100%}#bgx .mtn .mr{fill:none;stroke:none}
+/* 배경 위에 바로 놓인 글: 옅은 그늘로 띄운다 */
+:root[data-bg][data-theme="dark"] #app,:root[data-bg][data-theme="dark"] #live{text-shadow:0 0 1px rgba(0,0,0,.42),0 1px 3px rgba(0,0,0,.5),0 0 11px rgba(0,0,0,.34)}
+:root[data-bg] .btn:not(.ghost):not(.warn),:root[data-bg] .on,:root[data-bg] .tag.inv,:root[data-bg] .cdy .dn{text-shadow:none}
+/* 유리 카드 */
+main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.wkl,.lvr,.sky .nowc,.wxc,.tevb{background:var(--gl);-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf);box-shadow:var(--rim),var(--sh1)}
+.ddc{box-shadow:inset 3px 0 0 var(--dc,transparent),var(--rim),var(--sh1)}
+:root[data-bg][data-theme="dark"] .tpt{background:radial-gradient(95% 105% at 100% 100%,color-mix(in srgb,var(--ic,var(--acc)) 24%,transparent),transparent 72%),var(--gl)}
+/* 배경 위에 바로 놓인 나머지 칸(브리핑 · 수업 머리 · 운동하면서 적기 · 숫자 칸 …)도 같은 유리 */
+:root[data-bg] :is(#tpb,.dtb)>:is(.brf,.lpr,.stc,.rsug,.tdc,.tmr,.cstr,.empty),:root[data-bg] :is(#tpb,.dtb)>.tiles>.tile,:root[data-bg] :is(#tpb,.dtb)>:is(.imp,.ins)>li,:root[data-bg] .live .lvps button:not(.on),:root[data-bg] .live :is(.lvin,.lvs,.lvnx,.lvsum),:root[data-bg] main .btn.ghost,:root[data-bg] main .btn.warn{background:var(--gl);-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf);box-shadow:var(--rim),var(--sh1)}
+/* 유리 안의 칸: 한 겹만 밝게(겹쳐 흐리지 않는다) */
+.gl .gl,.gl .ql,#tpb .imp li,#tpb .ins li,#tpb .gl .way,.ccard .ccard,#shc .ql,#shc .ccard,#shc .chart,#shc .gl,#shc .thc,:root[data-bg] main :is(.gl,.ql,.ccard,.rtc,.nowc) .btn.ghost{background:var(--gl2);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 .5px var(--hair)}
+/* 오늘: 하늘 판을 없애고 배경 하나로 잇는다 */
+:root[data-bg] .sky{background:none;box-shadow:none;border-radius:0;overflow:visible}
+:root[data-bg] .sky>.wxl{display:none}
+:root[data-bg] .sky .nrow+.nrow{border-top-color:var(--sep)}
+:root[data-bg] .sky .tag.inv,:root[data-bg] .sky .btn.sm{background:#fff;color:#14122B}
+/* 고르는 칸: 눌린 홈이 아니라 떠 있는 유리 막대 */
+:root[data-bg] .seg,:root[data-bg] .sky .seg{background:var(--gl2);-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf);box-shadow:var(--rim),0 0 0 .5px rgba(0,0,0,.28),0 8px 18px -10px rgba(0,0,0,.5)}
+:root[data-bg] #shc .seg{-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-bg] .seg>.slens,:root[data-bg] .sky .seg>.slens,:root[data-bg] #nav .lens{background:rgba(255,255,255,.12);box-shadow:inset .8px .8px .4px -.3px rgba(255,255,255,.7),inset -.8px -.8px .4px -.3px rgba(255,255,255,.36),inset 0 0 0 .5px rgba(255,255,255,.12)}
+:root[data-bg] .seg button.on,:root[data-bg] .sky .seg button.on,:root[data-bg] .sky .seg button.hl{color:var(--acct)}
+/* 아래 막대 */
+:root[data-bg] #nav,:root[data-bg] #nav.ov{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(3px) saturate(1.5) brightness(.8);backdrop-filter:blur(3px) saturate(1.5) brightness(.8);box-shadow:var(--rim),var(--sh1)}
+:root[data-bg] #nav.ov{background:var(--shg);-webkit-backdrop-filter:blur(7px) saturate(1.5) brightness(.62);backdrop-filter:blur(7px) saturate(1.5) brightness(.62)}
+:root[data-bg] .ib.dot::after,:root[data-bg] #nav button.dot::after{box-shadow:none}
+/* 창: 뒤 화면은 잠시 비우고, 배경만 비치는 유리 한 장이 올라온다 */
+#sheet{background:none}
+:root[data-bg] #shp{background:var(--shg);-webkit-backdrop-filter:blur(7px) saturate(1.5) brightness(var(--shd));backdrop-filter:blur(7px) saturate(1.5) brightness(var(--shd));box-shadow:inset 0 1px .6px -.3px rgba(255,255,255,.75),inset 0 0 0 .5px rgba(255,255,255,.13),inset 0 10px 24px -14px rgba(255,255,255,.3),0 -20px 50px -18px rgba(0,0,0,.7)}
+#app,#nav{transition:opacity .2s ease}
+html.sho #app,html.sho #nav,html.sho .lbar{opacity:0}
+html.lvo #app,html.lvo #nav{visibility:hidden}
+:root[data-bg] .live{background:none}
+:root[data-bg] .live.rdone{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+:root[data-bg] #modal .mb{background:color-mix(in srgb,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--rim),var(--sh1)}
+:root[data-bg] .ttoast,:root[data-bg] .lvr:not(.over){background:color-mix(in srgb,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--rim),var(--sh1)}
+:root[data-bg] .lbar:not(.over){background:var(--shg);-webkit-backdrop-filter:blur(8px) saturate(1.5) brightness(var(--shd));backdrop-filter:blur(8px) saturate(1.5) brightness(var(--shd));box-shadow:var(--rim),var(--sh1)}
+/* 년 보기: 액자 위아래는 색을 덧칠하지 않고 내용이 옅어지게 */
+:root[data-bg] .yframe::before,:root[data-bg] .yframe::after{display:none}
+:root[data-bg] .mapw{-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+:root[data-bg] .dv .rtx span{background:none}
+:root[data-bg] .mapw .yr{width:max-content;margin:0 auto 8px;padding:5px 18px 6px;border-radius:999px;top:0}
+:root[data-bg] .mapw .yr.st{background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:var(--rim),0 6px 14px -8px rgba(0,0,0,.5)}
+svg.tpc text.co,svg.tpc text.cv{stroke:var(--halo)}
+.toast{color:#14122B}
+:root[data-bg] .tag.inv,:root[data-bg] .wks button.on,:root[data-bg] .wks button.on span,:root[data-bg] .cdy.sel .dn,:root[data-bg] .ctone.in button.on{color:#14122B}
+/* 구름 위(밝은 배경): 글은 짙은 남색, 유리는 흰빛 */
+:root[data-bg="cloud"]{--grad:linear-gradient(135deg,#5B3CDE,#3557D2);--btn:linear-gradient(135deg,rgba(88,58,220,.96),rgba(50,84,208,.96));--c2:#7472EC}
+:root[data-bg="cloud"] .mapg .ym .yd i.dd{color:#0C1430}
+:root[data-bg="cloud"] #sbar{background:linear-gradient(rgba(58,96,158,.72),rgba(58,96,158,.4));-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+:root[data-bg="cloud"] .sky,:root[data-bg="cloud"] .sky :is(h1,.qm,.ib,.sysl,.seg button,.fine,.nrow small),:root[data-bg="cloud"] .wxc,:root[data-bg="cloud"] .tevb{color:var(--ink);text-shadow:none}
+:root[data-bg="cloud"] .sky .seg button.on,:root[data-bg="cloud"] .sky .seg button.hl{color:var(--acct)}
+:root[data-bg="cloud"] .sky :is(.dclk,.dnum.mj,.lbn,.ep){fill:var(--ink)}:root[data-bg="cloud"] .sky :is(.dsub,.dnum,.lbt){fill:var(--sub)}:root[data-bg="cloud"] .sky .lb.done .lbn{fill:var(--sub)}
+:root[data-bg="cloud"] .sky .trk{stroke:rgba(16,25,54,.42)}:root[data-bg="cloud"] .sky .dtk{stroke:rgba(16,25,54,.36)}:root[data-bg="cloud"] .sky .dtk.mj{stroke:rgba(16,25,54,.72)}:root[data-bg="cloud"] .sky .lead{stroke:rgba(16,25,54,.45)}
+:root[data-bg="cloud"] .sky .qp{stroke:var(--ink)}:root[data-bg="cloud"] .sky .qp.done{fill:var(--ink)}:root[data-bg="cloud"] .rng{stroke:var(--ink)}
+:root[data-bg="cloud"] .sky .hand line{stroke:#B35C00}:root[data-bg="cloud"] .sky .hand circle{fill:#B35C00}
+:root[data-bg="cloud"] .sky .tag{background:rgba(16,25,54,.13);color:var(--ink)}:root[data-bg="cloud"] .sky .tag.inv,:root[data-bg="cloud"] .sky .btn.sm{background:var(--ink);color:#fff}
+:root[data-bg="cloud"] :is(.seg,.sky .seg)>.slens,:root[data-bg="cloud"] #nav .lens{background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 .5px #fff,0 4px 12px -5px rgba(30,50,110,.4)}
+:root[data-bg="cloud"] #nav{background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(3px) saturate(1.5) brightness(1.06);backdrop-filter:blur(3px) saturate(1.5) brightness(1.06)}
+:root[data-bg="cloud"] #nav.ov{background:rgba(240,246,255,.5);-webkit-backdrop-filter:blur(8px) saturate(1.5) brightness(1.06);backdrop-filter:blur(8px) saturate(1.5) brightness(1.06)}
+:root[data-bg="cloud"] #nav button{text-shadow:none;color:var(--ink)}:root[data-bg="cloud"] #nav button.on,:root[data-bg="cloud"] #nav button.hl{color:var(--acct)}:root[data-bg="cloud"] #nav button svg{filter:none}
+:root[data-bg="cloud"] #shp{box-shadow:inset 0 1px .6px -.2px #fff,inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 12px 26px -14px rgba(255,255,255,.95),0 -20px 50px -18px rgba(30,50,110,.45)}
+:root[data-bg="cloud"] :is(.tag.inv,.wks button.on,.wks button.on span,.cdy.sel .dn,.ctone.in button.on),:root[data-bg="cloud"] .toast{color:#fff}
+/* 일부러 흐린 글(지난 날 · 다른 달 · 아직 안 온 날): 유리 위에선 조금 덜 흐리게 */
+:root[data-bg] .ym.past{opacity:1}:root[data-bg] .ym.past>b{opacity:.8}:root[data-bg] .ym .yd i.pa,:root[data-bg] .ym.past .yd i.pa{opacity:.74}:root[data-bg] .ym .yd i.dd.pa{opacity:1}:root[data-bg] .cdy.out .dn{opacity:.95}:root[data-bg] .cdy.out.sun .dn{opacity:1}:root[data-bg] .bc.dim{opacity:.84}
+/* 숫자가 빽빽한 달력은 뒤를 조금 더 어둡게 */
+:root[data-bg][data-theme="dark"] :is(.calg,.yframe){-webkit-backdrop-filter:blur(2.5px) saturate(1.45) brightness(.42);backdrop-filter:blur(2.5px) saturate(1.45) brightness(.42)}
+/* 배경 고르기 */
+.bgp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bgp button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--sub)}
+.bgp i{position:relative;display:block;width:100%;aspect-ratio:10/17;border-radius:18px;background:var(--th) 50% 100%/cover;box-shadow:var(--rim),0 8px 18px -8px rgba(0,0,0,.6);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.bgp button.on{color:var(--ink)}
+.bgp button.on i{box-shadow:0 0 0 2.5px var(--acct),0 8px 18px -8px rgba(0,0,0,.6)}
+.bgp button.on i::after{content:"";position:absolute;right:7px;bottom:7px;width:20px;height:20px;border-radius:50%;background:var(--acct) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1430' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.6 3.6 7.4-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.bgp button:active i{transform:scale(.95)}
+@media (prefers-reduced-transparency:reduce){:root[data-bg]{--gl:var(--card);--gl2:var(--fill);--bf:none}:root[data-bg] #shp,:root[data-bg] #nav,:root[data-bg] #nav.ov{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}#bgx{display:block}}
 
 </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><svg class="splart" viewBox="-300 -300 600 600"><path class="c" d="M31.6 1.5C31.7 2.7 31.7 3.9 31.7 5.1C31.6 6.3 31.5 7.5 31.3 8.7C31.1 9.9 30.9 11.1 30.5 12.3C30.2 13.4 29.7 14.6 29.2 15.7C28.8 16.7 28.2 17.8 27.6 18.8C27.0 19.8 26.4 20.8 25.7 21.8C25.0 22.7 24.2 23.6 23.4 24.5C22.7 25.3 21.9 26.1 21.0 26.9C20.2 27.6 19.3 28.3 18.4 29.0C17.4 29.6 16.5 30.3 15.5 30.8C14.6 31.3 13.6 31.8 12.6 32.3C11.6 32.7 10.6 33.1 9.5 33.4C8.5 33.7 7.4 34.0 6.4 34.2C5.3 34.4 4.3 34.6 3.2 34.7C2.1 34.8 1.1 34.8 0.0 34.8C-1.1 34.8 -2.1 34.7 -3.2 34.6C-4.3 34.5 -5.3 34.3 -6.4 34.0C-7.4 33.8 -8.4 33.5 -9.4 33.1C-10.4 32.7 -11.4 32.3 -12.4 31.8C-13.4 31.4 -14.3 30.8 -15.2 30.2C-16.2 29.7 -17.0 29.0 -17.9 28.4C-18.8 27.7 -19.6 27.0 -20.5 26.2C-21.3 25.5 -22.1 24.7 -22.8 23.9C-23.6 23.0 -24.3 22.2 -25.0 21.3C-25.7 20.4 -26.3 19.4 -26.9 18.4C-27.5 17.4 -28.0 16.4 -28.5 15.3C-28.9 14.2 -29.3 13.1 -29.7 12.0C-30.0 10.9 -30.3 9.7 -30.5 8.5C-30.6 7.4 -30.8 6.2 -30.8 5.0C-30.9 3.9 -30.9 2.7 -30.9 1.5C-30.9 0.3 -30.8 -0.8 -30.7 -2.0C-30.6 -3.2 -30.4 -4.3 -30.2 -5.5C-30.0 -6.6 -29.8 -7.8 -29.5 -8.9C-29.2 -10.1 -28.9 -11.2 -28.5 -12.3C-28.1 -13.4 -27.6 -14.5 -27.2 -15.6C-26.7 -16.6 -26.1 -17.7 -25.5 -18.6C-24.9 -19.6 -24.2 -20.6 -23.5 -21.5C-22.8 -22.4 -22.0 -23.3 -21.2 -24.1C-20.4 -24.9 -19.5 -25.7 -18.6 -26.4C-17.7 -27.1 -16.8 -27.7 -15.8 -28.3C-14.9 -28.9 -13.9 -29.4 -12.8 -29.9C-11.8 -30.3 -10.8 -30.7 -9.7 -31.1C-8.7 -31.4 -7.6 -31.6 -6.5 -31.8C-5.4 -32.0 -4.3 -32.1 -3.3 -32.2C-2.2 -32.3 -1.1 -32.2 -0.0 -32.2C1.1 -32.1 2.2 -31.9 3.2 -31.8C4.3 -31.6 5.3 -31.3 6.3 -31.0C7.4 -30.7 8.4 -30.4 9.4 -30.0C10.4 -29.6 11.4 -29.2 12.3 -28.7C13.3 -28.2 14.2 -27.7 15.2 -27.1C16.1 -26.5 17.0 -25.9 17.8 -25.2C18.6 -24.5 19.5 -23.8 20.2 -23.0C21.0 -22.2 21.7 -21.4 22.4 -20.5C23.1 -19.7 23.8 -18.8 24.4 -17.8C25.0 -16.9 25.6 -15.9 26.1 -14.9C26.7 -14.0 27.2 -13.0 27.7 -11.9C28.2 -10.9 28.6 -9.8 29.0 -8.8C29.4 -7.7 29.8 -6.6 30.2 -5.5C30.5 -4.4 30.8 -3.2 31.0 -2.1C31.3 -0.9 31.5 0.3 31.6 1.5Z"/><path class="c t" d="M43.4 4.0C43.4 5.7 43.2 7.4 43.0 9.1C42.8 10.8 42.4 12.5 42.0 14.1C41.5 15.7 41.0 17.3 40.4 18.9C39.8 20.4 39.1 21.9 38.4 23.4C37.6 24.8 36.8 26.2 35.9 27.6C35.0 28.9 34.1 30.2 33.1 31.4C32.2 32.6 31.1 33.8 30.1 34.8C29.0 35.9 27.9 37.0 26.8 37.9C25.7 38.9 24.6 39.9 23.4 40.7C22.2 41.6 21.1 42.4 19.9 43.2C18.7 44.0 17.4 44.8 16.2 45.5C14.9 46.2 13.7 46.8 12.4 47.4C11.1 48.0 9.7 48.5 8.4 48.9C7.0 49.3 5.6 49.6 4.2 49.9C2.8 50.1 1.4 50.2 0.0 50.2C-1.4 50.2 -2.8 50.1 -4.2 49.9C-5.6 49.7 -7.0 49.3 -8.4 49.0C-9.8 48.6 -11.1 48.1 -12.4 47.5C-13.7 47.0 -15.0 46.4 -16.3 45.7C-17.6 45.1 -18.8 44.4 -20.1 43.6C-21.3 42.8 -22.5 42.0 -23.7 41.2C-24.9 40.3 -26.1 39.4 -27.2 38.4C-28.3 37.4 -29.4 36.3 -30.5 35.2C-31.5 34.1 -32.5 32.8 -33.4 31.6C-34.3 30.3 -35.1 28.9 -35.8 27.5C-36.5 26.1 -37.2 24.6 -37.7 23.1C-38.3 21.6 -38.8 20.0 -39.2 18.5C-39.6 16.9 -40.0 15.3 -40.3 13.7C-40.6 12.1 -40.8 10.5 -41.0 8.9C-41.2 7.3 -41.3 5.6 -41.4 4.0C-41.5 2.4 -41.5 0.7 -41.4 -0.9C-41.4 -2.6 -41.2 -4.3 -41.0 -5.9C-40.8 -7.5 -40.5 -9.2 -40.2 -10.8C-39.8 -12.4 -39.3 -14.0 -38.8 -15.6C-38.2 -17.1 -37.6 -18.7 -36.9 -20.1C-36.2 -21.6 -35.4 -23.0 -34.5 -24.4C-33.6 -25.8 -32.7 -27.1 -31.6 -28.3C-30.6 -29.5 -29.5 -30.7 -28.4 -31.7C-27.2 -32.8 -26.0 -33.8 -24.7 -34.6C-23.5 -35.5 -22.1 -36.3 -20.8 -36.9C-19.4 -37.6 -18.0 -38.1 -16.6 -38.5C-15.3 -39.0 -13.8 -39.3 -12.4 -39.6C-11.0 -39.8 -9.6 -40.0 -8.2 -40.1C-6.8 -40.2 -5.4 -40.3 -4.1 -40.3C-2.7 -40.3 -1.4 -40.3 -0.0 -40.2C1.4 -40.1 2.7 -40.1 4.0 -39.9C5.4 -39.8 6.7 -39.6 8.1 -39.4C9.4 -39.2 10.8 -38.9 12.1 -38.5C13.4 -38.2 14.8 -37.7 16.1 -37.2C17.4 -36.7 18.7 -36.1 19.9 -35.3C21.2 -34.6 22.4 -33.8 23.6 -33.0C24.7 -32.1 25.9 -31.1 27.0 -30.1C28.0 -29.1 29.1 -28.0 30.1 -26.9C31.1 -25.8 32.1 -24.6 33.1 -23.3C34.0 -22.1 35.0 -20.8 35.8 -19.5C36.7 -18.2 37.6 -16.8 38.3 -15.4C39.1 -13.9 39.8 -12.5 40.5 -10.9C41.1 -9.4 41.7 -7.8 42.1 -6.1C42.5 -4.5 42.9 -2.8 43.1 -1.1C43.3 0.6 43.4 2.3 43.4 4.0Z"/><path class="c" d="M54.8 7.5C54.6 9.7 54.4 12.0 54.0 14.2C53.6 16.4 53.1 18.5 52.5 20.7C51.9 22.8 51.2 24.8 50.4 26.8C49.6 28.8 48.7 30.8 47.7 32.6C46.7 34.5 45.7 36.3 44.6 38.0C43.5 39.7 42.3 41.4 41.1 43.0C40.0 44.6 38.8 46.1 37.5 47.7C36.3 49.2 35.1 50.7 33.8 52.1C32.5 53.6 31.3 55.0 29.9 56.4C28.6 57.8 27.2 59.2 25.8 60.4C24.3 61.7 22.8 62.9 21.2 64.0C19.7 65.0 18.0 66.0 16.3 66.8C14.6 67.6 12.8 68.3 11.0 68.7C9.2 69.2 7.4 69.5 5.5 69.6C3.7 69.7 1.8 69.7 0.0 69.5C-1.8 69.4 -3.6 69.0 -5.4 68.7C-7.2 68.3 -9.0 67.8 -10.7 67.3C-12.5 66.8 -14.2 66.2 -15.9 65.6C-17.6 64.9 -19.3 64.2 -21.0 63.4C-22.7 62.7 -24.4 61.9 -26.0 60.9C-27.7 60.0 -29.3 59.0 -30.9 57.8C-32.5 56.7 -34.1 55.5 -35.5 54.1C-37.0 52.8 -38.5 51.3 -39.8 49.8C-41.1 48.2 -42.4 46.6 -43.6 44.8C-44.8 43.1 -45.9 41.3 -46.9 39.4C-47.9 37.5 -48.9 35.6 -49.7 33.6C-50.6 31.6 -51.4 29.5 -52.1 27.4C-52.7 25.3 -53.3 23.1 -53.8 21.0C-54.3 18.8 -54.7 16.5 -54.9 14.3C-55.2 12.0 -55.3 9.8 -55.3 7.5C-55.3 5.2 -55.2 3.0 -55.0 0.7C-54.7 -1.5 -54.4 -3.8 -53.9 -6.0C-53.5 -8.2 -52.9 -10.4 -52.3 -12.5C-51.6 -14.6 -50.9 -16.7 -50.0 -18.7C-49.2 -20.7 -48.2 -22.7 -47.2 -24.6C-46.2 -26.5 -45.0 -28.3 -43.8 -30.0C-42.5 -31.7 -41.2 -33.3 -39.8 -34.8C-38.3 -36.2 -36.8 -37.6 -35.2 -38.8C-33.6 -39.9 -32.0 -41.0 -30.3 -41.9C-28.6 -42.8 -26.9 -43.6 -25.2 -44.3C-23.4 -45.0 -21.7 -45.6 -20.0 -46.1C-18.3 -46.7 -16.6 -47.1 -15.0 -47.6C-13.3 -48.1 -11.7 -48.5 -10.0 -49.0C-8.4 -49.4 -6.8 -49.9 -5.1 -50.3C-3.4 -50.7 -1.7 -51.1 -0.0 -51.4C1.7 -51.8 3.5 -52.1 5.3 -52.2C7.1 -52.4 8.9 -52.5 10.7 -52.4C12.6 -52.3 14.4 -52.1 16.3 -51.7C18.1 -51.3 19.9 -50.7 21.7 -50.0C23.5 -49.4 25.3 -48.5 27.0 -47.6C28.7 -46.6 30.4 -45.5 32.0 -44.3C33.6 -43.2 35.2 -41.9 36.7 -40.5C38.2 -39.1 39.7 -37.6 41.1 -36.0C42.5 -34.4 43.8 -32.7 45.1 -30.9C46.3 -29.2 47.5 -27.3 48.5 -25.4C49.5 -23.4 50.5 -21.4 51.3 -19.3C52.1 -17.2 52.7 -15.0 53.3 -12.8C53.8 -10.6 54.2 -8.4 54.5 -6.1C54.8 -3.9 55.0 -1.6 55.0 0.7C55.1 3.0 55.0 5.3 54.8 7.5Z"/><path class="c t" d="M67.9 12.0C67.7 14.9 67.4 17.8 67.0 20.6C66.5 23.4 65.8 26.2 65.1 28.9C64.3 31.6 63.3 34.2 62.3 36.8C61.3 39.3 60.2 41.8 59.1 44.2C57.9 46.7 56.7 49.0 55.5 51.3C54.3 53.7 53.1 56.0 51.9 58.3C50.7 60.6 49.5 62.9 48.1 65.1C46.8 67.4 45.5 69.6 44.0 71.8C42.6 73.9 41.0 76.0 39.3 78.0C37.6 79.9 35.8 81.8 33.8 83.4C31.9 85.0 29.8 86.4 27.7 87.6C25.5 88.7 23.2 89.7 20.9 90.4C18.7 91.2 16.3 91.7 14.0 92.0C11.6 92.4 9.3 92.5 6.9 92.6C4.6 92.7 2.3 92.6 0.0 92.5C-2.3 92.4 -4.6 92.1 -6.9 91.9C-9.2 91.6 -11.4 91.3 -13.7 90.8C-16.0 90.4 -18.3 89.9 -20.6 89.3C-22.9 88.6 -25.2 87.9 -27.4 87.1C-29.7 86.2 -32.0 85.2 -34.2 84.0C-36.5 82.9 -38.7 81.6 -40.9 80.2C-43.0 78.8 -45.2 77.2 -47.2 75.5C-49.3 73.8 -51.3 71.9 -53.2 69.9C-55.2 67.9 -57.0 65.7 -58.7 63.4C-60.4 61.1 -62.0 58.7 -63.4 56.1C-64.9 53.5 -66.1 50.8 -67.2 48.0C-68.2 45.2 -69.0 42.2 -69.6 39.2C-70.3 36.3 -70.7 33.2 -70.9 30.2C-71.1 27.1 -71.1 24.0 -70.9 21.0C-70.8 18.0 -70.5 15.0 -70.1 12.0C-69.7 9.0 -69.1 6.1 -68.5 3.3C-68.0 0.4 -67.3 -2.4 -66.6 -5.2C-65.8 -8.0 -65.0 -10.7 -64.1 -13.4C-63.1 -16.0 -62.1 -18.6 -61.0 -21.1C-59.8 -23.6 -58.6 -26.0 -57.1 -28.3C-55.7 -30.6 -54.2 -32.7 -52.5 -34.7C-50.9 -36.7 -49.0 -38.6 -47.2 -40.3C-45.4 -42.0 -43.5 -43.5 -41.6 -44.9C-39.7 -46.4 -37.7 -47.7 -35.8 -49.0C-34.0 -50.3 -32.1 -51.6 -30.2 -52.9C-28.4 -54.1 -26.6 -55.4 -24.7 -56.7C-22.9 -58.1 -21.1 -59.4 -19.2 -60.8C-17.3 -62.1 -15.3 -63.5 -13.3 -64.7C-11.2 -66.0 -9.1 -67.2 -6.9 -68.2C-4.7 -69.3 -2.4 -70.2 -0.0 -70.9C2.4 -71.6 4.8 -72.1 7.3 -72.4C9.8 -72.6 12.3 -72.7 14.9 -72.5C17.4 -72.2 19.9 -71.8 22.4 -71.1C24.9 -70.4 27.4 -69.5 29.7 -68.4C32.1 -67.3 34.5 -66.0 36.7 -64.5C38.9 -63.0 41.1 -61.3 43.2 -59.5C45.2 -57.6 47.1 -55.6 48.9 -53.4C50.7 -51.2 52.3 -48.9 53.8 -46.4C55.3 -44.0 56.7 -41.4 57.9 -38.8C59.1 -36.2 60.2 -33.4 61.1 -30.7C62.1 -28.0 62.9 -25.2 63.7 -22.4C64.4 -19.6 65.1 -16.7 65.6 -13.9C66.2 -11.0 66.7 -8.2 67.1 -5.3C67.4 -2.5 67.7 0.4 67.9 3.3C68.0 6.2 68.0 9.1 67.9 12.0Z"/><path class="c" d="M84.8 17.5C84.6 21.2 84.1 24.9 83.4 28.4C82.7 32.0 81.8 35.6 80.8 39.0C79.9 42.5 78.8 45.8 77.6 49.1C76.5 52.5 75.4 55.7 74.2 59.0C73.0 62.2 71.8 65.4 70.5 68.6C69.3 71.8 68.0 75.0 66.6 78.1C65.1 81.2 63.7 84.3 62.0 87.2C60.3 90.2 58.4 93.0 56.4 95.7C54.4 98.3 52.2 100.8 49.9 103.0C47.5 105.3 45.0 107.3 42.4 109.1C39.8 110.8 37.1 112.4 34.4 113.8C31.6 115.1 28.8 116.3 26.0 117.3C23.2 118.3 20.3 119.1 17.4 119.9C14.6 120.6 11.7 121.2 8.8 121.7C5.9 122.2 2.9 122.6 0.0 122.8C-2.9 123.1 -5.9 123.2 -8.9 123.1C-11.9 123.1 -14.9 122.9 -18.0 122.5C-21.0 122.1 -24.1 121.6 -27.1 120.9C-30.2 120.2 -33.2 119.3 -36.3 118.3C-39.4 117.2 -42.4 116.0 -45.5 114.6C-48.5 113.1 -51.6 111.5 -54.5 109.7C-57.4 107.8 -60.4 105.7 -63.1 103.4C-65.8 101.0 -68.5 98.4 -70.8 95.5C-73.2 92.7 -75.4 89.5 -77.2 86.1C-79.0 82.7 -80.5 79.1 -81.7 75.3C-82.9 71.6 -83.7 67.6 -84.3 63.6C-84.9 59.7 -85.0 55.6 -85.1 51.7C-85.1 47.7 -84.9 43.7 -84.6 39.8C-84.3 36.0 -83.8 32.2 -83.3 28.4C-82.9 24.7 -82.4 21.1 -81.9 17.5C-81.3 13.9 -80.8 10.4 -80.3 6.9C-79.7 3.4 -79.1 -0.1 -78.3 -3.5C-77.6 -6.9 -76.8 -10.2 -75.8 -13.5C-74.8 -16.8 -73.7 -20.0 -72.4 -23.1C-71.1 -26.2 -69.6 -29.2 -68.0 -32.1C-66.4 -35.0 -64.7 -37.7 -62.9 -40.3C-61.2 -43.0 -59.3 -45.5 -57.5 -48.0C-55.6 -50.5 -53.7 -53.0 -51.9 -55.4C-50.0 -57.9 -48.1 -60.3 -46.2 -62.8C-44.2 -65.2 -42.3 -67.7 -40.2 -70.1C-38.2 -72.6 -36.1 -75.1 -33.8 -77.4C-31.5 -79.7 -29.1 -82.0 -26.5 -84.1C-24.0 -86.2 -21.3 -88.1 -18.4 -89.8C-15.6 -91.5 -12.6 -92.9 -9.5 -94.0C-6.4 -95.2 -3.2 -96.0 -0.0 -96.6C3.2 -97.1 6.6 -97.4 9.8 -97.3C13.1 -97.2 16.5 -96.8 19.7 -96.1C23.0 -95.4 26.2 -94.4 29.3 -93.1C32.4 -91.7 35.5 -90.1 38.4 -88.1C41.2 -86.2 44.0 -83.9 46.5 -81.5C49.1 -79.0 51.4 -76.3 53.6 -73.4C55.8 -70.5 57.7 -67.4 59.5 -64.3C61.4 -61.2 63.0 -57.9 64.6 -54.7C66.1 -51.4 67.5 -48.1 68.9 -44.9C70.4 -41.6 71.7 -38.4 73.0 -35.1C74.3 -31.8 75.7 -28.6 76.9 -25.2C78.1 -21.9 79.4 -18.5 80.4 -15.1C81.5 -11.6 82.5 -8.1 83.2 -4.5C83.9 -1.0 84.5 2.7 84.8 6.4C85.0 10.1 85.0 13.8 84.8 17.5Z"/><path class="c t" d="M105.1 24.0C104.6 28.6 103.8 33.2 102.9 37.8C102.1 42.3 101.1 46.7 100.1 51.1C99.1 55.5 98.0 59.8 96.8 64.1C95.6 68.4 94.4 72.7 93.1 76.9C91.7 81.0 90.3 85.2 88.7 89.2C87.1 93.3 85.3 97.3 83.4 101.1C81.4 104.9 79.3 108.7 77.1 112.2C74.8 115.8 72.4 119.2 69.9 122.5C67.3 125.8 64.6 129.0 61.9 132.0C59.1 135.0 56.2 137.9 53.2 140.6C50.2 143.3 47.1 145.9 43.8 148.3C40.6 150.7 37.2 153.0 33.8 154.9C30.3 156.9 26.7 158.7 23.0 160.1C19.3 161.6 15.5 162.8 11.7 163.7C7.9 164.6 3.9 165.2 0.0 165.5C-3.9 165.9 -7.9 165.9 -11.9 165.8C-15.9 165.7 -19.9 165.3 -24.0 164.7C-28.0 164.1 -32.1 163.4 -36.1 162.4C-40.2 161.4 -44.3 160.2 -48.2 158.6C-52.2 157.1 -56.3 155.3 -60.1 153.0C-63.9 150.7 -67.6 148.1 -71.0 145.0C-74.3 141.9 -77.5 138.4 -80.2 134.5C-82.9 130.6 -85.2 126.2 -87.1 121.6C-89.0 117.1 -90.4 112.1 -91.4 107.2C-92.5 102.3 -93.0 97.1 -93.4 92.1C-93.8 87.1 -93.8 82.0 -93.8 77.2C-93.9 72.4 -93.7 67.6 -93.6 63.1C-93.6 58.5 -93.5 54.1 -93.5 49.7C-93.6 45.3 -93.7 41.0 -93.9 36.8C-94.0 32.5 -94.3 28.3 -94.5 24.0C-94.6 19.7 -94.8 15.4 -94.8 11.1C-94.8 6.8 -94.7 2.5 -94.4 -1.9C-94.1 -6.2 -93.6 -10.5 -93.0 -14.8C-92.4 -19.2 -91.5 -23.4 -90.6 -27.7C-89.6 -32.0 -88.5 -36.2 -87.3 -40.4C-86.1 -44.6 -84.7 -48.8 -83.2 -53.0C-81.7 -57.1 -80.1 -61.3 -78.2 -65.3C-76.4 -69.4 -74.5 -73.5 -72.3 -77.3C-70.1 -81.2 -67.7 -85.0 -65.1 -88.6C-62.5 -92.2 -59.7 -95.6 -56.6 -98.8C-53.6 -101.9 -50.3 -104.8 -46.9 -107.4C-43.5 -110.1 -39.8 -112.4 -36.1 -114.4C-32.4 -116.5 -28.5 -118.2 -24.6 -119.6C-20.6 -121.0 -16.5 -122.2 -12.4 -123.0C-8.3 -123.7 -4.1 -124.2 -0.0 -124.2C4.1 -124.2 8.4 -123.9 12.5 -123.1C16.5 -122.3 20.6 -121.1 24.5 -119.4C28.4 -117.8 32.2 -115.6 35.7 -113.2C39.2 -110.7 42.6 -107.7 45.7 -104.7C48.8 -101.6 51.6 -98.1 54.3 -94.7C57.1 -91.2 59.5 -87.6 61.9 -84.1C64.4 -80.6 66.7 -77.0 69.0 -73.5C71.4 -70.1 73.7 -66.7 76.1 -63.3C78.4 -59.9 80.9 -56.5 83.3 -53.1C85.7 -49.6 88.2 -46.1 90.5 -42.4C92.8 -38.6 95.1 -34.8 97.0 -30.7C99.0 -26.6 100.8 -22.3 102.1 -17.9C103.5 -13.5 104.5 -8.9 105.2 -4.2C105.8 0.4 106.0 5.2 106.0 9.9C106.0 14.6 105.6 19.4 105.1 24.0Z"/><path class="c" d="M127.9 32.0C127.4 37.8 126.8 43.5 126.0 49.1C125.2 54.8 124.2 60.4 123.2 65.9C122.1 71.4 120.9 76.9 119.6 82.3C118.2 87.7 116.8 93.0 115.2 98.4C113.7 103.7 112.0 108.9 110.2 114.2C108.5 119.5 106.7 124.7 104.7 129.9C102.8 135.2 100.8 140.5 98.5 145.7C96.3 150.9 94.0 156.2 91.4 161.3C88.7 166.4 85.9 171.5 82.7 176.2C79.5 181.0 76.0 185.6 72.2 189.7C68.3 193.8 64.1 197.6 59.7 200.8C55.3 204.0 50.6 206.7 45.7 208.9C40.9 211.0 35.8 212.6 30.8 213.8C25.7 215.0 20.5 215.7 15.4 216.1C10.3 216.6 5.1 216.6 0.0 216.4C-5.1 216.2 -10.2 215.8 -15.3 215.1C-20.4 214.4 -25.4 213.5 -30.4 212.2C-35.4 210.9 -40.5 209.4 -45.3 207.3C-50.1 205.2 -54.8 202.7 -59.2 199.6C-63.6 196.5 -67.9 192.9 -71.7 188.8C-75.4 184.7 -78.9 180.0 -81.8 175.0C-84.7 170.0 -87.2 164.5 -89.3 158.9C-91.4 153.4 -93.0 147.6 -94.5 141.9C-95.9 136.2 -97.0 130.4 -98.1 124.9C-99.2 119.4 -100.0 114.0 -101.1 108.7C-102.2 103.4 -103.2 98.4 -104.4 93.4C-105.6 88.3 -107.0 83.5 -108.4 78.5C-109.8 73.6 -111.4 68.7 -113.0 63.6C-114.5 58.6 -116.1 53.5 -117.6 48.2C-119.1 42.9 -120.5 37.5 -121.8 32.0C-123.0 26.5 -124.2 20.8 -125.0 15.0C-125.9 9.2 -126.7 3.3 -127.1 -2.7C-127.5 -8.7 -127.8 -14.9 -127.6 -21.0C-127.5 -27.1 -127.1 -33.4 -126.4 -39.5C-125.6 -45.6 -124.4 -51.8 -122.9 -57.8C-121.3 -63.7 -119.3 -69.6 -116.9 -75.2C-114.5 -80.7 -111.7 -86.0 -108.5 -91.0C-105.3 -95.9 -101.7 -100.6 -97.9 -104.8C-94.1 -109.1 -89.9 -113.0 -85.7 -116.6C-81.5 -120.2 -77.0 -123.4 -72.6 -126.4C-68.1 -129.4 -63.5 -132.2 -58.8 -134.7C-54.2 -137.2 -49.5 -139.5 -44.7 -141.5C-39.9 -143.6 -35.1 -145.4 -30.1 -146.7C-25.2 -148.1 -20.2 -149.1 -15.1 -149.6C-10.1 -150.1 -5.0 -150.1 -0.0 -149.5C5.0 -148.9 10.0 -147.7 14.8 -146.0C19.5 -144.3 24.2 -142.0 28.6 -139.4C33.1 -136.9 37.3 -133.7 41.3 -130.6C45.3 -127.5 49.1 -124.0 52.8 -120.7C56.6 -117.3 60.1 -113.9 63.7 -110.5C67.4 -107.2 70.9 -103.9 74.6 -100.6C78.2 -97.3 81.9 -94.1 85.6 -90.7C89.3 -87.2 93.1 -83.7 96.6 -79.9C100.2 -76.1 103.8 -72.1 107.0 -67.7C110.2 -63.3 113.3 -58.6 115.9 -53.6C118.5 -48.6 120.7 -43.2 122.5 -37.8C124.4 -32.3 125.7 -26.5 126.8 -20.7C127.8 -14.9 128.4 -9.0 128.7 -3.1C129.1 2.8 129.1 8.7 129.0 14.6C128.8 20.4 128.4 26.2 127.9 32.0Z"/><path class="c t" d="M157.6 42.0C157.5 49.2 157.1 56.3 156.7 63.5C156.3 70.7 155.7 77.8 155.1 85.0C154.6 92.2 154.0 99.4 153.4 106.8C152.8 114.2 152.3 121.7 151.7 129.3C151.0 137.0 150.4 144.8 149.4 152.7C148.4 160.6 147.3 168.7 145.5 176.6C143.7 184.5 141.6 192.6 138.8 200.1C135.9 207.5 132.4 214.9 128.3 221.4C124.1 227.9 119.2 233.9 113.9 239.0C108.6 244.1 102.6 248.5 96.4 252.0C90.3 255.6 83.6 258.2 77.0 260.3C70.5 262.4 63.7 263.6 57.0 264.5C50.4 265.5 43.8 265.8 37.4 265.9C30.9 266.0 24.6 265.8 18.3 265.3C12.1 264.8 6.0 264.2 0.0 263.1C-6.0 262.0 -11.9 260.7 -17.7 258.9C-23.5 257.1 -29.1 254.9 -34.6 252.1C-40.0 249.4 -45.2 246.2 -50.2 242.5C-55.1 238.8 -59.8 234.6 -64.1 230.2C-68.5 225.7 -72.5 220.8 -76.3 215.9C-80.1 210.9 -83.6 205.7 -87.0 200.6C-90.5 195.5 -93.7 190.3 -96.9 185.2C-100.2 180.0 -103.3 175.0 -106.6 169.9C-109.8 164.8 -113.1 159.8 -116.5 154.7C-119.8 149.5 -123.2 144.4 -126.7 139.0C-130.1 133.7 -133.5 128.2 -136.9 122.5C-140.3 116.8 -143.7 110.9 -147.0 104.7C-150.3 98.5 -153.6 92.1 -156.6 85.4C-159.7 78.7 -162.7 71.7 -165.4 64.5C-168.1 57.2 -170.8 49.7 -172.9 42.0C-175.0 34.3 -177.0 26.2 -178.2 18.1C-179.5 10.0 -180.4 1.6 -180.4 -6.6C-180.5 -14.9 -179.9 -23.3 -178.5 -31.3C-177.1 -39.3 -174.9 -47.3 -172.1 -54.8C-169.3 -62.2 -165.6 -69.4 -161.5 -76.0C-157.5 -82.6 -152.7 -88.7 -147.8 -94.4C-143.0 -100.1 -137.7 -105.2 -132.5 -110.2C-127.3 -115.1 -121.9 -119.6 -116.7 -124.0C-111.5 -128.5 -106.4 -132.7 -101.2 -136.9C-96.1 -141.0 -91.0 -145.1 -85.8 -149.0C-80.7 -152.9 -75.5 -156.8 -70.1 -160.2C-64.7 -163.6 -59.2 -166.8 -53.6 -169.4C-47.9 -171.9 -42.0 -174.1 -36.1 -175.5C-30.1 -176.9 -24.0 -177.6 -18.0 -177.7C-12.0 -177.8 -5.9 -177.1 -0.0 -176.1C5.9 -175.0 11.7 -173.3 17.3 -171.4C23.0 -169.4 28.5 -167.1 33.8 -164.6C39.2 -162.2 44.4 -159.6 49.6 -156.8C54.8 -154.1 60.0 -151.3 65.0 -148.3C70.1 -145.3 75.2 -142.2 80.2 -138.8C85.1 -135.4 90.1 -131.8 94.8 -127.7C99.5 -123.7 104.2 -119.3 108.5 -114.5C112.8 -109.8 116.9 -104.6 120.7 -99.1C124.5 -93.7 128.0 -87.8 131.1 -81.8C134.3 -75.7 137.1 -69.3 139.6 -62.8C142.2 -56.4 144.5 -49.7 146.5 -42.9C148.5 -36.1 150.2 -29.2 151.7 -22.2C153.1 -15.3 154.3 -8.2 155.3 -1.1C156.2 6.1 156.8 13.2 157.2 20.4C157.6 27.6 157.7 34.8 157.6 42.0Z"/><path class="o" d="M-30.0 190.0C-26.0 185.0 -6.7 169.3 -6.0 160.0C-5.3 150.7 -27.7 142.3 -26.0 134.0C-24.3 125.7 2.0 117.7 4.0 110.0C6.0 102.3 -14.7 95.0 -14.0 88.0C-13.3 81.0 6.3 74.3 8.0 68.0C9.7 61.7 -2.7 56.0 -4.0 50.0C-5.3 44.0 -0.7 35.0 0.0 32.0"/><circle class="g" cx="-6" cy="160" r="1.1"/><circle class="g" cx="4" cy="110" r="1.2"/><circle class="g" cx="8" cy="68" r="1.3"/><path class="g" d="M-62 -81.0 Q-62 -78 -59.0 -78 Q-62 -78 -62 -75.0 Q-62 -78 -65.0 -78 Q-62 -78 -62 -81.0 Z"/><path class="g" d="M58 -98.2 Q58 -96 60.2 -96 Q58 -96 58 -93.8 Q58 -96 55.8 -96 Q58 -96 58 -98.2 Z"/><path class="g" d="M84 -45.7 Q84 -44 85.7 -44 Q84 -44 84 -42.3 Q84 -44 82.3 -44 Q84 -44 84 -45.7 Z"/><path class="g" d="M-86 -32.0 Q-86 -30 -84.0 -30 Q-86 -30 -86 -28.0 Q-86 -30 -88.0 -30 Q-86 -30 -86 -32.0 Z"/><path class="g" d="M28 -125.6 Q28 -124 29.6 -124 Q28 -124 28 -122.4 Q28 -124 26.4 -124 Q28 -124 28 -125.6 Z"/></svg><img src="icons/hero.webp" alt="" width="360" height="360"></div>
 <div id="sbar" aria-hidden="true"></div>
-<div id="bgx" aria-hidden="true"><i></i><i></i><i></i><svg class="mtn" viewBox="0 0 400 120" preserveAspectRatio="none"><defs><linearGradient id="mtn-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF2CF" stop-opacity=".13"/><stop offset="1" stop-color="#7DF2CF" stop-opacity="0"/></linearGradient></defs><path class="mf" d="M-6.0 101.8L236.5 41.3Q250.1 37.9 263.2 42.9L406.0 97.7L406 130L-6 130Z"/><path class="mr" d="M-6.0 101.8L236.5 41.3Q250.1 37.9 263.2 42.9L406.0 97.7"/></svg><img class="gsc" src="icons/hero.webp" alt="" width="360" height="360" decoding="async"></div>
+<div id="bgx" aria-hidden="true"><div class="wall"></div><svg class="mtn" preserveAspectRatio="xMidYMax slice"><path class="mr"/></svg><img class="gsc" src="icons/hero.webp" alt="" width="360" height="360" decoding="async"></div>
 <main id="app">
 
 <section id="inst" class="gate" hidden>
@@ -1659,7 +1772,7 @@ svg.tpc text.cx2{opacity:1}
 <button id="lbar" class="lbar" hidden></button>
 <section id="live" class="live" hidden role="dialog" aria-modal="true" aria-label="운동 중"></section>
 
-<div id="sheet" hidden><div id="shp" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div><div id="shc"></div></div></div>
+<div id="sheet" hidden><div id="shp" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div><div id="shh"></div><div id="shc"></div></div></div>
 <div id="modal" hidden></div>
 <div id="toasts" aria-live="polite"></div>
 <input type="file" id="impf" accept=".json,application/json,text/plain" tabindex="-1" aria-hidden="true">
@@ -1667,7 +1780,7 @@ svg.tpc text.cx2{opacity:1}
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.15.1',KEY='sys7';
+const VER='11.0.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -2168,13 +2281,11 @@ function wxOff(){wxSet({});render();wxSheet();toast('날씨를 껐어요 · 위�
 
 /* ───── 화면 그리기 ───── */
 /* 하늘: 지금 시각의 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁). 오늘 화면 맨 위와 상태 표시줄 띠가 같은 색이다 */
-const SKYTOP={n:'#0B1030',d:'#5F57B5',a:'#3B78DD',s:'#7B48C2',e:'#1E1A4A'};
 /* 하늘: 해 뜨고 지는 시각으로 다섯 가지, 날씨를 켰으면 구름 · 비 · 눈 · 안개 · 뇌우를 얹는다 */
 let SKYMEMO='';
-function setSky(){const k=skyPhase(physNow().m),r=document.documentElement,w=wxGet(),x=wxFresh(w)?wxKind(w.code)[1]:'',su=sunToday(),mm=su.rise+'|'+su.set+'|'+x;if(mm!==SKYMEMO){SKYMEMO=mm;ls.set('sys7-sun',JSON.stringify({r:su.rise,s:su.set,x,at:Date.now()}))}if(r.dataset.sky!==k)r.dataset.sky=k;if(x){if(r.dataset.wx!==x)r.dataset.wx=x}else if(r.dataset.wx)delete r.dataset.wx;const m=$('#thc');if(m&&m.getAttribute('content')!==SKYTOP[k])m.setAttribute('content',SKYTOP[k])}
-/* 맨 위 상태 표시줄 띠: 오늘 화면에서 하늘이 그 밑에 깔려 있는 동안은 감추고(하늘 · 날씨가 그대로 이어지게),
-   하늘이 위로 빠져나가는 마지막 48px 동안 서서히 나타난다. 운동 탭에선 늘 보인다 */
-function sbarSync(){const b=$('#sbar');if(!b)return;let o=1;if(TAB==='today'){const k=$('#sky');if(k&&k.offsetParent){const h=b.offsetHeight,y=k.getBoundingClientRect().bottom;o=Math.max(0,Math.min(1,(h+48-y)/48))}}const v=String(Math.round(o*100)/100);if(b.style.opacity!==v)b.style.opacity=v}
+function setSky(){const k=skyPhase(physNow().m),r=document.documentElement,w=wxGet(),x=wxFresh(w)?wxKind(w.code)[1]:'',su=sunToday(),mm=su.rise+'|'+su.set+'|'+x;if(mm!==SKYMEMO){SKYMEMO=mm;ls.set('sys7-sun',JSON.stringify({r:su.rise,s:su.set,x,at:Date.now()}))}if(r.dataset.sky!==k)r.dataset.sky=k;if(x){if(r.dataset.wx!==x)r.dataset.wx=x}else if(r.dataset.wx)delete r.dataset.wx;}
+/* 맨 위 상태 표시줄 띠: 맨 위에선 감추고(배경이 그대로 이어지게), 내용이 밑으로 지나가기 시작하면 서서히 나타난다 */
+function sbarSync(){const b=$('#sbar');if(!b)return;const o=Math.max(0,Math.min(1,scrollY/40)),v=String(Math.round(o*100)/100);if(b.style.opacity!==v)b.style.opacity=v}
 const TABS=['today','cal','rec'];
 /* 운동 중 화면이 덮고 있는 동안은 그 화면만 다시 그리고, 접을 때 한 번에 그린다 */
 let LIVED=false;
@@ -2363,7 +2474,7 @@ function fitFrame(){const f=$('#yframe');if(!f)return;f.style.height=Math.round(
 function frameTo(ym,smooth){const w=$('#mapw'),m=w&&w.querySelector('[data-ym="'+ym+'"]');if(!m)return;const R=w.getBoundingClientRect(),r=m.getBoundingClientRect(),yr=w.querySelector('.yr'),top=Math.max(0,w.scrollTop+r.top-R.top-(yr?yr.offsetHeight:0)-8);if(smooth&&w.scrollTo)w.scrollTo({top,behavior:'smooth'});else w.scrollTop=top}
 /* 위로 넓히기는 손을 뗀 뒤(관성 스크롤이 끊기지 않게), 아래로 넓히기는 바로 */
 let YST=0;
-function markStuck(){YST=0;const w=$('#mapw');if(!w)return;const top=w.getBoundingClientRect().top;w.querySelectorAll('.yr').forEach(e=>{e.classList.toggle('st',e.getBoundingClientRect().top<=top+1)})}
+function markStuck(){YST=0;const w=$('#mapw');if(!w)return;const top=w.getBoundingClientRect().top;w.querySelectorAll('.yr').forEach(e=>{e.classList.toggle('st',e.getBoundingClientRect().top<=top+7)})}
 function onMapScroll(){const w=$('#mapw');if(!w)return;YSC=w.scrollTop;if(!YST)YST=requestAnimationFrame(markStuck);const y=+TODAY.slice(0,4);
  if(w.scrollHeight-w.scrollTop-w.clientHeight<900&&YHI<y+60){YHI++;$('#mapov').insertAdjacentHTML('beforebegin',yearBlock(YHI,gMap()));drawMap()}
  clearTimeout(YPT);if(w.scrollTop<900&&YLO>y-60)YPT=setTimeout(growUp,w.scrollTop<=0?0:140)}
@@ -3431,13 +3542,14 @@ let SHEET=[],LOCKY=0,DRAG=null,SUPPRESS=false;
 function lockBg(){LOCKY=scrollY;const b=document.body.style;b.position='fixed';b.top=-LOCKY+'px';b.left='0';b.right='0'}
 function unlockBg(){const b=document.body.style;b.position='';b.top='';b.left='';b.right='';scrollTo(0,LOCKY)}
 /* 숨긴 창의 스크롤은 바꿀 수 없어서, 먼저 보이게 한 뒤 내용을 채우고 맨 위로 올린다 */
-function openSheet(k,push){if(push&&SHEET.length)SHEET.push(k);else SHEET=[k];const w=$('#sheet'),was=w.hidden;if(was){w.hidden=false;lockBg()}if(!renderSheet(true))return;if(was)void $('#shp').offsetHeight;w.classList.add('open')}
-function closeSheet(now){const w=$('#sheet');SHEET=[];if(w.hidden)return;w.classList.remove('open');$('#shp').style.transform='';const fin=()=>{if(SHEET.length||w.hidden)return;w.hidden=true;$('#shc').innerHTML='';unlockBg();document.body.classList.remove('kb')};if(now)fin();else setTimeout(fin,260)}
+function openSheet(k,push){document.documentElement.classList.add('sho');if(push&&SHEET.length)SHEET.push(k);else SHEET=[k];const w=$('#sheet'),was=w.hidden;if(was){w.hidden=false;lockBg()}if(!renderSheet(true))return;if(was)void $('#shp').offsetHeight;w.classList.add('open')}
+function closeSheet(now){const w=$('#sheet');SHEET=[];document.documentElement.classList.remove('sho');if(w.hidden)return;w.classList.remove('open');$('#shp').style.transform='';const fin=()=>{if(SHEET.length||w.hidden)return;w.hidden=true;$('#shc').innerHTML='';$('#shh').innerHTML='';unlockBg();document.body.classList.remove('kb')};if(now)fin();else setTimeout(fin,260)}
 function backSheet(){SHEET.pop();if(!SHEET.length){closeSheet();return}renderSheet(true)}
 const backOrClose=()=>SHEET.length>1?backSheet():closeSheet();
 const sTop=()=>SHEET[SHEET.length-1]||'';
-function renderSheet(top){const k=sTop();if(top)$('#shp').classList.remove('sc');if(!k)return false;const h=sheetHTML(k);if(h==null){SHEET.pop();if(SHEET.length)return renderSheet(true);closeSheet(true);return false}
- const c=$('#shc'),sc=c.scrollTop;c.innerHTML=h;c.scrollTop=top?0:sc;$('#shp').setAttribute('aria-label',(c.querySelector('h1')||{}).textContent||'창');return true}
+/* 창 머리(제목)는 넘기는 칸 밖에 둔다: 맑은 유리 창이라 제목 밑으로 글이 지나가면 겹쳐 보인다. 글은 제목 바로 아래에서 옅어지며 사라진다(11.0) */
+function renderSheet(top){const k=sTop();if(!k)return false;const h=sheetHTML(k);if(h==null){SHEET.pop();if(SHEET.length)return renderSheet(true);closeSheet(true);return false}
+ const c=$('#shc'),H=$('#shh'),sc=c.scrollTop;c.innerHTML=h;H.replaceChildren(...c.querySelectorAll(':scope>.hd'));c.scrollTop=top?0:sc;$('#shp').setAttribute('aria-label',(H.querySelector('h1')||{}).textContent||'창');return true}
 const refreshSheet=()=>{if(SHEET.length&&!$('#sheet').hidden)renderSheet(false)};
 let NOHD=false;
 function hd(label,title){if(NOHD)return '';return '<div class="hd">'+(SHEET.length>1?'<button class="ib bk" id="shback" aria-label="뒤로">'+CHEVL+'</button>':'')+'<div class="tt">'+(label?'<span>'+esc(label)+'</span>':'')+'<h1>'+esc(title)+'</h1></div><button class="ib" id="shx" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'}
@@ -3448,15 +3560,15 @@ function sheetHTML(k){const [a,b]=[k.split(':')[0],k.slice(k.indexOf(':')+1)];
 
 /* 설정 */
 function setSheet(){const p=S.prof,lb=ls.get('sys7-lastbackup');
- return hd('','설정')+'<div class="shb"><div class="sub2">나</div><label class="fl"><span>이름</span><input class="inp" id="stname" maxlength="16" value="'+esc(p.name)+'"></label><label class="fl"><span>생일 · 넣으면 달력에 나이가 나와요</span><input class="inp" id="stbd" type="date" max="'+TODAY+'" value="'+esc(p.bd||'')+'"></label><button class="btn ghost" id="stsave">저장</button>'
+ return hd('','설정')+'<div class="shb">'+bgSet()+'<div class="sub2">나</div><label class="fl"><span>이름</span><input class="inp" id="stname" maxlength="16" value="'+esc(p.name)+'"></label><label class="fl"><span>생일 · 넣으면 달력에 나이가 나와요</span><input class="inp" id="stbd" type="date" max="'+TODAY+'" value="'+esc(p.bd||'')+'"></label><button class="btn ghost" id="stsave">저장</button>'
  
  +'<div class="sub2">주차</div><div class="seg" role="radiogroup" aria-label="주차 세기">'+[['m','그달 몇째 주'],['y','올해 몇째 주']].map(o=>'<button role="radio" data-wkn="'+o[0]+'" class="'+(wkn()===o[0]?'on':'')+'" aria-checked="'+(wkn()===o[0])+'">'+o[1]+'</button>').join('')+'</div><p class="fine">달력 줄 옆과 주간 그래프에 붙어요. 지금은 '+esc(wkLab(TODAY,1))+'예요.</p>'+'<div class="sub2">수업</div><div class="rowsw"><span class="m"><b>수업 보기</b><span>러닝 · 근력 종목 화면에 수업 탭을 둬요. 통계의 ? 단추도 수업으로 이어져요.</span></span><button class="sw'+(lsOn()?' on':'')+'" role="switch" aria-checked="'+lsOn()+'" id="lsonsw" aria-label="수업 보기"></button></div>'
- +'<div class="sub2">날씨</div><div class="rowsw"><span class="m"><b>날씨 보기</b><span>지금 날씨를 하늘에 띄우고, 하늘과 바탕을 날씨에 맞춰 바꿔요. 대략적인 위치만 이 기기에 두고, 끄면 지워요.</span></span><button class="sw'+(wxGet().on?' on':'')+'" role="switch" aria-checked="'+!!wxGet().on+'" id="wxsw" aria-label="날씨 보기"></button></div>'
+ +'<div class="sub2">날씨</div><div class="rowsw"><span class="m"><b>날씨 보기</b><span>오늘 탭에 지금 기온과 날씨를 보여 줘요. 대략적인 위치만 이 기기에 두고, 끄면 지워요.</span></span><button class="sw'+(wxGet().on?' on':'')+'" role="switch" aria-checked="'+!!wxGet().on+'" id="wxsw" aria-label="날씨 보기"></button></div>'
  +'<div class="sub2">하루</div><div class="ql"><button class="xrow" data-open="frame" data-push="1"><span class="m"><b>루틴</b><small>'+S.rt.filter(r=>r.on!==false).length+'개 · 기상 · 취침 · 내 루틴</small></span>'+CHEV+'</button></div>'
  +'<div class="sub2">백업</div><p class="fine">마지막 백업 · '+(lb?esc(mdK(lb))+' ('+dd(lb,TODAY)+'일 전)':'없음')+'</p><p class="fine">기록은 이 기기 안에만 있어요. 앱을 지우면 기록도 사라지니, 백업 파일을 파일 앱(아이클라우드 드라이브)에 저장해 두세요.</p><button class="btn" id="exp">백업 파일 저장</button><button class="btn ghost" data-import>백업 가져오기</button>'
  +'<div class="sub2">도움말</div><div class="ql"><button class="xrow" data-open="help" data-push="1"><span class="m"><b>쓰는 법</b><small>오늘, 달력, 목표, 운동, 해설, 수업</small></span>'+CHEV+'</button></div>'
  +'<button class="btn warn" id="wipe">처음부터 다시 시작</button><p class="fine ctr ver"><img src="icons/o-180.png" alt="" width="18" height="18">오르다 · 버전 '+VER+'</p></div>'}
-function helpSheet(){const L=['아래 탭은 오늘 · 달력 · 운동 셋이에요. 탭 막대에 손가락을 대면 위치 바가 손가락을 따라다니고, 머물거나 뗀 자리의 탭으로 바뀌어요. 지금 탭을 다시 누르면 맨 위로 가요.','오늘 탭 맨 위의 하늘은 해 뜨고 지는 시각에 맞춘 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이에요. 설정에서 날씨를 켜면 기온과 날씨가 하늘에 얹혀요. 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있고, 아래에 목표 카드가 있어요. 날짜가 지난 목표는 다음 날부터 달력에만 남아요.','오늘 일정이 있으면 시계판 오른쪽 아래에 \'일정\' 단추가 생겨요. 누르면 오늘 일정만 모아 봐요(루틴은 빼고).','달력 탭은 월 · 년 · 목록으로 봐요. 월 보기에서 날짜를 누르면 그날 일정 · 할 일 · 운동이 나와요. 맨 위 +를 누르면 일정 · 할 일 · 운동 중에 골라 바로 적어요(월 보기에서 고른 날, 아니면 오늘).','년 보기는 액자 안을 위아래로 끝없이 넘기며 오늘부터 목표까지 이어진 선을 봐요. 달을 누르면 그 달로 들어가요.','일정에서 \'목표로 삼기\'를 켜면 목표가 돼요. 달력에 오늘부터 그 날까지 선이 그어지고, 그날까지 날마다 달력 탭 아래에서 오늘 한 일이 목표에 가까워졌는지 4단계로 골라요. 최근 평가 세 번의 합으로 요즘 상태(빛남 · 맑음 · 보통 · 흐림 · 어둠)가 정해지고, 평가하지 않은 날은 그대로예요.','할 일은 \'언제까지 무엇을\' 해 둘 일이에요. 달력 탭의 \'할 일\'과 그 날짜에 보이고, 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소 · 메모 · 링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.','산 위의 별 하나는 기록한 날 하루예요. 운동을 적거나, 할 일을 끝내거나, 목표를 평가하면 누른 자리에서 빛이 올라가 그날의 별이 돼요. 오늘 별은 노랑이고 하루에 여러 번 적으면 커져요. 쓸수록 하늘이 채워져요.','루틴은 하루의 뼈대라 체크하지 않아요. 시계판에 점으로 보이고 \'지금\'과 \'다음\'에 나와요. 시작 시각만 정하고, \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 기본은 기상과 취침이고, 설정의 루틴에서 고쳐요.','하루는 자정에 바뀌어요.','운동 탭 맨 위엔 지금 상황(오늘 했는지 · 며칠 쉬었는지 · 오늘 운동 루틴 시각)에 맞춘 코치 한 줄과 이번 주 기록이 있어요. 최근 4주에 한 종목은 큰 칸으로 위에 나오고, 나머지는 \'종목 몇 개 더\' 아래에 범주별로 접혀 있어요. 종목을 누르면 통계 · 수업 화면이 열리고(수업은 설정에서 끌 수 있어요), 왼쪽 가장자리를 밀면 돌아가요.','접어 둔 종목을 펼치면 맨 아래 \'+ 묶음 만들기\'로 종목을 묶어요(예: 상체 하는 날). 묶음이 생기면 종목 칸 위에 나오고, 묶음을 고르면 그 종목만 보이고, \'운동 시작\'을 누르면 넣은 순서대로 운동해요.','운동하면서 적기: 세트를 마칠 때마다 \'적고 쉬기\'를 누르면 그 세트가 바로 기록되고 쉬는 시간이 돌아요. 쉬는 시간은 종목마다 기억해요(끔 · 60초 · 90초 · 2분 · 3분). 소리와 진동 없이, 끝나면 화면 색으로 알려요. 아래로 접으면 탭 위에 작은 막대로 남아요. 기록 창의 \'운동하면서 적기\'로 한 종목만 시작할 수도 있어요.','근력(벤치프레스 · 스쿼트 등)은 세트마다 무게 × 횟수를, 맨몸(팔굽혀펴기 · 턱걸이 등)은 횟수를, 플랭크는 버틴 시간을 적어요. 기록 창의 \'+ 세트 더하기\'는 앞 세트를 그대로 가져오고, \'그대로 불러오기\'는 지난번 세트를 통째로 가져와요. 볼륨 · 총 횟수 · 추정 1RM은 저절로 계산돼요.','해설가는 날마다 할 일을 정해 주지 않아요. 기록을 남긴 뒤에만, 그 기록과 지난 기록만 보고 한마디 해요: 첫 기록 · 신기록(가장 먼 거리 · 가장 빠른 페이스 · 가장 무거운 무게 · 최다 횟수 · 가장 오래 버틴 시간), 이번 주 몇 번째 · 몇 주째 이어짐, 최근 4번 평균과의 차이.','주의는 근거가 있을 때만 해요: 한 번 달린 거리가 최근 30일 가장 긴 거리보다 10% 넘게 김(3km 넘을 때), 편해야 할 빠르기에 평균 심박이 존2 위끝(손목 오차 2 포함)을 넘음, 최근 7일이 평소 한 주(4주 평균과 최근 8주 가장 많은 주의 80% 중 큰 쪽)의 1.5배를 넘음(기록이 5주 넘게 쌓였을 때), 체감 \'아주 힘듦\', 무게를 든 같은 부위를 전날에도 함. 몸무게 같은 몸 기록은 좋다 나쁘다 하지 않아요.','브리핑은 최근 4주를 그 전 4주와 비교해 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 근력 종목은 무게와 횟수로 계산한 추정 1RM으로 힘이 늘었는지 봐요.','비교는 늘 같은 것끼리 해요. 달리기의 페이스 · 심박당 거리 · 케이던스는 편하게 달린 날끼리, 트레드밀과 야외도 따로 봐요. 횟수와 합계는 그 종목을 시작한 날부터 세서, 시작한 지 4주가 안 되면 4주로 나누지 않아요. 시작한 지 3주가 안 됐거나 최근 4주 기록이 3번 아래면 \'잘하고 있다\'는 판정은 아끼고, 주의할 것만 말해요.','근력 해설은 이중 진행을 따라요: 모든 세트가 횟수 범위의 위쪽을 채우면 \'다음엔 무게를 올려 볼 만해요\', 같은 무게에서 4번 내리 횟수가 늘지 않으면 \'한 번 10% 가볍게 다지고 다시\'. 맨몸은 한 세트 횟수가 많아지면 더 어려운 동작을, 버티기는 2분을 넘으면 어렵게 하는 자세를 알려 줘요.','수업은 5단원 22강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기 · 근력 기초). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 러닝 화면 오른쪽 위에서 고쳐요. 해설과 통계는 일반적인 운동 안내이고 의학적 조언이 아니에요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 한 번 누르면 멈추고, 한 번 더 누르면 다시 넘어가요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','고르는 단추(월 · 년 · 목록, 통계 · 수업 같은 것)는 유리 렌즈가 고른 칸으로 미끄러져요. 렌즈를 잡고 좌우로 밀어도 바뀌어요.'];
+function helpSheet(){const L=['아래 탭은 오늘 · 달력 · 운동 셋이에요. 탭 막대에 손가락을 대면 위치 바가 유리 방울로 떠올라 손가락을 따라다니고, 머물거나 뗀 자리의 탭으로 바뀌어요. 지금 탭을 다시 누르면 맨 위로 가요.','배경은 설정에서 골라요: 우주 · 오로라 · 구름 위 · 산. 이 기기에만 기억해요.','오늘 탭엔 명언 · 날짜 · 시계판 · 지금과 다음이 있고, 설정에서 날씨를 켜면 기온과 날씨도 나와요. 아래에 목표 카드가 있어요. 날짜가 지난 목표는 다음 날부터 달력에만 남아요.','오늘 일정이 있으면 시계판 오른쪽 아래에 \'일정\' 단추가 생겨요. 누르면 오늘 일정만 모아 봐요(루틴은 빼고).','달력 탭은 월 · 년 · 목록으로 봐요. 월 보기에서 날짜를 누르면 그날 일정 · 할 일 · 운동이 나와요. 맨 위 +를 누르면 일정 · 할 일 · 운동 중에 골라 바로 적어요(월 보기에서 고른 날, 아니면 오늘).','년 보기는 액자 안을 위아래로 끝없이 넘기며 오늘부터 목표까지 이어진 선을 봐요. 달을 누르면 그 달로 들어가요.','일정에서 \'목표로 삼기\'를 켜면 목표가 돼요. 달력에 오늘부터 그 날까지 선이 그어지고, 그날까지 날마다 달력 탭 아래에서 오늘 한 일이 목표에 가까워졌는지 4단계로 골라요. 최근 평가 세 번의 합으로 요즘 상태(빛남 · 맑음 · 보통 · 흐림 · 어둠)가 정해지고, 평가하지 않은 날은 그대로예요.','할 일은 \'언제까지 무엇을\' 해 둘 일이에요. 달력 탭의 \'할 일\'과 그 날짜에 보이고, 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소 · 메모 · 링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.','배경 하늘의 금빛 별 하나는 기록한 날 하루예요. 운동을 적거나, 할 일을 끝내거나, 목표를 평가하면 누른 자리에서 빛이 올라가 그날의 별이 돼요. 오늘 별은 노랑이고 하루에 여러 번 적으면 커져요. 쓸수록 하늘이 채워져요.','루틴은 하루의 뼈대라 체크하지 않아요. 시계판에 점으로 보이고 \'지금\'과 \'다음\'에 나와요. 시작 시각만 정하고, \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 기본은 기상과 취침이고, 설정의 루틴에서 고쳐요.','하루는 자정에 바뀌어요.','운동 탭 맨 위엔 지금 상황(오늘 했는지 · 며칠 쉬었는지 · 오늘 운동 루틴 시각)에 맞춘 코치 한 줄과 이번 주 기록이 있어요. 최근 4주에 한 종목은 큰 칸으로 위에 나오고, 나머지는 \'종목 몇 개 더\' 아래에 범주별로 접혀 있어요. 종목을 누르면 통계 · 수업 화면이 열리고(수업은 설정에서 끌 수 있어요), 왼쪽 가장자리를 밀면 돌아가요.','접어 둔 종목을 펼치면 맨 아래 \'+ 묶음 만들기\'로 종목을 묶어요(예: 상체 하는 날). 묶음이 생기면 종목 칸 위에 나오고, 묶음을 고르면 그 종목만 보이고, \'운동 시작\'을 누르면 넣은 순서대로 운동해요.','운동하면서 적기: 세트를 마칠 때마다 \'적고 쉬기\'를 누르면 그 세트가 바로 기록되고 쉬는 시간이 돌아요. 쉬는 시간은 종목마다 기억해요(끔 · 60초 · 90초 · 2분 · 3분). 소리와 진동 없이, 끝나면 화면 색으로 알려요. 아래로 접으면 탭 위에 작은 막대로 남아요. 기록 창의 \'운동하면서 적기\'로 한 종목만 시작할 수도 있어요.','근력(벤치프레스 · 스쿼트 등)은 세트마다 무게 × 횟수를, 맨몸(팔굽혀펴기 · 턱걸이 등)은 횟수를, 플랭크는 버틴 시간을 적어요. 기록 창의 \'+ 세트 더하기\'는 앞 세트를 그대로 가져오고, \'그대로 불러오기\'는 지난번 세트를 통째로 가져와요. 볼륨 · 총 횟수 · 추정 1RM은 저절로 계산돼요.','해설가는 날마다 할 일을 정해 주지 않아요. 기록을 남긴 뒤에만, 그 기록과 지난 기록만 보고 한마디 해요: 첫 기록 · 신기록(가장 먼 거리 · 가장 빠른 페이스 · 가장 무거운 무게 · 최다 횟수 · 가장 오래 버틴 시간), 이번 주 몇 번째 · 몇 주째 이어짐, 최근 4번 평균과의 차이.','주의는 근거가 있을 때만 해요: 한 번 달린 거리가 최근 30일 가장 긴 거리보다 10% 넘게 김(3km 넘을 때), 편해야 할 빠르기에 평균 심박이 존2 위끝(손목 오차 2 포함)을 넘음, 최근 7일이 평소 한 주(4주 평균과 최근 8주 가장 많은 주의 80% 중 큰 쪽)의 1.5배를 넘음(기록이 5주 넘게 쌓였을 때), 체감 \'아주 힘듦\', 무게를 든 같은 부위를 전날에도 함. 몸무게 같은 몸 기록은 좋다 나쁘다 하지 않아요.','브리핑은 최근 4주를 그 전 4주와 비교해 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 근력 종목은 무게와 횟수로 계산한 추정 1RM으로 힘이 늘었는지 봐요.','비교는 늘 같은 것끼리 해요. 달리기의 페이스 · 심박당 거리 · 케이던스는 편하게 달린 날끼리, 트레드밀과 야외도 따로 봐요. 횟수와 합계는 그 종목을 시작한 날부터 세서, 시작한 지 4주가 안 되면 4주로 나누지 않아요. 시작한 지 3주가 안 됐거나 최근 4주 기록이 3번 아래면 \'잘하고 있다\'는 판정은 아끼고, 주의할 것만 말해요.','근력 해설은 이중 진행을 따라요: 모든 세트가 횟수 범위의 위쪽을 채우면 \'다음엔 무게를 올려 볼 만해요\', 같은 무게에서 4번 내리 횟수가 늘지 않으면 \'한 번 10% 가볍게 다지고 다시\'. 맨몸은 한 세트 횟수가 많아지면 더 어려운 동작을, 버티기는 2분을 넘으면 어렵게 하는 자세를 알려 줘요.','수업은 5단원 22강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기 · 근력 기초). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 러닝 화면 오른쪽 위에서 고쳐요. 해설과 통계는 일반적인 운동 안내이고 의학적 조언이 아니에요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 한 번 누르면 멈추고, 한 번 더 누르면 다시 넘어가요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','고르는 칸(월 · 년 · 목록, 통계 · 수업 같은 것)도 아래 막대처럼 어디든 손가락을 대면 유리 방울이 따라다녀요. 손가락을 뗀 자리의 칸이 골라져요.'];
  return hd('설정','쓰는 법')+'<ol class="fine" style="font-size:15px;color:var(--ink);padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:0">'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="fine" style="margin-top:16px">화면 점검 · '+innerWidth+'×'+innerHeight+' · 기기 '+screen.width+'×'+screen.height+(window.visualViewport?' · 보이는 '+Math.round(visualViewport.height):'')+' · 문서 '+document.documentElement.scrollHeight+(STANDALONE?' · 홈 화면 앱':'')+'</p>'}
 
 /* 하루 틀 */
@@ -3521,9 +3633,28 @@ function rateSheet(arg){const[id,d]=arg.split('|'),x=gOf(id);if(!x||!isDate(d))r
 function setRate(id,d,v){commit(s=>{const r=s.rate[d]=Object.assign({},s.rate[d]);if(!v||(+r[id]===+v&&d===TODAY&&!SHEET.length))delete r[id];else r[id]=+v;if(!Object.keys(r).length)delete s.rate[d]})}
 
 
+/* ───── 배경(11.0) ─────
+   '오르다'의 높이 순서로 네 장: 산(해 질 녘) → 구름 위(아침) → 오로라 → 우주. 설정에서 고르고, 이 기기에만 기억한다.
+   그림은 bg/ 에 있다(세로 화면용 · 넓은 화면용(-w) · 고르기 칸용(-s)). 색 · 유리는 스타일의 :root[data-bg="…"] 한 곳에서 정한다.
+   RIDGE: 그림 속 능선(지구 끝)을 따라 그은 선. 그림과 같은 좌표(가운데가 0, 높이가 1000)라 화면 크기가 달라도 그림 위에 꼭 맞는다.
+   mr = 빛이 따라 오르는 길 · x = 빛이 닿는 꼭대기(해돋이 자리) · hz = 별이 놓이는 하늘의 아래 끝 */
+const BGS=[['space','우주'],['aurora','오로라'],['cloud','구름 위'],['dusk','산']];
+const BGC={space:'#000000',aurora:'#0F2C2A',cloud:'#7397CB',dusk:'#2B2356'};
+const RIDGE={space:{mr:'M-500.0 951.4L-475.0 941.6L-450.0 932.4L-425.0 923.8L-400.0 915.7L-375.0 908.2L-350.0 901.3L-325.0 894.9L-300.0 889.0L-275.0 883.7L-250.0 878.8L-225.0 874.5L-200.0 870.7L-175.0 867.4L-150.0 864.6L-125.0 862.3L-100.0 860.5L-75.0 859.2L-50.0 858.4L-25.0 858.0L0.0 858.2L25.0 858.8L50.0 859.9L75.0 861.5L100.0 863.6L125.0 866.2L150.0 869.3L175.0 872.9L200.0 877.0L225.0 881.7L250.0 886.8L275.0 892.5L300.0 898.6L325.0 905.4L350.0 912.6L375.0 920.5L400.0 928.9L425.0 937.8L450.0 947.4L475.0 957.6L500.0 968.4',x:82},aurora:{mr:'M-499.3 640.2L-493.6 638.8L-483.6 640.7L-472.1 646.4L-467.9 645.5L-459.3 639.8L-455.0 640.7L-445.0 653.6L-439.3 666.0L-429.3 679.8L-423.6 692.6L-413.6 702.1L-407.9 698.3L-405.0 699.3L-395.0 714.5L-369.3 686.9L-363.6 687.4L-352.1 697.4L-346.4 698.3L-342.1 701.2L-337.9 700.2L-330.7 707.9L-327.9 708.8L-313.6 695.0L-306.4 690.7L-296.4 676.9L-290.7 675.5L-286.4 677.4L-277.9 670.2L-270.7 671.2L-265.0 666.9L-257.9 655.5L-249.3 653.6L-243.6 655.0L-236.4 653.6L-229.3 666.0L-217.9 679.3L-212.1 680.2L-206.4 684.5L-199.3 680.7L-196.4 681.7L-185.0 692.6L-177.9 693.6L-175.0 696.0L-169.3 696.0L-165.0 691.2L-157.9 693.6L-139.3 683.1L-135.0 687.9L-127.9 688.8L-123.6 695.5L-112.1 702.6L-100.7 688.3L-86.4 679.8L-82.1 680.2L-80.7 678.8L-63.6 652.6L-55.0 632.6L-50.7 635.0L-35.0 661.2L-15.0 703.1L-3.6 713.6L6.4 717.4L9.3 716.4L15.0 708.8L23.6 714.0L35.0 710.2L40.7 706.4L45.0 700.2L50.7 686.0L53.6 684.5L60.7 688.3L76.4 661.7L83.6 654.0L89.3 657.4L95.0 665.0L100.7 669.3L107.9 662.6L110.7 662.1L122.1 677.4L135.0 687.4L146.4 683.1L153.6 685.5L163.6 696.4L169.3 698.8L175.0 704.0L177.9 703.1L192.1 687.9L197.9 690.2L203.6 687.4L206.4 690.2L220.7 696.4L249.3 690.7L267.9 689.3L272.1 687.4L320.7 686.0L333.6 686.4L357.9 695.0L363.6 692.1L370.7 701.7L382.1 707.4L387.9 708.3L392.1 703.1L396.4 701.2L406.4 684.5L410.7 686.4L412.1 685.5L417.9 669.8L433.6 649.8L446.4 617.9L455.0 634.0L462.1 639.8L472.1 652.6L480.7 655.0L489.3 666.4L493.6 665.0L499.3 668.8',x:-55},dusk:{mr:'M-366.4 998.4L-345.0 977.9L-322.1 945.6L-315.0 944.1L-312.1 940.4L-300.7 913.0L-286.4 886.1L-283.6 883.3L-269.3 879.0L-250.7 858.7L-239.3 865.3L-232.1 874.7L-222.1 883.3L-210.7 887.3L-190.7 904.4L-180.7 909.0L-165.0 912.4L-149.3 911.6L-140.7 907.9L-132.1 897.9L-122.1 900.1L-113.6 895.9L-103.6 910.7L-92.1 919.3L-86.4 920.7L-76.4 915.0L-67.9 915.3L-56.4 907.9L-49.3 898.4L-42.1 899.6L-22.1 873.6L-10.7 848.1L-7.9 846.4L-2.1 847.0L7.9 835.0L10.7 838.7L19.3 866.7L30.7 890.7L36.4 895.3L56.4 897.3L60.7 903.6L77.9 944.1L87.9 956.4L92.1 957.9L96.4 956.7L107.9 943.3L113.6 941.3L120.7 935.0L126.4 933.6L137.9 937.9L143.6 936.7L149.3 941.0L159.3 941.0L169.3 948.1L185.0 964.1L197.9 951.3L209.3 961.9L220.7 959.9L230.7 955.6L242.1 939.0L253.6 930.7L260.7 928.4L282.1 900.1L295.0 889.0L306.4 869.0L316.4 858.7L325.0 843.9L335.0 839.9L356.4 895.3L369.3 918.4L386.4 943.9L400.7 978.1L407.9 980.1L420.7 996.7L490.7 999.0',x:8,hz:660},cloud:{mr:'',hz:540}};
+const bgOf=()=>{const v=ls.get('sys7-bg');return BGS.some(b=>b[0]===v)?v:'space'};
+function applyTheme(){const b=bgOf(),r=document.documentElement;r.dataset.bg=b;r.dataset.theme=b==='cloud'?'light':'dark';const m=$('#thc');if(m)m.setAttribute('content',BGC[b]);
+ const sv=$('#bgx .mtn');if(sv){const w=matchMedia('(min-aspect-ratio:62/100)').matches;sv.setAttribute('viewBox',w?'-500 0 1000 1000':'-230.7 0 461.4 1000');sv.querySelector('.mr').setAttribute('d',RIDGE[b].mr);sv.dataset.b=b}}
+/* 배경 바꾸기: 새 그림을 다 받은 다음, 예전 그림을 위에서 서서히 걷는다(중간에 검은 화면이 보이지 않게) */
+function bgPick(b){if(b===bgOf()||!BGS.some(x=>x[0]===b))return;const w=$('#bgx .wall');$$('#bgx .wall.pv').forEach(e=>e.remove());
+ const p=w.cloneNode();p.className='wall pv';p.style.backgroundImage=getComputedStyle(w).backgroundImage;w.after(p);ls.set('sys7-bg',b);haptic();applyTheme();
+ $$('.bgp button').forEach(x=>{const on=x.dataset.bgp===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
+ const u=(getComputedStyle(w).backgroundImage.match(/url\("?([^")]+)/)||[])[1],im=new Image(),go=()=>{requestAnimationFrame(()=>p.classList.add('out'));setTimeout(()=>p.remove(),RM?0:620);MTK='';SKK='';bgSync()};
+ im.src=u||'';(im.decode?im.decode():Promise.resolve()).then(go,go)}
+const bgSet=()=>'<div class="sub2">배경</div><div class="bgp" role="radiogroup" aria-label="배경">'+BGS.map(([k,n])=>'<button role="radio" data-bgp="'+k+'" class="'+(bgOf()===k?'on':'')+'" aria-checked="'+(bgOf()===k)+'"><i style="--th:url(bg/'+k+'-s.webp)"></i>'+n+'</button>').join('')+'</div>';
+
 /* ───── 쌓이는 하늘(10.14) ─────
    "매일 쓸수록(기록할수록) '쌓이고 있구나'가 보이게".
-   기록한 날마다 산 위 하늘에 별 하나. 기록 = 운동 기록 · 끝낸 할 일 · 목표의 그날 평가. 하루에 여러 번이면 그날 별이 커진다(4단계).
+   기록한 날마다 배경 하늘에 금빛 별 하나(산 · 지구 끝 위). 기록 = 운동 기록 · 끝낸 할 일 · 목표의 그날 평가. 하루에 여러 번이면 그날 별이 커진다(4단계).
    오늘 별은 노랑(지금), 지난 별은 흰빛. 기록하는 순간 누른 자리에서 빛이 올라가 그날의 별이 된다.
    별 자리는 날짜로만 정해져(고르게 퍼지는 수열) 늘 같은 곳에 있고, 산 가까이에 더 촘촘하다. 별이 많아질수록 하나하나는 작아져 은하수처럼 보인다 */
 /* 그림 좌표 → 화면 픽셀(x' = a·x + e, y' = d·y + f): 브라우저마다 다를 수 있는 getScreenCTM 대신 그림 상자와 viewBox로 셈한다 */
@@ -3541,9 +3672,9 @@ function recMap(){const M=new Map(),add=(d,n)=>{if(isDate(d)&&d<=TODAY)M.set(d,(
 /* 별이 놓일 자리: 산등성이(화면 픽셀, 가로 4픽셀마다) 위로 HS 픽셀까지 */
 function skyGeo(){const bg=$('#bgx'),sv=bg&&bg.querySelector('.mtn'),rd=sv&&sv.querySelector('.mr');
  if(!rd||!rd.getTotalLength||document.documentElement.classList.contains('gate')||sv.clientHeight<20)return null;
- const M=svgMap(sv),B=bg.getBoundingClientRect();if(!B.width)return null;const W=B.width,H=B.height,L=rd.getTotalLength(),yr=new Array(Math.ceil(W/4)+1).fill(1e9);
- for(let s=0;s<=L;s+=.5){const q=rd.getPointAtLength(s),i=Math.round((M.a*q.x+M.e-B.left)/4),y=M.d*q.y+M.f-B.top;if(i>=0&&i<yr.length&&y<yr[i])yr[i]=y}
- for(let i=1;i<yr.length;i++)if(yr[i]>1e8)yr[i]=yr[i-1];for(let i=yr.length-2;i>=0;i--)if(yr[i]>1e8)yr[i]=yr[i+1];
+ const M=svgMap(sv),B=bg.getBoundingClientRect(),Z=RIDGE[bgOf()];if(!B.width)return null;const W=B.width,H=B.height,L=Z.mr?rd.getTotalLength():0,hz=Z.hz?M.d*Z.hz+M.f-B.top:1e9,yr=new Array(Math.ceil(W/4)+1).fill(1e9);
+ for(let s=0;L&&s<=L;s+=.5){const q=rd.getPointAtLength(s),i=Math.round((M.a*q.x+M.e-B.left)/4),y=M.d*q.y+M.f-B.top;if(i>=0&&i<yr.length&&y<yr[i])yr[i]=y}
+ for(let i=0;i<yr.length;i++)yr[i]=Math.min(yr[i],hz);for(let i=1;i<yr.length;i++)if(yr[i]>1e8)yr[i]=yr[i-1];for(let i=yr.length-2;i>=0;i--)if(yr[i]>1e8)yr[i]=yr[i+1];
  return{W,H,yr,hs:Math.min(H*.46,440)}}
 /* 수열만 쓰면 별이 많아졌을 때 바둑판처럼 줄이 선다 → 날짜 글자로 정한 만큼 조금씩 흩는다 */
 const dHash=d=>{let q=2166136261;for(let i=0;i<d.length;i++){q^=d.charCodeAt(i);q=Math.imul(q,16777619)>>>0}q^=q>>>13;return Math.imul(q,2654435761)>>>0};
@@ -3635,11 +3766,141 @@ function navLook(){NVQ=0;const n=$('#nav');if(!n||n.hidden||!document.elementsFr
 const navSoon=()=>{if(!NVQ)NVQ=requestAnimationFrame(navLook)};
 addEventListener('scroll',navSoon,{passive:true,capture:true});
 
+/* ───── 유리 방울(10.16) ─────
+   아래 막대나 고르는 칸(주 · 월 같은 것)에 손가락이 닿으면 위치 바가 투명한 유리 방울로 떠올라 손가락을 따라다닌다.
+   색은 방울 안에서만 보이고(글 · 그림이 방울 경계에서 잘린다), 가장자리에서 글 · 그림이 휘고 무지갯빛이 번진다.
+   빠르면 납작하게 늘어나고, 멈추면 위아래로 볼록하게 출렁인다(넓이는 그대로). 떼면 그 자리 칸에 내려앉아 다시 납작한 판이 된다.
+   그래픽 칩(WebGL)이 화면 위에 겹친 투명한 판 한 장(.drop)에 그린다. 판은 하나뿐이고, 만진 막대 위로 옮겨 다닌다. 쉴 때는 그리지 않고 진짜 단추가 보인다.
+   그래픽을 못 쓰는 기기 · 움직임 줄이기에선 예전 위치 바 그대로 */
+const DR={ok:false,on:false,MX:26,MY:32};
+const DROP_VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const DROP_FS=`precision highp float;
+uniform vec2 uR,uC,uH;uniform float uD,uL,uK,uS,uF,uE;uniform vec2 uP;uniform vec4 uG;uniform vec4 uB;uniform vec3 uA,uN;uniform sampler2D uT;
+float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}
+float ln(float d,float w){return exp(-d*d/(w*w));}
+void main(){
+ vec2 p=vec2(gl_FragCoord.x,uR.y*uD-gl_FragCoord.y)/uD,q=p-uC;
+ float r=uK,d=box(q,uH,r),M=clamp(.5-d*uD,0.,1.),L=clamp(uL,0.,1.);
+ vec2 n=normalize(vec2(box(q+vec2(.5,0.),uH,r)-box(q-vec2(.5,0.),uH,r),box(q+vec2(0.,.5),uH,r)-box(q-vec2(0.,.5),uH,r))+1e-5);
+ vec4 o=vec4(0.);
+ /* 방울 밖: 방울 그림자 · 그림 그늘 · 보통 색 그림(막대 테두리는 진짜 막대 것) */
+ if(M<1.){
+  vec4 t=texture2D(uT,p/uR);
+  float sh=L*uG.z*exp(-pow(max(box(q-vec2(0.,4.),uH,r),0.)/8.,2.))*(1.-M);
+  o=vec4(vec3(.02,.01,.08)*sh,sh);
+  float g=t.b;o=o*(1.-g)+vec4(vec3(20.,16.,56.)/255.*g,g);
+  o=o*(1.-t.r)+vec4(uN*t.r,t.r);
+  o*=1.-M;
+ }
+ /* 방울 안 */
+ if(M>0.){
+  float w=uE,t=clamp(1.+d/w,0.,1.),k=(1.-sqrt(max(0.,1.-t*t)))*w*1.07*L;
+  vec2 m=uC+q/(1.+.13*L);
+  vec2 sr=m-n*k*.92,sg=m-n*k,sb=m-n*k*1.10;
+  vec3 c=vec3(texture2D(uT,sr/uR).g,texture2D(uT,sg/uR).g,texture2D(uT,sb/uR).g);
+  /* 뒤에 비치는 막대는 글 · 그림과 반대로, 가장자리에서 바깥쪽이 눌려 들어와 보인다(막대 끝이 안쪽으로 당겨진다) */
+  vec2 z=p-uB.xy,kb=n*k*.95;vec3 bo=vec3(box(z+kb*.86,uB.zw,uB.w),box(z+kb,uB.zw,uB.w),box(z+kb*1.16,uB.zw,uB.w));
+  /* 판(쉴 때)은 옅은 흰빛, 떠오르면 맑아진다 */
+  float f=mix(uG.x,uG.y,L)*uF;vec4 i=vec4(vec3(f),f);
+  /* 막대 위아래로 나온 부분: 짙은 유리 + 휜 막대 테두리(색마다 조금씩 어긋나 무지갯빛) */
+  float cap=smoothstep(-.4,.6,bo.g)*L*uP.x;cap=max(cap,ln(box(z,uB.zw,uB.w)+.35,1.15)*min(1.,L*1.6)*uP.y);i=i*(1.-cap)+vec4(vec3(.012,.010,.035)*cap,cap);
+  vec3 bl=vec3(ln(bo.r,.7),ln(bo.g,.7),ln(bo.b,.7))*.44*L;i.rgb+=bl;i.a=max(i.a,max(bl.r,max(bl.g,bl.b)));
+  /* 그림: 방울 안에서만 색이 든다. 빨강 · 초록 · 파랑이 저마다 조금 다르게 휜다 */
+  float ca=max(c.r,max(c.g,c.b));i=i*(1.-ca)+vec4(uA*c,ca);
+  /* 가장자리 무지개(위아래가 짙다) */
+  vec3 sp=.5+.5*cos(6.2832*(vec3(0.,.33,.67)+t*2.2+q.x*.006));float se=pow(t,6.)*pow(abs(n.y),3.)*.20*L;i.rgb+=sp*se;i.a=max(i.a,se);
+  /* 빛나는 테두리: 왼쪽 위 · 오른쪽 아래가 밝다. 맨 끝은 가는 어두운 선 */
+  float lt=max(0.,dot(n,vec2(-.50,-.866))),rb=max(0.,dot(n,vec2(.50,.866))),lt0=max(0.,dot(n,vec2(-.707))),rb0=max(0.,dot(n,vec2(.707)));
+  float rim=ln(d+.95,.42)*(.05+.62*lt*lt+.40*rb*rb)*L+ln(d+2.6,2.4)*(.01+.12*lt*lt*lt+.07*rb*rb*rb)*L;
+  float flt=ln(d+.52,.50)*(.10+.62*pow(lt0,1.5)+.30*pow(rb0,1.5))*(1.-L)*uG.w;rim+=flt;
+  i.rgb+=vec3(rim);i.a=max(i.a,rim);
+  float dk=ln(d+.2,.5)*.38*L;i=i*(1.-dk)+vec4(vec3(.03,.02,.10)*dk,dk);
+  o+=i*M;
+ }
+ gl_FragColor=min(o,vec4(1.))*uS;gl_FragColor.rgb=min(gl_FragColor.rgb,vec3(gl_FragColor.a));
+}`;
+/* 그래픽 준비: 앱이 켜진 뒤 한가할 때 한 번. 하나라도 안 되면 예전 위치 바로 */
+function dropInit(){if(DR.gl||RM)return DR.ok;
+ try{const c=document.createElement('canvas');c.className='drop';c.setAttribute('aria-hidden','true');const g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false});if(!g)return false;
+  const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(x));return x};
+  const P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,DROP_VS));g.attachShader(P,sh(g.FRAGMENT_SHADER,DROP_FS));g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))throw new Error('link');g.useProgram(P);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+  DR.u={};['uR','uC','uH','uD','uL','uK','uS','uF','uE','uP','uG','uB','uA','uN','uT'].forEach(k=>DR.u[k]=g.getUniformLocation(P,k));
+  g.bindTexture(g.TEXTURE_2D,g.createTexture());[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]].forEach(([k,v])=>g.texParameteri(g.TEXTURE_2D,k,v));
+  c.addEventListener('webglcontextlost',e=>{e.preventDefault();DR.ok=false;dropOff()});
+  c.addEventListener('webglcontextrestored',()=>{c.remove();DR.gl=null;DR.key='';dropInit()});
+  document.body.appendChild(c);DR.c=c;DR.gl=g;DR.ok=true;
+  /* 첫 누름이 늦지 않게 아래 막대 그림을 미리 한 장 */
+  const s=lensBox($('#nav .in'));if(s&&s.l&&$('#nav').offsetWidth){dropBind(dropHost(s));DR.x=dropC(s.i);DR.L=DR.q=0;dropDraw(1);dropDraw(0)}
+  return true}catch(e){DR.gl=null;DR.ok=false;return false}}
+/* 막대 하나의 생김새: 크기 · 안쪽 여백(p) · 칸 수 · 칸 너비 · 모서리 */
+function dropHost(s){const el=s.nav?$('#nav'):s.box,cs=getComputedStyle(el),p=s.nav?5:parseFloat(cs.paddingLeft)||0,W=el.offsetWidth,H=el.offsetHeight,n=s.B.length,cw=(W-2*p)/n,h0=(H-2*p)/2,rad=(e,m)=>Math.min(m,parseFloat(getComputedStyle(e).borderTopLeftRadius)||0);
+ return{el,nav:s.nav,k:s.nav?'nav':segKey(s.box),B:s.B,l:s.l,p,W,H,n,cw,h0,r:rad(el,H/2),lr:rad(s.l,h0),u:Math.max(.6,Math.min(1.7,cw/106)),kq:Math.max(.5,Math.min(1,110/cw))}}
+/* 막대에 맞춰 판 크기를 잡고, 글 · 그림이 바뀌었을 때만 새로 찍는다 */
+function dropBind(H){const D=Math.min(3,Math.max(1,devicePixelRatio||1)),w=H.W+2*DR.MX,h=H.H+2*DR.MY,on=H.B.find(b=>b.classList.contains('on'))||H.B[0],off=H.B.find(b=>!b.classList.contains('on'))||H.B[0],a=getComputedStyle(on),b=getComputedStyle(off);if(!H.W||!H.H)return false;
+ const key=[H.k,H.W,H.H,D,H.B.map(x=>x.textContent+x.className.replace(/\b(on|hl)\b/g,'').trim()).join('/'),a.color,b.color,a.font,b.font].join('|');DR.H=H;if(key===DR.key)return true;
+ const px=[Math.round(w*D),Math.round(h*D)];if(DR.c.width!==px[0]||DR.c.height!==px[1]){DR.c.width=px[0];DR.c.height=px[1]}DR.c.style.width=w+'px';DR.c.style.height=h+'px';
+ const rgb=s=>{const v=s.match(/[\d.]+/g)||[1,1,1];return{c:v.slice(0,3).map(x=>x/255),a:v[3]==null?1:+v[3]}},A=rgb(a.color),N=rgb(b.color);DR.w=w;DR.h=h;DR.D=D;DR.A=A.c;DR.N=N.c;dropTex(H,a,b,N.a);DR.key=key;return true}
+/* 막대의 글 · 그림을 있는 그대로 한 장에 옮긴다: 빨강 = 보통, 초록 = 고른 것(굵은 글씨 · 굵은 선), 파랑 = 그늘 */
+function dropTex(H,csA,csN,na){const R=H.el.getBoundingClientRect(),X=DR.D*4/3,cv=document.createElement('canvas');cv.width=Math.round(DR.w*X);cv.height=Math.round(DR.h*X);const x=cv.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,cv.width,cv.height);x.globalCompositeOperation='lighter';
+ const at=r=>[r.left-R.left+DR.MX,r.top-R.top+DR.MY],font=c=>c.fontWeight+' '+c.fontSize+' '+c.fontFamily;
+ /* 글자 사이: 화면과 똑같이(글자 사이를 못 바꾸는 기기에선 한 글자씩 놓는다) */
+ const put=(s,cx,by,ls)=>{const n=[...s].length,w=x.measureText(s).width+ls*n;let px=cx-w/2;if(!ls){x.fillText(s,px,by);return}let acc='';for(const ch of s){x.fillText(ch,px+x.measureText(acc).width+ls*[...acc].length,by);acc+=ch}};
+ const paint=(ch,cs,sw,shadow)=>H.B.forEach(b=>{const o=parseFloat(getComputedStyle(b).opacity);const v=Math.round(255*(ch==='r'?na:1)*(isNaN(o)?1:o)),col=shadow?'#000':ch==='r'?'rgb('+v+',0,0)':'rgb(0,'+v+',0)';
+  const sv=b.querySelector('svg');if(sv){const r=sv.getBoundingClientRect(),[ox,oy]=at(r),k=r.width/24;
+   x.save();x.setTransform(X*k,0,0,X*k,ox*X,oy*X);x.strokeStyle=col;x.lineCap='round';x.lineJoin='round';x.lineWidth=sw;if(shadow){x.shadowColor='rgba(0,0,255,.5)';x.shadowBlur=3*X}
+   sv.querySelectorAll('path,circle,rect').forEach(e=>{const a=n=>+e.getAttribute(n)||0,p=new Path2D(e.tagName==='path'?e.getAttribute('d'):undefined);if(e.tagName==='circle')p.arc(a('cx'),a('cy'),a('r'),0,7);if(e.tagName==='rect'){const X0=a('x'),Y0=a('y'),w0=a('width'),h0=a('height'),q=a('rx');p.moveTo(X0+q,Y0);p.arcTo(X0+w0,Y0,X0+w0,Y0+h0,q);p.arcTo(X0+w0,Y0+h0,X0,Y0+h0,q);p.arcTo(X0,Y0+h0,X0,Y0,q);p.arcTo(X0,Y0,X0+w0,Y0,q);p.closePath()}x.stroke(p)});x.restore()}
+  const tn=[...b.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(!tn)return;const g=document.createRange();g.selectNodeContents(tn);const tr=g.getBoundingClientRect(),[tx,ty]=at(tr),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0;
+  x.save();x.setTransform(X,0,0,X,0,0);x.font=font(cs);x.fillStyle=col;x.textBaseline='alphabetic';x.textAlign='left';const s=tn.nodeValue.trim(),m=x.measureText(s),asc=m.fontBoundingBoxAscent||fs*.93,ds=m.fontBoundingBoxDescent||fs*.24,by=ty+(tr.height-(asc+ds))/2+asc,cx=tx+tr.width/2;
+  if(shadow){x.shadowColor='rgba(0,0,255,.55)';x.shadowBlur=6*X;put(s,cx,by,ls);x.shadowColor='rgba(0,0,255,.5)';x.shadowBlur=2*X;x.shadowOffsetY=X}
+  put(s,cx,by,ls);x.restore()});
+ if(H.nav)paint('b',csN,1.6,true);paint('r',csN,1.6);paint('g',csA,1.9);
+ const g=DR.gl;g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,cv)}
+/* 한 장 그리기. s = 0이면 지운다 */
+function dropDraw(s){const g=DR.gl,u=DR.u,H=DR.H;if(!g||!H)return;g.viewport(0,0,DR.c.width,DR.c.height);if(!s){g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);return}
+ const L=DR.L,l=Math.max(0,Math.min(1,L)),[hw,hh]=dropSize(),cap=Math.min(hw,hh)*(1-.05*l*Math.max(0,Math.min(1,(hh/hw-.55)*2.4)));
+ g.uniform2f(u.uR,DR.w,DR.h);g.uniform2f(u.uC,DR.x+DR.MX,H.H/2+DR.MY);g.uniform2f(u.uH,hw,hh);g.uniform1f(u.uD,DR.D);g.uniform1f(u.uL,L);g.uniform1f(u.uE,Math.max(9,Math.min(14,hh*.4)));
+ g.uniform1f(u.uK,Math.min(hw,hh,H.lr+(cap-H.lr)*l));g.uniform1f(u.uS,s);g.uniform1f(u.uF,DR.f0?0:1);const lt=document.documentElement.dataset.theme==='light';g.uniform2f(u.uP,lt?.26:.80,lt?.30:1);g.uniform4f(u.uG,lt?.62:.12,lt?.20:.035,lt?.13:.24,lt?1.3:1);
+ g.uniform4f(u.uB,DR.w/2,DR.h/2,H.W/2,H.H/2);g.uniform3fv(u.uA,DR.A);g.uniform3fv(u.uN,DR.N);g.uniform1i(u.uT,0);g.drawArrays(g.TRIANGLES,0,3)}
+/* 방울의 반쪽 크기: 쉴 때 = 한 칸. 떠오르면 막대보다 크게, 출렁임(q)은 넓이를 지키며 가로세로만 바꾼다 */
+function dropSize(){const H=DR.H,L=DR.L,e=Math.exp(DR.q*.5*H.kq);return[(H.cw/2+1.6*L)*e,(H.h0+Math.min(8.6,H.h0*.38)*L)/e]}
+/* 판을 막대 위에: 막대가 부풀면 같은 가운데에서 함께 부푼다. 자리는 화면 점에 맞춰 흐려지지 않게 */
+function dropPlace(){const H=DR.H,r=H.el.getBoundingClientRect(),D=DR.D,f=v=>Math.round(v*D)/D;if(!r.width)return false;
+ DR.c.style.transform='translate('+f(r.left+r.width/2-DR.w/2)+'px,'+f(r.top+r.height/2-DR.h/2)+'px) scale('+DR.S.toFixed(4)+')';return true}
+/* ── 움직임 ── 용수철 셋: 자리(x) · 떠오름(L) · 출렁임(q). 빠르면 q가 커져 납작하게, 급히 멈추면 작아져 볼록하게 */
+const dropC=i=>DR.H.p+DR.H.cw*(i+.5);
+/* 손가락 자리 → 막대 안 자리. 양 끝에선 조금 더 가다 멎는다 */
+function dropAt(cx){const r=DR.H.el.getBoundingClientRect(),x=(cx-(r.left+r.width/2))/(DR.S||1)+DR.H.W/2,a=dropC(0),b=dropC(DR.H.n-1),e=o=>9*(1-Math.exp(-o/36));return x<a?a-e(a-x):x>b?b+e(x-b):x}
+function dropStep(h){const D=DR,U=D.H.u,t=(performance.now()-D.t0)/1000,k=Math.max(0,Math.min(1,t/.3)),w=D.touch?20+24*k*k*(3-2*k):17,z=D.touch?1:.84,ff=D.touch?D.vt*.75*k:0,v0=Math.abs(D.v);
+ D.v+=(w*w*(D.tx-D.x)-2*z*w*(D.v-ff))*h;D.x+=D.v*h;
+ const up=D.touch||Math.abs(D.tx-D.x)>D.H.cw*.3?1:0,wl=up?23:19;D.vL+=(wl*wl*(up-D.L)-2*(up?.72:.8)*wl*D.vL)*h;D.L+=D.vL*h;
+ const v1=Math.abs(D.v),dec=Math.max(0,(v0-v1)/h);D.da+=(dec-D.da)*Math.min(1,h*40);
+ const qt=Math.max(0,Math.min(1,D.L))*(.38*Math.min(1,v1/(1200*U))-.40*Math.min(1,D.da/(6500*U))),wq=15,zq=D.touch?.34:.5;D.vq+=(wq*wq*(qt-D.q)-2*zq*wq*D.vq)*h;D.q+=D.vq*h}
+/* 손가락이 닿음: 진짜 위치 바가 있던 자리에서 떠오른다. 같은 막대에서 내려앉는 중이었으면 그대로 이어서 */
+function dropGrab(s,cx){const el=s.nav?$('#nav'):s.box;if(DR.on&&DR.H.el!==el)dropOff();
+ if(!DR.on){const m=new DOMMatrix(getComputedStyle(s.l).transform);if(!dropBind(dropHost(s)))return false;Object.assign(DR,{x:dropC(0)+m.e,v:0,L:0,vL:0,q:0,vq:0,da:0,S:1,f0:2,last:performance.now()})}
+ DR.touch=true;DR.vt=0;DR.t0=performance.now();DR.fx=cx;DR.ft=DR.t0;DR.tx=dropAt(cx);if(!DR.on){DR.on=true;DR.c.style.display='block';dropPlace();dropDraw(1);requestAnimationFrame(dropLoop)}return true}
+function dropMove(cx){const n=performance.now(),dt=Math.max(4,n-DR.ft);DR.vt+=((cx-DR.fx)/dt*1000-DR.vt)*.5;DR.fx=cx;DR.ft=n;DR.tx=dropAt(cx)}
+/* 뗌: i번째 칸에 내려앉는다 */
+function dropLand(i){DR.touch=false;DR.vt=0;DR.tx=dropC(i)}
+/* 진짜 단추로 돌려준다. 방울이 사라진 자리에 진짜 위치 바가 와 있게(움직임 없이) */
+function dropOff(){if(!DR.on)return;DR.on=false;DR.touch=false;const H=DR.H,l=H.l;H.el.style.transform='';if(l){l.style.transition='none';void l.offsetWidth}H.el.classList.remove('drp');requestAnimationFrame(()=>{if(l)l.style.transition=''});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(DR.on)return;dropDraw(0);DR.c.style.display='none'}))}
+/* 고르는 순간 화면이 새로 그려져 막대가 새것으로 바뀌면, 같은 막대를 찾아 이어서 내려앉는다. 없어졌으면 방울도 거둔다 */
+function dropRebind(){const H=DR.H;if(!DR.on||H.el.isConnected)return;const el=$$('.seg').find(g=>g.offsetWidth===H.W&&segKey(g)===H.k&&g.querySelectorAll(':scope>button').length===H.n);if(!el){dropOff();return}
+ el.classList.add('drp');segSync();H.el=el;H.B=[...el.querySelectorAll(':scope>button')];H.l=el.querySelector(':scope>.slens')}
+function dropLoop(){if(!DR.on)return;const D=DR,n=performance.now();let dt=Math.min(.05,(n-D.last)/1000);D.last=n;if(n-D.ft>45)D.vt*=.6;if(D.touch)D.tx=dropAt(D.fx);/* 막대가 부풀며 자리가 조금씩 바뀌므로 손가락 밑을 매번 다시 셈한다 */
+ while(dt>0){const h=Math.min(dt,1/240);dropStep(h);dt-=h}
+ D.S=1+(D.H.nav?.026:.018)*Math.max(0,Math.min(1.2,D.L));D.H.el.style.transform='scale('+D.S.toFixed(4)+')';if(!dropPlace()){dropOff();return}
+ if(!D.touch&&Math.abs(D.tx-D.x)<.25&&Math.abs(D.v)<5&&Math.abs(D.L)<.012&&Math.abs(D.vL)<.2&&Math.abs(D.q)<.012&&Math.abs(D.vq)<.2){
+  /* 다 내려앉음: 진짜 단추를 먼저 보이고, 두 프레임 뒤 그림을 지운다(깜빡임 없이) */
+  D.x=D.tx;D.L=0;D.q=0;D.f0=1;D.S=1;dropPlace();dropDraw(1);dropOff();return}
+ if(D.f0&&!--D.f0)D.H.el.classList.add('drp');
+ dropDraw(1);if(LG&&LG.nav&&D.touch)lgRest(LG,n);requestAnimationFrame(dropLoop)}
+
 /* ───── 손 동작 ───── */
 const swOn=id=>{const b=$('#'+id);return !!b&&b.classList.contains('on')};
 function flip(b){const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-checked',on);return on}
-/* 화면은 어두운 한 가지(10.9). 밝기는 시간 · 날씨에 따라 바탕이 알아서 바꾼다 */
-function applyTheme(){document.documentElement.setAttribute('data-theme','dark');const m=$('#thc');if(m)m.setAttribute('content','#000000')}
 /* 지금 탭을 다시 누르면: 종목 화면이면 운동 탭으로, 아니면 맨 위로 */
 function go(v){if(TAB===v&&v==='rec'&&SUB){closeSheet(true);popTp();return}if(TAB===v){closeSheet(true);scrollTo({top:0,behavior:RM?'auto':'smooth'});return}if(TAB!==v)haptic();TAB=v;closeSheet(true);render();scrollTo(0,0);if(v==='rec')riseIn($('#v-rec'),'rec')}
 /* 진동: 아이폰 사파리 18부터 스위치를 누르면 가볍게 진동한다. 숨긴 스위치를 눌러 손끝에 '눌린 맛'을 준다 */
@@ -3659,7 +3920,7 @@ function importFile(f){if(!f)return;toast('백업 파일을 읽고 있어요');c
  const apply=()=>{S=fixStore(o.data);if(!S.prof)S.prof={name:'나',bd:'',d:TODAY,at:new Date().toISOString()};save();dropOld();REG=null;closeSheet(true);TAB='today';render();toast('백업을 가져왔어요')};
  if(S.prof)modal('백업 가져오기','지금 기록을 이 백업('+esc(String(o.at||'').slice(0,10))+')으로 바꿀까요?',[{t:'바꾸기',fn:apply},{t:'취소',cls:'ghost'}]);else apply()};r.readAsText(f)}
 {const i=$('#impf'),h=()=>{const f=i.files&&i.files[0];if(f&&i.dataset.busy!==f.name+f.size+f.lastModified){i.dataset.busy=f.name+f.size+f.lastModified;setTimeout(()=>{delete i.dataset.busy},1500);importFile(f)}};i.addEventListener('change',h);i.addEventListener('input',h)}
-function onClick(e){if(SUPPRESS)return;const t=e.target;
+function onClick(e){if(SUPPRESS)return;const t=e.target,bp=t.closest&&t.closest('[data-bgp]');if(bp){bgPick(bp.dataset.bgp);return}
  if(t===$('#sheet')){closeSheet();return}
  if(t.closest&&t.closest('#tqt')){toggleQuote();return}
  const b=t.closest('button,[data-open],a');if(!b)return;const D=b.dataset;
@@ -3788,47 +4049,44 @@ function segSync(){$$('.seg').forEach(g=>{if(g.classList.contains('dragging'))re
  g.style.setProperty('--n',n);l.hidden=i<0;if(i<0)return;
  if(fresh&&SEGPOS[k]!=null&&SEGPOS[k]!==i&&SEGPOS[k]<n&&!RM){l.style.transition='none';l.style.transform='translateX('+SEGPOS[k]*100+'%)';void l.offsetWidth;l.style.transition='';}
  l.style.transform='translateX('+i*100+'%)';SEGPOS[k]=i})}
-let SEGQ=0;new MutationObserver(()=>{if(SEGQ)return;SEGQ=requestAnimationFrame(()=>{SEGQ=0;segSync()})}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
-/* 렌즈 잡기
-   아래 탭(10.15.1): 막대 어디든 손가락이 닿으면 렌즈가 그 밑으로 와서, 뗄 때까지 막대 안에서 손가락을 따라다닌다(렌즈 가운데 = 손가락).
-   손가락이 머물면 그 탭으로 바뀌고, 떼면 그 자리 탭에 내려앉는다. 지나가는 탭으로는 바뀌지 않는다(화면이 번쩍이지 않게).
-   따라다니는 동안엔 프레임마다 렌즈를 손가락 밑에 바로 놓는다. 전환(transition)을 걸면 아이폰에선 손가락이 움직일 때마다 전환이 처음부터 다시 시작돼, 제자리걸음하다 한꺼번에 튄다(드드득).
-   고르는 칸(.seg)은 예전 규칙(10.7): 지금 고른 칸(렌즈 밑)에서 누르기 시작했을 때만 따라오고 놓은 쪽 칸으로 간다. 다른 칸에서 시작하면 그 칸을 누른 것으로만 친다. 세로로 밀면 끌기가 아니다 */
-const LREST=120;
+let SEGQ=0;new MutationObserver(()=>{if(DR.on)dropRebind();if(SEGQ)return;SEGQ=requestAnimationFrame(()=>{SEGQ=0;segSync()})}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+/* 렌즈 잡기(10.16)
+   아래 막대와 고르는 칸(.seg)이 같은 방식이다: 어디든 손가락이 닿으면 렌즈가 그 밑으로 와서, 뗄 때까지 막대 안에서 손가락을 따라다닌다(렌즈 가운데 = 손가락). 떼면 그 자리 칸에 내려앉는다.
+   아래 막대는 손가락이 한 탭에 머물면 떼기 전에도 그 탭으로 바뀐다. 지나가는 탭으로는 바뀌지 않는다(화면이 번쩍이지 않게). 고르는 칸은 뗄 때만 바뀐다.
+   고르는 칸은 위아래로 넘기는 화면 안에 있다: 손가락이 먼저 위아래로 움직이면 렌즈는 나서지 않고 화면이 넘어간다. 옆으로 움직이거나 잠깐(LHOLD) 머물면 렌즈가 잡는다. 톡 치면 렌즈가 그 칸으로 건너간다.
+   따라다니는 동안엔 프레임마다 렌즈를 바로 놓는다. 전환(transition)을 걸면 아이폰에선 손가락이 움직일 때마다 전환이 처음부터 다시 시작돼, 제자리걸음하다 한꺼번에 튄다(드드득) */
+const LREST=120,LHOLD=70;
 /* 렌즈를 i번째 탭 자리로. 손가락이 잡고 있는 동안엔 화면이 다시 그려져도 뺏지 않는다 */
-function lensTo(i){const l=$('#nav .lens');if(!l||(LG&&LG.nav))return;l.classList.remove('drag');l.style.transform='translateX('+i*100+'%)'}
+function lensTo(i){const l=$('#nav .lens');if(!l||(LG&&LG.nav))return;if(DR.on&&DR.H.nav)dropLand(i);l.classList.remove('drag');l.style.transform='translateX('+i*100+'%)'}
 function lensBox(t){const nv=t.closest&&t.closest('#nav');if(nv){const box=nv.querySelector('.in');return{nav:true,box,B:[...box.querySelectorAll(':scope>button')],l:box.querySelector('.lens'),i:Math.max(0,TABS.indexOf(TAB))}}
  const g=t.closest&&t.closest('.seg');if(!g)return null;const B=[...g.querySelectorAll(':scope>button')];return{nav:false,box:g,B,l:g.querySelector(':scope>.slens'),i:B.findIndex(b=>b.classList.contains('on'))}}
 let LG=null;
 const lgNear=(s,x)=>Math.max(0,Math.min(s.B.length-1,Math.round(x/s.w))),lgMark=(s,k)=>s.B.forEach((b,j)=>b.classList.toggle('hl',j===k));
 /* 손가락(x) 밑의 렌즈 자리: 막대 밖으로는 나가지 않는다 */
 const lgAt=(s,x)=>Math.max(0,Math.min((s.B.length-1)*s.w,x-s.left-s.w/2));
-/* 손가락이 닿음: 렌즈가 지금 보이는 자리에서 손가락까지의 거리(off)를 잠깐 사이에 0으로 줄인다. 그동안 손가락이 움직여도 늘 그 밑으로 간다 */
-function lgGrab(s,x){const m=new DOMMatrix(getComputedStyle(s.l).transform);LG=s;s.on=true;s.mv=false;s.x0=s.rx=x;s.t0=s.rt=performance.now();s.px=lgAt(s,x);s.off=m.e-s.px;s.sx=m.a;s.sy=m.d;s.D=RM?0:160+60*Math.abs(s.off)/s.w;
- s.box.classList.add('dragging');s.l.classList.add('drag');lgLoop(s)}
-/* 손가락이 닿아 있는 동안 프레임마다: 렌즈를 놓고, 밑에 있는 탭에 불을 켜고, 렌즈가 다 와 있고 손가락이 머물면(0.12초) 그 탭으로 */
+/* 렌즈가 잡음: 유리 방울로 떠오른다. 방울을 못 쓰는 기기에선 렌즈가 지금 보이는 자리에서 손가락까지의 거리(off)를 잠깐 사이에 0으로 줄인다 */
+function lgGrab(s,x){clearTimeout(s.tm);s.on=true;s.rx=x;s.t0=s.rt=performance.now();s.px=lgAt(s,x);s.dr=!RM&&DR.ok&&dropGrab(s,x);if(!s.dr){const m=new DOMMatrix(getComputedStyle(s.l).transform);s.off=m.e-s.px;s.sx=m.a;s.sy=m.d;s.D=RM?0:160+60*Math.min(3,Math.abs(s.off)/s.w)}
+ s.box.classList.add('dragging');if(s.dr)return;s.l.classList.add('drag');lgLoop(s)}
+/* 아래 막대: 렌즈가 다 와 있고 손가락이 머물면(0.12초) 그 탭으로 */
+function lgRest(s,n){const k=TABS[lgNear(s,s.px)];if(k!==TAB&&n-s.rt>=LREST&&Math.abs(DR.tx-DR.x)<6&&Math.abs(DR.v)<90)go(k)}
+/* 유리 방울(drop.js)을 못 쓰는 기기에서 — 손가락이 닿아 있는 동안 프레임마다: 렌즈를 놓고, 밑에 있는 칸에 불을 켠다 */
 function lgLoop(s){if(LG!==s)return;const n=performance.now(),u=s.D?Math.max(0,Math.min(1,(n-s.t0)/s.D)):1,e=1-Math.pow(1-u,3),x=s.px+s.off*(1-e);
  s.l.style.transform='translateX('+x.toFixed(2)+'px) scale('+(s.sx+(1.1-s.sx)*e).toFixed(4)+','+(s.sy+(1.06-s.sy)*e).toFixed(4)+')';lgMark(s,lgNear(s,x));
- const k=TABS[lgNear(s,s.px)];if(u===1&&k!==TAB&&n-s.rt>=LREST)go(k);requestAnimationFrame(()=>lgLoop(s))}
-document.addEventListener('touchstart',e=>{if(LG)lgEnd(e);if(e.touches.length!==1)return;const x=lensBox(e.target);if(!x||x.B.length<2||!x.l||x.i<0)return;const t=e.touches[0],r=x.box.getBoundingClientRect(),w=r.width/x.B.length;
- if(x.nav){if(w)lgGrab(Object.assign(x,{left:r.left,w}),t.clientX);return}
- const b=e.target.closest('button');if(!b||x.B.indexOf(b)!==x.i)return;LG=Object.assign(x,{x0:t.clientX,y0:t.clientY,w,px:x.i*w,on:false})},{passive:true});
-document.addEventListener('touchmove',e=>{const s=LG;if(!s)return;const t=e.touches[0],dx=t.clientX-s.x0;
- if(s.nav){if(e.cancelable)e.preventDefault();if(Math.abs(dx)>8)s.mv=true;if(Math.abs(t.clientX-s.rx)>5){s.rx=t.clientX;s.rt=performance.now()}s.px=lgAt(s,t.clientX);return}
- const dy=t.clientY-s.y0;if(!s.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){s.on=true;s.box.classList.add('dragging');s.l.classList.add('drag')}else if(Math.abs(dy)>8){LG=null;return}else return}
- if(e.cancelable)e.preventDefault();s.px=Math.max(-8,Math.min((s.B.length-1)*s.w+8,s.i*s.w+dx));s.l.style.transform='translateX('+s.px+'px) scale(1.06,1.08)';lgMark(s,lgNear(s,s.px))},{passive:false});
-/* 뗌: 렌즈가 있던 자리의 탭(칸)으로. 끊긴 누름(전화 · 둘째 손가락)이면 바꾸지 않고 제자리로 */
-function lgEnd(e){if(!LG)return;const s=LG,ok=e.type==='touchend';LG=null;if(!s.on)return;
- s.B.forEach(b=>b.classList.remove('hl'));s.box.classList.remove('dragging');
- if(s.nav){const k=ok?lgNear(s,s.px):TABS.indexOf(TAB);lensTo(k);if(TABS[k]!==TAB||(ok&&k===s.i&&!s.mv))go(TABS[k]);else if(ok&&k===s.i)haptic()}
- else{const k=ok?lgNear(s,s.px):s.i;s.l.classList.remove('drag');s.l.style.transform='translateX('+k*100+'%)';SEGPOS[segKey(s.box)]=k;if(k!==s.i)s.B[k].click();else if(ok)haptic()}
+ if(s.nav){const k=TABS[lgNear(s,s.px)];if(u===1&&k!==TAB&&n-s.rt>=LREST)go(k)}requestAnimationFrame(()=>lgLoop(s))}
+document.addEventListener('touchstart',e=>{if(LG)lgEnd(e);if(e.touches.length!==1)return;const s=lensBox(e.target);if(!s||s.B.length<2||!s.l||s.i<0)return;const t=e.touches[0],a=s.B[0].getBoundingClientRect(),z=s.B[s.B.length-1].getBoundingClientRect(),w=(z.right-a.left)/s.B.length;if(!w)return;
+ LG=Object.assign(s,{left:a.left,w,x0:t.clientX,y0:t.clientY,rx:t.clientX,on:false,mv:false});if(s.nav)lgGrab(s,t.clientX);else s.tm=setTimeout(()=>{if(LG===s&&!s.on)lgGrab(s,s.rx)},LHOLD)},{passive:true});
+document.addEventListener('touchmove',e=>{const s=LG;if(!s)return;const t=e.touches[0],x=t.clientX,dx=x-s.x0,dy=t.clientY-s.y0;
+ if(!s.on){if(Math.abs(dy)>2.5&&Math.abs(dy)>Math.abs(dx)){clearTimeout(s.tm);if(Math.abs(dy)>7){LG=null;return}}s.rx=x;if(Math.abs(dx)<5)return;lgGrab(s,x)}
+ if(e.cancelable)e.preventDefault();if(Math.abs(dx)>8)s.mv=true;if(Math.abs(x-s.rx)>5){s.rx=x;s.rt=performance.now()}s.px=lgAt(s,x);if(s.dr)dropMove(x)},{passive:false});
+/* 뗌: 렌즈가 있던 자리의 칸으로. 끊긴 누름(전화 · 둘째 손가락)이면 바꾸지 않고 제자리로 */
+function lgEnd(e){if(!LG)return;const s=LG,ok=e.type==='touchend';clearTimeout(s.tm);if(!s.on){if(!ok){LG=null;return}lgGrab(s,s.rx)}LG=null;
+ const k=ok?lgNear(s,s.px):s.nav?TABS.indexOf(TAB):s.i;s.B.forEach(b=>b.classList.remove('hl'));s.box.classList.remove('dragging');
+ if(s.nav){lensTo(k);if(TABS[k]!==TAB||(ok&&k===s.i&&!s.mv))go(TABS[k]);else if(ok&&k===s.i)haptic()}
+ else{SEGPOS[segKey(s.box)]=k;s.l.classList.remove('drag');s.l.style.transform='translateX('+k*100+'%)';if(s.dr)dropLand(k);if(k!==s.i)s.B[k].click();else if(ok)haptic()}
  SUPPRESS=true;setTimeout(()=>{SUPPRESS=false},80)}
-/* 아래 탭은 손가락을 떼는 순간 위에서 다 처리하므로, 뒤따라오는 '누름'은 막는다(두 번 눌린 것으로 치지 않게) */
-$('#nav').addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
-document.addEventListener('touchend',lgEnd,{passive:true});document.addEventListener('touchcancel',lgEnd,{passive:true});
+/* 손가락을 떼는 순간 위에서 다 처리하므로, 뒤따라오는 '누름'은 막는다(두 번 눌린 것으로 치지 않게) */
+document.addEventListener('touchend',e=>{const s=LG;lgEnd(e);if(s&&s.on&&e.cancelable)e.preventDefault()},{passive:false});document.addEventListener('touchcancel',lgEnd,{passive:true});
 let SBQ=0;addEventListener('scroll',()=>{if(SBQ)return;SBQ=requestAnimationFrame(()=>{SBQ=0;sbarSync()})},{passive:true});
-/* 창 머리: 맨 위에선 창 바탕이 그대로 비치고, 내용이 밑으로 지나가면 흐린 유리가 깔린다(10.3.1) */
-$('#shc').addEventListener('scroll',()=>{$('#shp').classList.toggle('sc',$('#shc').scrollTop>2)},{passive:true});
 /* 시계: 분이 바뀌는 바로 그 순간(0초)에 맞춰 돈다. 가운데 시각 · 지금 · 다음 · 남은 시간 · 오전/오후가 휴대폰 시계와 같이 넘어간다(10.11) */
 let LASTDAY=TODAY,MINT=0;
 function tick(){if(document.hidden||!S.prof)return;setSky();wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null;if(!SHEET.length)render();return}
@@ -3906,18 +4164,18 @@ function lightLoop(fx,xy,s0,s1,o){const [tl,hd,st]=fx.children;let pl=0;for(let 
  const op={duration:T,iterations:Infinity},A=[hd.animate(kh,op),tl.animate(kt,op)];if(o.star&&st)A.push(st.animate(ks,op));return{A,T,C,HO,pl,top:[xT,yT]}}
 let MTA=[],MTK='';
 function mtnRun(){MTA.forEach(a=>a.cancel());MTA=[];MTK='';const bg=$('#bgx'),sv=bg&&bg.querySelector('.mtn'),rd=sv&&sv.querySelector('.mr');let fx=bg&&bg.querySelector('.mfx');
- if(!rd||!rd.getTotalLength||!bg.animate||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('gate')||sv.clientHeight<20){if(fx)fx.remove();return}
+ if(!rd||!rd.getTotalLength||!RIDGE[bgOf()].mr||!bg.animate||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('gate')||sv.clientHeight<20){if(fx)fx.remove();return}
  const M=svgMap(sv),B=bg.getBoundingClientRect();
  if(!fx){fx=document.createElement('div');fx.className='mfx';fx.setAttribute('aria-hidden','true');fx.innerHTML='<i class="mt"></i><i class="mh"></i><i class="ms"></i>';sv.after(fx)}
  const L=rd.getTotalLength(),xy=s=>{const q=rd.getPointAtLength(Math.max(0,Math.min(L,s)));return[M.a*q.x+M.e-B.left,M.d*q.y+M.f-B.top]};
- let sT=0,yT=1e9;for(let s=0;s<=L;s+=.5){const y=rd.getPointAtLength(s).y;if(y<yT){yT=y;sT=s}}
- const R=lightLoop(fx,xy,0,sT,{star:true});MTA=R.A;MTK=mtnKey();window.MTN={T:R.T,C:R.C,HO:R.HO,sT,pl:R.pl,top:R.top}}
-const mtnKey=()=>innerWidth+'x'+innerHeight+(document.documentElement.classList.contains('gate')?'g':'');
+ const X=RIDGE[bgOf()].x;let sT=0,s0=0,dT=1e9;for(let s=0;s<=L;s+=1){const p=rd.getPointAtLength(s);if(Math.abs(p.x-X)<dT){dT=Math.abs(p.x-X);sT=s}if(M.a*p.x+M.e-B.left<-12)s0=s}
+ const R=lightLoop(fx,xy,s0,sT,{star:true});MTA=R.A;MTK=mtnKey();window.MTN={T:R.T,C:R.C,HO:R.HO,sT,pl:R.pl,top:R.top}}
+const mtnKey=()=>bgOf()+innerWidth+'x'+innerHeight+(document.documentElement.classList.contains('gate')?'g':'');
 function mtnSync(){navSoon();if(MTK!==mtnKey()||!MTA.length)mtnRun();if(TRK!==mtnKey()||!document.querySelector('#bgx .tfx'))trackRun()}
 function splashOut(force){const el=$('#splash');if(!el)return;if(!document.documentElement.classList.contains('spl')){el.remove();return}if(/[?&]splash/.test(location.search)&&!force)return;
  if(!force&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&splashPlay(el)){setTimeout(()=>el.isConnected&&el.remove(),4000);return}
  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),480)},force?0:Math.max(0,650-performance.now()))}
-applyTheme();S=load();if(S.prof)dropOld();render();segSync();splashOut();if(S.prof)wxFetch();if(S.prof&&S.live&&S.live.t>Date.now()-1800e3)liveOpen();else liveTick();
+applyTheme();S=load();if(S.prof)dropOld();render();segSync();splashOut();setTimeout(dropInit,1600);if(S.prof)wxFetch();if(S.prof&&S.live&&S.live.t>Date.now()-1800e3)liveOpen();else liveTick();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 </script>
