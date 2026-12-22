@@ -1444,7 +1444,7 @@ svg.tpc text.cx2{font-size:11px;opacity:.75}
 :root[data-theme="dark"]{
  --bg:#2A2259;--card:#332A67;--well:#3E3474;--fill:#4A4081;--sep:#564B8C;--line:#3E3474;--sub:#C8BFEA;
  --acc:#5FE3C6;--acct:#7DF2CF;--accs:#1C4747;--on:#0E1430;--now:#FFD98A;--nowt:#3A2905;
- --sig:#FF6B7A;--sigt:#FF8E99;
+ --sig:#FF6B7A;--sigt:#FFA0AA;
  --grad:linear-gradient(135deg,#46CBE0 0%,#62E0CB 55%,#8CF5D6 100%);
  --gsh:0 10px 22px -12px rgba(70,210,200,.55);
  --btn:linear-gradient(135deg,rgba(70,203,224,.94),rgba(140,245,214,.94));
@@ -1555,6 +1555,46 @@ html.gate #bgx .stars{display:none}
 /* 10.14 달력 칸 글자: 칸을 넘칠 때만(.cut) 끝이 부드럽게 흐려진다 — 글자가 반쪽으로 잘려 보이지 않게 */
 .cdy .el .tx{display:block;overflow:hidden;white-space:nowrap}
 .cdy .el .tx.cut{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 11px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 11px),transparent)}
+/* 10.15 렌즈를 잡은 동안: 유리가 한 겹 떠오르고(테두리 빛 · 그림자), 렌즈 밑 그림은 살짝 커진다. 누를 때 줄었던 그림은 렌즈가 떠나올 때 제 크기로 */
+:root[data-theme="dark"] #nav .lens{transition:transform .42s cubic-bezier(.3,1.35,.5,1),background-color .3s ease,box-shadow .3s ease}
+:root[data-theme="dark"] #nav .lens.drag{transition:transform .06s linear,background-color .2s ease,box-shadow .2s ease;background:rgba(255,255,255,.16);box-shadow:inset 0 .5px 0 rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.2),0 8px 20px -8px rgba(5,0,20,.75)}
+#nav button{transition:transform .16s cubic-bezier(.2,.8,.2,1),color .18s ease}
+#nav .in.dragging button{transform:none}
+#nav .in.dragging button.hl{transform:scale(1.07)}
+@media (prefers-reduced-motion:reduce){:root[data-theme="dark"] #nav .lens,:root[data-theme="dark"] #nav .lens.drag{transition:none}}
+/* ── 10.15 읽히는 글자 ── 밝은 색(민트 · 노랑 · 목표 색) 위 글자는 모두 짙은 남색(--on). 흰 글자는 명암비 2 안팎이라 안 보인다(남색은 6~12).
+   창 안의 칩 · 체감은 유리 바탕 규칙(#shc)이 더 세서, 고른 칸의 민트 바탕이 밀려나고 짙은 글자만 남아 있었다 */
+#shc .chips button.on,#shc .feel button.on{background:var(--grad)}
+.lvps button.on span,.lvps button.dn.on span{background:rgba(14,20,48,.16);color:var(--on)}
+.lvr.over,.lvr.over .btn.ghost{color:var(--on)}
+.lvr.over .lrl small{color:rgba(14,20,48,.84)}
+.lvr.over .lrb{background:rgba(14,20,48,.18)}
+.lvr.over .lrb i{background:var(--on)}
+.lvr.over .btn.ghost{background:rgba(14,20,48,.13)}
+.lbar.over .m small{color:rgba(14,20,48,.8)}
+.lbar.over .ldot{background:var(--on);box-shadow:0 0 0 4px rgba(14,20,48,.2)}
+.lbar.over>svg{stroke:var(--on)}
+.lvall small{color:rgba(14,20,48,.82)}
+.lvr.over .btn:not(.ghost),.lvall .btn{color:var(--on)}
+.r4 button[data-v="-1"].on,.r14 button.vm1{color:#1C1C1E}
+.mapg .ym .yd i.dd{color:var(--on)}
+/* 일부러 흐린 것(지난 날 · 다른 달 · 아직 안 온 날)도 읽을 수는 있게. 지난달은 달 전체와 날짜가 두 번 흐려져 거의 안 보였다 */
+.ym.past{opacity:.62}
+.ym .yd i.pa{opacity:.66}
+.ym.past .yd i.pa{opacity:1}
+.cdy.out .dn{opacity:.62}
+.bc.dim{opacity:.62}
+.calg .wkn{opacity:1}
+svg.tpc text.cx2{opacity:1}
+.inp::placeholder,.srch input::placeholder{color:var(--sub);opacity:.86}
+/* 창 제목: 넘겨도 네모난 띠가 보이지 않게. 창과 똑같은 바탕을 창 너비로 깔고, 아래 끝은 서서히 옅어져 글이 스며들듯 사라진다 */
+.hd{margin:0 -20px;padding:8px 20px 14px}
+#shp.sc .hd{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 양옆 4픽셀은 비운다: 창 모서리가 둥글어서, 끝까지 깔면 모서리 밖으로 삐져나온다(글은 20픽셀 안쪽이라 지나가지 않는다) */
+.hd::before{content:"";position:absolute;z-index:-1;left:4px;right:4px;top:0;bottom:-12px;opacity:0;transition:opacity .2s;pointer-events:none;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 7%,transparent),transparent 120px) 0 -9px/100% calc(100% + 9px) no-repeat,var(--card);
+ -webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent);mask-image:linear-gradient(#000 calc(100% - 20px),transparent)}
+#shp.sc .hd::before{opacity:1}
 
 </style>
 </head>
@@ -1626,7 +1666,7 @@ html.gate #bgx .stars{display:none}
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.14.0',KEY='sys7';
+const VER='10.15.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -3415,7 +3455,7 @@ function setSheet(){const p=S.prof,lb=ls.get('sys7-lastbackup');
  +'<div class="sub2">백업</div><p class="fine">마지막 백업 · '+(lb?esc(mdK(lb))+' ('+dd(lb,TODAY)+'일 전)':'없음')+'</p><p class="fine">기록은 이 기기 안에만 있어요. 앱을 지우면 기록도 사라지니, 백업 파일을 파일 앱(아이클라우드 드라이브)에 저장해 두세요.</p><button class="btn" id="exp">백업 파일 저장</button><button class="btn ghost" data-import>백업 가져오기</button>'
  +'<div class="sub2">도움말</div><div class="ql"><button class="xrow" data-open="help" data-push="1"><span class="m"><b>쓰는 법</b><small>오늘, 달력, 목표, 운동, 해설, 수업</small></span>'+CHEV+'</button></div>'
  +'<button class="btn warn" id="wipe">처음부터 다시 시작</button><p class="fine ctr ver"><img src="icons/o-180.png" alt="" width="18" height="18">오르다 · 버전 '+VER+'</p></div>'}
-function helpSheet(){const L=['아래 탭은 오늘 · 달력 · 운동 셋이에요. 탭 막대를 좌우로 밀어도 바뀌고, 지금 탭을 다시 누르면 맨 위로 가요.','오늘 탭 맨 위의 하늘은 해 뜨고 지는 시각에 맞춘 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이에요. 설정에서 날씨를 켜면 기온과 날씨가 하늘에 얹혀요. 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있고, 아래에 목표 카드가 있어요. 날짜가 지난 목표는 다음 날부터 달력에만 남아요.','오늘 일정이 있으면 시계판 오른쪽 아래에 \'일정\' 단추가 생겨요. 누르면 오늘 일정만 모아 봐요(루틴은 빼고).','달력 탭은 월 · 년 · 목록으로 봐요. 월 보기에서 날짜를 누르면 그날 일정 · 할 일 · 운동이 나와요. 맨 위 +를 누르면 일정 · 할 일 · 운동 중에 골라 바로 적어요(월 보기에서 고른 날, 아니면 오늘).','년 보기는 액자 안을 위아래로 끝없이 넘기며 오늘부터 목표까지 이어진 선을 봐요. 달을 누르면 그 달로 들어가요.','일정에서 \'목표로 삼기\'를 켜면 목표가 돼요. 달력에 오늘부터 그 날까지 선이 그어지고, 그날까지 날마다 달력 탭 아래에서 오늘 한 일이 목표에 가까워졌는지 4단계로 골라요. 최근 평가 세 번의 합으로 요즘 상태(빛남 · 맑음 · 보통 · 흐림 · 어둠)가 정해지고, 평가하지 않은 날은 그대로예요.','할 일은 \'언제까지 무엇을\' 해 둘 일이에요. 달력 탭의 \'할 일\'과 그 날짜에 보이고, 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소 · 메모 · 링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.','산 위의 별 하나는 기록한 날 하루예요. 운동을 적거나, 할 일을 끝내거나, 목표를 평가하면 누른 자리에서 빛이 올라가 그날의 별이 돼요. 오늘 별은 노랑이고 하루에 여러 번 적으면 커져요. 쓸수록 하늘이 채워져요.','루틴은 하루의 뼈대라 체크하지 않아요. 시계판에 점으로 보이고 \'지금\'과 \'다음\'에 나와요. 시작 시각만 정하고, \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 기본은 기상과 취침이고, 설정의 루틴에서 고쳐요.','하루는 자정에 바뀌어요.','운동 탭 맨 위엔 지금 상황(오늘 했는지 · 며칠 쉬었는지 · 오늘 운동 루틴 시각)에 맞춘 코치 한 줄과 이번 주 기록이 있어요. 최근 4주에 한 종목은 큰 칸으로 위에 나오고, 나머지는 \'종목 몇 개 더\' 아래에 범주별로 접혀 있어요. 종목을 누르면 통계 · 수업 화면이 열리고(수업은 설정에서 끌 수 있어요), 왼쪽 가장자리를 밀면 돌아가요.','접어 둔 종목을 펼치면 맨 아래 \'+ 묶음 만들기\'로 종목을 묶어요(예: 상체 하는 날). 묶음이 생기면 종목 칸 위에 나오고, 묶음을 고르면 그 종목만 보이고, \'운동 시작\'을 누르면 넣은 순서대로 운동해요.','운동하면서 적기: 세트를 마칠 때마다 \'적고 쉬기\'를 누르면 그 세트가 바로 기록되고 쉬는 시간이 돌아요. 쉬는 시간은 종목마다 기억해요(끔 · 60초 · 90초 · 2분 · 3분). 소리와 진동 없이, 끝나면 화면 색으로 알려요. 아래로 접으면 탭 위에 작은 막대로 남아요. 기록 창의 \'운동하면서 적기\'로 한 종목만 시작할 수도 있어요.','근력(벤치프레스 · 스쿼트 등)은 세트마다 무게 × 횟수를, 맨몸(팔굽혀펴기 · 턱걸이 등)은 횟수를, 플랭크는 버틴 시간을 적어요. 기록 창의 \'+ 세트 더하기\'는 앞 세트를 그대로 가져오고, \'그대로 불러오기\'는 지난번 세트를 통째로 가져와요. 볼륨 · 총 횟수 · 추정 1RM은 저절로 계산돼요.','해설가는 날마다 할 일을 정해 주지 않아요. 기록을 남긴 뒤에만, 그 기록과 지난 기록만 보고 한마디 해요: 첫 기록 · 신기록(가장 먼 거리 · 가장 빠른 페이스 · 가장 무거운 무게 · 최다 횟수 · 가장 오래 버틴 시간), 이번 주 몇 번째 · 몇 주째 이어짐, 최근 4번 평균과의 차이.','주의는 근거가 있을 때만 해요: 한 번 달린 거리가 최근 30일 가장 긴 거리보다 10% 넘게 김(3km 넘을 때), 편해야 할 빠르기에 평균 심박이 존2 위끝(손목 오차 2 포함)을 넘음, 최근 7일이 평소 한 주(4주 평균과 최근 8주 가장 많은 주의 80% 중 큰 쪽)의 1.5배를 넘음(기록이 5주 넘게 쌓였을 때), 체감 \'아주 힘듦\', 무게를 든 같은 부위를 전날에도 함. 몸무게 같은 몸 기록은 좋다 나쁘다 하지 않아요.','브리핑은 최근 4주를 그 전 4주와 비교해 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 근력 종목은 무게와 횟수로 계산한 추정 1RM으로 힘이 늘었는지 봐요.','비교는 늘 같은 것끼리 해요. 달리기의 페이스 · 심박당 거리 · 케이던스는 편하게 달린 날끼리, 트레드밀과 야외도 따로 봐요. 횟수와 합계는 그 종목을 시작한 날부터 세서, 시작한 지 4주가 안 되면 4주로 나누지 않아요. 시작한 지 3주가 안 됐거나 최근 4주 기록이 3번 아래면 \'잘하고 있다\'는 판정은 아끼고, 주의할 것만 말해요.','근력 해설은 이중 진행을 따라요: 모든 세트가 횟수 범위의 위쪽을 채우면 \'다음엔 무게를 올려 볼 만해요\', 같은 무게에서 4번 내리 횟수가 늘지 않으면 \'한 번 10% 가볍게 다지고 다시\'. 맨몸은 한 세트 횟수가 많아지면 더 어려운 동작을, 버티기는 2분을 넘으면 어렵게 하는 자세를 알려 줘요.','수업은 5단원 22강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기 · 근력 기초). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 러닝 화면 오른쪽 위에서 고쳐요. 해설과 통계는 일반적인 운동 안내이고 의학적 조언이 아니에요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 한 번 누르면 멈추고, 한 번 더 누르면 다시 넘어가요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','고르는 단추(월 · 년 · 목록, 통계 · 수업 같은 것)는 유리 렌즈가 고른 칸으로 미끄러져요. 렌즈를 잡고 좌우로 밀어도 바뀌어요.'];
+function helpSheet(){const L=['아래 탭은 오늘 · 달력 · 운동 셋이에요. 다른 탭을 꾹 누르고 있으면 위치 바가 손가락으로 따라오며 바뀌고, 그대로 밀어도 바뀌어요. 지금 탭을 다시 누르면 맨 위로 가요.','오늘 탭 맨 위의 하늘은 해 뜨고 지는 시각에 맞춘 하늘색(밤 · 새벽 · 낮 · 노을 · 저녁)이에요. 설정에서 날씨를 켜면 기온과 날씨가 하늘에 얹혀요. 그 안에 명언 · 날짜 · 시계판 · 지금과 다음이 있고, 아래에 목표 카드가 있어요. 날짜가 지난 목표는 다음 날부터 달력에만 남아요.','오늘 일정이 있으면 시계판 오른쪽 아래에 \'일정\' 단추가 생겨요. 누르면 오늘 일정만 모아 봐요(루틴은 빼고).','달력 탭은 월 · 년 · 목록으로 봐요. 월 보기에서 날짜를 누르면 그날 일정 · 할 일 · 운동이 나와요. 맨 위 +를 누르면 일정 · 할 일 · 운동 중에 골라 바로 적어요(월 보기에서 고른 날, 아니면 오늘).','년 보기는 액자 안을 위아래로 끝없이 넘기며 오늘부터 목표까지 이어진 선을 봐요. 달을 누르면 그 달로 들어가요.','일정에서 \'목표로 삼기\'를 켜면 목표가 돼요. 달력에 오늘부터 그 날까지 선이 그어지고, 그날까지 날마다 달력 탭 아래에서 오늘 한 일이 목표에 가까워졌는지 4단계로 골라요. 최근 평가 세 번의 합으로 요즘 상태(빛남 · 맑음 · 보통 · 흐림 · 어둠)가 정해지고, 평가하지 않은 날은 그대로예요.','할 일은 \'언제까지 무엇을\' 해 둘 일이에요. 달력 탭의 \'할 일\'과 그 날짜에 보이고, 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소 · 메모 · 링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.','산 위의 별 하나는 기록한 날 하루예요. 운동을 적거나, 할 일을 끝내거나, 목표를 평가하면 누른 자리에서 빛이 올라가 그날의 별이 돼요. 오늘 별은 노랑이고 하루에 여러 번 적으면 커져요. 쓸수록 하늘이 채워져요.','루틴은 하루의 뼈대라 체크하지 않아요. 시계판에 점으로 보이고 \'지금\'과 \'다음\'에 나와요. 시작 시각만 정하고, \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 기본은 기상과 취침이고, 설정의 루틴에서 고쳐요.','하루는 자정에 바뀌어요.','운동 탭 맨 위엔 지금 상황(오늘 했는지 · 며칠 쉬었는지 · 오늘 운동 루틴 시각)에 맞춘 코치 한 줄과 이번 주 기록이 있어요. 최근 4주에 한 종목은 큰 칸으로 위에 나오고, 나머지는 \'종목 몇 개 더\' 아래에 범주별로 접혀 있어요. 종목을 누르면 통계 · 수업 화면이 열리고(수업은 설정에서 끌 수 있어요), 왼쪽 가장자리를 밀면 돌아가요.','접어 둔 종목을 펼치면 맨 아래 \'+ 묶음 만들기\'로 종목을 묶어요(예: 상체 하는 날). 묶음이 생기면 종목 칸 위에 나오고, 묶음을 고르면 그 종목만 보이고, \'운동 시작\'을 누르면 넣은 순서대로 운동해요.','운동하면서 적기: 세트를 마칠 때마다 \'적고 쉬기\'를 누르면 그 세트가 바로 기록되고 쉬는 시간이 돌아요. 쉬는 시간은 종목마다 기억해요(끔 · 60초 · 90초 · 2분 · 3분). 소리와 진동 없이, 끝나면 화면 색으로 알려요. 아래로 접으면 탭 위에 작은 막대로 남아요. 기록 창의 \'운동하면서 적기\'로 한 종목만 시작할 수도 있어요.','근력(벤치프레스 · 스쿼트 등)은 세트마다 무게 × 횟수를, 맨몸(팔굽혀펴기 · 턱걸이 등)은 횟수를, 플랭크는 버틴 시간을 적어요. 기록 창의 \'+ 세트 더하기\'는 앞 세트를 그대로 가져오고, \'그대로 불러오기\'는 지난번 세트를 통째로 가져와요. 볼륨 · 총 횟수 · 추정 1RM은 저절로 계산돼요.','해설가는 날마다 할 일을 정해 주지 않아요. 기록을 남긴 뒤에만, 그 기록과 지난 기록만 보고 한마디 해요: 첫 기록 · 신기록(가장 먼 거리 · 가장 빠른 페이스 · 가장 무거운 무게 · 최다 횟수 · 가장 오래 버틴 시간), 이번 주 몇 번째 · 몇 주째 이어짐, 최근 4번 평균과의 차이.','주의는 근거가 있을 때만 해요: 한 번 달린 거리가 최근 30일 가장 긴 거리보다 10% 넘게 김(3km 넘을 때), 편해야 할 빠르기에 평균 심박이 존2 위끝(손목 오차 2 포함)을 넘음, 최근 7일이 평소 한 주(4주 평균과 최근 8주 가장 많은 주의 80% 중 큰 쪽)의 1.5배를 넘음(기록이 5주 넘게 쌓였을 때), 체감 \'아주 힘듦\', 무게를 든 같은 부위를 전날에도 함. 몸무게 같은 몸 기록은 좋다 나쁘다 하지 않아요.','브리핑은 최근 4주를 그 전 4주와 비교해 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 근력 종목은 무게와 횟수로 계산한 추정 1RM으로 힘이 늘었는지 봐요.','비교는 늘 같은 것끼리 해요. 달리기의 페이스 · 심박당 거리 · 케이던스는 편하게 달린 날끼리, 트레드밀과 야외도 따로 봐요. 횟수와 합계는 그 종목을 시작한 날부터 세서, 시작한 지 4주가 안 되면 4주로 나누지 않아요. 시작한 지 3주가 안 됐거나 최근 4주 기록이 3번 아래면 \'잘하고 있다\'는 판정은 아끼고, 주의할 것만 말해요.','근력 해설은 이중 진행을 따라요: 모든 세트가 횟수 범위의 위쪽을 채우면 \'다음엔 무게를 올려 볼 만해요\', 같은 무게에서 4번 내리 횟수가 늘지 않으면 \'한 번 10% 가볍게 다지고 다시\'. 맨몸은 한 세트 횟수가 많아지면 더 어려운 동작을, 버티기는 2분을 넘으면 어렵게 하는 자세를 알려 줘요.','수업은 5단원 22강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기 · 근력 기초). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 러닝 화면 오른쪽 위에서 고쳐요. 해설과 통계는 일반적인 운동 안내이고 의학적 조언이 아니에요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 한 번 누르면 멈추고, 한 번 더 누르면 다시 넘어가요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','고르는 단추(월 · 년 · 목록, 통계 · 수업 같은 것)는 유리 렌즈가 고른 칸으로 미끄러져요. 렌즈를 잡고 좌우로 밀어도 바뀌어요.'];
  return hd('설정','쓰는 법')+'<ol class="fine" style="font-size:15px;color:var(--ink);padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:0">'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="fine" style="margin-top:16px">화면 점검 · '+innerWidth+'×'+innerHeight+' · 기기 '+screen.width+'×'+screen.height+(window.visualViewport?' · 보이는 '+Math.round(visualViewport.height):'')+' · 문서 '+document.documentElement.scrollHeight+(STANDALONE?' · 홈 화면 앱':'')+'</p>'}
 
 /* 하루 틀 */
@@ -3748,26 +3788,46 @@ function segSync(){$$('.seg').forEach(g=>{if(g.classList.contains('dragging'))re
  if(fresh&&SEGPOS[k]!=null&&SEGPOS[k]!==i&&SEGPOS[k]<n&&!RM){l.style.transition='none';l.style.transform='translateX('+SEGPOS[k]*100+'%)';void l.offsetWidth;l.style.transition='';}
  l.style.transform='translateX('+i*100+'%)';SEGPOS[k]=i})}
 let SEGQ=0;new MutationObserver(()=>{if(SEGQ)return;SEGQ=requestAnimationFrame(()=>{SEGQ=0;segSync()})}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
-/* 렌즈 끌기 — 고르는 칸(.seg)과 아래 탭(#nav)이 같은 규칙을 쓴다(10.7).
-   지금 고른 칸(렌즈 밑)에서 누르기 시작했을 때만 렌즈가 손가락을 따라오고, 놓은 쪽 칸으로 간다.
-   다른 칸에서 시작하면 렌즈는 꿈쩍하지 않고, 그 칸을 누른 것으로만 친다. 세로로 밀면 끌기가 아니다 */
-function lensTo(i,drag){const l=$('#nav .lens');if(!l)return;l.classList.toggle('drag',!!drag);l.style.transform='translateX('+(drag?i+'px':i*100+'%')+')'+(drag?' scale(1.1,1.06)':'')}
-const NAV=$('#nav'),NT=TABS.length;
+/* 렌즈 잡기 — 고르는 칸(.seg)과 아래 탭(#nav)이 같은 규칙을 쓴다(10.7).
+   지금 고른 칸(렌즈 밑)에서 누르기 시작하면 렌즈가 손가락을 따라오고, 놓은 쪽 칸으로 간다.
+   다른 칸에서 누르자마자 밀면 렌즈는 꿈쩍하지 않고, 그 칸을 누른 것으로만 친다. 세로로 밀면 끌기가 아니다.
+   아래 탭만(10.15): 다른 탭을 꾹 누르면 렌즈가 떠올라 손가락 밑으로 미끄러져 오고, 닿는 순간 그 탭으로 바뀐다. 떼지 않고 밀면 따라오고, 머무는 탭으로 바뀐다 */
+const LH={hold:150,rest:240},LE=cbz(.35,0,.15,1);
+/* 렌즈를 칸(i) 또는 손가락(drag, 픽셀) 자리로. 손가락이 잡고 있는 동안엔 화면이 다시 그려져도 뺏지 않는다 */
+function lensTo(i,drag){const l=$('#nav .lens');if(!l||(!drag&&LG&&LG.on&&LG.nav))return;l.classList.toggle('drag',!!drag);l.style.transform='translateX('+(drag?i+'px':i*100+'%')+')'+(drag?' scale(1.1,1.06)':'')}
 function lensBox(t){const nv=t.closest&&t.closest('#nav .in');if(nv){const B=[...nv.querySelectorAll(':scope>button')],l=nv.querySelector('.lens');return{nav:true,box:nv,B,l,i:Math.max(0,TABS.indexOf(TAB))}}
  const g=t.closest&&t.closest('.seg');if(!g)return null;const B=[...g.querySelectorAll(':scope>button')];return{nav:false,box:g,B,l:g.querySelector(':scope>.slens'),i:B.findIndex(b=>b.classList.contains('on'))}}
 let LG=null;
-document.addEventListener('touchstart',e=>{LG=null;if(e.touches.length!==1)return;const x=lensBox(e.target);if(!x||x.B.length<2||!x.l||x.i<0)return;
- const b=e.target.closest('button');if(!b||x.B.indexOf(b)!==x.i)return;const t=e.touches[0],w=x.box.getBoundingClientRect().width/x.B.length;
- if(x.nav&&!x.l.getBoundingClientRect().width)return;LG=Object.assign(x,{x0:t.clientX,y0:t.clientY,w,px:x.i*w,on:false})},{passive:true});
-document.addEventListener('touchmove',e=>{if(!LG)return;const t=e.touches[0],dx=t.clientX-LG.x0,dy=t.clientY-LG.y0;
- if(!LG.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){LG.on=true;LG.box.classList.add('dragging');if(!LG.nav)LG.l.classList.add('drag')}else if(Math.abs(dy)>8){LG=null;return}else return}
- if(e.cancelable)e.preventDefault();const n=LG.B.length;LG.px=Math.max(-8,Math.min((n-1)*LG.w+8,LG.i*LG.w+dx));
- if(LG.nav)lensTo(LG.px,true);else LG.l.style.transform='translateX('+LG.px+'px) scale(1.06,1.08)';
- const k=Math.max(0,Math.min(n-1,Math.round(LG.px/LG.w)));LG.B.forEach((b,j)=>b.classList.toggle('hl',j===k))},{passive:false});
-function lgEnd(){if(!LG)return;const s=LG;LG=null;if(!s.on)return;const k=Math.max(0,Math.min(s.B.length-1,Math.round(s.px/s.w)));
+const lgNear=(s,x)=>Math.max(0,Math.min(s.B.length-1,Math.round(x/s.w))),lgMark=(s,k)=>s.B.forEach((b,j)=>b.classList.toggle('hl',j===k)),lgPick=s=>{const v=TABS[lgNear(s,s.px)];if(v!==TAB)go(v)};
+/* 렌즈가 지금 보이는 모습(미끄러지는 중이어도): 자리 · 가로세로 배율 */
+const lensNow=l=>{const m=new DOMMatrix(getComputedStyle(l).transform);return{x:m.e,sx:m.a,sy:m.d}};
+/* 떠난 자리(from)에서 손가락(b)까지: 천천히 떠올라 커지고, 빠를수록 가로로 늘어났다가, 닿으면 제 모양.
+   자리와 배율만 움직여 합성기가 돌리므로, 오는 도중에 화면이 바뀌어도 끊기지 않는다 */
+function lensPath(s,b){const p=s.from,N=24,far=Math.min(1,Math.abs(b-p.x)/(s.w*1.5)),K=[];for(let i=0,u0=0;i<=N;i++){const t=i/N,u=LE(t),v=(u-u0)*N,q=Math.min(1,t/.45),up=q*(2-q),st=i<N?Math.min(1,v/2.4)*far:0;u0=u;
+ K.push({transform:'translateX('+(p.x+(b-p.x)*u).toFixed(2)+'px) scale('+(p.sx+(1.1-p.sx)*up+.13*st).toFixed(4)+','+(p.sy+(1.06-p.sy)*up-.08*st).toFixed(4)+')'})}return K}
+const lgFly=s=>!!s.an&&s.an.playState==='running';
+function lgHold(s){if(LG!==s||s.on)return;s.on=true;s.x0=s.x;s.base=s.px=s.c*s.w;s.box.classList.add('dragging');
+ if(!RM&&s.l.animate){s.from=lensNow(s.l);s.an=s.l.animate(lensPath(s,s.px),{duration:240+80*Math.abs(s.c-s.i)})}
+ lensTo(s.px,true);lgWatch(s)}
+/* 오는 동안 지나는 탭에 불이 켜지고, 손가락 밑에 닿는 순간(3분의 1칸 안) 그 탭으로 */
+function lgWatch(s){if(LG!==s)return;const x=lensNow(s.l).x;if(Math.abs(x-s.px)<s.w*.35){lgMark(s,lgNear(s,s.px));lgPick(s);return}lgMark(s,lgNear(s,x));requestAnimationFrame(()=>lgWatch(s))}
+document.addEventListener('touchstart',e=>{if(LG)lgEnd(e);if(e.touches.length!==1)return;const x=lensBox(e.target);if(!x||x.B.length<2||!x.l||x.i<0)return;
+ const b=e.target.closest('button'),c=b?x.B.indexOf(b):-1;if(c<0||(c!==x.i&&!x.nav))return;const t=e.touches[0],w=x.box.getBoundingClientRect().width/x.B.length;
+ if(x.nav&&!x.l.getBoundingClientRect().width)return;const s=LG=Object.assign(x,{c,w,x0:t.clientX,y0:t.clientY,x:t.clientX,rx:t.clientX,base:x.i*w,px:x.i*w,on:false,mv:false});
+ if(s.nav)s.tm=setTimeout(()=>lgHold(s),LH.hold)},{passive:true});
+document.addEventListener('touchmove',e=>{const s=LG;if(!s)return;const t=e.touches[0],dx=t.clientX-s.x0,dy=t.clientY-s.y0;s.x=t.clientX;
+ if(!s.on){const far=Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy);if(far&&s.c===s.i){clearTimeout(s.tm);s.on=true;s.box.classList.add('dragging');if(!s.nav)s.l.classList.add('drag')}else{if(far||Math.abs(dy)>8){clearTimeout(s.tm);LG=null}return}}
+ if(e.cancelable)e.preventDefault();if(Math.abs(dx)>8)s.mv=true;s.px=Math.max(-8,Math.min((s.B.length-1)*s.w+8,s.base+dx));
+ if(!s.nav){s.l.style.transform='translateX('+s.px+'px) scale(1.06,1.08)';lgMark(s,lgNear(s,s.px));return}
+ if(lgFly(s))s.an.effect.setKeyframes(lensPath(s,s.px));else lgMark(s,lgNear(s,s.px));lensTo(s.px,true);
+ if(Math.abs(t.clientX-s.rx)>5){s.rx=t.clientX;clearTimeout(s.tm);s.tm=setTimeout(()=>{if(LG===s)lgPick(s)},LH.rest)}},{passive:false});
+/* 놓음: 렌즈가 가리키던 칸으로. 끊긴 누름(전화 · 둘째 손가락)이면 바꾸지 않고 제자리로 */
+function lgEnd(e){if(!LG)return;const s=LG,ok=e.type==='touchend';LG=null;clearTimeout(s.tm);if(!s.on)return;
  s.B.forEach(b=>b.classList.remove('hl'));s.box.classList.remove('dragging');
- if(s.nav){lensTo(k);if(k!==s.i)go(TABS[k]);else haptic()}
- else{s.l.classList.remove('drag');s.l.style.transform='translateX('+k*100+'%)';SEGPOS[segKey(s.box)]=k;if(k!==s.i)s.B[k].click();else haptic()}
+ if(s.nav){const k=ok?lgNear(s,s.px):TABS.indexOf(TAB),l=s.l;
+  if(lgFly(s)){const p=lensNow(l);s.an.cancel();l.style.transition='none';l.style.transform='translateX('+p.x+'px) scale('+p.sx+','+p.sy+')';void l.offsetWidth;l.style.transition=''}
+  lensTo(k);if(TABS[k]!==TAB||(ok&&s.c===s.i&&!s.mv))go(TABS[k]);else if(ok&&s.c===s.i)haptic()}
+ else{const k=ok?lgNear(s,s.px):s.i;s.l.classList.remove('drag');s.l.style.transform='translateX('+k*100+'%)';SEGPOS[segKey(s.box)]=k;if(k!==s.i)s.B[k].click();else if(ok)haptic()}
  SUPPRESS=true;setTimeout(()=>{SUPPRESS=false},80)}
 document.addEventListener('touchend',lgEnd,{passive:true});document.addEventListener('touchcancel',lgEnd,{passive:true});
 let SBQ=0;addEventListener('scroll',()=>{if(SBQ)return;SBQ=requestAnimationFrame(()=>{SBQ=0;sbarSync()})},{passive:true});
