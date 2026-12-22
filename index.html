@@ -1421,6 +1421,12 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 .cdy .el.sp0{background:none;visibility:hidden}
 .cdy .el.sp.s0{margin-left:1px;border-top-left-radius:4px;border-bottom-left-radius:4px}
 .cdy .el.sp.e0{margin-right:1px;border-top-right-radius:4px;border-bottom-right-radius:4px}
+/* 10.13 목표로 이은(선으로 연결한) 여러 날 일정: 형광펜은 그대로 두고, 하루짜리 목표처럼 테두리를 둘러 목표임을 보인다. 이어지는 쪽 끝엔 세로줄 없음 */
+.cdy .el.sp.gsp{box-shadow:inset 0 1.4px currentColor,inset 0 -1.4px currentColor}
+.cdy .el.sp.gsp.s0{box-shadow:inset 0 1.4px currentColor,inset 0 -1.4px currentColor,inset 1.4px 0 currentColor}
+.cdy .el.sp.gsp.e0{box-shadow:inset 0 1.4px currentColor,inset 0 -1.4px currentColor,inset -1.4px 0 currentColor}
+.cdy .el.sp.gsp.s0.e0{box-shadow:inset 0 0 0 1.4px currentColor}
+.cdy .el.sp.gsp>b{font-weight:700}
 .cdy .el.sp>b{position:absolute;left:3px;top:0;z-index:2;width:calc(var(--sw,1) * 100% - 6px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;line-height:15px;pointer-events:none}
 /* ───── 10.7 주차 · 이름표 ───── */
 /* 렌즈를 끄는 동안: 손가락 밑 칸만 강조, 원래 칸은 잠시 보통 글자 */
@@ -1504,6 +1510,21 @@ html.spl #splash.out{opacity:0;transition:opacity .45s ease}
 html.spl #splash.out img{transform:translate(-50%,-50%) scale(1.04);transition:transform .45s ease}
 @media (prefers-reduced-motion:reduce){html.spl #splash.out img{transform:translate(-50%,-50%);transition:none}}
 
+/* 10.13 여는 화면 움직임: 빛(지금 = 노랑) · 지나온 길(민트 실선) · 시계 고리를 도는 빛. 굵기는 화면 픽셀로 맞춰 자바스크립트가 넣는다 */
+#splash .spfx{position:absolute;left:50%;top:44%;width:600vmin;height:600vmin;transform:translate(-50%,-50%);overflow:visible;pointer-events:none;fill:none;stroke-linecap:round}
+#splash .spfx .th{stroke:#E9FFF8;opacity:.8}
+#splash .spfx .thg{stroke:#7DF2CF;opacity:.2}
+#splash .spfx .tl{stroke:#FFE3A3;stroke-linecap:butt}
+#splash .spfx .hc{fill:#FFF6DC}
+/* 10.13 산 움직임: 빛(지금 = 노랑) · 꼬리(지나온 길 = 민트) · 꼭대기 반짝임. 자리와 투명도만 움직인다 */
+#bgx .mfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#bgx .mfx i{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
+#bgx .mfx .mh{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#FFF6DC 0 15%,rgba(255,227,163,.62) 30%,rgba(255,217,138,.16) 52%,rgba(255,217,138,0) 70%)}
+#bgx .mfx .mt{width:54px;height:1.6px;border-radius:1px;transform-origin:0 0;background:linear-gradient(90deg,rgba(125,242,207,0),rgba(125,242,207,.8))}
+#bgx .mfx .ms{width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z' fill='%23FFF6DC'/%3E%3C/svg%3E") center/contain no-repeat}
+html.gate #bgx .mfx{display:none}
+@media (prefers-reduced-motion:reduce){#bgx .mfx{display:none}}
+
 </style>
 </head>
 <body>
@@ -1574,7 +1595,7 @@ html.spl #splash.out img{transform:translate(-50%,-50%) scale(1.04);transition:t
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.12.0',KEY='sys7';
+const VER='10.13.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -2085,7 +2106,7 @@ function sbarSync(){const b=$('#sbar');if(!b)return;let o=1;if(TAB==='today'){co
 const TABS=['today','cal','rec'];
 /* 운동 중 화면이 덮고 있는 동안은 그 화면만 다시 그리고, 접을 때 한 번에 그린다 */
 let LIVED=false;
-function render(){TODAY=gameDay();const p=S.prof;setSky();if(LIVEO&&p){LIVED=true;renderLive();liveBar();return}document.documentElement.dataset.tab=TAB;requestAnimationFrame(sbarSync);
+function render(){TODAY=gameDay();const p=S.prof;setSky();if(LIVEO&&p){LIVED=true;renderLive();liveBar();return}document.documentElement.dataset.tab=TAB;requestAnimationFrame(sbarSync);requestAnimationFrame(mtnSync);
  const inst=!STANDALONE&&!ls.get('sys7-browser-ok')&&!p;document.documentElement.classList.toggle('gate',inst);$('#inst').hidden=!inst;$('#reg').hidden=inst||!!p;$('#nav').hidden=!p;if(SUB&&!tpOf(SUB))SUB=null;const sub=TAB==='rec'&&!!SUB;
  TABS.forEach(v=>{$('#v-'+v).hidden=!p||TAB!==v||(v==='rec'&&sub)});$('#v-tp').hidden=!p||!sub;
  if(!p){if(!inst)renderReg();liveBar();return}
@@ -2224,18 +2245,18 @@ const evRowOpen=e=>isG(e)?'dd:'+esc(e.id):'ev:'+esc(e.id)+'|'+e.st;
 /* 여러 날 종일 일정: 한 줄(주) 안에서 겹치지 않게 층(lane)을 나눈다. 같은 일정은 그 줄 내내 같은 높이에 있어야 띠가 이어진다.
    a · b = 그 줄에서 시작 · 끝 칸(0~6), s0 · e0 = 진짜 시작 · 끝이 이 줄 안인지(둥근 끝), j = 층 */
 function spanLanes(r0){const r6=addD(r0,6),seen={},L=[];
- for(let k=0;k<7;k++)evOn(addD(r0,k)).forEach(e=>{if(isG(e)||!spanOf(e))return;const key=e.id+'|'+e.st;if(seen[key])return;const en=addD(e.st,spanOf(e));
-  seen[key]=1;L.push({e,a:Math.max(0,dd(r0,e.st)),b:Math.min(6,dd(r0,en)),s0:e.st>=r0,e0:en<=r6})});
+ for(let k=0;k<7;k++)evOn(addD(r0,k)).forEach(e=>{if(!spanOf(e))return;const key=e.id+'|'+e.st;if(seen[key])return;const en=addD(e.st,spanOf(e));
+  seen[key]=1;L.push({e,g:isG(e),a:Math.max(0,dd(r0,e.st)),b:Math.min(6,dd(r0,en)),s0:e.st>=r0,e0:en<=r6})});
  L.sort((x,y)=>x.a-y.a||(y.b-y.a)-(x.b-x.a)||String(x.e.t).localeCompare(String(y.e.t)));const end=[];
  L.forEach(x=>{let j=0;while(end[j]!=null&&end[j]>=x.a)j++;x.j=j;end[j]=x.b});return L}
 function spanEls(RL,k){const ln=[];RL.forEach(x=>{if(x.a<=k&&k<=x.b)ln[x.j]=x});const o=[];
  for(let j=0;j<ln.length;j++){const x=ln[j];if(!x){o.push('<i class="el sp0" aria-hidden="true"></i>');continue}const st=k===x.a,c=evCol(x.e);
-  o.push('<i class="el sp'+(st&&x.s0?' s0':'')+(k===x.b&&x.e0?' e0':'')+'" style="background:'+colS(c)+';color:'+colT(c)+(st?';--sw:'+(x.b-x.a+1):'')+'">'+(st?'<b>'+esc(x.e.t)+'</b>':'')+'</i>')}
+  o.push('<i class="el sp'+(x.g?' gsp':'')+(st&&x.s0?' s0':'')+(k===x.b&&x.e0?' e0':'')+'" style="background:'+colS(c)+';color:'+colT(c)+(st?';--sw:'+(x.b-x.a+1):'')+'">'+(st?'<b>'+esc(x.e.t)+'</b>':'')+'</i>')}
  return o}
 function monthHTML(){const f=CALM+'-01',st=wkStart(f),WK=wkMap(st,addD(st,41));let h='<div class="calg" id="calg"><div class="wd wkh" aria-hidden="true"></div>'+'월화수목금토일'.split('').map((w,i)=>'<div class="wd"'+(i===6?' style="color:var(--sigt)"':'')+'>'+w+'</div>').join('');
  let RL=[];for(let i=0;i<42;i++){const s=addD(st,i);if(i===35&&s.slice(0,7)!==CALM)break;if(i%7===0){RL=spanLanes(s);const w=wkNum(s,CALM+'-01');h+='<div class="wkn" aria-label="'+esc(wkLab(s,1,CALM+'-01'))+'">'+w.n+'주</div>'}const out=s.slice(0,7)!==CALM,E=evOn(s),M=marksOn(s),dw=pd(s).getDay(),g=E.find(e=>isG(e)&&e.d===s);
   const W=WK[s]||[],wn=[...new Map(W.map(x=>[x.p.id,x.p])).values()];
-  const els=spanEls(RL,i%7).concat(E.filter(isG).map(e=>'<i class="el dd" style="color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>').concat(ckOn(s).map(x=>'<i class="el ckel'+(x.done?' done':'')+'">'+esc(x.t)+'</i>'),M.filter(m=>!m.hol).map(m=>'<i class="el">'+esc(m.t)+'</i>'),wn.map(p=>'<i class="el wk" style="--wc:'+col(p.c)+'">'+esc(tpShort(p))+'</i>'),E.filter(e=>!isG(e)&&!spanOf(e)).map(e=>'<i class="el" style="background:'+colS(evCol(e))+';color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>')));
+  const els=spanEls(RL,i%7).concat(E.filter(e=>isG(e)&&!spanOf(e)).map(e=>'<i class="el dd" style="color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>').concat(ckOn(s).map(x=>'<i class="el ckel'+(x.done?' done':'')+'">'+esc(x.t)+'</i>'),M.filter(m=>!m.hol).map(m=>'<i class="el">'+esc(m.t)+'</i>'),wn.map(p=>'<i class="el wk" style="--wc:'+col(p.c)+'">'+esc(tpShort(p))+'</i>'),E.filter(e=>!isG(e)&&!spanOf(e)).map(e=>'<i class="el" style="background:'+colS(evCol(e))+';color:'+colT(evCol(e))+'">'+esc(e.t)+'</i>')));
   h+='<button class="cdy'+(out?' out':'')+(s===TODAY?' now':'')+(s===CALD&&s!==TODAY?' sel':'')+(dw===0||isHol(s)?' sun':'')+(g?' gd':'')+(W.length?' wo':'')+'" data-cday="'+s+'" data-md="'+s+'" aria-label="'+esc(mdK(s))+'"><span class="dn"'+(g&&s!==TODAY?' style="box-shadow:inset 0 0 0 2px '+col(evCol(g))+'"':'')+'>'+pd(s).getDate()+'</span>'+els.slice(0,3).join('')+(els.length>3?'<i class="el more">+'+(els.length-3)+'</i>':'')+'</button>'}
  return h+'</div>'}
 function evRow(e){const G=isG(e);return '<button class="xrow" data-open="'+evRowOpen(e)+'"><span class="tm">'+(G?'목표':e.ad?'종일':esc(hm(e.a)))+'</span><span class="cbar" style="background:'+col(evCol(e))+'"></span><span class="m"><b>'+esc(e.t)+'</b><small>'+esc((G?[dLabel(gOf(e.id)),'요즘 '+TIERS[tierOf(ddScore(gOf(e.id)).s)].n]:[e.ad&&spanOf(e)?evTime(e):num(e.b)?'~ '+hm(e.b):'',e.loc,e.rep&&e.rep.f!=='n'?repName(e.rep.f):'']).filter(Boolean).join(' · ')||'일정')+'</small></span>'+CHEV+'</button>'}
@@ -2555,13 +2576,14 @@ const secS=s=>{s=Math.round(Math.abs(s));const m=Math.floor(s/60),r=s%60;return 
 const lapS=l=>{const r=Math.round(l*2)/2,w=Math.floor(r);return r<.5?'반 바퀴가 안 되게':(w?w+'바퀴':'')+(r%1?(w?' 반':'반 바퀴'):'')};
 const avgK=(p,A,k)=>{const ys=A.map(e=>mval(p,k,e.v||{})).filter(y=>y!=null);return ys.length?avg(ys):null};
 /* 나아진 정도: 편하게 달린 날(이지런 · 롱런)끼리만. 빠르게 달린 날은 페이스 · 심박당 거리 · 케이던스가 저절로 올라 섞으면 나아진 것처럼 보인다(10.1.2) */
+/* 나아진 정도: 보이는 숫자끼리 셈이 맞게 — 양 끝을 화면에 보이는 자릿수로 먼저 반올림하고 그 차이를 적는다(164 → 167인데 '4 늘었어요'처럼 어긋나던 것 · 10.13) */
 function improveHTML(p,L){const st=cSt(),R0=L.filter(e=>num((e.v||{}).km)&&!isHard(kindOf(st,e))),hx=L.some(e=>num((e.v||{}).km)&&isHard(kindOf(st,e))),PO=plOne(R0),R=PO.R;let h='<div class="sub2">나아진 정도</div>';if(R.length<4)return h+'<p class="empty">'+(hx?'편하게 달린 ':'')+(PO.pl?PO.pl+' ':'')+'기록이 4번 쌓이면 처음과 비교해 얼마나 나아졌는지 알려 줘요.'+(hx?' 빠르게 달린 날은 빼고 비교해요.':'')+'</p>';
  const n=Math.min(3,Math.floor(R.length/2)),F=R.slice(0,n),Q=R.slice(-n),hrQ=avgK(p,Q,'hr'),minQ=avgK(p,Q,'min'),kmQ=avgK(p,Q,'km'),it=[],g={};
  const add=(t,v,w,s)=>it.push({t,v,w,s});
- const e0=avgK(p,F,'eff'),e1=avgK(p,Q,'eff');if(e0&&e1&&hrQ&&minQ){const pc=(e1/e0-1)*100,m=(e1-e0)*hrQ*minQ,s=Math.abs(pc)<1?0:pc>0?1:-1;add('체력 · 심박당 거리',e0.toFixed(2)+'m → '+e1.toFixed(2)+'m · '+(s?Math.abs(pc).toFixed(Math.abs(pc)<10?1:0)+'% '+(s>0?'늘었어요':'줄었어요'):'비슷해요'),s?'같은 심박('+Math.round(hrQ)+')으로 '+fmtMS(minQ)+' 뛰면 약 '+Math.round(Math.abs(m))+'m '+(s>0?'더':'덜')+' 가는 정도예요.':'',s)}
- const p0=avgK(p,F,'pace'),p1=avgK(p,Q,'pace');if(p0&&p1){const ds=(p0-p1)*60,D=num(g.km)?+g.km:Math.max(1,Math.round((kmQ||5)*2)/2),s=Math.abs(ds)<2?0:ds>0?1:-1;add('페이스',fmtV(p,'pace',p0)+' → '+fmtV(p,'pace',p1)+' · '+(s?'1km에 '+secS(ds)+' '+(s>0?'빨라졌어요':'느려졌어요'):'비슷해요'),s?(+D.toFixed(2))+'km면 약 '+secS(ds*D)+' '+(s>0?'빨리':'늦게')+' 들어오는 정도예요.':'',s)}
- const k0=avgK(p,F,'km'),k1=avgK(p,Q,'km');if(k0&&k1){const dk=k1-k0,s=Math.abs(dk)<.1?0:dk>0?1:-1;add('한 번에 뛰는 거리',fmtV(p,'km',k0)+'km → '+fmtV(p,'km',k1)+'km · '+(s?fmtV(p,'km',Math.abs(dk))+'km '+(s>0?'늘었어요':'줄었어요'):'비슷해요'),s?'400m 트랙을 '+lapS(Math.abs(dk)*2.5)+' '+(s>0?'더':'덜')+' 도는 정도예요.':'',s)}
- const c0=avgK(p,F,'cad'),c1=avgK(p,Q,'cad');if(c0&&c1&&minQ){const dc=c1-c0,s=Math.abs(dc)<1?0:dc>0?1:-1;add('케이던스',Math.round(c0)+' → '+Math.round(c1)+'spm · '+(s?Math.round(Math.abs(dc))+' '+(s>0?'늘었어요':'줄었어요'):'비슷해요'),(s?fmtMS(minQ)+' 동안 약 '+Math.round(Math.abs(dc)*minQ)+'걸음 '+(s>0?'더':'덜')+' 딛는 정도예요. ':'')+(c1>=170?'170을 넘었어요.':'170까지 '+Math.round(170-c1)+' 남았어요.'),s)}
+ const e0=avgK(p,F,'eff'),e1=avgK(p,Q,'eff');if(e0&&e1&&hrQ&&minQ){const a=+e0.toFixed(3),b=+e1.toFixed(3),hq=Math.round(hrQ),mq=Math.round(minQ*60)/60,pc=(b/a-1)*100,m=(b-a)*hq*mq,s=Math.abs(pc)<1?0:pc>0?1:-1;add('체력 · 심박당 거리',a.toFixed(3)+'m → '+b.toFixed(3)+'m · '+(s?Math.abs(pc).toFixed(Math.abs(pc)<10?1:0)+'% '+(s>0?'늘었어요':'줄었어요'):'비슷해요'),s?'같은 심박('+hq+')으로 '+fmtMS(mq)+' 뛰면 약 '+Math.round(Math.abs(m))+'m '+(s>0?'더':'덜')+' 가는 정도예요.':'',s)}
+ const p0=avgK(p,F,'pace'),p1=avgK(p,Q,'pace');if(p0&&p1){const a=Math.round(p0*60)/60,b=Math.round(p1*60)/60,ds=Math.round((a-b)*60),D=num(g.km)?+g.km:Math.max(1,Math.round((kmQ||5)*2)/2),s=Math.abs(ds)<2?0:ds>0?1:-1;add('페이스',fmtV(p,'pace',a)+' → '+fmtV(p,'pace',b)+' · '+(s?'1km에 '+secS(ds)+' '+(s>0?'빨라졌어요':'느려졌어요'):'비슷해요'),s?(+D.toFixed(2))+'km면 약 '+secS(ds*D)+' '+(s>0?'빨리':'늦게')+' 들어오는 정도예요.':'',s)}
+ const k0=avgK(p,F,'km'),k1=avgK(p,Q,'km');if(k0&&k1){const a=Math.round(k0*100)/100,b=Math.round(k1*100)/100,dk=Math.round((b-a)*100)/100,s=Math.abs(dk)<.1?0:dk>0?1:-1;add('한 번에 뛰는 거리',fmtV(p,'km',a)+'km → '+fmtV(p,'km',b)+'km · '+(s?fmtV(p,'km',Math.abs(dk))+'km '+(s>0?'늘었어요':'줄었어요'):'비슷해요'),s?'400m 트랙을 '+lapS(Math.abs(dk)*2.5)+' '+(s>0?'더':'덜')+' 도는 정도예요.':'',s)}
+ const c0=avgK(p,F,'cad'),c1=avgK(p,Q,'cad');if(c0&&c1&&minQ){const a=Math.round(c0),b=Math.round(c1),dc=b-a,mq=Math.round(minQ*60)/60,s=dc===0?0:dc>0?1:-1;add('케이던스',a+' → '+b+'spm · '+(s?Math.abs(dc)+' '+(s>0?'늘었어요':'줄었어요'):'비슷해요'),(s?fmtMS(mq)+' 동안 약 '+Math.round(Math.abs(dc)*mq)+'걸음 '+(s>0?'더':'덜')+' 딛는 정도예요. ':'')+(b>170?'170을 넘었어요.':b===170?'170에 닿았어요.':'170까지 '+(170-b)+' 남았어요.'),s)}
  if(!it.length)return '';
  return '<div class="sub2">나아진 정도 <span>'+(hx?'편하게 달린 날만 · ':'')+(PO.pl?PO.pl+'만 · ':'')+'처음 '+n+'번 → 최근 '+n+'번</span></div><ul class="imp">'+it.map(x=>'<li class="'+(x.s>0?'g1':x.s<0?'g0':'')+'"><b>'+esc(x.t)+'</b><span>'+esc(x.v)+'</span>'+(x.w?'<em>'+esc(x.w)+'</em>':'')+'</li>').join('')+'</ul>'}
 /* 통계에 쓰는 수치: 근력은 추정 1RM을 앞에, 모든 종목에 주마다 운동 횟수 */
@@ -2596,7 +2618,7 @@ function brief(p,L){const a=addD(TODAY,-27),b0=addD(TODAY,-55),A=L.filter(e=>e.d
 function briefHTML(p,L,sub){const R=brief(p,L),run=isRun(p);let h='<div class="brf'+(sub?' sub':'')+'"><div class="lh2"><b>'+(sub?'4주 비교':'브리핑')+'</b><span>최근 4주 · 그 전 4주와 비교해요</span></div>';
  if(!R.A.length&&!R.B.length)return h+'<p class="bh">최근 8주 동안 기록이 없어요. 오늘 하나 남기면 여기서부터 다시 비교해 드릴게요.</p></div>';
  h+=(sub?'':'<p class="bh">'+esc(R.hd)+'</p>')+'<div class="brws">'+R.rows.map(r=>'<div class="brw"><span>'+esc(r.l)+'</span><b>'+esc(r.v)+'</b><em class="'+(r.g==null?'':r.g?'up':'dn2')+'">'+esc(r.dl)+'</em></div>').join('')+'</div>';
- if(run){const st=cSt(),Z=zones(),A=R.A,c={};let e=0,t=0;A.forEach(r=>{const k=kindOf(st,r);c[k]=(c[k]||0)+1;const m=st.v(r,'min')||0;t+=m;e+=m-hardMin(k,m,st.v(r,'hr'),Z)});
+ if(run){const st=cSt(),Z=zones(),A=R.A,c={};let e=0,t=0;A.forEach(r=>{const k=kindOf(st,r);c[k]=(c[k]||0)+1;const m=st.v(r,'min')||0;t+=m;e+=m-hardOf(st,r,Z)});
   const ks=['easy','long','tempo','int'].filter(k=>c[k]);if(ks.length)h+='<div class="bmix"><div class="zbar">'+ks.map(k=>'<i style="flex:'+c[k]+';background:'+ZC(KZ[k])+'"></i>').join('')+'</div><p class="fine">'+ks.map(k=>KN[k]+' '+c[k]+'번').join(' · ')+(t?' · 쉬운 강도 시간 '+Math.round(e/t*100)+'%':'')+'</p>'+'</div>'}
  if(!run){const k0=statKeys(p).find(k=>k!=='n'&&mdef(p,k).b!==0);if(k0){const V=L.map(e=>mval(p,k0,e.v||{})).filter(y=>y!=null);if(V.length>=4){const f=V[0],nw=avg(V.slice(-3)),d=mdef(p,k0),dv=nw-f;if(sig(dv,f))h+='<p class="bfirst">처음과 비교하면 · '+esc(shortN(p,k0))+' '+esc(fv(p,k0,f))+' → 최근 3번 평균 '+esc(fv(p,k0,nw))+' <em class="'+((dv>0)===(d.b>0)?'up':'dn2')+'">'+Math.round(Math.abs(dv)/Math.abs(f)*100)+'% '+esc(UPW(k0,dv,d.agg))+'</em></p>'}}}
  if(R.nb.length&&!sub)h+='<ul class="bnb">'+R.nb.slice(0,3).map(t=>'<li>새 최고 · '+esc(t)+'</li>').join('')+'</ul>';
@@ -2610,7 +2632,7 @@ function sparkSVG(ys,c){const P=ys.map((y,i)=>[i,y]).filter(q=>q[1]!=null);if(P.
  return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+P.map((q,j)=>(j?'L':'M')+f(X(q[0]))+' '+f(Y(q[1]))).join('')+'" fill="none" stroke="'+c+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="spd" style="left:'+(X(l[0])/W*100).toFixed(1)+'%;top:'+(Y(l[1])/H*100).toFixed(1)+'%;background:'+c+'"></i>'}
 function runSignals(p,L){const st=cSt(),Z=zones(),v=(e,k)=>mval(p,k,e.v||{}),f28=addD(TODAY,-27),A=L.filter(e=>e.d>=f28&&e.d<=TODAY),G=[];
  /* 1. 강도 나눔 */
- {let e=0,t=0,nh=0;A.forEach(r=>{const k=kindOf(st,r),m=v(r,'min')||0,h=v(r,'hr');if(Z&&num(h))nh++;t+=m;e+=m-hardMin(k,m,h,Z)});
+ {let e=0,t=0,nh=0;A.forEach(r=>{const m=v(r,'min')||0,h=v(r,'hr');if(Z&&num(h))nh++;t+=m;e+=m-hardOf(st,r,Z)});
   const g={id:'mix',t:'강도 나눔',tg:'80/20',ls:'c1'};if(!t){g.s='n';g.v='–';g.d='최근 4주 기록이 쌓이면 보여요.'}
   else{const pc=Math.round(e/t*100),z2=Z?'존2('+zRange(Z,1)+')':'존2';g.pc=pc;g.s=A.length<4?'n':pc>=75?'g':pc>=60?'w':'b';g.v='쉬운 강도 '+pc+'%';g.d=A.length<4?'4주 안에 4번 넘게 달리면 판정해요.':(g.s==='g'?'쉬운 날을 잘 지키고 있어요.':g.s==='w'?'쉬운 날이 조금 빨라요. 이지런은 '+z2+'로.':'쉬운 날이 너무 빨라요. 이지런을 '+z2+'까지 늦춰요.')+(nh?(Z&&Z.rhr==null?' 안정시 심박을 넣으면 구간이 내 몸에 맞춰져요.':''):' 심박이 없어 달리기 종류로 셌어요.');
    g.viz='<div class="sgbar"><i style="width:'+pc+'%;background:'+ZC(1)+'"></i><i style="flex:1;background:'+ZC(3)+'"></i><u style="left:80%"></u></div>'}
@@ -2749,9 +2771,22 @@ function fastDay(st,e){const c=st._fd||(st._fd=new Map());if(c.has(e))return c.g
  if(num(h)){const Z=zones();if(Z&&Z.rhr!=null)r=zOver(Z,h);else{const i=st.A.indexOf(e),P=(i<0?st.A.filter(x=>x.d<e.d):st.A.slice(0,i)).slice(-10).filter(x=>num(st.v(x,'hr'))&&num(st.v(x,'pace'))),pc=st.v(e,'pace');
   if(P.length>=3&&num(pc)){const mh=med(P.map(x=>+st.v(x,'hr'))),mp=med(P.map(x=>+st.v(x,'pace')));r=+h>=mh+10&&+pc<=mp*.92}}}
  c.set(e,r);return r}
-/* 한 번 달린 시간 가운데 힘든 강도 시간: 템포런은 워밍업 · 쿨다운(15분)을 뺀 나머지, 인터벌은 그중 60%, 대회는 모두.
-   쉬운 날은 평균 심박이 존2 위끝 +2(손목 오차)까지는 모두 쉬운 강도, 그 위 8 사이는 비율로 나눈다 */
-function hardMin(k,m,h,Z){if(!m)return 0;if(k==='race')return m;if(k==='tempo')return Math.max(0,m-15);if(k==='int')return Math.max(0,m-15)*.6;if(!Z||!num(h))return 0;const top=Z.b[2]-1;return m*Math.max(0,Math.min(1,(+h-top-ZT)/8))}
+/* 체감으로 보정(10.13): 체감 '힘듦' 이상이면 평균 심박이 낮게 나와도 힘든 날이다.
+   심박은 몸보다 늦게 올라 처음 몇 분이 평균을 끌어내리고, 짧고 세게 달릴수록 그 몫이 커서 평균이 실제보다 낮다.
+   다만 롱런(평소보다 1.25배 넘게 긴 날)은 길어서 힘든 것이라 체감만으로는 힘든 날로 치지 않는다 */
+const feltHard=e=>!!e&&+e.fl>=5;
+/* 평균 심박으로 본 힘든 강도 시간: 존2 위끝 +2(손목 오차)까지는 모두 쉬운 강도, 그 위 8 사이는 비율, 그 위는 모두 */
+const hrHard=(m,h,Z)=>!m||!Z||!num(h)?0:m*Math.max(0,Math.min(1,(+h-(Z.b[2]-1)-ZT)/8));
+/* 예전 계획에 적어 둔 종류(있으면 그것이 먼저) */
+const planKind=e=>{const g=S.coach.log[e.d];return g&&g.a!=='rest'&&KN[g.k]&&g.k!=='rest'?g.k:null};
+/* 한 번 달린 시간 가운데 힘든 강도 시간(분). 강도 나눔 · 브리핑 · 수업이 모두 이것 하나로 센다.
+   대회: 모두. 계획에 적어 둔 템포런: 워밍업 · 쿨다운(15분)을 뺀 나머지(짧게 끝낸 날도 반은), 인터벌: 그중 60%.
+   계획 없이 힘들게 달린 날: 체감 '힘듦' 이상이면 모두, 아니면 반 이상(평균 심박이 높으면 그만큼 더).
+   예전엔 계획 없이 힘들게 달린 날도 15분을 빼서, 14분을 세게 달린 날이 힘든 강도 0분으로 세졌다(10.13 고침).
+   쉬운 날(이지런 · 롱런): 평균 심박으로 */
+function hardOf(st,e,Z){const m=+st.v(e,'min')||0;if(!m)return 0;const k=kindOf(st,e),pk=planKind(e),hz=()=>hrHard(m,st.v(e,'hr'),Z);
+ if(k==='race')return m;if(pk==='tempo'||pk==='int'){const b=Math.max(m-15,m/2);return pk==='int'?b*.6:b}
+ if(k==='tempo')return feltHard(e)?m:Math.max(m/2,hz());return hz()}
 const zoneOf=(Z,h)=>{if(!Z||!num(h))return null;for(let i=4;i>=0;i--)if(+h>=Z.b[i])return i;return -1};
 const KN={rest:'쉬기',easy:'이지런',long:'롱런',tempo:'템포런',int:'인터벌',race:'대회'},KZ={rest:-1,easy:1,long:1,tempo:2,int:3,race:2};
 const isHard=k=>k==='tempo'||k==='int';
@@ -2767,9 +2802,9 @@ function cSt(){const p=runP(),lg=S.coach.log,A=p?xlOf(p.id).filter(e=>{const v=e
  const O=P.filter(e=>e.d>=addD(TODAY,-56)&&e.d<f28),anc=k=>{const m=med(O.map(e=>v(e,k)));return m},cl=(x,a)=>x==null||a==null||O.length<3?x:Math.max(a*.75,Math.min(a*1.25,x));
  return{p,A,P,T,last,yd,lastY:!!last&&last.d===yd,gap:last?dd(last.d,TODAY):null,idle,streak,typMin:cl(med(R6.map(e=>v(e,'min'))),anc('min')),typKm:cl(med(R6.map(e=>v(e,'km'))),anc('km')),long28:k28.length?Math.max(...k28):null,n28:P28.length,W:A.filter(e=>e.d>=w&&e.d<=TODAY),w,nT:S.coach.n||3,lastFl:last&&last.fl||0,v}}
 /* 그날 무엇을 했는지: 코치에게 답한 날은 그 답, 아니면 거리로 (평소의 1.25배 이상이면 오래 달리기) */
-/* 달리기 종류: 적어 둔 종류 → 빠르게 달린 날이면 템포런 → 거리로 롱런 · 이지런.
+/* 달리기 종류: 적어 둔 종류 → 빠르게 달린 날이면 템포런 → 거리로 롱런 → 체감 '힘듦' 이상이면 템포런(10.13) → 이지런.
    심박을 안 봐서 빠르게 달린 날이 이지런으로 섞이던 것을 고침(10.1.2) */
-function kindOf(st,e){const g=S.coach.log[e.d];if(g&&g.a!=='rest'&&KN[g.k]&&g.k!=='rest')return g.k;if(fastDay(st,e))return 'tempo';const km=st.v(e,'km');return km!=null&&st.typKm&&km>=st.typKm*1.25?'long':'easy'}
+function kindOf(st,e){const pk=planKind(e);if(pk)return pk;if(fastDay(st,e))return 'tempo';const km=st.v(e,'km');if(km!=null&&st.typKm&&km>=st.typKm*1.25)return 'long';return feltHard(e)?'tempo':'easy'}
 /* 이번 주 계획: 쉬운 달리기가 대부분(시간으로 80% 안팎), 오래 달리기 한 번, 힘든 달리기 한 번(최근 4주 6번 넘게 달렸을 때만).
    힘든 날은 템포와 인터벌을 번갈아 한다(인터벌은 최근 4주 8번 넘게 달렸을 때부터). 같은 것만 되풀이하지 않게. */
 const PLAN={2:['easy','long'],3:['easy','H','long'],4:['easy','H','easy','long'],5:['easy','H','easy','easy','long'],6:['easy','H','easy','easy','easy','long']};
@@ -2854,13 +2889,15 @@ function AV(mood,tone){tone=tone||S.coach.tone||'b';mood=mood||'ok';
   ck=tone==='k'?'<circle cx="12.6" cy="23.2" r="1.7" class="ck"/><circle cx="27.4" cy="23.2" r="1.7" class="ck"/>':'';
  return '<i class="cav t-'+tone+'" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="14.2" class="fc"/><path d="M6.4 14.6q13.6-6.4 27.2 0l-.9 3.4q-12.7-5.4-25.4 0z" class="hb"/><path d="M33.2 15.6l3.4-2.2-.6 4.2" class="hb2"/>'+eyes+mouth+ck+'</svg></i>'}
 /* ── 한눈에 (지구력 · 근력) ── */
-/* 지구력 종목에서 힘들게 한 날: 안정시 심박이 있으면 존2 위(+2), 없으면 그 종목 지난 10번과 견줘
+/* 지구력 종목에서 힘들게 한 날: 체감 '힘듦' 이상(평소보다 길게 한 날은 빼고 · 10.13), 안정시 심박이 있으면 존2 위(+2), 없으면 그 종목 지난 10번과 견줘
    평균 심박이 10 넘게 높고 빠르기(거리 ÷ 시간)가 8% 넘게 빠를 때. 체력 비교에서 뺀다 */
-function endHard(p,L,e){const v=(x,k)=>mval(p,k,x.v||{}),h=v(e,'hr');if(!num(h))return false;const Z=zones();if(Z&&Z.rhr!=null)return zOver(Z,h);
+/* 평소(지난 10번 시간의 가운데값)보다 1.25배 넘게 길게 한 날: 체감 '힘듦'이어도 길어서 힘든 것(10.13) */
+function endLong(p,L,e){const v=x=>mval(p,'min',x.v||{}),m=v(e),i=L.indexOf(e),P=(i<0?L.filter(x=>x.d<e.d):L.slice(0,i)).slice(-10).map(v).filter(x=>x!=null);return m!=null&&P.length>=3&&m>=med(P)*1.25}
+function endHard(p,L,e){const v=(x,k)=>mval(p,k,x.v||{}),h=v(e,'hr');if(feltHard(e)&&!endLong(p,L,e))return true;if(!num(h))return false;const Z=zones();if(Z&&Z.rhr!=null)return zOver(Z,h);
  const dk=p.m.includes('km')?'km':p.m.includes('m')?'m':null,sp=x=>{const d=dk&&v(x,dk),m=v(x,'min');return d&&m?d/m:null},i=L.indexOf(e),P=(i<0?L.filter(x=>x.d<e.d):L.slice(0,i)).slice(-10).filter(x=>num(v(x,'hr'))&&sp(x)!=null);
  if(P.length<3||sp(e)==null)return false;return +h>=med(P.map(x=>+v(x,'hr')))+10&&sp(e)>=med(P.map(sp))*1.08}
 function endSignals(p,L){const Z=zones(),dk=p.m.includes('km')?'km':p.m.includes('m')?'m':null,u=dk||'min',v=(e,k)=>mval(p,k,e.v||{}),f28=addD(TODAY,-27),A=L.filter(e=>e.d>=f28&&e.d<=TODAY),G=[],fm=x=>u==='km'?fmtKm(Math.round(x*10)/10)+'km':u==='m'?Math.round(x)+'m':fmtMin(Math.round(x));
- {let e=0,t=0,nh=0,nf=0;A.forEach(r=>{const m=v(r,'min')||30,h=v(r,'hr');if(Z&&num(h)){nh++;t+=m;e+=m-hardMin('easy',m,h,Z)}else if(r.fl){nf++;t+=m;if(r.fl<=3)e+=m}});
+ {let e=0,t=0,nh=0,nf=0;A.forEach(r=>{const m=v(r,'min')||30,h=v(r,'hr');if(Z&&num(h)){nh++;t+=m;e+=feltHard(r)&&!endLong(p,L,r)?0:m-hrHard(m,h,Z)}else if(r.fl){nf++;t+=m;if(r.fl<=3)e+=m}});
   const g={id:'mix',t:'강도 나눔',tg:'80/20',ls:'c1'};if(!t){g.s='n';g.v='–';g.d='심박이나 체감을 남기면 쉬운 강도 비율을 보여요.'}else{const pc=Math.round(e/t*100);g.pc=pc;g.s=A.length<4?'n':pc>=75?'g':pc>=60?'w':'b';g.v='편한 강도 '+pc+'%';g.d=A.length<4?'4주 안에 4번 넘게 하면 판정해요.':(g.s==='g'?'대부분을 편하게 하고 있어요.':g.s==='w'?'편한 날이 조금 힘들어요. '+(Z?'존2('+zRange(Z,1)+')로.':'대화할 수 있는 빠르기로.'):'편한 날이 너무 힘들어요. '+(Z?'존2('+zRange(Z,1)+')까지 늦춰요.':'대화할 수 있게 늦춰요.'))+(nh?'':' 심박이 없어 체감으로 셌어요(적당 이하 = 편함).');g.viz='<div class="sgbar"><i style="width:'+pc+'%;background:'+ZC(1)+'"></i><i style="flex:1;background:'+ZC(3)+'"></i><u style="left:80%"></u></div>'}G.push(g)}
  {const sm=R=>R.reduce((a,e)=>a+(v(e,u)||0),0),a7=addD(TODAY,-6),c0=addD(TODAY,-34),W7=L.filter(e=>e.d>=a7&&e.d<=TODAY),C=L.filter(e=>e.d>=c0&&e.d<a7),ac=sm(W7),ch=Math.max(sm(C)/4,wkMax(L,u,v)*.8),small=ac<(u==='km'?10:u==='m'?2000:60),g={id:'load',t:'양 늘리기',tg:u==='min'?'한 주 시간':'한 주 거리',ls:'c2',v:'최근 7일 '+fm(ac)};let sp=null;
   if(L.length&&L[0].d<=addD(TODAY,-21))W7.forEach(e=>{const k=v(e,u);if(k==null)return;const pr=L.filter(x=>x.d>=addD(e.d,-30)&&x.d<e.d).map(x=>v(x,u)).filter(x=>x!=null);if(pr.length<3)return;const m=Math.max(...pr),r=k/m-1;if(r>.1&&(!sp||r>sp.r))sp={r,d:e.d,k,m}});
@@ -3149,7 +3186,7 @@ const LESSONS=[
  {id:'a3',u:0,t:'토크 테스트와 체감 강도',k:'심박계가 없어도 말해 보면 강도를 알 수 있어요.',
   b:[['무엇','달리면서 말해 보는 게 토크 테스트예요. 문장으로 편하게 말하면 존2, 짧은 문장만 되면 존3, 몇 마디만 되면 존4, 말을 못 하면 존5예요. 힘든 정도를 1~10으로 매긴 걸 체감 강도라고 하는데, 이지런은 3~4, 템포런은 6~7, 인터벌은 8~9쯤이에요.'],
    ['왜','심박은 늦게 오르고 날씨에 흔들리지만 숨은 바로 반응해요. 심박과 토크 테스트를 함께 보면 가장 정확해요.'],
-   ['이렇게','기록할 때 체감을 꼭 남겨요. 이지런인데 \'힘듦\'이 자주 나오면 페이스를 늦출 때예요. \'아주 힘듦\'으로 남기면 해설도 쉬어 가라고 짚어 줘요.']],
+   ['이렇게','기록할 때 체감을 꼭 남겨요. \'힘듦\' 이상으로 남긴 날은 평균 심박이 낮게 나와도 힘든 날로 세요. 짧게 세게 달리면 심박이 오르는 동안이 평균을 끌어내리거든요(롱런은 길어서 힘든 거라 빼요). 이지런인데 \'힘듦\'이 자주 나오면 페이스를 늦출 때예요. \'아주 힘듦\'으로 남기면 해설도 쉬어 가라고 짚어 줘요.']],
   q:['이지런 중인데 짧은 문장밖에 안 나와요. 어떻게 할까요?',['더 빨리 뛰어 빨리 끝낸다','그대로 간다','페이스를 늦춘다'],2,'짧은 문장만 되면 존3이에요. 이지런은 문장으로 편하게 말할 수 있는 존2까지 늦춰요.']},
  {id:'a4',u:0,t:'워밍업과 쿨다운',k:'처음 10분과 마지막 10분이 부상과 회복을 가릅니다.',
   b:[['무엇','워밍업은 5~10분 아주 천천히 뛰기와 동적 스트레칭(다리 흔들기 · 무릎 올리기처럼 움직이며 하는 것)이에요. 힘든 날엔 끝에 20초쯤 빠르게 달리는 가속주(스트라이드)를 3~4번 더해요. 쿨다운은 5~10분 천천히 뛰거나 걸으며 심박을 내리고, 종아리 · 허벅지 · 엉덩이를 20~30초씩 늘이는 정적 스트레칭이에요.'],
@@ -3266,7 +3303,7 @@ function lsMy(x){const Z=zones(),st=cSt(),p=st.p,R=[];const row=(a,b)=>R.push('<
   case 'long':if(st.long28){row('최근 4주 가장 긴 거리',fmtKm(st.long28)+'km');row('다음 롱런',fmtKm(Math.floor(st.long28*1.1*10+1e-6)/10)+'km 안쪽')}else return '<p class="fine">최근 4주 기록이 쌓이면 다음 롱런 거리를 알려 줘요.</p>';break;
   case 'tempo':if(!Z)return '<p class="fine">나이를 넣으면 내 템포 심박이 나와요. '+need+'</p>';row('존3','심박 '+zRange(Z,2));row('존4 아래쪽','심박 '+Z.b[3]+'–'+Math.round((Z.b[3]+Z.b[4])/2));row('최근 4주 달린 횟수',st.n28+'번');break;
   case 'int':if(!Z)return '<p class="fine">나이를 넣으면 내 인터벌 심박이 나와요. '+need+'</p>';row('빠른 구간','존4~5 · 심박 '+Z.b[3]+' 넘게');row('쉬는 구간','존1~2 · 심박 '+zRange(Z,0).split('–')[0]+'–'+(Z.b[2]-1));row('최근 4주 달린 횟수',st.n28+'번');break;
-  case 'ratio':{const f=addD(TODAY,-27),A=st.A.filter(e=>e.d>=f);if(!A.length)return '<p class="fine">최근 4주 기록이 쌓이면 내 비율을 보여 줘요.</p>';let e=0,h=0;A.forEach(r=>{const k=kindOf(st,r),m=st.v(r,'min')||0,x=hardMin(k,m,st.v(r,'hr'),Z);h+=x;e+=m-x});row('최근 4주 쉬운 강도',Math.round(e/Math.max(1,e+h)*100)+'%');row('힘든 강도',Math.round(h/Math.max(1,e+h)*100)+'%');break}
+  case 'ratio':{const f=addD(TODAY,-27),A=st.A.filter(e=>e.d>=f);if(!A.length)return '<p class="fine">최근 4주 기록이 쌓이면 내 비율을 보여 줘요.</p>';let e=0,h=0;A.forEach(r=>{const m=st.v(r,'min')||0,x=hardOf(st,r,Z);h+=x;e+=m-x});row('최근 4주 쉬운 강도',Math.round(e/Math.max(1,e+h)*100)+'%');row('힘든 강도',Math.round(h/Math.max(1,e+h)*100)+'%');break}
   case 'vol':{const w=wkStart(TODAY);for(let i=4;i>=1;i--){const a=addD(w,-7*i),b=addD(a,6),m=st.A.filter(e=>e.d>=a&&e.d<=b).reduce((t,e)=>t+(st.v(e,'min')||0),0);row(mdK(a)+' 주',m?fmtMin(m):'–')}if(cPlan(st).lt)row('이번 주','가벼운 주');break}
   case 'rest':{const f=addD(TODAY,-13);let n=0;for(let d=f;d<=TODAY;d=addD(d,1))if(!st.A.some(e=>e.d===d))n++;row('최근 2주 달리지 않은 날',n+'일');row('지금 연속으로 달린 날',st.streak+'일');if(num(S.coach.rhr))row('넣어 둔 안정시 심박',S.coach.rhr+' bpm');break}
   case 'race':{const G=Object.entries(S.ev).filter(([k,e])=>e.link&&e.d>=TODAY).sort((a,b)=>a[1].d<b[1].d?-1:1);if(!G.length)return '<p class="fine">달력에서 대회 일정을 \'목표로 삼기\'로 정해 두면 여기에 D-day가 나와요.</p>';G.slice(0,3).forEach(([k,e])=>row(e.t,'D-'+dd(TODAY,e.d)));break}
@@ -3597,11 +3634,82 @@ function nextMin(){return 60000-Date.now()%60000+15}
 function schedMin(){clearTimeout(MINT);MINT=setTimeout(()=>{tick();schedMin()},nextMin())}
 schedMin();
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(MINT);return}wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null}if(!SHEET.length)render();schedMin()});
-let RZT=0;addEventListener('resize',()=>{clearTimeout(RZT);RZT=setTimeout(()=>{if(TAB==='today')renderDial();if(TAB==='cal'){if(CALV==='y'){fitFrame();drawMap()}if(CALV==='m')drawMonth()}},120)});
+let RZT=0;addEventListener('resize',()=>{clearTimeout(RZT);RZT=setTimeout(()=>{mtnSync();if(TAB==='today')renderDial();if(TAB==='cal'){if(CALV==='y'){fitFrame();drawMap()}if(CALV==='m')drawMonth()}},120)});
 /* 시작 */
-/* 여는 화면(10.12): 홈 화면 앱으로 켤 때만. 아이폰이 띄운 여는 그림(splash/)과 똑같은 모습에서 시작해, 켠 지 0.65초가 지나면 0.45초에 걸쳐 걷힌다.
-   브라우저에선 바로 치운다. ?splash 는 여는 그림을 만들 때 쓰는 자리라 걷지 않는다 */
+/* 여는 화면(10.12): 홈 화면 앱으로 켤 때만. 아이폰이 띄운 여는 그림(splash/)과 똑같은 모습에서 시작한다.
+   브라우저에선 바로 치운다. ?splash 는 여는 그림을 만들 때 쓰는 자리라 걷지 않는다. force = 움직임 없이 바로 걷기
+   움직임(10.13): 앱이 준비되면 오늘(화면 아래)에서 빛 하나가 점선 길을 따라 오르며 지나온 길을 실선으로 잇고(지금 = 노랑, 지나온 길 = 민트),
+   시계 유리 고리에 닿으면 둘로 나뉘어 고리를 양쪽으로 돌아 12시에서 만난다. 오르기와 고리 돌기는 한 빠르기 곡선 위의 한 번의 여정이다.
+   0.82초 + 걷힘 0.42초(0.9초부터). 누르면 빨리 감는다. 움직임 줄이기를 켠 기기에선 0.65초 뒤 그대로 걷힌다(10.12와 같음) */
+const SPL={T:820,F:900,FD:420,RM:22.1,W:.55};
+function cbz(x1,y1,x2,y2){const c=(t,a,b)=>((1-3*b+3*a)*t*t+(3*b-6*a)*t+3*a)*t;return x=>{if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1,t=x;for(let i=0;i<30;i++){const v=c(t,x1,x2);if(Math.abs(v-x)<1e-6)break;if(v<x)lo=t;else hi=t;t=(lo+hi)/2}return c(t,y1,y2)}}
+function splashPlay(el){try{
+ const tr=el.querySelector('.splart path.o'),im=el.querySelector('img');if(!tr||!im||!tr.getTotalLength||!el.animate)return null;
+ const NS='http://www.w3.org/2000/svg',k=Math.min(el.clientWidth,el.clientHeight)/100,px=v=>+(v/k).toFixed(3),L=tr.getTotalLength(),yB=el.clientHeight*.56/k+px(20),RM=SPL.RM,T=SPL.T;
+ /* 화면 아래 가장자리 조금 밑에서 출발(기기마다 보이는 길이가 달라도 늘 화면 밖에서 들어온다) */
+ let s0=0;while(s0<L&&tr.getPointAtLength(s0).y>yB)s0+=.25;
+ /* 여정 = 보이는 길 + 길 끝에서 고리 아래까지 + 고리 반 바퀴(무게 W: 고리는 더 빨리 돈다). 한 빠르기 곡선 위라 오르기와 돌기 사이 빠르기가 끊기지 않는다 */
+ const P=tr.getPointAtLength(L),J=Math.hypot(P.x,P.y-RM),Lc=L-s0+J,La=Math.PI*RM,Lt=Lc+La*SPL.W,E=cbz(.42,0,.2,1),sAt=t=>Lt*E(t/T);
+ let tS=0;while(tS<T&&sAt(tS)<Lc)tS++;SPL.tS=tS;
+ const at=s=>{if(s<=L-s0){const q=tr.getPointAtLength(s0+s);return[q.x,q.y]}const u=Math.min(1,(s-(L-s0))/J);return[P.x*(1-u),P.y+(RM-P.y)*u]};
+ const fx=document.createElementNS(NS,'svg');fx.setAttribute('class','spfx');fx.setAttribute('viewBox','-300 -300 600 600');fx.setAttribute('aria-hidden','true');
+ fx.innerHTML='<defs><radialGradient id="spgN"><stop offset="0" stop-color="#FFF8E6"/><stop offset=".26" stop-color="#FFE3A3" stop-opacity=".92"/><stop offset=".58" stop-color="#FFD98A" stop-opacity=".26"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient></defs>';
+ im.after(fx);
+ const mk=(tag,a,par)=>{const e=document.createElementNS(NS,tag);for(const n in a)e.setAttribute(n,a[n]);(par||fx).appendChild(e);return e};
+ const d=tr.getAttribute('d'),tf=(x,y)=>'translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px)';
+ /* 지나온 길: 점선 위에 실선(민트)이 빛을 따라 이어진다 */
+ const th=[mk('path',{d,class:'thg','stroke-width':px(5)}),mk('path',{d,class:'th','stroke-width':px(1.3)})];th.forEach(e=>{e.style.strokeDasharray=L+' '+L;e.style.strokeDashoffset=L});
+ /* 빛(지금 = 노랑): 둥근 번짐 + 또렷한 알 */
+ const head=r=>{const g=mk('g',{class:'hd'});mk('circle',{r:px(r*5.2),fill:'url(#spgN)'},g);mk('circle',{r:px(r),class:'hc'},g);g.style.opacity=0;return g};
+ const H0=head(2.5),A=[],N=48,kc=[],kt=[];
+ for(let i=0;i<=N;i++){const t=tS*i/N,s=Math.min(sAt(t),Lc),[x,y]=at(s);kc.push({offset:i/N,transform:tf(x,y),opacity:i<N?1:0});kt.push({offset:i/N,strokeDashoffset:(L-(s0+Math.min(s,L-s0))).toFixed(2)})}
+ A.push(H0.animate(kc,{duration:tS,fill:'forwards'}));th.forEach(e=>A.push(e.animate(kt,{duration:tS,fill:'forwards'})));
+ /* 고리: 6시에서 둘로 나뉘어 양쪽으로 돌아 12시에서 만난다. 빛마다 고리를 따라 사라지는 꼬리(세 겹) */
+ const arc=sw=>'M0 '+RM+'A'+RM+' '+RM+' 0 0 '+sw+' '+(sw?-RM:RM)+' 0A'+RM+' '+RM+' 0 0 '+sw+' 0 '+(-RM),TL=[[4.5,3.2,.5],[9,2.4,.28],[15,1.6,.14]],M=32;
+ [1,-1].forEach(sg=>{const ap=arc(sg>0?1:0),tails=TL.map(([l,w,o])=>{const e=mk('path',{d:ap,class:'tl','stroke-width':px(w)});e.style.strokeDasharray=l+' '+(La+l+20);e.style.strokeDashoffset=l;e.style.opacity=0;return[e,l,o]}),g=head(1.9),kh=[],kk=tails.map(()=>[]);
+  for(let i=0;i<=M;i++){const t=tS+(T-tS)*i/M,p=Math.max(0,Math.min(1,(sAt(t)-Lc)/(La*SPL.W))),a=Math.PI*p,end=i===M;
+   kh.push({offset:i/M,transform:tf(-sg*RM*Math.sin(a),RM*Math.cos(a)),opacity:end?0:1});tails.forEach(([e,l,o],j)=>kk[j].push({offset:i/M,strokeDashoffset:(l-La*p).toFixed(2),opacity:end?0:o}))}
+  A.push(g.animate(kh,{delay:tS,duration:T-tS,fill:'forwards'}));tails.forEach(([e],j)=>A.push(e.animate(kk[j],{delay:tS,duration:T-tS,fill:'forwards'})))});
+ /* 12시에서 만나는 순간: 바탕 그림의 별과 같은 반짝임 하나 */
+ const FL=mk('g',{}),FG=mk('circle',{r:px(16),fill:'url(#spgN)'},FL),r=px(10),FS=mk('path',{class:'hc',d:'M0 '+(-r)+'Q0 0 '+r+' 0Q0 0 0 '+r+'Q0 0 '+(-r)+' 0Q0 0 0 '+(-r)+'Z'},FL);[FG,FS].forEach(e=>e.style.opacity=0);FL.style.transform='translate(0px,'+(-RM)+'px)';
+ A.push(FG.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.25},{opacity:0,transform:'scale(1.7)'}],{delay:T-60,duration:520,easing:'ease-out',fill:'forwards'}));
+ A.push(FS.animate([{opacity:0,transform:'scale(.2) rotate(0deg)'},{opacity:1,transform:'scale(1) rotate(12deg)',offset:.3},{opacity:0,transform:'scale(.5) rotate(30deg)'}],{delay:T-60,duration:520,easing:'ease-out',fill:'forwards'}));
+ /* 걷힘: 바탕은 사라지고, 유리 시계는 그 아래 '오늘' 시계 자리(가운데 · 고리 크기)로 옮겨 가며 겹쳐 사라진다. 오늘 시계가 없는 화면이면 제자리에서 */
+ const tk=document.querySelector('#dial circle.trk'),hb=im.getBoundingClientRect(),EZ='cubic-bezier(.3,0,.2,1)',ft={delay:SPL.F,duration:SPL.FD,easing:EZ,fill:'forwards'};
+ if(tk){const r=tk.getBoundingClientRect(),dx=r.left+r.width/2-(hb.left+hb.width/2),dy=r.top+r.height/2-(hb.top+hb.height/2),sc=r.width/2/(RM*k);
+  if(r.width>0&&sc>.4&&sc<1.6&&Math.abs(dy)<el.clientHeight*.25&&Math.abs(dx)<el.clientWidth*.25){SPL.mv={dx,dy,sc};
+   A.push(im.animate([{transform:'translate(-50%,-50%) translate(0px,0px) scale(1)'},{transform:'translate(-50%,-50%) translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+sc.toFixed(4)+')'}],ft));
+   A.push(FL.animate([{transform:'translate(0px,'+(-RM)+'px)'},{transform:'translate('+px(dx)+'px,'+(px(dy)-RM*sc).toFixed(3)+'px) scale('+sc.toFixed(4)+')'}],ft))}}
+ const out=el.animate([{opacity:1},{opacity:0}],{delay:SPL.F,duration:SPL.FD,easing:'ease',fill:'forwards'});A.push(out);
+ out.finished.then(()=>el.remove(),()=>{});
+ el.addEventListener('pointerdown',()=>A.forEach(a=>a.updatePlaybackRate?a.updatePlaybackRate(4):a.playbackRate=4),{once:true});
+ return A}catch(e){return null}}
+/* 산 움직임(10.13): 노란 빛(지금) 하나가 민트 꼬리(지나온 길)를 끌며 왼쪽 능선을 따라 꼭대기까지 오르고, 닿으면 별처럼 반짝이고 사라진다.
+   쉬었다가 다시 화면 왼쪽 밖에서 들어온다. 처음과 끝이 모두 보이지 않아(투명) 이음매 없이 되풀이한다.
+   빠르기는 화면 위 길이로 맞춘다(초당 약 52픽셀): 기기 크기가 달라도 같은 걸음. 빛 · 꼬리 · 반짝임은 위치(transform)와 투명도만 움직여 합성기가 돌린다.
+   움직임 줄이기 · 설치 안내 화면에선 없음 */
+let MTA=[],MTK='';
+function mtnRun(){MTA.forEach(a=>a.cancel());MTA=[];MTK='';const bg=$('#bgx'),sv=bg&&bg.querySelector('.mtn'),rd=sv&&sv.querySelector('.mr');let fx=bg&&bg.querySelector('.mfx');
+ if(!rd||!rd.getTotalLength||!bg.animate||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('gate')||sv.clientHeight<20){if(fx)fx.remove();return}
+ const M=sv.getScreenCTM(),B=bg.getBoundingClientRect();if(!M)return;
+ if(!fx){fx=document.createElement('div');fx.className='mfx';fx.setAttribute('aria-hidden','true');fx.innerHTML='<i class="mt"></i><i class="mh"></i><i class="ms"></i>';sv.after(fx)}
+ const [tl,hd,st]=fx.children,L=rd.getTotalLength(),xy=s=>{const q=rd.getPointAtLength(Math.max(0,Math.min(L,s)));return[M.a*q.x+M.e-B.left,M.d*q.y+M.f-B.top]};
+ let sT=0,yT=1e9;for(let s=0;s<=L;s+=.5){const y=rd.getPointAtLength(s).y;if(y<yT){yT=y;sT=s}}
+ let pl=0;for(let s=0,a=xy(0);s<sT;s+=2){const b=xy(Math.min(sT,s+2));pl+=Math.hypot(b[0]-a[0],b[1]-a[1]);a=b}
+ const C=Math.round(Math.max(3800,Math.min(9000,pl/52*1000))),HO=1100,T=C+HO+2600,E=cbz(.32,0,.28,1),N=56,TL=54,kh=[],kt=[],ks=[];
+ const ang=s=>{const a=xy(s-3),b=xy(s+3);return Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI},o=t=>+(t/T).toFixed(5);
+ for(let i=0;i<=N;i++){const t=C*i/N,s=sT*E(i/N),[x,y]=xy(s),op=Math.min(1,t/420),sc=Math.max(0,Math.min(1,(1-E(i/N))*6));
+  kh.push({offset:o(t),opacity:op,transform:'translate('+(x-9).toFixed(1)+'px,'+(y-9).toFixed(1)+'px)'});
+  kt.push({offset:o(t),opacity:op,transform:'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+ang(s).toFixed(2)+'deg) scaleX('+sc.toFixed(3)+') translate(-100%,-50%)'})}
+ const [xT,yTp]=xy(sT),hT='translate('+(xT-9).toFixed(1)+'px,'+(yTp-9).toFixed(1)+'px)',tT='translate('+xT.toFixed(1)+'px,'+yTp.toFixed(1)+'px) rotate('+ang(sT).toFixed(2)+'deg) scaleX(0) translate(-100%,-50%)',sP='translate('+(xT-8).toFixed(1)+'px,'+(yTp-8).toFixed(1)+'px)';
+ kh.push({offset:o(C+240),opacity:1,transform:hT},{offset:o(C+HO),opacity:0,transform:hT},{offset:1,opacity:0,transform:hT});
+ kt.push({offset:o(C+HO),opacity:0,transform:tT},{offset:1,opacity:0,transform:tT});
+ ks.push({offset:0,opacity:0,transform:sP+' scale(.2) rotate(0deg)'},{offset:o(C-60),opacity:0,transform:sP+' scale(.2) rotate(0deg)'},{offset:o(C+200),opacity:1,transform:sP+' scale(1) rotate(15deg)'},{offset:o(C+HO),opacity:0,transform:sP+' scale(.6) rotate(35deg)'},{offset:1,opacity:0,transform:sP+' scale(.6) rotate(35deg)'});
+ const op={duration:T,iterations:Infinity};MTA=[hd.animate(kh,op),tl.animate(kt,op),st.animate(ks,op)];MTK=mtnKey();window.MTN={T,C,HO,sT,pl,top:[xT,yTp]}}
+const mtnKey=()=>innerWidth+'x'+innerHeight+(document.documentElement.classList.contains('gate')?'g':'');
+function mtnSync(){if(MTK!==mtnKey()||!MTA.length)mtnRun()}
 function splashOut(force){const el=$('#splash');if(!el)return;if(!document.documentElement.classList.contains('spl')){el.remove();return}if(/[?&]splash/.test(location.search)&&!force)return;
+ if(!force&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&splashPlay(el)){setTimeout(()=>el.isConnected&&el.remove(),4000);return}
  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),480)},force?0:Math.max(0,650-performance.now()))}
 applyTheme();S=load();if(S.prof)dropOld();render();segSync();splashOut();if(S.prof)wxFetch();if(S.prof&&S.live&&S.live.t>Date.now()-1800e3)liveOpen();else liveTick();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
