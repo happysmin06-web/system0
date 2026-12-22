@@ -1452,6 +1452,22 @@ html.gate #bgx .gsc{display:block}html.gate #bgx .mtn{display:none}
 .ver{display:flex;align-items:center;justify-content:center;gap:6px}
 .ver img{width:18px;height:18px;border-radius:5px}
 
+/* ───── 10.11 오늘 시계: 디테일 하나를 끝까지 ─────
+   바늘: 숫자 · 눈금에 닿지 않게 고리를 가로지르는 짧은 노란 바늘(아이콘처럼). 초까지 맞춘 자리에서 12시간에 한 바퀴씩 쉬지 않고 흐른다
+   지금 하는 일: 그 조각과 점이 제 색으로 은은하게 빛나고, 시작하는 그 분엔 한 번 숨 쉬듯 밝아진다
+   숫자: 자릿수 폭이 같아 분이 바뀌어도 가운데 시각이 흔들리지 않는다 */
+.hand .hsw{animation:hsw 43200s linear both}
+@keyframes hsw{to{transform:rotate(360deg)}}
+.hand line{stroke-width:2.4}
+.sky .rng.now{stroke-opacity:.92;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--nc,#fff) 70%,transparent))}
+.sky .qp.now,.sky .ep.now{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--nc,#fff) 80%,transparent))}
+.sky .rng.pulse{animation:nowp 1.6s cubic-bezier(.2,.7,.2,1) 1}
+@keyframes nowp{0%{stroke-width:7}30%{stroke-width:11}100%{stroke-width:7}}
+.rip{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;vector-effect:non-scaling-stroke;animation:rip 1.6s cubic-bezier(.2,.7,.2,1) 1 both;pointer-events:none}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.dclk,.dsub,.lbt,#nleft{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.hand .hsw,.sky .rng.pulse,.rip{animation:none}.rip{display:none}}
+
 </style>
 </head>
 <body>
@@ -1521,7 +1537,7 @@ html.gate #bgx .gsc{display:block}html.gate #bgx .mtn{display:none}
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='10.10.0',KEY='sys7';
+const VER='10.11.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -2074,14 +2090,16 @@ function dialItems(W0,W1){return todayItems().filter(x=>x.A>=W0&&x.A<W1)}
 function renderDial(){const el=$('#dial');if(!el||TAB!=='today')return;const a=nowA(),h=curHalf(),W0=h*720,W1=W0+720,W=Math.round(el.clientWidth||Math.min(544,innerWidth-8)),R=Math.max(78,Math.min(118,Math.round((W-24)*.25)));
  $$('[data-half]').forEach(b=>{const on=(+b.dataset.half===1)===(h===1);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  $('#dnote').textContent=(h?'오후':'오전')+(a>=W0&&a<W1?' · 지금':a<W0?' · 미리 보기':' · 지난 시간');
- el.innerHTML=dialSVG(dialItems(W0,W1),{W,R,W0,a,live:a>=W0&&a<W1,h,pill:evOn(TODAY).length>0})}
+ const live=a>=W0&&a<W1,cur=live?nowItem(todayItems(),a):null,sec=new Date().getSeconds();
+ el.innerHTML=dialSVG(dialItems(W0,W1),{W,R,W0,a,sec,live,h,pill:evOn(TODAY).length>0,ck:cur?cur.kind+':'+cur.id+':'+cur.A:'',pulse:!!cur&&a===cur.A})}
 function dialSVG(B,o){const W=o.W,R=o.R,H=2*R+76,cx=W/2,cy=H/2,rd=x=>x*Math.PI/180,P2=(r,x)=>[cx+r*Math.sin(rd(x)),cy-r*Math.cos(rd(x))],f=v=>v.toFixed(1);let g='<circle class="trk" cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+R+'"/>';
  for(let i=0;i<12;i++){const x=i*30,mj=i%3===0,[x1,y1]=P2(R-25-(mj?2:0),x),[x2,y2]=P2(R-19,x);g+='<line class="dtk'+(mj?' mj':'')+'" x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'"/>';if(mj){const[nx,ny]=P2(R-36,x);g+='<text class="dnum mj" x="'+f(nx)+'" y="'+f(ny)+'">'+(i===0?12:i)+'</text>'}}
  const hits=[],labs=[];let arcs='';
- B.forEach(b=>{const th=(b.A-o.W0)/2,[x,y]=P2(R,th);
-  if(b.B){const t1=(Math.min(b.B,o.W0+720)-o.W0)/2,[x1,y1]=P2(R,t1);arcs+='<path class="rng'+(b.c?' cc':'')+'"'+(b.c?' style="stroke:'+col(b.c)+'"':'')+' d="M'+f(x)+' '+f(y)+'A'+R+' '+R+' 0 '+(t1-th>180?1:0)+' 1 '+f(x1)+' '+f(y1)+'"/>'}
-  if(b.kind==='ev')g+='<circle class="ep" cx="'+f(x)+'" cy="'+f(y)+'" r="5.5" fill="var(--card)" stroke="'+col(b.c)+'"/>';
-  else g+='<circle class="qp" cx="'+f(x)+'" cy="'+f(y)+'" r="5.5"'+(b.c?' style="stroke:'+col(b.c)+'"':'')+'/>';
+ B.forEach(b=>{const th=(b.A-o.W0)/2,[x,y]=P2(R,th),nw=o.ck&&(b.kind+':'+b.id+':'+b.A)===o.ck,nc=nw?(o.pulse?' now pulse':' now'):'',gc=nw?'--nc:'+(b.c?col(b.c):'#fff')+';':'';
+  if(b.B){const t1=(Math.min(b.B,o.W0+720)-o.W0)/2,[x1,y1]=P2(R,t1);arcs+='<path class="rng'+(b.c?' cc':'')+nc+'"'+(b.c||nw?' style="'+(b.c?'stroke:'+col(b.c)+';':'')+gc+'"':'')+' d="M'+f(x)+' '+f(y)+'A'+R+' '+R+' 0 '+(t1-th>180?1:0)+' 1 '+f(x1)+' '+f(y1)+'"/>'}
+  if(nw&&o.pulse)g+='<circle class="rip" cx="'+f(x)+'" cy="'+f(y)+'" r="5.5" style="stroke:'+(b.c?col(b.c):'#fff')+'"/>';
+  if(b.kind==='ev')g+='<circle class="ep'+nc+'" cx="'+f(x)+'" cy="'+f(y)+'" r="5.5" fill="var(--card)" stroke="'+col(b.c)+'"'+(nw?' style="'+gc+'"':'')+'/>';
+  else g+='<circle class="qp'+nc+'" cx="'+f(x)+'" cy="'+f(y)+'" r="5.5"'+(b.c||nw?' style="'+(b.c?'stroke:'+col(b.c)+';':'')+gc+'"':'')+'/>';
   hits.push('<circle class="hitc" cx="'+f(x)+'" cy="'+f(y)+'" r="18" data-open="'+(b.kind==='ev'?'ev:'+esc(b.id)+'|'+b.st:'rt:'+esc(b.id))+'"><title>'+esc(b.n)+'</title></circle>');
   labs.push({th,n:b.n,t:b.B?c12(b.A)+'–'+c12(b.B):c12(b.A),cls:'lb'})});
  if(arcs)g=g.replace(/(<circle class="trk"[^>]*\/>)/,'$1'+arcs);
@@ -2092,7 +2110,7 @@ function dialSVG(B,o){const W=o.W,R=o.R,H=2*R+76,cx=W/2,cy=H/2,rd=x=>x*Math.PI/1
    if(arr.length&&arr[0].y<top){const d=top-arr[0].y;arr.forEach(l=>l.y+=d)}
    arr.forEach(l=>{const dy=l.y-cy,dx=Math.abs(dy)<RL?Math.sqrt(RL*RL-dy*dy):0;l.x=si===0?cx+Math.max(dx,8)+3:cx-Math.max(dx,8)-3;l.an=si===0?'start':'end';const av=(si===0?W-l.x:l.x)-2,L2=wrap2(l.n,av,12.5);l.L=L2.length<=l.L.length?L2:[fitT(l.n,av,12.5)]})});
   labs.forEach(l=>{const[ax,ay]=P2(R+8,l.th),ex=l.x+(l.an==='start'?-2:2);const ex2=(l.L.length-1)*LH;g+='<path class="lead" d="M'+f(ax)+' '+f(ay)+'L'+f(ex)+' '+f(l.y-4)+'"/><g class="'+l.cls+'"><text class="lbn" x="'+f(l.x)+'" y="'+f(l.y-1)+'" text-anchor="'+l.an+'">'+l.L.map((s,k)=>'<tspan x="'+f(l.x)+'" dy="'+(k?LH:0)+'">'+esc(s)+'</tspan>').join('')+'</text><text class="lbt" x="'+f(l.x)+'" y="'+f(l.y+12+ex2)+'" text-anchor="'+l.an+'">'+l.t+'</text></g>'})}
- if(o.live){const x=(o.a-o.W0)/2;g+='<g class="hand" transform="rotate('+f(x)+' '+f(cx)+' '+f(cy)+')"><line x1="'+f(cx)+'" y1="'+f(cy-R+32)+'" x2="'+f(cx)+'" y2="'+f(cy-R-8)+'"/><circle cx="'+f(cx)+'" cy="'+f(cy-R-8)+'" r="3.6"/></g>'}
+ if(o.live){const x=(o.a-o.W0+(o.sec||0)/60)/2;g+='<g class="hand" transform="rotate('+x.toFixed(3)+' '+f(cx)+' '+f(cy)+')"><g class="hsw" style="transform-origin:'+f(cx)+'px '+f(cy)+'px"><line x1="'+f(cx)+'" y1="'+f(cy-R+13)+'" x2="'+f(cx)+'" y2="'+f(cy-R-8)+'"/><circle cx="'+f(cx)+'" cy="'+f(cy-R-8)+'" r="3.6"/></g></g>'}
  const n=physNow();g+='<text class="dclk" x="'+f(cx)+'" y="'+f(cy+8)+'" style="font-size:'+(R<96?28:34)+'px">'+(o.live?c12(n.m):(o.h===1?'오후':'오전'))+'</text><text class="dsub" x="'+f(cx)+'" y="'+f(cy+30)+'">'+(o.live?ampm(n.m):(o.a>=o.W0+720?'지난 시간':'미리 보기'))+'</text>';
  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+(o.h===1?'오후':'오전')+' 시계판">'+g+hits.join('')+'</svg>'}
 /* 이름이 길면 두 줄로: 띄어쓰기 · 여는 괄호 · 가운뎃점 앞에서 끊고, 없으면 글자에서 끊는다. 둘째 줄도 넘치면 … */
@@ -3534,12 +3552,14 @@ document.addEventListener('touchend',lgEnd,{passive:true});document.addEventList
 let SBQ=0;addEventListener('scroll',()=>{if(SBQ)return;SBQ=requestAnimationFrame(()=>{SBQ=0;sbarSync()})},{passive:true});
 /* 창 머리: 맨 위에선 창 바탕이 그대로 비치고, 내용이 밑으로 지나가면 흐린 유리가 깔린다(10.3.1) */
 $('#shc').addEventListener('scroll',()=>{$('#shp').classList.toggle('sc',$('#shc').scrollTop>2)},{passive:true});
-/* 시계 */
-let LASTDAY=TODAY;
+/* 시계: 분이 바뀌는 바로 그 순간(0초)에 맞춰 돈다. 가운데 시각 · 지금 · 다음 · 남은 시간 · 오전/오후가 휴대폰 시계와 같이 넘어간다(10.11) */
+let LASTDAY=TODAY,MINT=0;
 function tick(){if(document.hidden||!S.prof)return;setSky();wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null;if(!SHEET.length)render();return}
  if(TAB==='today'&&!SHEET.length){renderDial();renderNow()}}
-setInterval(tick,20000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null}if(!SHEET.length)render()}});
+function nextMin(){return 60000-Date.now()%60000+15}
+function schedMin(){clearTimeout(MINT);MINT=setTimeout(()=>{tick();schedMin()},nextMin())}
+schedMin();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(MINT);return}wxFetch();if(gameDay()!==LASTDAY){LASTDAY=gameDay();HALF=null}if(!SHEET.length)render();schedMin()});
 let RZT=0;addEventListener('resize',()=>{clearTimeout(RZT);RZT=setTimeout(()=>{if(TAB==='today')renderDial();if(TAB==='cal'){if(CALV==='y'){fitFrame();drawMap()}if(CALV==='m')drawMonth()}},120)});
 /* 시작 */
 applyTheme();S=load();if(S.prof)dropOld();render();segSync();if(S.prof)wxFetch();if(S.prof&&S.live&&S.live.t>Date.now()-1800e3)liveOpen();else liveTick();
