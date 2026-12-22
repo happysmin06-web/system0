@@ -1,15 +1,21 @@
 /* 시스템 오프라인 캐시: 화면은 네트워크 우선(서버에 매번 새 버전 확인), 끊기면 저장본. 기록은 여기 저장하지 않는다. */
-const V = 'system-v10.15.1';
+const V = 'system-v11.0.0';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/o-32.png', './icons/o-180.png', './icons/o-192.png', './icons/o-512.png', './icons/o-maskable-512.png', './icons/hero.webp'];
 const FONTS = 'fonts-v1';
+/* 배경 그림: 앱 버전이 올라가도 다시 받지 않게 따로 둔다. 그림을 바꾸면 이 이름의 숫자를 올린다 */
+const BG = 'bg-v1';
+const WALLS = ['space', 'aurora', 'cloud', 'dusk'].map(n => './bg/' + n + '.webp');
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(Promise.all([
+    caches.open(V).then(c => c.addAll(SHELL)),
+    caches.open(BG).then(c => Promise.all(WALLS.map(u => c.match(u).then(m => m || c.add(u))))).catch(() => {})
+  ]).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k.startsWith('system-v') && k !== V).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => (k.startsWith('system-v') && k !== V) || (k.startsWith('bg-') && k !== BG)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -25,8 +31,9 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin === location.origin) {
+    const N = u.pathname.includes('/bg/') ? BG : V;
     e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
-      if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); }
+      if (res.ok) { const cp = res.clone(); caches.open(N).then(c => c.put(r, cp)); }
       return res;
     })));
     return;
