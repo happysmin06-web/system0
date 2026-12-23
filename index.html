@@ -2012,7 +2012,7 @@ html.petn #toasts{bottom:calc(134px + var(--pn,0px) + env(safe-area-inset-bottom
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='11.6.1',KEY='sys7';
+const VER='11.6.2',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -5109,7 +5109,7 @@ function vwStep(d){const P=PET,V=P.vw;if(V.sh&&V.sh!==P.c){V.sh=null;V.on=false;
 const vwLive=()=>{const V=PET.vw;return !!V.sh||!V.on||V.df+V.rg+V.m+V.f>0||Math.abs(V.a-1)>.004||Math.abs(V.av)>.03||V.p>.004};
 function vwShow(c,d){const P=PET,V=P.vw,q=c.q||0,ct=c.ct==null?(c.ct=V&&!q&&V.a>.8?1:0):c.ct,/* ct: 적는 동안 떠 있던 그림을 그대로 이어받는다 */t=c.t+(ct?.24:0),E=(a,b)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)},pop=(a,b)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u===0?0:1-Math.exp(-5.4*u)*Math.cos(7.4*u)};if(!V){petNext();return}
  V.mk=c.mk||'ok';const a0=c.a0==null?(c.a0=V.a):c.a0,p0=c.p0==null?(c.p0=V.p):c.p0;/* q = 그림 없이 표시만(목표 평가) */
- V.p=p0*(1-E(0,.14));V.a=q?0:t<.70?ct?1+.05*Math.sin(Math.PI*E(.24,.5)):Math.max(a0*(1-E(.0,.1)),pop(.08,.42)):Math.max(0,1-E(.70,.80));V.rg=q?E(.08,.38):E(.24,.70);V.df=q?E(.28,.40):E(.70,.82);V.m=q?E(.36,.58):E(.80,1.0);V.mz=1+.16*Math.sin(Math.PI*E(q?.52:.94,q?.78:1.20));
+ /* 앞의 얼굴이나 색이 남아 있으면 먼저 걷는다: 잇달아 고쳐 누르면 얼굴 위에 화살표가 겹쳤다 */if(c.f0==null){c.f0=V.f||0;c.d0=V.df||0}V.f=c.f0*(1-E(0,.15));V.p=p0*(1-E(0,.14));V.a=q?0:t<.70?ct?1+.05*Math.sin(Math.PI*E(.24,.5)):Math.max(a0*(1-E(.0,.1)),pop(.08,.42)):Math.max(0,1-E(.70,.80));V.rg=q?E(.08,.38):E(.24,.70);V.df=Math.max(q?E(.28,.40):E(.70,.82),c.d0*(1-E(0,.12)));V.m=q?E(.36,.58):E(.80,1.0);V.mz=1+.16*Math.sin(Math.PI*E(q?.52:.94,q?.78:1.20));
  if(!c.h1&&V.df>.5){c.h1=1;P.vq=5.5;haptic()}/* 목표를 평가했으면 화살표 다음에 시계가 그 목표의 요즘 얼굴이 된다: 색이 걷히며 두 눈이 떠지고, 바늘이 9시 15분에서 웃거나 우는 자리로 돌아간다 */const fc=q&&c.ft!=null,A=1.10;if(fc&&t>A){V.col=FCC[c.ft][0];V.ft=c.ft;V.mz*=1-E(A,A+.12);if(t>A+.12)V.m=0;V.df=1-E(A+.05,A+.25);V.rg=1;V.f=pop(A+.13,A+.5);V.fh=pop(A+.34,A+.86);if(!c.h2&&t>A+.36){c.h2=1;P.vq=3;haptic()}}
  const z=fc?3.0:q?1.25:1.55;if(t>z){const o=E(z,z+.22);V.df*=1-o;V.rg*=1-o;V.mz*=1-o;V.f*=1-o;V.m=o>=1?0:V.m;V.p=E(z+.08,z+.30);if(t>z+.31){P.vw=null;petNext()}}}
 /* 색이나 그림을 고르면 시계 안에 바로 떴다가 사라진다 */
