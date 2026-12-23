@@ -2029,7 +2029,7 @@ html.petn #toasts{bottom:calc(134px + var(--pn,0px) + env(safe-area-inset-bottom
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='12.0.0',KEY='sys7';
+const VER='12.0.1',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -5047,7 +5047,7 @@ function petDraw(c,p,o){const g=o.out?1:o.rg==null?o.pal?1:0:o.rg,P0=p;if(!o.pal
  const fx=o.fx==null?o.mx?-1:1:o.fx,s=fx<0?-1:1,K=catTurn(o.K||catPose(o.pose||'csit',o.mx?pmj(P0):P0,o.pt||0),Math.abs(fx)),ty=catTy(o.az||0),T=catTagAt(K);
  const e=pss(g),X0=s*T[0]*PZ*(1-e),Y0=(ty+T[1]*PZ)*(1-e),u=g>0?pss((g-.04)/.50):0;if(u<1){const Pr=o.PR&&PRP[o.PR],pd=f=>{if(!f)return;c.save();if(o.mx)c.scale(-1,1);const z=o.pz==null?1:o.pz;if(z<1){c.translate(0,.2);c.scale(z,z);c.translate(0,-.2)}if(Pr.g)c.translate(0,-Pr.g);f(c,o.mx?pmj(p):p,o.pt||0,o.po||null);c.restore()};c.save();/* 시계가 커지는 만큼 고양이는 그 안으로 쏙 들어간다 */if(u){c.translate(X0,Y0);c.scale(1-.80*u,1-.80*u);c.translate(-X0,-Y0)}c.translate(0,ty);c.scale(PZ,PZ);
   if(o.gs&&!u){/* 발밑 그늘 */const w=Math.abs(K.cx-K.rx)*.5+.24,q=c.createRadialGradient(0,0,.02,0,0,1);q.addColorStop(0,'rgba(0,0,0,.40)');q.addColorStop(1,'rgba(0,0,0,0)');c.save();c.translate((K.rx+K.cx)/2*s,.700);c.scale(w,.050);c.fillStyle=q;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore()}
-  if(Pr)pd(Pr.b);c.save();if(o.rl){const x=(K.rx+K.cx)/2*s,y=(K.ry+K.cy)/2;c.translate(x,y);c.rotate(o.rl);c.translate(-x,-y)}c.save();c.scale(s,1);catDraw(c,K,{col:o.col,L:o.L,px:o.px*PZ,air:o.gs===false,tag:()=>catCollar(c,K,g<.02,o,s,fx),memo:o.memo,mid:()=>{c.save();c.scale(s,1);if(p.br>.02)petBar(c,p,o.L?1:0);if(Pr)pd(Pr.m);c.restore()}});c.restore();if(o.hat&&K.lg>.5)petHatDraw(c,o.hat,K,s);if(o.edge!=null)catGrip(c,K.hx*s,(o.edge-ty)/PZ,o);c.restore();if(Pr)pd(Pr.f);c.restore()}
+  if(Pr)pd(Pr.b);c.save();if(o.rl){const x=(K.rx+K.cx)/2*s,y=(K.ry+K.cy)/2;c.translate(x,y);c.rotate(o.rl);c.translate(-x,-y)}c.save();c.scale(s,1);catDraw(c,K,{col:o.col,L:o.L,px:o.px*PZ,air:o.gs===false,tag:()=>catCollar(c,K,g<.02,o,s,fx),memo:o.memo,mid:()=>{c.save();c.scale(s,1);if(p.br>.02)petBar(c,p,o.L?1:0);if(Pr)pd(Pr.m);c.restore()}});c.restore();if(o.hat)petHatDraw(c,o.hat,K,s);if(o.edge!=null)catGrip(c,K.hx*s,(o.edge-ty)/PZ,o);c.restore();if(Pr)pd(Pr.f);c.restore()}
  if(g>.012){/* 목의 시계 자리에서 가운데로 커진다 */const z0=.066*PZ,z=z0+(1-z0)*e;c.save();c.translate(X0,Y0);c.scale(z,z);const w=1-pc01((g-.5)/.4);if(w>0){c.globalAlpha=w;c.fillStyle=o.L?'#EAF0FC':'#0B1125';c.beginPath();c.arc(0,0,.98,0,7);c.fill();c.globalAlpha=1}petRing(c,p,Object.assign({},o,{iz:(o.pal||o.ih==null?1:o.ih)*pss((g-.36)/.5)}));c.restore()}}
 /* 역기 */
 function petBar(c,p,L){const y=(p.bly+p.bry)/2,Z=pcOf('#DCE3FF',L),W=p.lw;pLimb(c,-.66,y,0,y,.66,y,W*.40,Z,p.br);[-1,1].forEach(s=>{pLimb(c,s*.56,y-.17,s*.56,y,s*.56,y+.17,W*.72,Z,p.br);pLimb(c,s*.70,y-.10,s*.70,y,s*.70,y+.10,W*.56,Z,p.br)})}
@@ -5090,8 +5090,8 @@ const palPose=(k,t)=>{const g=PET.pal==='goat'&&PLG[k];return Object.assign({x:0
 function palSet(k){const P=PET;P.pal=k;P.H=palPose(P.pose,0);P.HV={};PLK.forEach(x=>{P.HV[x]=0});P.H.y+=.16}
 function palStep(d){const P=PET,T=palPose(P.pose,P.pt),H=P.H,V=P.HV;for(const k of PLK){const q=k==='bl'?[2600,96]:k==='ex'||k==='ey'?[520,38]:k[0]==='a'?(P.pose==='run'||P.pose==='pull'||P.pose==='walk'?[2200,84]:[320,22]):[300,19];V[k]+=((T[k]-H[k])*q[0]-V[k]*q[1])*d;H[k]+=V[k]*d}}
 const palLive=()=>{const P=PET,T=palPose(P.pose,P.pt);return PLK.some(k=>Math.abs(P.HV[k])>.02||Math.abs(T[k]-P.H[k])>.004)};
-/* 지금 누가 들어앉을 때인지: '' 사람 · goat · owl. 기록과 일정에서 그때그때 셈하고, 따로 적어 두지 않는다 */
-function petGuest(){if(!S||!S.prof)return '';return palDay()?'goat':palNight()?'owl':''}
+/* 시계 안에 들어앉는 손님: '' 없음 · goat(드문 날 하루). 부엉이는 자리를 차지하지 않고 밤에 잠깐 들렀다 간다(12.0.1). 밤마다 들어앉아 있었더니 밤에 여는 사람은 고양이를 한 번도 못 봤다 */
+function petGuest(){return S&&S.prof&&palDay()?'goat':''}
 let PLD=null;
 function palDay(){const k=TODAY+'|'+REV;if(PLD&&PLD.k===k&&PLD.S===S)return PLD.v;let v='';const T=S.tp.filter(p=>!isBody(p)),n1=T.reduce((a,p)=>a+(S.xl[p.id]||[]).filter(e=>e.d<=TODAY).length,0),n0=T.reduce((a,p)=>a+(S.xl[p.id]||[]).filter(e=>e.d<TODAY).length,0);
  for(let n=n0+1;n<=n1;n++)if(n===50||n%100===0)v='n:'+n;if(!v)for(const x of GD())if(x.d===TODAY&&isDate(String(x.at).slice(0,10))&&dd(x.at.slice(0,10),x.d)>=30){v='g:'+x.id;break}
@@ -5259,14 +5259,21 @@ function petAct(i){const P=PET,it=P.say,b=it&&it.b&&it.b[i];if(!b)return;haptic(
 
 /* ── 살림 ── */
 /* 잠든 것처럼 멈춤: 다음에 할 짓을 정해 둔다 */
-function petDoze(k){const P=PET,n=Date.now();clearTimeout(P.itm);if(P.mode==='off'||RM||document.hidden)return;if(n-P.seen>18e4){petHush();return}if(P.say||P.fl||P.rs!=null||P.vw||P.lv||petBusy()){P.itm=setTimeout(petDoze,1500);return}/* 잠깐씩 숨을 돌리고, 열에 하나쯤은 오래 쉰다. k = 이미 정해 둔 때가 있으면 그대로 */const L=P.tp0?240:k&&P.itd>n?P.itd-n:petNight()?9000:petLull();P.itd=n+L;if(L>5400)petHush();P.itm=setTimeout(petPlay,L)}
+function petDoze(k){const P=PET,n=Date.now();clearTimeout(P.itm);if(P.mode==='off'||RM||document.hidden)return;if(n-P.seen>18e4){petHush();return}if(P.say||P.fl||P.rs!=null||P.vw||P.lv||petBusy()){P.itm=setTimeout(petDoze,1500);return}/* 잠깐씩 숨을 돌리고, 열에 하나쯤은 오래 쉰다. k = 이미 정해 둔 때가 있으면 그대로 */const L=P.tp0?240:k&&P.itd>n?P.itd-n:petZzz()?9000:petLull();P.itd=n+L;if(L>5400)petHush();P.itm=setTimeout(petPlay,L)}
 /* 오래 쉴 땐 목의 시계가 커지고, 그 안에서 몸이 시침 · 꼬리가 분침이 된다 */
-function petHush(){const P=PET;if(P.mode!=='rest'||P.c||P.Q.length||P.say||P.in||P.pal||P.kr||P.rs!=null||petNight())return;P.kr=true;petP('clock');petKick()}
-const petIdle=()=>{const P=PET;return petNight()?'sleep':RM||P.pal||P.kr?'clock':'csit'};
+function petHush(){const P=PET;if(P.mode!=='rest'||P.c||P.Q.length||P.say||P.in||P.pal||P.kr||P.rs!=null||petZzz())return;P.kr=true;petP('clock');petKick()}
+const petIdle=()=>{const P=PET;return petZzz()?'sleep':RM||P.pal||P.kr?'clock':'csit'};
 const petLull=()=>Math.random()<.12?5500+Math.random()*3500:1000+Math.random()*2400;
 const petBusy=()=>!S||!S.prof||!!GS||SHEET.length>0||PET.in||LIVEO||!!STG||document.hidden||!$('#modal').hidden||document.body.classList.contains('kb')||!!LG||!!DRAG||document.documentElement.matches('.gate,.spl');
 /* 사람이 자는 때: 잘 시각이 지난 뒤부터(눕는 범위를 정해 뒀으면 그 범위가 끝난 뒤부터) */
 const petNight=()=>{if(petGuest())return false;const L=todayItems(),a=nowA(),it=nowItem(L,a);return it?it.kind==='rt'&&it.B==null&&S.rt.some(r=>r.id===it.id&&r.key==='sleep'):!!sleepNow(L,a)};
+/* 고양이가 자는 때: 잘 시각이고, 1분 동안 아무도 안 만졌을 때. 사람이 깨어 있으면 고양이도 깨어 있다. P.up = 마지막으로 깨운 때 */
+const NAP=6e4,petZzz=()=>petNight()&&(RM||Date.now()-(PET.up||0)>NAP);
+/* 자다가 화면이 켜지거나 누가 만지면: 고개를 들고, 하품하고, 기지개를 켠 다음 일어난다. 자는 고양이를 쓰다듬는 건 깨우지 않는다 */
+const petRising=()=>{const P=PET;return !!(P.c&&P.c.wk)||P.Q.some(q=>q.wk)};
+function petWake(){const P=PET;P.up=Date.now();if(RM||P.mode!=='rest'||P.pose!=='sleep'||P.c||P.Q.length||P.in||P.say||P.pal)return false;return petRun([PO('loaf',700,{wk:1}),PA('yawn',2800,'',{wk:1}),PO('cats',3850,{wk:1}),{k:'fn',f:()=>{petCalm();helpSoon(900)}}])}
+/* 밤에 앱을 열면: 웅크리고 자다가, 여는 그림이 걷히고 한숨 뒤에 알아챈다 */
+function petRouse(n){const P=PET;if(P.mode!=='rest'||P.pose!=='sleep'||n>90)return;if(document.documentElement.matches('.spl,.gate')||SHEET.length){setTimeout(petRouse,200,(n||0)+1);return}setTimeout(petWake,900)}
 /* 할 말도 할 일도 없으면 시곗바늘로 돌아가거나(낮) 잔다(밤) */
 function petCalm(){const P=PET;if(P.mode!=='rest')return;if(P.vw&&!P.vw.sh&&!SHEET.length&&!(P.keep>performance.now()))vwHold(null);/* 말이 끝나면 노랑(지금)으로 돌아온다 */if(!P.say&&(P.col!==PETC.k||petGuest()!==P.pal)){petRun([{k:'spin',col:PETC.k,pal:petGuest(),n:petGuest()!==P.pal?2:1},{k:'fn',f:petCalm}]);return}{const k=P.rs!=null?'gauge':P.say?'loaf':petIdle();/* 이미 앉거나 웅크리고 있으면 그대로 */if(!(k==='csit'&&(P.pose==='csit'||P.pose==='loaf')))petP(k)}petKick();petDoze(1)}
 /* 할 말이 있으면 접은 쪽지를 입에 물고 다닌다. 치면 펴 보인다 */
@@ -5320,17 +5327,17 @@ function petClimb(){const C=petCards();if(!C.length)return false;const d=C[C.len
 function petSlip(){const P=PET,b=petNav().el.getBoundingClientRect(),r=P.x>(b.left+b.right)/2;petRun([{k:'roll',x:r?b.right+P.R*.45:b.left-P.R*.45,v:66,th:1},{k:'pose',p:'warn',ms:280},{k:'fn',f:()=>{petDrop(r?10:-10,P.y,0);P.hole=1;P.L=[];P.vr=r?5:-5;petP('tumble')}}])}
 /* 빈 곳을 톡 치면: 귀를 쫑긋하고 그쪽을 보더니 걸어서 온다(그 자리 바로 아래의 디딜 곳까지). 뛰어오지도, 한 번에 뛰어오르지도 않는다. 무언가를 타고 오르내리는 중이면 마저 간 다음에 */
 const petTrot=()=>74+Math.random()*12;
-function petCome(x,y){const P=PET,c=P.c;if(P.mode==='off'||P.mode==='held'||P.in||RM||petBusy()||P.say||P.fl||P.rs!=null||P.vw||P.hole||petNight())return false;
+function petCome(x,y){const P=PET,c=P.c;if(P.mode==='off'||P.mode==='held'||P.in||RM||petBusy()||P.say||P.fl||P.rs!=null||P.vw||P.hole||petZzz())return false;
  const go=()=>{const L=petSurf(),d=L.filter(s=>s.y>=y-14&&x>=s.x0-34&&x<=s.x1+34).sort((a,b)=>a.y-b.y)[0]||L[0],a=petHere(),r=Math.random();
   if(petSame(d,a)&&Math.abs(x-P.x)<50){/* 코앞을 톡: 움찔 놀라 저만치 갔다가 돌아본다 */const s=x>P.x?-1:1,t=petIn(a,P.x+s*70);return petRun([{k:'pose',p:'fly',ms:0,jump:1,jh:15,jt:.28},{k:'roll',x:Math.abs(t-P.x)<24?petIn(a,P.x-s*70):t,v:210},{k:'fn',f:()=>{P.dir=-P.dir}},{k:'pose',p:'csit',ms:2600},{k:'fn',f:petCalm}])}
   P.dir=x<P.x?-1:1;return petRun([{k:'pose',p:'perk',ms:260}].concat(petWay(d,x,petTrot(),[{k:'pose',p:'sniff',ms:1200}].concat(r<.36?[{k:'pose',p:'csit',ms:3400}]:r<.6?[{k:'pose',p:'loaf',ms:5200}]:r<.76&&!P.pal?[{k:'pose',p:'belly',ms:3400}]:[{k:'pose',p:'look',ms:500},{k:'roll',x:petIn(d,x+(x>innerWidth/2?-1:1)*(50+Math.random()*50)),v:petPace()},{k:'pose',p:'groom',ms:2900}],[{k:'fn',f:petCalm}]))))};
- clearTimeout(P.itm);P.seen=Date.now();if(P.mode==='fly'){P.after=go;return true}
+ clearTimeout(P.itm);P.seen=Date.now();if(P.mode==='fly'){P.after=go;return true}/* 막 깨는 중이면 기지개까지 켜고 온다 */if(petRising()){P.Q=P.Q.filter(q=>q.wk).concat({k:'fn',f:go});return true}
  if(petAir(c)&&/^(hop|climb|rope|ropd|ball|owl|goat|umbd|glass|far)$/.test(c.k)){if((c.k==='glass'||c.k==='far')&&!c.pk)c.pk=1;P.Q=[{k:'fn',f:go}];return true}return go()}
 /* 자주 하는 운동 하나: 러닝 · 걷기는 제자리 뛰기, 무게 운동은 역기, 맨몸은 팔굽혀펴기 */
 function petSport(p){const L=p?[p]:tpSorted().slice(0,3),q=L[Math.floor(Math.random()*L.length)],m=smode(q);return m==='kr'?'lift':m==='r'?'pushup':'jog'}
 const petSoon=()=>{const a=nowA(),r=rtEx(TODAY).find(r=>r.A-a>0&&r.A-a<=20);return r?rtTops(r.n)[0]||tpOf('run'):null};
 /* 다음 할 짓: 대개는 거닐기. 운동 탭에선 가끔 그 사람이 자주 하는 운동을 따라 하고, 화면을 한동안 안 만지면 단추를 밟아 본다 */
-function petPlay(){const P=PET;if(P.mode!=='rest'||P.c||P.Q.length||petBusy()||P.say||P.fl||P.rs!=null||P.vw||P.lv||RM){petDoze();return}/* 종목 화면에선 그 운동을 한다 */if(SUB&&TAB==='rec'&&(P.tp0||!petNight())){P.tp0=0;if(petTpAct())return}/* 손님이 시계 밖으로 나오는 건 하루 한 번: 산양은 처음 심심할 때, 부엉이는 아주 가끔 */if(P.pal&&P.fln!==TODAY&&P.fix&&(P.pal==='goat'?goatOut():Math.random()<.2&&flyOut()))return;if(petNight()){if(P.pose!=='sleep')petGoHome();return}
+function petPlay(){const P=PET;if(P.mode!=='rest'||P.c||P.Q.length||petBusy()||P.say||P.fl||P.rs!=null||P.vw||P.lv||RM){petDoze();return}/* 종목 화면에선 그 운동을 한다 */if(SUB&&TAB==='rec'&&(P.tp0||!petZzz())){P.tp0=0;if(petTpAct())return}/* 손님이 시계 밖으로 나오는 건 하루 한 번: 산양은 처음 심심할 때, 부엉이는 아주 가끔 */if(P.pal&&P.fln!==TODAY&&P.fix&&(P.pal==='goat'?goatOut():Math.random()<.2&&flyOut()))return;if(petZzz()){if(P.pose!=='sleep')petGoHome();return}
  if(petBored()||petPrank()||petExplore())return;
  const w=petSoon();if(P.pal&&(w||TAB==='rec')&&P.lp!=='m'&&Math.random()<.11){P.lp='m';const p=petSport(w);if(p==='jog'){petLaps(1,petDash());return}petRun([{k:'pose',p:'stand',ms:300},{k:'pose',p,ms:3300},{k:'pose',p:'stand',ms:700},{k:'fn',f:petCalm}]);return}
  P.lp='r';petRoam()}
@@ -5367,7 +5374,7 @@ function petDrop(vx,y,vy){const P=PET;clearTimeout(P.itm);P.Q=[];P.c=null;petFix
 /* 화면 크기나 여백이 바뀌면 바로 다시 딛는다(쉬고 있어도) */
 const petReseat=()=>{if(PET.mode==='off')return;petOnNav();petGround();petKick()};addEventListener('resize',petReseat);if(window.visualViewport)visualViewport.addEventListener('resize',petReseat);if(window.ResizeObserver)addEventListener('load',()=>{const n=$('#nav');if(n)new ResizeObserver(petReseat).observe(document.documentElement);[300,900,2000,4000].forEach(t=>setTimeout(petReseat,t))});
 /* 3분 넘게 쉬다가도 화면을 만지면 다시 돌아다닌다 */
-document.addEventListener('touchstart',()=>{const P=PET,z=Date.now()-P.seen>18e4;P.seen=Date.now();if(z)petKick()},{passive:true,capture:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden){PET.seen=PET.tch=Date.now();petKick();petDoze(1)}});['touchstart','mousedown','wheel','keydown'].forEach(t=>document.addEventListener(t,v=>{const P=PET,q=v.touches?v.touches[0]:v;P.tch=Date.now();if(q&&q.clientX!=null&&!(v.target&&v.target.closest&&v.target.closest('#pet,#nav,#sheet,#shp,#pnt,#live'))){P.at={x:q.clientX,y:q.clientY,t:P.tch};if(P.mode==='rest')petKick()}},{passive:true,capture:true}));
+document.addEventListener('touchstart',()=>{const P=PET,z=Date.now()-P.seen>18e4;P.seen=Date.now();if(z)petKick()},{passive:true,capture:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden){PET.seen=PET.tch=Date.now();petKick();petWake()||petDoze(1)}});['touchstart','mousedown','wheel','keydown'].forEach(t=>document.addEventListener(t,v=>{const P=PET,q=v.touches?v.touches[0]:v;P.tch=Date.now();if(P.pose!=='sleep'||!(v.target&&v.target.closest&&v.target.closest('#pet')))petWake();if(q&&q.clientX!=null&&!(v.target&&v.target.closest&&v.target.closest('#pet,#nav,#sheet,#shp,#pnt,#live'))){P.at={x:q.clientX,y:q.clientY,t:P.tch};if(P.mode==='rest')petKick()}},{passive:true,capture:true}));
 /* ── 손가락 ── 톡 = 말 걸기, 끌면 집힌다. 돌아다니는 중에 단추 위를 지나다 눌리면 그 단추가 눌린다(길을 막지 않는다) */
 function petBelow(x,y){const i=PET.el.lastChild;i.style.pointerEvents='none';const e=document.elementFromPoint(x,y);i.style.pointerEvents='';return e&&e.closest('button,a,label,input,textarea,select,[data-open],[role="button"]')}
 function petTouch(){const e=PET.el.lastChild,P=PET;let s=null;const S0=(x,y)=>{s={x,y,t:performance.now(),mv:false,go:!P.in&&!P.say&&(P.mode!=='rest'||(P.c?P.c.k!=='pose'&&P.c.k!=='act':P.Q.length>0)),H:[[x,y,performance.now()]]};P.seen=Date.now();const q=s;q.w=setTimeout(()=>{/* 가만히 대고 있으면 쓰다듬는 것 */if(s===q&&!q.mv)q.pt=petStroke(true)},360)},
@@ -5378,9 +5385,9 @@ function petTouch(){const e=PET.el.lastChild,P=PET;let s=null;const S0=(x,y)=>{s
  e.addEventListener('touchend',v=>{v.preventDefault();v.stopPropagation();E(true)},{passive:false});e.addEventListener('touchcancel',()=>E(false));
  e.addEventListener('mousedown',v=>{S0(v.clientX,v.clientY);const m=w=>M(w.clientX,w.clientY),u=()=>{removeEventListener('mousemove',m);removeEventListener('mouseup',u);E(true)};addEventListener('mousemove',m);addEventListener('mouseup',u)});
  /* 화면 읽기 기능과 글쇠: 손가락이 아니라 '누르기'만 온다 */const b=P.el;b.tabIndex=0;b.addEventListener('click',()=>{if(Date.now()-P.seen>700){P.seen=Date.now();petTap()}});b.addEventListener('keydown',v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();P.seen=Date.now();petTap()}})}
-function petPick(x,y){const P=PET;clearTimeout(P.itm);flyCut();if(!P.fix){P.y-=scrollY-P.oy;petFix(true)}P.Q=[];P.c=null;P.mode='held';petP(P.pal?'hang':'scruff');P.rl=P.tl=0;haptic();P.hold={x,y,tx:x,ty:y,vx:0,vy:0,a:0,w:0,r0:Math.round(P.r/6.28318)*6.28318};dollOn();P.tilt=0;petNoteCut();petKick()}
+function petPick(x,y){const P=PET;P.up=Date.now();clearTimeout(P.itm);flyCut();if(!P.fix){P.y-=scrollY-P.oy;petFix(true)}P.Q=[];P.c=null;P.mode='held';petP(P.pal?'hang':'scruff');P.rl=P.tl=0;haptic();P.hold={x,y,tx:x,ty:y,vx:0,vy:0,a:0,w:0,r0:Math.round(P.r/6.28318)*6.28318};dollOn();P.tilt=0;petNoteCut();petKick()}
 function petThrow(vx,vy){const P=PET,h=P.hold;if(!h)return;P.hold=null;P.mode='fly';P.only=null;P.soft=P.hole=0;P.after=null;P.r+=P.tilt||0;P.tilt=0;P.vx=vx;P.vy=vy;P.vr=vx/P.R*.5;P.hits=0;P.spd=Math.hypot(vx,vy);P.L=petSurf();catToss();P.rd=null;petP('tumble');petKick()}
-function petTap(){const P=PET;haptic();if(P.fl){if(!P.fl.g&&!P.fl.rush)flyHome(true);return}P.vq=-3;petKick();if(P.in){petRun([{k:'pose',p:'perk',ms:800},{k:'pose',p:'look',ms:300}]);return}helpTap()}
+function petTap(){const P=PET;P.up=Date.now();haptic();if(P.fl){if(!P.fl.g&&!P.fl.rush)flyHome(true);return}P.vq=-3;petKick();if(P.in){petRun([{k:'pose',p:'perk',ms:800},{k:'pose',p:'look',ms:300}]);return}helpTap()}
 /* 쪽지를 바로 놓아 버린다(집어 들었을 때 · 창이 열릴 때) */
 function petNoteCut(){const P=PET,n=P.nt;clearTimeout(P.ntm);if(n&&n.m!=='out'){n.m='out';n.v=0}}
 
@@ -5398,7 +5405,7 @@ function petRideOut(now){const P=PET,sh=$('#shp');if(!P.in)return;P.vt=null;cons
 
 /* ── 시작 ── */
 function petOn(){const P=PET;if(P.mode!=='off'||!S||!S.prof||(S.cfg&&S.cfg.nopet))return;let e=$('#pet');if(!e){e=document.createElement('div');e.id='pet';e.setAttribute('role','button');e.setAttribute('aria-label','시계 친구에게 말 걸기');e.innerHTML='<canvas></canvas><i></i>';document.body.appendChild(e);P.el=e;P.cv=e.firstChild;P.cx=P.cv.getContext('2d');petTouch();if(window.ResizeObserver)new ResizeObserver(petRideFit).observe($('#shp'))}
- P.D=Math.min(3,devicePixelRatio||2);P.B=Math.ceil(P.R*8.4);P.cv.width=P.cv.height=Math.round(P.B*P.D);e.style.width=e.style.height=P.cv.style.width=P.cv.style.height=P.B+'px';e.hidden=false;P.Lt=bgOf()==='cloud';P.arcs=petArcs();palSet(petGuest());P.kr=true;P.pose=petIdle();P.J=PP[P.pose](0);P.V={};PJ.forEach(k=>{P.V[k]=0});P.K=null;P.rg=P.rk=P.ih=catRing()?1:0;P.rl=P.tw=0;P.az=0;P.seen=P.tch=Date.now();P.fix=true;P.srf=petNav();P.x=petHomeX();P.y=P.srf.y-P.R;P.r=P.vr=P.vx=P.vy=0;P.q=1;P.vq=0;P.mode='rest';P.Q=[];P.c=null;document.documentElement.classList.add('petn');petPut();petDoze();helpSoon(2600);if(ls.get('sys7-pet')!==TODAY&&!RM&&!petNight()&&!palNight()){P.y=-60;petPut();petEnter()}}
+ P.D=Math.min(3,devicePixelRatio||2);P.B=Math.ceil(P.R*8.4);P.cv.width=P.cv.height=Math.round(P.B*P.D);e.style.width=e.style.height=P.cv.style.width=P.cv.style.height=P.B+'px';e.hidden=false;P.Lt=bgOf()==='cloud';P.arcs=petArcs();palSet(petGuest());P.kr=true;P.pose=petIdle();P.J=PP[P.pose](0);P.V={};PJ.forEach(k=>{P.V[k]=0});P.K=null;P.rg=P.rk=P.ih=catRing()?1:0;P.rl=P.tw=0;P.az=0;P.seen=P.tch=Date.now();P.fix=true;P.srf=petNav();P.x=petHomeX();P.y=P.srf.y-P.R;P.r=P.vr=P.vx=P.vy=0;P.q=1;P.vq=0;P.mode='rest';P.Q=[];P.c=null;document.documentElement.classList.add('petn');petPut();petDoze();helpSoon(2600);if(ls.get('sys7-pet')!==TODAY&&!RM&&!petNight()&&!palNight()){P.y=-60;petPut();petEnter()}else petRouse()}
 /* 하루에 처음 연 때: 여는 그림이 걷히면 위에서 떨어져 통통 튀며 내려선다 */
 function petEnter(){const P=PET;if(P.mode!=='rest')return;if(document.documentElement.matches('.spl,.gate')||SHEET.length){setTimeout(petEnter,160);return}ls.set('sys7-pet',TODAY);P.x=Math.max(petNav().x0,petHomeX()-90);P.vx=70;P.vy=0;P.vr=3;P.hits=-9;P.spd=0;P.y=-60;P.only='nav';P.L=petLs();P.mode='fly';petP('tumble');P.K=null;P.rl=-7.4;P.tw=6;P.tt=0;petKick()}
 function petOff(){const P=PET;if(P.mode==='off')return;flyCut();document.documentElement.classList.remove('petn');petToastUp(0);if(P.in)petRideOut(true);cancelAnimationFrame(P.raf);P.raf=0;clearTimeout(P.itm);P.mode='off';P.vw=P.lv=null;P.rd=null;petBack(0);P.sc=1;P.tl=P.rl=P.tw=0;anOff();if(P.rp)ropeOff();funKill();P.pr='';P.el.hidden=true;if(P.nt){P.nt.el.hidden=true;P.nt=null}P.say=null}
@@ -5625,9 +5632,9 @@ function anGoat(d,F){const H=F.H,V=F.V;F.vq+=((1-F.q)*560-F.vq*22)*d;F.q+=F.vq*d
 /* ───── 무엇을 할까 ─────
    PCAT 일정 이름 → 갈래. 지금 일정이나 30분 안에 있을 일정의 이름으로 갈래를 정하고, 그 갈래의 장면을 절반쯤 고른다. 이름으로 알 수 없는 긴 일정 중이면(집중하는 시간) 조용한 것만 한다 */
 const PCAT=[[/공부|수능|과제|시험|강의|수업|숙제|독서|책|읽기|국어|수학|영어|탐구|복습|예습/i,'study'],[/러닝|달리기|뛰기|조깅|마라톤/i,'run'],[/근력|헬스|웨이트|홈트|푸시업|스쿼트|턱걸이|운동/i,'gym'],[/식사|밥|점심|저녁 ?식|아침 ?식|간식|카페|커피|브런치|회식/i,'eat'],[/운전|주행|드라이브/i,'drive'],[/병원|검진|치과|예약|진료|접종|상담|통화|전화/i,'call'],[/여행|등산|캠핑|산책|소풍|바다/i,'trip'],[/청소|정리|빨래|설거지/i,'clean'],[/생일|파티|모임|약속|데이트|크리스마스|기념|결혼/i,'party'],[/영화|드라마|유튜브|게임|휴식|음악|공연/i,'rest'],[/기상|wake/i,'wake'],[/취침|잠|sleep/i,'bed']];
-function petCat(){const L=todayItems(),a=nowA(),it=nowItem(L,a),nx=L.find(x=>x.A>a&&x.A-a<=30),of=x=>{if(!x)return '';const r=x.kind==='rt'&&S.rt.find(q=>q.id===x.id);if(r&&r.key==='wake')return 'wake';if(r&&r.key==='sleep')return 'bed';const m=PCAT.find(p=>p[0].test(x.n));return m?m[1]:''},c=of(it);return c&&c!=='wake'&&c!=='bed'?c:of(nx)||c||(it&&it.B!=null&&it.B-it.A>=60?'focus':'')}
+function petCat(){const L=todayItems(),a=nowA(),it=nowItem(L,a),nx=L.find(x=>x.A>a&&x.A-a<=30),of=x=>{if(!x)return '';const r=x.kind==='rt'&&S.rt.find(q=>q.id===x.id);if(r&&r.key==='wake')return 'wake';if(r&&r.key==='sleep')return 'bed';const m=PCAT.find(p=>p[0].test(x.n));return m?m[1]:''},c=of(it);return c&&c!=='wake'&&c!=='bed'?c:of(nx)||c||(it&&it.B!=null&&it.B-it.A>=60?'focus':petNight()?'bed':'')}
 /* 지금 어떤 때인지 */
-function petCtx(){const w=wxGet(),f=wxFresh(w),k=f?wxKind(w.code)[1]:'',m=physNow().m,ph=skyPhase(m),md=TODAY.slice(5),b=S.prof&&S.prof.bd;return{cat:petCat(),tab:TAB,m,nt:ph==='n'||ph==='e',am:m>=300&&m<600,late:m>=1260||m<240,rain:k==='rain'||k==='storm',snow:k==='snow',cold:f&&w.t<=3,hot:f&&w.t>=27,win:/^(12|01|02)/.test(md),xmas:md==='12-24'||md==='12-25',bd:isDate(b)&&b.slice(5)===md,done:S.tp.some(p=>(S.xl[p.id]||[]).some(e=>e.d===TODAY))}}
+function petCtx(){const w=wxGet(),f=wxFresh(w),k=f?wxKind(w.code)[1]:'',m=physNow().m,ph=skyPhase(m),md=TODAY.slice(5),b=S.prof&&S.prof.bd;return{cat:petCat(),tab:TAB,m,nt:ph==='n'||ph==='e',am:m>=300&&m<600,late:m>=1260||m<240,owl:palNight(),rain:k==='rain'||k==='storm',snow:k==='snow',cold:f&&w.t<=3,hot:f&&w.t>=27,win:/^(12|01|02)/.test(md),xmas:md==='12-24'||md==='12-25',bd:isDate(b)&&b.slice(5)===md,done:S.tp.some(p=>(S.xl[p.id]||[]).some(e=>e.d===TODAY))}}
 /* 자주 하는 운동에 맞는 것을 더 자주 */
 const petFav=()=>{const o={};tpSorted().slice(0,3).forEach(p=>{o[petSport(p)]=1});return o};
 /* 장면 하나 = [이름, 갈래들, 무게(0이면 지금은 못 한다), 걸음들(d = 딛고 있는 곳)] */
@@ -5708,7 +5715,7 @@ const PSCN=[
  ['cake','party',g=>g.bd?5:0,()=>[PA('csit',3600,'cake'),PO('sniff',900),PO('groom',2900)]],
  ['medal','gym run',g=>g.done?2:0,()=>[PA('proud',3800,'medal')]],
  /* 손님 */
- ['owlv','',g=>g.an?.9:0,()=>[{k:'owlv'},PO('csit',2200)]],
+ ['owlv','',g=>g.an?g.owl?3:.9:0,()=>[{k:'owlv'},PO('csit',2200)]],
  ['goatv','',g=>g.an?.9:0,()=>[{k:'goatv'},PO('sniff',1400)],PWD(150)]
 ];
 /* 본 순서를 적어 두고(한 번 볼 때마다 번호가 하나씩 는다), 오래 안 본 것부터 고른다. 다른 것을 거의 다 볼 때까지 본 것은 다시 나오지 않는다 */
@@ -6281,14 +6288,16 @@ function hlBack(){const p=S.prof,lb=ls.get('sys7-lastbackup');if(!(dd(p.d,TODAY)
 function hlRest(){const a=nowA(),c=coachCtx();if(a<480||!/^rest3/.test(c.k))return [];return[{id:'rest',who:'k',pr:6,h:'어제까지 '+c.n+' 연속이었어요.',L:c.k==='rest3x'?'오늘 '+jp(c.x,'은','는')+' 가볍게 해도 돼요.':'오늘은 쉬어 가도 괜찮아요.',s:'',b:[['알겠어요',()=>hlOff('rest'),0]]}]}
 /* 처음 만난 날 한 번 */
 const hlHi=M=>M.hi?[]:[{id:'hi',who:'m',pr:-1,h:'안녕하세요, 이제 여기 살아요.',L:'톡 치면 대신 적고, 물으면 찾아 줘요.',s:'시계 친구',b:[['해 보기',()=>{ASKV='';openSheet('ask')}],['반가워요',()=>{}]],ms:16000}];
-/* 드문 날: 목표의 그날엔 산양이, 늦은 밤엔 부엉이가 한마디(하루 한 번) */
-function hlRare(){const v=palDay(),o=[];if(v.slice(0,2)==='g:'){const g=gOf(v.slice(2));if(g)o.push({id:'gd:'+g.id,who:'goat',pr:-1,mood:'good',h:"오늘이 바로 '"+g.n+"' 날이에요.",L:dd(g.at.slice(0,10),g.d)+'일을 이어 여기까지 왔어요.',s:'',b:[],ms:12000})}if(!v&&palNight())o.push({id:'late',who:'owl',pr:-1,h:'잘 시간이 한참 지났어요.',L:'오늘은 여기까지 해요.',s:'',b:[['잘게요',()=>hlOff('late'),0]],ms:12000});return o}
+/* 하룻밤에 한 번만: 자정을 넘겨도 같은 밤이다 */
+const lateK=()=>physNow().m<720?addD(TODAY,-1):TODAY;
+/* 드문 날: 목표의 그날엔 산양이 한마디. 잘 시간이 한참 지났으면 한마디(하루 한 번) */
+function hlRare(){const v=palDay(),o=[];if(v.slice(0,2)==='g:'){const g=gOf(v.slice(2));if(g)o.push({id:'gd:'+g.id,who:'goat',pr:-1,mood:'good',h:"오늘이 바로 '"+g.n+"' 날이에요.",L:dd(g.at.slice(0,10),g.d)+'일을 이어 여기까지 왔어요.',s:'',b:[],ms:12000})}if(!v&&palNight()&&hlGet().ln!==lateK())o.push({id:'late',who:'m',pr:-1,h:'잘 시간이 한참 지났어요.',L:'오늘은 여기까지 해요.',s:'',b:[['잘게요',()=>{hlOff('late');/* 고양이도 같이 잔다 */PET.up=0},0]],ms:12000});return o}
 function helpItems(){if(!S||!S.prof||S.live)return [];const M=hlGet();return [].concat(hlHi(M),hlRare(),hlRec(M),hlClash(),hlTodo(),hlRate(),hlBack(),hlRest()).filter(x=>!hlIsOff(M,x.id)).sort((a,b)=>a.pr-b.pr)}
 /* 스스로 말 꺼내기: 화면을 막 만지고 있지 않을 때, 새로 생긴 것 하나만 */
 let HLT=0,HLAT=0,HLN=0;
 function helpSoon(ms){clearTimeout(HLT);HLT=setTimeout(helpTick,ms||1600)}
-function helpTick(){const P=PET;if(P.mode==='off'||!S||!S.prof)return;const L=helpItems();P.pend=L[0]||null;/* 할 말이 있으면 돌아다니던 것을 그만두고 말부터 한다(공중이면 내려선 다음에) */if(petBusy()||P.mode==='held'||P.hole||P.say||P.nt||P.fl||P.vw){helpSoon(2500);return}if(Date.now()-HLN<1400){helpSoon(1500);return}
- /* 하루에 네 번까지만 먼저 말을 꺼낸다. 기한이 이미 지난 할 일은 먼저 꺼내지 않는다(치면 말한다) */const M=hlGet(),nd=Object.values(M.sh).filter(d=>d===TODAY).length,/* 잘 시간엔 깨우는 말을 하지 않는다 */ng=palNight()||petNight(),it=L.find(x=>M.sh[x.id]!==TODAY&&x.pr!==7&&(x.pr<=0||nd<4)&&(!ng||x.pr<0));if(it&&Date.now()-HLAT>9e4){M.sh[it.id]=TODAY;if(it.id==='hi')M.hi=1;hlSet(M);HLAT=Date.now();P.pend=it;petSay(it);return}
+function helpTick(){const P=PET;if(P.mode==='off'||!S||!S.prof)return;const L=helpItems();P.pend=L[0]||null;/* 할 말이 있으면 돌아다니던 것을 그만두고 말부터 한다(공중이면 내려선 다음에) */if(petBusy()||P.mode==='held'||P.hole||P.say||P.nt||P.fl||P.vw||petRising()){helpSoon(2500);return}if(Date.now()-HLN<1400){helpSoon(1500);return}
+ /* 하루에 네 번까지만 먼저 말을 꺼낸다. 기한이 이미 지난 할 일은 먼저 꺼내지 않는다(치면 말한다) */const M=hlGet(),nd=Object.values(M.sh).filter(d=>d===TODAY).length,/* 잘 시간엔 깨우는 말을 하지 않는다 */ng=palNight()||petNight(),it=L.find(x=>M.sh[x.id]!==TODAY&&x.pr!==7&&(x.pr<=0||nd<4)&&(!ng||x.pr<0)&&/* 자고 있으면 깬 다음에 */!petZzz());if(it&&Date.now()-HLAT>9e4){M.sh[it.id]=TODAY;if(it.id==='hi')M.hi=1;if(it.id==='late')M.ln=lateK();hlSet(M);HLAT=Date.now();P.pend=it;petSay(it);return}
  if(P.fix&&P.mode==='rest'&&!P.c&&!P.Q.length&&(P.pose==='clock'||P.pose==='raise'||P.pose==='sleep'))petCalm()}
 document.addEventListener('touchstart',()=>{HLN=Date.now();PET.seen=HLN},{passive:true});
 /* 친구를 톡 침: 할 말이 있으면 쪽지, 쪽지가 떠 있거나 할 말이 없으면 적거나 묻는 창 */
@@ -6674,7 +6683,13 @@ function splashOut(force){const el=$('#splash');if(!el){splEnd();return}if(!docu
  if(!force&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&splashPlay(el)){setTimeout(()=>splEnd(el),4000);return}
  setTimeout(()=>{el.classList.add('out');setTimeout(()=>splEnd(el),480)},force?0:Math.max(0,650-performance.now()))}
 applyTheme();S=load();if(S.prof)dropOld();render();segSync();splashOut();setTimeout(dropInit,1600);if(S.prof)wxFetch();if(S.prof&&S.live&&S.live.t>Date.now()-1800e3)liveOpen();else liveTick();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* 새 판(12.0.1): 앱을 완전히 끄지 않고 나갔다 들어오기만 해도 새 판이 나왔는지 본다. 나왔으면 들어온 지 6초 안에, 아직 아무것도 안 만졌을 때만 그 자리에서 새로 연다.
+   늦게 알았거나 이미 뭔가 하던 중이면 다음에 들어올 때 연다. 알림은 띄우지 않는다. UPD = {r 등록, t 마지막으로 본 때, in 들어온 때, on 새 판이 준비됨} */
+const UPD={r:null,t:0,in:0,on:0};
+function updGo(){if(UPD.on&&!document.hidden&&Date.now()-UPD.in<6000&&PET.tch<=UPD.in&&!petBusy()&&!S.live)location.reload()}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/[?&]sw\b/.test(location.search))){const W=navigator.serviceWorker;W.register('sw.js').then(r=>{UPD.r=r;UPD.t=Date.now()}).catch(()=>{});
+ /* 일꾼이 자기 판을 알려 온다. 껐다 켜서 이미 새 판을 보고 있으면 할 일이 없다 */W.addEventListener('message',e=>{const v=e.data&&e.data.v;if(v){UPD.on=v==='system-v'+VER?0:1;updGo()}});if(W.startMessages)W.startMessages();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;UPD.in=Date.now();if(UPD.on)updGo();else if(UPD.r&&Date.now()-UPD.t>6e4){UPD.t=Date.now();UPD.r.update().catch(()=>{})}})}
 
 </script>
 </body>
