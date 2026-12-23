@@ -1,5 +1,5 @@
 /* 시스템 오프라인 캐시: 화면은 네트워크 우선(서버에 매번 새 버전 확인), 끊기면 저장본. 기록은 여기 저장하지 않는다. */
-const V = 'system-v11.2.0';
+const V = 'system-v11.3.0';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/o-32.png', './icons/o-180.png', './icons/o-192.png', './icons/o-512.png', './icons/o-maskable-512.png', './icons/hero.webp'];
 const FONTS = 'fonts-v1';
 /* 배경 그림: 앱 버전이 올라가도 다시 받지 않게 따로 둔다. 그림을 바꾸면 이 이름의 숫자를 올린다 */
