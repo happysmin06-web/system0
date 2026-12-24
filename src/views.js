@@ -53,11 +53,16 @@ function renderDial(){const el=$('#dial');if(!el||TAB!=='today')return;const a=n
  $$('[data-half]').forEach(b=>{const on=(+b.dataset.half===1)===(h===1);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  $('#dnote').textContent=(h?'오후':'오전')+(a>=W0&&a<W1?' · 지금':a<W0?' · 미리 보기':' · 지난 시간');
  const live=a>=W0&&a<W1,cur=live?nowItem(todayItems(),a):null,sec=new Date().getSeconds();
- /* 다시 그릴 때마다 새 판에 그린다: 있던 판을 고쳐 그리면 아이폰이 예전 글자 조각을 다 지우지 않고 남길 때가 있었다 */
- el.innerHTML='<div class="dlay">'+dialSVG(dialItems(W0,W1),{W,R,W0,a,sec,live,h,pill:evOn(TODAY).length>0,ck:cur?cur.kind+':'+cur.id+':'+cur.A:'',pulse:!!cur&&a===cur.A})+'</div>'}
+ /* 다시 그릴 때마다 새 판에 그린다: 있던 판을 고쳐 그리면 아이폰이 예전 글자 조각을 다 지우지 않고 남길 때가 있었다.
+    새 판만으로는 모자라서(12.1.0에서 다시 나왔다) 이름표는 그림(SVG) 속 글자가 아니라 보통 글자로 얹고, 판 뒤의 바닥도 비운다(dialWipe) */
+ el.innerHTML='<div class="dlay">'+dialSVG(dialItems(W0,W1),{W,R,W0,a,sec,live,h,pill:evOn(TODAY).length>0,ck:cur?cur.kind+':'+cur.id+':'+cur.A:'',pulse:!!cur&&a===cur.A})+'</div>';dialWipe(el)}
+/* 시계판 자리 비우기: 뒤 칸의 바탕색을 눈에 안 띄게(256단계 가운데 한 단계) 바꾸면, 화면이 바닥의 그 자리를 통째로 지우고 다시 칠한다. 새 판이 올라간 뒤에 한 번 더.
+   아주 투명한 색끼리 바꾸면 화면이 다시 칠하지 않는다(웹킷에서 재 봄) */
+let DWT=0;
+function dialWipe(el){const w=el.parentNode.style,f=()=>{w.backgroundColor=w.backgroundColor?'':'rgba(0,0,0,.004)'};f();clearTimeout(DWT);DWT=setTimeout(f,400)}
 function dialSVG(B,o){const W=o.W,R=o.R,H=2*R+76,cx=W/2,cy=H/2,rd=x=>x*Math.PI/180,P2=(r,x)=>[cx+r*Math.sin(rd(x)),cy-r*Math.cos(rd(x))],f=v=>v.toFixed(1),rW=7,gp=(rW/2+.9)/R*180/Math.PI;let g=jRing(cx,cy,R,10,'trk');
  for(let i=0;i<12;i++){const x=i*30,mj=i%3===0,[x1,y1]=P2(R-25-(mj?2:0),x),[x2,y2]=P2(R-19,x);g+='<line class="dtk'+(mj?' mj':'')+'" x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'"/>';if(mj){const[nx,ny]=P2(R-36,x);g+='<text class="dnum mj" x="'+f(nx)+'" y="'+f(ny)+'">'+(i===0?12:i)+'</text>'}}
- const hits=[],labs=[];let arcs='';
+ const hits=[],labs=[];let arcs='',tx='';
  B.forEach(b=>{const th=(b.A-o.W0)/2,[x,y]=P2(R,th),nw=o.ck&&(b.kind+':'+b.id+':'+b.A)===o.ck,nc=nw?(o.pulse?' now pulse':' now'):'',gc=nw?'--nc:'+(b.c?col(b.c):'#fff')+';':'';
   /* 젤리는 관 안에 조금 띄워 넣고(양 끝을 둥글게), 이웃한 조각과 살짝 떨어뜨린다. 시작 점은 조각의 둥근 끝이 대신한다 */
   if(b.B){const t1=(Math.min(b.B,o.W0+720)-o.W0)/2,md=(th+t1)/2,a0=Math.min(th+gp,md-.05),a1=Math.max(t1-gp,md+.05);arcs+=jLine(jArc(cx,cy,R,a0,a1),rW,b.c?col(b.c):'#fff',{k:'da'+(b.c?'':' nc')+nc,D:jTube(cx,cy,R,a0,a1,rW),m:'class="jb rng'+(b.c?' cc':'')+nc+'"'+(b.c||nw?' style="'+(b.c?'--j:'+col(b.c)+';':'')+gc+'"':'')})}
@@ -65,7 +70,7 @@ function dialSVG(B,o){const W=o.W,R=o.R,H=2*R+76,cx=W/2,cy=H/2,rd=x=>x*Math.PI/1
   if(b.B)g+='<circle class="'+(b.kind==='ev'?'ep':'qp')+' in'+nc+'" cx="'+f(x)+'" cy="'+f(y)+'" r="5"/>';
   else g+=jBall(x,y,5,b.c?col(b.c):'#fff',{k:(b.c?'':'nc')+nc,m:'class="jb '+(b.kind==='ev'?'ep':'qp')+nc+'"'+(nw?' style="'+gc+'"':'')});
   hits.push('<circle class="hitc" cx="'+f(x)+'" cy="'+f(y)+'" r="18" data-open="'+(b.kind==='ev'?'ev:'+esc(b.id)+'|'+b.st:'rt:'+esc(b.id))+'"><title>'+esc(b.n)+'</title></circle>');
-  labs.push({th,n:b.n,t:b.B?c12(b.A)+'–'+c12(b.B):c12(b.A),cls:'lb'})});
+  labs.push({th,n:b.n,t:b.B?c12(b.A)+'–'+c12(b.B):c12(b.A)})});
  if(arcs)g=g.replace(/(<circle class="jt2"[^>]*\/>)/,'$1'+arcs);
  if(labs.length){const RL=R+18,lh=28,LH=13.5,top=14,bot=H-14,sides=[[],[]],xAt=(y,si)=>{const dy=y-cy,dx=Math.abs(dy)<RL?Math.sqrt(RL*RL-dy*dy):0;return si===0?cx+Math.max(dx,8)+3:cx-Math.max(dx,8)-3},avAt=(x,si)=>(si===0?W-x:x)-2;
   labs.forEach(l=>{l.ay=cy-RL*Math.cos(rd(l.th));l.side=l.th<180?0:1;l.y=l.ay;l.L=wrap2(l.n,avAt(xAt(l.ay,l.side),l.side),12.5);l.h=lh+(l.L.length-1)*LH;sides[l.side].push(l)});
@@ -73,10 +78,12 @@ function dialSVG(B,o){const W=o.W,R=o.R,H=2*R+76,cx=W/2,cy=H/2,rd=x=>x*Math.PI/1
    const bt=si===0&&o.pill?bot-30:bot,lb=arr[arr.length-1];if(lb&&lb.y+lb.h-lh>bt){lb.y=bt-(lb.h-lh);for(let i=arr.length-2;i>=0;i--)if(arr[i].y>arr[i+1].y-arr[i].h)arr[i].y=arr[i+1].y-arr[i].h}
    if(arr.length&&arr[0].y<top){const d=top-arr[0].y;arr.forEach(l=>l.y+=d)}
    arr.forEach(l=>{const dy=l.y-cy,dx=Math.abs(dy)<RL?Math.sqrt(RL*RL-dy*dy):0;l.x=si===0?cx+Math.max(dx,8)+3:cx-Math.max(dx,8)-3;l.an=si===0?'start':'end';const av=(si===0?W-l.x:l.x)-2,L2=wrap2(l.n,av,12.5);l.L=L2.length<=l.L.length?L2:[fitT(l.n,av,12.5)]})});
-  labs.forEach(l=>{const[ax,ay]=P2(R+8,l.th),ex=l.x+(l.an==='start'?-2:2);const ex2=(l.L.length-1)*LH;g+='<path class="lead" d="M'+f(ax)+' '+f(ay)+'L'+f(ex)+' '+f(l.y-4)+'"/><g class="'+l.cls+'"><text class="lbn" x="'+f(l.x)+'" y="'+f(l.y-1)+'" text-anchor="'+l.an+'">'+l.L.map((s,k)=>'<tspan x="'+f(l.x)+'" dy="'+(k?LH:0)+'">'+esc(s)+'</tspan>').join('')+'</text><text class="lbt" x="'+f(l.x)+'" y="'+f(l.y+12+ex2)+'" text-anchor="'+l.an+'">'+l.t+'</text></g>'})}
+  labs.forEach(l=>{const[ax,ay]=P2(R+8,l.th),ex=l.x+(l.an==='start'?-2:2);g+='<path class="lead" d="M'+f(ax)+' '+f(ay)+'L'+f(ex)+' '+f(l.y-4)+'"/>';
+   /* 이름표: 첫 줄 글자의 밑선이 l.y-1에 오게(줄 높이 13.5 · 스타일의 .dlay .lb) */
+   tx+='<div class="lb'+(l.an==='start'?'':' e')+'" aria-hidden="true" style="'+(l.an==='start'?'left:'+f(l.x)+'px':'right:calc(100% - '+f(l.x)+'px)')+';top:'+f(l.y-12.2)+'px"><b class="lbn">'+l.L.map(s=>'<span>'+esc(s)+'</span>').join('')+'</b><span class="lbt">'+l.t+'</span></div>'})}
  if(o.live){const x=(o.a-o.W0+(o.sec||0)/60)/2;g+='<g class="hand" transform="rotate('+x.toFixed(3)+' '+f(cx)+' '+f(cy)+')"><g class="hsw" style="transform-origin:'+f(cx)+'px '+f(cy)+'px"><line x1="'+f(cx)+'" y1="'+f(cy-R+13)+'" x2="'+f(cx)+'" y2="'+f(cy-R-8)+'"/><line class="hv" x1="'+f(cx-.55)+'" y1="'+f(cy-R+12.4)+'" x2="'+f(cx-.55)+'" y2="'+f(cy-R-4)+'"/></g></g>';const[hx,hy]=P2(R+8,x);g+=jBall(hx,hy,4.3,'var(--now)',{k:'hb'})}
  const n=physNow();g+='<text class="dclk" x="'+f(cx)+'" y="'+f(cy+8)+'" style="font-size:'+(R<96?28:34)+'px">'+(o.live?c12(n.m):(o.h===1?'오후':'오전'))+'</text><text class="dsub" x="'+f(cx)+'" y="'+f(cy+30)+'">'+(o.live?ampm(n.m):(o.a>=o.W0+720?'지난 시간':'미리 보기'))+'</text>';
- return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+(o.h===1?'오후':'오전')+' 시계판">'+g+hits.join('')+'</svg>'}
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+(o.h===1?'오후':'오전')+' 시계판">'+g+hits.join('')+'</svg>'+tx}
 /* 이름이 길면 두 줄로: 띄어쓰기 · 여는 괄호 · 가운뎃점 앞에서 끊고, 없으면 글자에서 끊는다. 둘째 줄도 넘치면 … */
 function wrap2(t,w,fs){fitT('',1,fs);const fit=s=>FITC.measureText(s).width<=w;if(fit(t))return[t];const B=[];for(let i=1;i<t.length;i++){if(t[i-1]===' '||t[i]==='('||t[i]==='·'||t[i]==='/')B.push(i)}
  let cut=0;for(const i of B)if(fit(t.slice(0,i).trimEnd()))cut=i;if(!cut){for(let i=t.length-1;i>0;i--)if(fit(t.slice(0,i))){cut=i;break}}if(!cut)cut=1;const a=t.slice(0,cut).trimEnd(),b=t.slice(cut).trimStart();return b?[a,fitT(b,w,fs)]:[a]}

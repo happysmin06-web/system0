@@ -370,8 +370,8 @@ def frame(pg):
     ok("C 긴 이름은 괄호 · 띄어쓰기 앞에서 두 줄로, 짧으면 한 줄", w[0][0] == "그림연습" and w[0][1].startswith("(") and len(w[1]) == 2 and not w[1][0].endswith(" ") and w[2] == ["짧음"], w)
     s9 = base(); s9["rt"] = [{"id": "r1", "n": "그림연습(휴대전화X) 집중", "t": 480, "t2": 620, "on": True, "days": []}, {"id": "r2", "n": "Learn some guitar", "t": 380, "t2": 440, "on": True, "days": []}]
     boot(pg, at(2026, 12, 16, 9, 0), s9)
-    lab = pg.evaluate("[...document.querySelectorAll('#dial .lbn')].map(t=>[...t.querySelectorAll('tspan')].map(x=>x.textContent))")
-    ok("C 시계판: 긴 이름이 두 줄 · 글자 잘림 없음 · 겹침 없음", any(len(x) == 2 for x in lab) and all("…" not in "".join(x) for x in lab) and pg.evaluate("(()=>{const B=[...document.querySelectorAll('#dial .lb')].map(g=>g.getBBox());for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];if(a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height)return false}return true})()"), lab)
+    lab = pg.evaluate("[...document.querySelectorAll('#dial .lbn')].map(t=>[...t.querySelectorAll('span')].map(x=>x.textContent))")
+    ok("C 시계판: 긴 이름이 두 줄 · 글자 잘림 없음 · 겹침 없음", any(len(x) == 2 for x in lab) and all("…" not in "".join(x) for x in lab) and pg.evaluate("(()=>{const B=[...document.querySelectorAll('#dial .lb')].map(g=>g.getBoundingClientRect());for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];if(a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height)return false}return true})()"), lab)
     # 지금: 시계판과 같게
     s8 = base(); s8["rt"] = [{"id": "wake", "key": "wake", "n": "기상", "t": 360, "on": True, "days": []}, {"id": "r1", "n": "정리", "t": 380, "t2": 440, "on": True, "days": []}, {"id": "r2", "n": "그림연습", "t": 440, "t2": 670, "on": True, "days": []}, {"id": "r3", "n": "운동", "t": 690, "on": True, "days": []}, {"id": "sleep", "key": "sleep", "n": "취침", "t": 1350, "t2": 1410, "on": True, "days": []}]
     for hh, mm, want, bad in ((9, 0, "그림연습", "빈 시간"), (11, 45, "운동", "빈 시간"), (12, 45, "빈 시간", "운동"), (18, 8, "빈 시간", "운동"), (22, 40, "잘 시간", "빈 시간")):
@@ -1817,7 +1817,7 @@ def settings(pg, ctx):
     boot(pg, at(2026, 12, 14, 9, 0), S)
     ok("G 7일 넘게 백업 없으면 친구가 말할 거리로 둠 · 톱니의 점은 친구를 쉬게 했을 때만", pg.evaluate("helpItems().some(x=>x.id==='bk')") and pg.locator("#v-today .gear.dot").count() == 0 and pg.evaluate("(()=>{S.cfg.nopet=1;render();const n=$$('#v-today .gear.dot').length;delete S.cfg.nopet;render();return n})()") == 1)
     c(pg, "#v-today .gear", 400)
-    ok("G 설정: 나 · 주차 · 날씨 · 루틴 · 백업 · 도움말 · 버전 12.1.0 · 라이트/다크 고르기는 없음", all(x in t(pg, "#shc") for x in ("이름", "주차", "날씨 보기", "루틴", "백업", "쓰는 법", "오르다 · 버전 12.1.0")) and pg.locator("#shc [data-theme]").count() == 0 and "라이트" not in t(pg, "#shc"))
+    ok("G 설정: 나 · 주차 · 날씨 · 루틴 · 백업 · 도움말 · 버전 12.1.1 · 라이트/다크 고르기는 없음", all(x in t(pg, "#shc") for x in ("이름", "주차", "날씨 보기", "루틴", "백업", "쓰는 법", "오르다 · 버전 12.1.1")) and pg.locator("#shc [data-theme]").count() == 0 and "라이트" not in t(pg, "#shc"))
     pg.fill("#stname", "민수"); pg.fill("#stbd", "2005-12-20"); c(pg, "#stsave", 300)
     ok("G 이름 · 생일 저장", st(pg)["prof"]["name"] == "민수" and st(pg)["prof"]["bd"] == "2005-12-20")
     sw = pg.evaluate("(()=>{const a=$('#lsonsw'),b=$('#wxsw'),c=x=>getComputedStyle(x).backgroundColor;const on=[a,b].find(x=>x.classList.contains('on')),off=[a,b].find(x=>!x.classList.contains('on'));return [on&&c(on),off&&c(off),getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()]})()")
@@ -3239,6 +3239,11 @@ def fast1110(pg):
     ok("Q 끝없이 도는 움직임 없음(가만히 두면 화면이 쉼)", an == [], an)
     z = pg.evaluate("(()=>{const L=[...document.querySelectorAll('#dial .dlay')];renderDial();const N=[...document.querySelectorAll('#dial .dlay')];return [L.length,N.length,L[0]!==N[0],getComputedStyle(N[0]).willChange]})()")
     ok("Q 시계판은 다시 그릴 때마다 새 판에(예전 글자 조각이 남지 않게)", z == [1, 1, True, "transform"], z)
+    pg.evaluate("window.__rt=S.rt;S.rt=[{id:'wake',key:'wake',n:'기상',t:390,t2:470,on:true,days:[]},{id:'r1',n:'스트레칭',t:120,on:true,days:[]}];HALF={d:TODAY,h:0}")
+    z = pg.evaluate("(()=>{const b=()=>getComputedStyle($('.dialw')).backgroundColor,a=b();clearTimeout(DWT);renderDial();return [document.querySelectorAll('#dial .dlay>.lb').length>0,document.querySelectorAll('#dial svg :is(.lb,.lbn,.lbt)').length,a!==b(),b()]})()"); pg.wait_for_timeout(600); z.append(pg.evaluate("getComputedStyle($('.dialw')).backgroundColor"))
+    ok("Q 이름표는 그림 밖의 보통 글자 · 다시 그릴 때 뒤 바닥도 비움(바탕색이 바로 한 번, 새 판이 올라간 뒤 한 번 더 바뀜) · 그 색은 눈에 안 띔", z[:3] == [True, 0, True] and z[3] != z[4] and all(float(x.strip("rgba()").split(",")[3]) <= .005 for x in z[3:]), z)
+    z = pg.evaluate("(()=>{const s=$('#dial svg').getBoundingClientRect(),P=[...document.querySelectorAll('#dial .lead')].map(p=>p.getAttribute('d').split('L')[1].split(' ').map(Number));return [...document.querySelectorAll('#dial .lb')].map((e,i)=>{const r=e.getBoundingClientRect(),x=P[i][0]+s.left,y=P[i][1]+s.top;return [e.classList.contains('e')?r.right+2-x:r.left-2-x,y-r.top]})})()")
+    ok("Q 이름표가 이끔선 끝에 붙어 있음(첫 줄 높이)", len(z) == 2 and all(abs(a) < 1 and 3 < b < 13.5 for a, b in z), z); pg.evaluate("S.rt=__rt;HALF=null;renderDial()")
     # 빠르기 재기
     pg.evaluate("dropInit()"); pg.evaluate("openSheet('set')"); pg.wait_for_timeout(500); pg.evaluate("$('#shc').scrollTop=1e5"); pg.wait_for_timeout(200)
     for _ in range(5):
@@ -3247,7 +3252,7 @@ def fast1110(pg):
     pg.evaluate("(()=>{const o=document.querySelector('.fpsp');let k=0;const t=setInterval(()=>{if(!o.isConnected||k++>400){clearInterval(t);return}const e=new Event('touchmove',{bubbles:true,cancelable:true});o.dispatchEvent(e)},16)})()")
     pg.wait_for_selector(".fpsp.done", timeout=15000)
     li = pg.evaluate("[...document.querySelectorAll('.fpsp.done li')].map(l=>[l.querySelector('span').textContent,+l.querySelector('b').textContent])"); ft = pg.evaluate("document.querySelector('.fpsp.done').textContent")
-    ok("Q 버전 글자를 다섯 번 누르면 이 기기의 빠르기를 잼: 여섯 가지 · 손가락까지", "문질러" in b_ and [x[0] for x in li] == ["가만히 있을 때", "달력 넘기기", "종목 화면 넘기기", "창 열기", "유리 방울", "손가락"] and all(x[1] > 0 for x in li) and "버전 12.1.0" in ft, [li, ft])
+    ok("Q 버전 글자를 다섯 번 누르면 이 기기의 빠르기를 잼: 여섯 가지 · 손가락까지", "문질러" in b_ and [x[0] for x in li] == ["가만히 있을 때", "달력 넘기기", "종목 화면 넘기기", "창 열기", "유리 방울", "손가락"] and all(x[1] > 0 for x in li) and "버전 12.1.1" in ft, [li, ft])
     pg.click(".fpsp.done .btn"); pg.wait_for_timeout(200)
     ok("Q 닫으면 보던 화면 그대로", pg.locator(".fpsp").count() == 0 and pg.evaluate("TAB") == "today" and pg.evaluate("SHEET.length") == 0)
 
