@@ -1913,3 +1913,32 @@ body.kb #shc{padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(
 /* 맨 아래 내용이 친구에게 가려지지 않게 */
 html.petn body{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}html.petn.lbon body{padding-bottom:calc(182px + env(safe-area-inset-bottom,0px))}
 html.petn #toasts{bottom:calc(134px + var(--pn,0px) + env(safe-area-inset-bottom,0px))}html.petn.lbon #toasts{bottom:calc(196px + var(--pn,0px) + env(safe-area-inset-bottom,0px))}
+/* 성장(12.2): 선 하나와 네 가지. 운동 탭 맨 위 카드와 성장 창 */
+.gwb,.gwe{width:100%;margin-top:16px;text-align:left;gap:10px}
+.gwb{transition:transform .12s ease}.gwb:active{transform:translateY(1px) scale(.985)}
+.gwb .glh small{display:flex;align-items:center;justify-content:space-between}
+.gwb .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gwd{font-size:15px;line-height:1.45;word-break:keep-all}
+svg.gwc{margin-top:0;padding:0}/* .tpc(목록의 범주 이름)의 안쪽 여백이 그래프에도 걸린다 */
+svg.gwc .gwa{fill:var(--j);fill-opacity:.11;stroke:none}
+svg.tpc text.gwn{font-size:17px;font-weight:800;letter-spacing:-.4px}
+.gwp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-top:.5px solid var(--sep);padding-top:12px}
+.gwp>span{display:flex;flex-direction:column;align-items:center;gap:1px}
+.gwp b{font-size:18px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.gwp small{font-size:12.5px;color:var(--sub)}
+.gws{gap:14px}
+#gwt{touch-action:pan-y}
+.gwr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:13.5px;min-height:20px;font-variant-numeric:tabular-nums}.gwr b{font-size:15px;font-weight:700}.gwr span{color:var(--sub)}
+.gwl{display:flex;flex-direction:column}
+.gwi{display:grid;grid-template-columns:minmax(0,1fr) 78px 74px;align-items:center;gap:0 10px;padding:11px 0;border-top:.5px solid var(--sep)}
+.gwi>b{font-size:16px;font-weight:700}.gwi>p{grid-column:1/-1;font-size:13.5px;line-height:1.45;color:var(--sub);word-break:keep-all}
+.gwi .v{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;font-variant-numeric:tabular-nums}.gwi .v b{font-size:20px;font-weight:800;letter-spacing:-.4px}.gwi .v small{font-size:12.5px;color:var(--sub);min-width:32px;text-align:right}
+.gmn{display:block;width:78px;height:30px}
+.gwk{display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}.gwk p{word-break:keep-all}
+.gwk dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}.gwk dt{font-weight:700}.gwk dd{margin:0;color:var(--sub);word-break:keep-all}
+.gwo{display:flex;flex-direction:column;gap:2px;border-top:.5px solid var(--sep);padding-top:12px}.gwo p{display:flex;flex-direction:column;gap:1px}.gwo small{font-size:12.5px;color:var(--sub)}.gwo b{font-size:16px;font-weight:700}
+.gwn0{font-size:13.5px;color:var(--sub);border-top:.5px solid var(--sep);padding-top:12px}
+.gwq{display:inline-flex;align-items:center;gap:5px;min-height:40px;margin:-9px 0;color:inherit;font-size:14px}.gwq b{color:var(--ink);font-weight:700}.gwq .chev{width:7px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 달력 칸의 운동: 종목 이름 자리에 색 점만. 이름은 날짜를 누르면 아래 목록에 나온다 */
+.cdy .wdt{display:flex;gap:3px;height:11px;padding:2px 0 0 5px;font-style:normal;flex:none}.cdy .wdt u{width:7px;height:7px;border-radius:50%;background:var(--wc);box-shadow:inset 1px 1px 1px -.3px rgba(255,255,255,.75);text-decoration:none}
+.tfoot .lk.del{color:var(--sigt)}

@@ -113,7 +113,7 @@ function onClick(e){if(SUPPRESS)return;const t=e.target,bp=t.closest&&t.closest(
  if(D.thm){const ym=ymAdd(THP.ym,+D.thm),cur=TODAY.slice(0,7);if(ym>cur)return;THP.ym=ym;THP.wk=ym===cur?wkStart(TODAY):monthWeeks(ym)[0];haptic();refreshSheet();return}
  if(D.thw){THP.per='w';THP.wk=D.thw;haptic();refreshSheet();return}
  if(D.tpv){if(TPV!==D.tpv){TPV=D.tpv;haptic();render()}return}
- if(b.id==='xrmore'){XRN+=40;render();return}
+ if(b.id==='xrmore'){XRN+=XRN<10?7:40;render();return}
  if(b.id==='dtx'){DETX=!DETX;haptic();render();if(DETX)riseIn($('#tpb .dtb'));return}}
 document.addEventListener('click',onClick);
 document.addEventListener('input',e=>{const g=e.target.closest&&e.target.closest('#xrsets');if(g)$('#xrsum').textContent=setSumTxt(g.dataset.md,readSets())});

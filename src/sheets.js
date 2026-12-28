@@ -24,7 +24,7 @@ let NOHD=false;
 function hd(label,title){if(NOHD)return '';return '<div class="hd">'+(SHEET.length>1?'<button class="ib bk" id="shback" aria-label="뒤로">'+CHEVL+'</button>':'')+'<div class="tt">'+(label?'<span>'+esc(label)+'</span>':'')+'<h1>'+esc(title)+'</h1></div><button class="ib" id="shx" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'}
 function sheetHTML(k){const [a,b]=[k.split(':')[0],k.slice(k.indexOf(':')+1)];
  switch(a){case 'set':return setSheet();case 'frame':return frameSheet();case 'rt':return rtSheet(b);case 'ev':return evSheet(b);case 'eve':return evSheet(b,true);case 'dd':return ddSheet(b);case 'rate':return rateSheet(b);case 'find':return findSheet();case 'help':return helpSheet();
-  case 'ws':return wsSheet();case 'tpe':return tpEdit(b);case 'cat':return catSheet();case 'xr':return xrSheet(b);case 'wkp':return wkpSheet(b);case 'cs':return csSheet();case 'ls':return lsSheet(b);case 'terms':return termsSheet();case 'ck':return ckSheet(b);case 'add':return addSheet(b);case 'grp':return grpSheet(b);case 'lplan':return lplanSheet();case 'day':return dayEvSheet();case 'ask':return askSheet();case 'rtd':return rtdSheet(b)}
+  case 'grow':return growSheet();case 'ws':return wsSheet();case 'tpe':return tpEdit(b);case 'cat':return catSheet();case 'xr':return xrSheet(b);case 'wkp':return wkpSheet(b);case 'cs':return csSheet();case 'ls':return lsSheet(b);case 'terms':return termsSheet();case 'ck':return ckSheet(b);case 'add':return addSheet(b);case 'grp':return grpSheet(b);case 'lplan':return lplanSheet();case 'day':return dayEvSheet();case 'ask':return askSheet();case 'rtd':return rtdSheet(b)}
  return null}
 
 /* 설정 */

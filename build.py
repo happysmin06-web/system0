@@ -10,7 +10,7 @@ import os, re, shutil, subprocess, sys, tempfile
 B = os.path.dirname(os.path.abspath(__file__))
 rd = lambda p: open(os.path.join(B, p), encoding='utf-8').read()
 # 묶는 순서. 뒤 파일이 앞 파일의 것을 쓴다
-ORDER = ['core', 'wx', 'glass', 'views', 'big', 'rec', 'coach', 'str', 'talk', 'live', 'learn', 'sheets', 'theme', 'earth', 'sky', 'drop', 'fps', 'egg',
+ORDER = ['core', 'wx', 'glass', 'views', 'big', 'rec', 'coach', 'str', 'grow', 'talk', 'live', 'learn', 'sheets', 'theme', 'earth', 'sky', 'drop', 'fps', 'egg',
          'lex', 'ask', 'answer', 'pet', 'scene', 'doll', 'sport', 'prank', 'explore', 'cat', 'goat', 'help', 'boot']
 left = {f[:-3] for f in os.listdir(os.path.join(B, 'src')) if f.endswith('.js')} - set(ORDER) - {'hol'}
 assert not left, 'ORDER 에 없는 파일: ' + str(left)

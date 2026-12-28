@@ -36,7 +36,7 @@ const onQuote=y=>{const q=$('#tqt .qm');return !q||y>=q.getBoundingClientRect().
 function toggleQuote(){QPAUSE=!QPAUSE;const el=$('#tqt');if(el){el.classList.toggle('paused',QPAUSE);el.setAttribute('aria-pressed',String(QPAUSE));el.setAttribute('aria-label',QPAUSE?'명언 다시 넘기기':'명언 멈추기')}haptic();toast(QPAUSE?'명언을 멈췄어요 · 한 번 더 누르면 다시 넘어가요':'명언이 다시 넘어가요')}
 function renderToday(){const s=TODAY,d=pd(s);renderQuote();$('#twx').innerHTML=wxHTML();$('#ttitle').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+WDF[d.getDay()];
  const L=todayItems(),ne=L.filter(x=>x.kind==='ev').length+evOn(s).filter(e=>e.ad).length,nr=L.filter(x=>x.kind==='rt').length;
- $('#tsys').textContent=(S.prof.name&&S.prof.name!=='나'?S.prof.name+' · ':'')+'일정 '+ne+'개 · 루틴 '+nr+'개';
+ $('#tsys').innerHTML=growLine()||esc((S.prof.name&&S.prof.name!=='나'?S.prof.name+' · ':'')+'일정 '+ne+'개 · 루틴 '+nr+'개');
  const D=ddLive();$('#tdd').innerHTML=D.map(x=>{const t=tierOf(ddScore(x).s);return '<button class="ddc'+(faceOn()?'':' nf')+'" data-open="dd:'+esc(x.id)+'" style="--dc:'+col(x.c)+'">'+(faceOn()?face(t,34):'')+'<span class="m"><b>'+esc(x.n)+'</b><small>'+esc(mdK(x.d))+' · '+(x.d>=TODAY?'요즘 '+TIERS[t].n:'지남')+'</small></span><span class="dn" style="color:'+colT(x.c)+'">'+dLabel(x)+'</span></button>'}).join('')+'<button class="ddc add" data-open="eve:new||g">'+(D.length?'+ 목표':'+ 목표 정하기')+'</button>';
  renderDial();renderNow();
  const E=evOn(s),tb=$('#tevb');tb.hidden=!E.length;tb.innerHTML=E.length?CALI+'<span>일정 '+E.length+'</span>':'';tb.setAttribute('aria-label','오늘 일정 '+E.length+'개')}
@@ -51,7 +51,7 @@ function curHalf(){const a=nowA();if(HALF&&HALF.d===TODAY)return HALF.h;return a
 function dialItems(W0,W1){return todayItems().filter(x=>x.A>=W0&&x.A<W1)}
 function renderDial(){const el=$('#dial');if(!el||TAB!=='today')return;const a=nowA(),h=curHalf(),W0=h*720,W1=W0+720,W=Math.round(el.clientWidth||Math.min(544,innerWidth-8)),R=Math.max(78,Math.min(118,Math.round((W-24)*.25)));
  $$('[data-half]').forEach(b=>{const on=(+b.dataset.half===1)===(h===1);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- $('#dnote').textContent=(h?'오후':'오전')+(a>=W0&&a<W1?' · 지금':a<W0?' · 미리 보기':' · 지난 시간');
+ $('#dnote').textContent=a>=W0&&a<W1?'':(h?'오후':'오전')+(a<W0?' · 미리 보기':' · 지난 시간');
  const live=a>=W0&&a<W1,cur=live?nowItem(todayItems(),a):null,sec=new Date().getSeconds();
  /* 다시 그릴 때마다 새 판에 그린다: 있던 판을 고쳐 그리면 아이폰이 예전 글자 조각을 다 지우지 않고 남길 때가 있었다.
     새 판만으로는 모자라서(12.1.0에서 다시 나왔다) 이름표는 그림(SVG) 속 글자가 아니라 보통 글자로 얹고, 판 뒤의 바닥도 비운다(dialWipe) */

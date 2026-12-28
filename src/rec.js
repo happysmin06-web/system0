@@ -1,5 +1,5 @@
 /* ───── 운동: 러닝(코치) · 종목 · 통계 (지난 기록은 큰 그림 달력에서 본다) ───── */
-let THP={per:'w',wk:null,ym:null},TPV='r',XRN=10,RPL='a',RTAB='s',RECY=0;
+let THP={per:'w',wk:null,ym:null},TPV='r',XRN=3,RPL='a',RTAB='s',RECY=0;
 function thpReset(){THP={per:'w',wk:wkStart(TODAY),ym:TODAY.slice(0,7)}}
 const unitOf=(p,k)=>k==='min'?'':mdef(p,k).u;
 const big=(p,k,y)=>y==null?'–':k==='min'?(secT(p)?fmtMS(y):fmtMin(y)):fmtV(p,k,y);
@@ -101,7 +101,7 @@ function tpTile(p){const L=xlOf(p.id),e=L[L.length-1],B=e?tileBig(p,e):null;retu
 function tpRow(p){const L=xlOf(p.id),e=L[L.length-1];return '<button class="tpr" data-tp="'+esc(p.id)+'" style="--ic:'+col(p.c)+'">'+scn(p,1)+tic(p,'sm')+'<b>'+esc(p.n)+'</b>'+(e?'<small>'+esc(agoK(e.d))+'</small>':'')+CHEV+'</button>'}
 /* 접어 둔 종목: 범주(담기 목록 순서)마다 이름을 작게 달고 선으로 나눈다 */
 function tpList(ps){const G=[];ps.forEach(p=>{const t=catTh(p),g=G.find(x=>x.t===t);if(g)g.ps.push(p);else G.push({t,ps:[p]})});return '<div class="tpls">'+G.map(g=>'<div class="tpgp"><p class="tpc">'+esc(g.t)+'</p>'+g.ps.map(tpRow).join('')+'</div>').join('')+'</div>'}
-function renderRec(){const all=tpSorted(),g=GRPF?grpOf(GRPF):null;/* 코치는 이제 시계 친구가 맡는다. 친구를 쉬게 한 사람에겐 예전 한 줄을 남긴다(11.4) */let h=(S.cfg.nopet?'<p class="mot">'+esc(coachLine())+'</p>':'')+weekLine(),top,rest;
+function renderRec(){const all=tpSorted(),g=GRPF?grpOf(GRPF):null;/* 코치는 이제 시계 친구가 맡는다. 친구를 쉬게 한 사람에겐 예전 한 줄을 남긴다(11.4) */let h=(S.cfg.nopet?'<p class="mot">'+esc(coachLine())+'</p>':'')+growCard(),top,rest;
  if(g){top=g.ps.map(tpOf).filter(Boolean);rest=[]}
  else{top=all.filter(p=>tpN28(p));if(!top.length)top=all.filter(p=>xlOf(p.id).length).sort((a,b)=>{const x=xlOf(a.id).pop().d,y=xlOf(b.id).pop().d;return x<y?1:x>y?-1:0}).slice(0,4);rest=all.filter(p=>!top.includes(p))}
  const go=S.live?'<button class="btn sm" id="lvgo">'+PLAY+'운동 이어 하기</button>':g?(g.ps.some(id=>liveOK(tpOf(id)))?'<button class="btn sm" data-lgrp="'+esc(g.id)+'">'+PLAY+'운동 시작</button>':''):all.some(liveOK)?'<button class="btn sm" data-open="lplan">'+PLAY+'운동하기</button>':'';
@@ -121,7 +121,7 @@ function weekLine(){const w=wkStart(TODAY),A=wkAgg(w,addD(w,6)),ds=[0,1,2,3,4,5,
 function renderTp(){const p=tpOf(SUB);if(!p)return;const run=isRun(p);
  $('#tpact').innerHTML='<button class="ib" data-open="xr:'+esc(p.id)+'|new" aria-label="기록 남기기">'+PLUS+'</button>'+(run?'<button class="ib" data-open="cs" aria-label="심박 설정">'+SLID+'</button>':'');
  $('#tpb').innerHTML='<div class="pt">'+tic(p,'lg')+'<h1>'+esc(p.n)+'</h1></div>'+(run?runPage(p):tpPage(p))}
-function pushTp(id){if(!tpOf(id))return;RECY=TAB==='rec'&&!SUB?scrollY:0;TAB='rec';SUB=id;const p=tpOf(id);TPV=onlyMin(p)?'w':'r';XRN=10;DETX=false;RPL='a';RTAB='s';haptic();closeSheet(true);petGo();render();scrollTo(0,0);petGround();petSub();slideIn($('#v-tp'),1);riseIn($('#v-tp'),'tp:'+id)}
+function pushTp(id){if(!tpOf(id))return;RECY=TAB==='rec'&&!SUB?scrollY:0;TAB='rec';SUB=id;const p=tpOf(id);TPV=onlyMin(p)?'w':'r';XRN=3;DETX=false;RPL='a';RTAB='s';haptic();closeSheet(true);petGo();render();scrollTo(0,0);petGround();petSub();slideIn($('#v-tp'),1);riseIn($('#v-tp'),'tp:'+id)}
 function popTp(){if(!SUB)return;SUB=null;haptic();petGo();render();scrollTo(0,RECY);petGround();petSub();slideIn($('#v-rec'),-1)}
 const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 function slideIn(el,dir){if(RM||!el||!el.animate)return;try{el.animate([{transform:'translateX('+(dir>0?'44px':'-28px')+')'},{transform:'none'}],{duration:dir>0?320:260,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}}
@@ -219,13 +219,13 @@ function bestHTML(p,L,ks){ks=ks||p.m;const st=isRun(p)?cSt():null;const R=ks.map
  return '<div class="sub2">최고 기록</div><div class="tiles">'+R.map(r=>'<div class="tile"><span>'+(r.k==='km'?'가장 긴 ':r.d.fmt==='pace'?'가장 빠른 ':r.d.b<0?'가장 낮은 ':'최고 ')+esc(shortN(p,r.k))+'</span><b>'+esc(lab(p,r.k,r.be.y))+'<small>'+esc(unitOf(p,r.k))+'</small></b><em>'+esc(mdK(r.be.d))+(bp&&['pace','eff'].includes(r.k)?' · '+plW(r.be.t):'')+'</em></div>').join('')+'</div>'}
 function tableHTML(p,L,cols){const R=L.slice().reverse(),more=R.length>XRN?'<button class="more2" id="xrmore">더 보기</button>':'',run=isRun(p);
  if(smode(p)){const pk=smode(p)==='kr'?'e1rm':smode(p)==='r'?'tr':'sec',d=mdef(p,pk);let bv=null,bid=null;L.forEach(e=>{const y=mval(p,pk,e.v||{});if(y!=null&&(bv==null||y>bv+1e-9)){bv=y;bid=e.id}});
-  return '<div class="sub2">기록 · '+L.length+'번</div><p class="fine tbh">줄을 누르면 고치거나 지울 수 있어요.</p><div class="ql">'+R.slice(0,XRN).map(e=>{const y=mval(p,pk,e.v||{}),b=L.length>1&&e.id===bid;return '<button class="xrow setr" data-open="xr:'+esc(p.id)+'|'+esc(e.id)+'" data-push="1" aria-label="'+esc(mdK(e.d))+' 기록"><span class="tm">'+esc(mdS(e.d))+' '+WDN[pd(e.d).getDay()]+'</span><span class="m"><b>'+esc(setsText(p,e)||'–')+(b?' <em class="bst">최고 '+esc(shortN(p,pk))+'</em>':'')+'</b><small>'+esc([setsSub(p,e),e.fl?'체감 '+FEEL[e.fl-1]:'',e.memo||''].filter(Boolean).join(' · '))+'</small></span>'+CHEV+'</button>'}).join('')+'</div>'+more}
- if(onlyMin(p))return '<div class="sub2">기록 · '+L.length+'번</div><p class="fine tbh">줄을 누르면 고치거나 지울 수 있어요.</p><div class="ql">'+R.slice(0,XRN).map(e=>'<button class="xrow" data-open="xr:'+esc(p.id)+'|'+esc(e.id)+'" data-push="1"><span class="tm">'+esc(mdS(e.d))+' '+WDN[pd(e.d).getDay()]+'</span><span class="m"><b>'+esc(fmtMin(mval(p,'min',e.v||{})||0))+'</b>'+(e.memo?'<small>'+esc(e.memo)+'</small>':'')+'</span>'+CHEV+'</button>').join('')+'</div>'+more;
+  return '<div class="sub2">기록 · '+L.length+'번</div>'+(L.length<6?'<p class="fine tbh">줄을 누르면 고치거나 지울 수 있어요.</p>':'')+'<div class="ql">'+R.slice(0,XRN).map(e=>{const y=mval(p,pk,e.v||{}),b=L.length>1&&e.id===bid;return '<button class="xrow setr" data-open="xr:'+esc(p.id)+'|'+esc(e.id)+'" data-push="1" aria-label="'+esc(mdK(e.d))+' 기록"><span class="tm">'+esc(mdS(e.d))+' '+WDN[pd(e.d).getDay()]+'</span><span class="m"><b>'+esc(setsText(p,e)||'–')+(b?' <em class="bst">최고 '+esc(shortN(p,pk))+'</em>':'')+'</b><small>'+esc([setsSub(p,e),e.fl?'체감 '+FEEL[e.fl-1]:'',e.memo||''].filter(Boolean).join(' · '))+'</small></span>'+CHEV+'</button>'}).join('')+'</div>'+more}
+ if(onlyMin(p))return '<div class="sub2">기록 · '+L.length+'번</div>'+(L.length<6?'<p class="fine tbh">줄을 누르면 고치거나 지울 수 있어요.</p>':'')+'<div class="ql">'+R.slice(0,XRN).map(e=>'<button class="xrow" data-open="xr:'+esc(p.id)+'|'+esc(e.id)+'" data-push="1"><span class="tm">'+esc(mdS(e.d))+' '+WDN[pd(e.d).getDay()]+'</span><span class="m"><b>'+esc(fmtMin(mval(p,'min',e.v||{})||0))+'</b>'+(e.memo?'<small>'+esc(e.memo)+'</small>':'')+'</span>'+CHEV+'</button>').join('')+'</div>'+more;
  cols=cols||p.m;const best={},bid={};cols.forEach(k=>{const d=mdef(p,k);if(d.b===0)return;let bv=null;L.forEach(e=>{const y=mval(p,k,e.v||{});if(y!=null&&(bv==null||(d.b>0?y>bv+1e-9:y<bv-1e-9))){bv=y;bid[k]=e.id}});best[k]=bv});
  /* 빈 열(모든 줄이 비어 있는 수치)은 그리지 않는다 */
  cols=cols.filter(k=>L.some(e=>mval(p,k,e.v||{})!=null));
  const fe=!isBody(p)&&(run||L.some(e=>e.fl));
- return '<div class="sub2">기록 · '+L.length+'번</div><p class="fine tbh">줄을 누르면 고치거나 지울 수 있어요.</p><div class="tbl'+(run?' run':'')+'" style="--n:'+(cols.length+(fe?1:0))+'"><div class="tr th"><span>날짜</span>'+cols.map(k=>'<span>'+esc(shortN(p,k))+(unitOf(p,k)?'<small>'+esc(unitOf(p,k))+'</small>':'')+'</span>').join('')+(fe?'<span>체감</span>':'')+'</div>'+R.slice(0,XRN).map(e=>'<button class="tr" data-open="xr:'+esc(p.id)+'|'+esc(e.id)+'" data-push="1" aria-label="'+esc(mdK(e.d))+' 기록"><span>'+esc(mdS(e.d))+(run&&isT(e)?'<small>트레드밀</small>':'')+'</span>'+cols.map(k=>{const y=mval(p,k,e.v||{});return '<span class="'+(L.length>1&&bid[k]===e.id?'bst':'')+'">'+esc(lab(p,k,y))+'</span>'}).join('')+(fe?'<span class="fe">'+(e.fl?esc(FEEL[e.fl-1]):'–')+'</span>':'')+'</button>').join('')+'</div>'+(Object.keys(best).length&&L.length>1?'<p class="fine">색 글씨는 그 수치의 최고 기록이에요.</p>':'')+more}
+ return '<div class="sub2">기록 · '+L.length+'번</div>'+(L.length<6?'<p class="fine tbh">줄을 누르면 고치거나 지울 수 있어요.</p>':'')+'<div class="tbl'+(run?' run':'')+'" style="--n:'+(cols.length+(fe?1:0))+'"><div class="tr th"><span>날짜</span>'+cols.map(k=>'<span>'+esc(shortN(p,k))+(unitOf(p,k)?'<small>'+esc(unitOf(p,k))+'</small>':'')+'</span>').join('')+(fe?'<span>체감</span>':'')+'</div>'+R.slice(0,XRN).map(e=>'<button class="tr" data-open="xr:'+esc(p.id)+'|'+esc(e.id)+'" data-push="1" aria-label="'+esc(mdK(e.d))+' 기록"><span>'+esc(mdS(e.d))+(run&&isT(e)?'<small>트레드밀</small>':'')+'</span>'+cols.map(k=>{const y=mval(p,k,e.v||{});return '<span class="'+(L.length>1&&bid[k]===e.id?'bst':'')+'">'+esc(lab(p,k,y))+'</span>'}).join('')+(fe?'<span class="fe">'+(e.fl?esc(FEEL[e.fl-1]):'–')+'</span>':'')+'</button>').join('')+'</div>'+(Object.keys(best).length&&L.length>1?'<p class="fine">색 글씨는 그 수치의 최고 기록이에요.</p>':'')+more}
 /* ── 러닝: 목표 · 나아진 정도 ── */
 const secS=s=>{s=Math.round(Math.abs(s));const m=Math.floor(s/60),r=s%60;return (m?m+'분':'')+(r||!m?(m?' ':'')+r+'초':'')};
 const lapS=l=>{const r=Math.round(l*2)/2,w=Math.floor(r);return r<.5?'반 바퀴가 안 되게':(w?w+'바퀴':'')+(r%1?(w?' 반':'반 바퀴'):'')};
@@ -324,7 +324,9 @@ function runVerdict(G,p,L){const[mx,ld,ft]=G,Z=zones(),A=L.filter(e=>e.d>=addD(T
  if(ld.s==='n'&&ld.r!=null)return{s:'n',h:'쉬어 가는 주예요',a:'다시 늘릴 땐 천천히, 그 전 4주 평균부터.'};
  return{s:'g',h:'잘 쌓고 있어요',a:ft.s==='g'?ft.v+' 가요. 체력이 늘고 있어요.':'지금처럼 이지런을 쌓고, 늘릴 땐 천천히.'}}
 function sigHTML(g){return '<div class="sg s-'+g.s+'"><div class="sgt"><i></i><b>'+esc(g.t)+'</b><span>'+esc(g.tg||'')+'</span>'+(g.ls?QB(g.ls,esc(g.t)+' 수업 보기'):'')+'</div><p class="sgv">'+esc(g.v||'–')+'</p>'+(g.viz||'')+'<p class="sgd">'+esc(g.d||'')+'</p></div>'}
-function glanceHTML(p,L,G,V,nb){return '<div class="gl"><div class="glh s-'+V.s+'"><small>최근 4주 한눈에</small><b>'+esc(V.h)+'</b><p>'+esc(V.a)+'</p></div><div class="sgs">'+G.map(sigHTML).join('')+'</div>'+(nb&&nb.length?'<p class="glnb">새 최고 · '+esc(nb[0])+(nb.length>1?' 외 '+(nb.length-1)+'개':'')+'</p>':'')+'</div>'}
+/* 종목 카드(12.2): 한마디와 실력의 선. 신호는 살펴볼 것만 여기 나오고, 다 괜찮으면 '자세히'에만 있다 */
+const sigsHTML=G=>'<div class="sgs">'+G.map(sigHTML).join('')+'</div>';
+function glanceHTML(p,L,G,V,nb){const W=G.filter(g=>g.s==='w'||g.s==='b');return '<div class="gl"><div class="glh s-'+V.s+'"><small>최근 4주</small><b>'+esc(V.h)+'</b><p>'+esc(V.a)+'</p></div>'+growTp(p)+(W.length?sigsHTML(W):'')+(nb&&nb.length?'<p class="glnb">새 최고 · '+esc(nb[0])+(nb.length>1?' 외 '+(nb.length-1)+'개':'')+'</p>':'')+'</div>'}
 /* 다른 종목: 꾸준함 · 진도 두 가지 */
 function keyK(p){const m=smode(p);if(m==='kr')return 'e1rm';if(m==='r')return 'reps';if(m==='s')return 'sec';return statKeys(p).find(k=>k!=='n'&&mdef(p,k).b!==0)||null}
 function tpSignals(p,L){const f28=addD(TODAY,-27),b0=addD(TODAY,-55),A=L.filter(e=>e.d>=f28&&e.d<=TODAY),B=L.filter(e=>e.d>=b0&&e.d<f28),G=[];
@@ -343,7 +345,7 @@ function tpVerdict(G,R,L){const w=G.find(g=>g.s==='w');if(!R.A.length)return{s:'
 function wkChartHTML(p,L){const md=smode(p),run=isRun(p),k=run?(L.some(e=>mval(p,'km',e.v||{})!=null)?'km':'min'):md?{kr:'vol',r:'tr',s:'ts'}[md]:(statKeys(p).find(x=>x!=='n'&&mdef(p,x).agg==='sum')||'n'),w=wkStart(TODAY),C=L.filter(e=>e.d>=w&&e.d<=TODAY);
  const pts=seriesL(p,k,'w',12,L),sv=tpChart(p,k,pts,{});if(!sv)return '';const d=mdef(p,k),tot=C.reduce((a,e)=>a+(mval(p,k,e.v||{})||0),0);
  return '<div class="chart wkc2"><div class="hd2"><b>주간 '+esc(k==='km'?'거리':k==='min'?'시간':shortN(p,k))+' <span>· 12주</span></b><span>이번 주 '+C.length+'번'+(k!=='n'?' · '+esc(k==='min'?fmtMin(tot):fv(p,k,tot)):'')+'</span></div>'+sv+'</div>'}
-function moreHTML(body){return '<div class="ql"><button class="xrow dtx'+(DETX?' on':'')+'" id="dtx" aria-expanded="'+DETX+'"><span class="m"><b>자세한 숫자와 그래프</b><small>'+(DETX?'접기':'4주 비교 · 변화 · 최고 기록')+'</small></span>'+CHEV+'</button></div>'+(DETX?'<div class="dtb">'+body+'</div>':'')}
+function moreHTML(body){return '<div class="ql"><button class="xrow dtx'+(DETX?' on':'')+'" id="dtx" aria-expanded="'+DETX+'"><span class="m"><b>자세한 숫자와 그래프</b><small>'+(DETX?'접기':'신호 · 주간 그래프 · 4주 비교 · 최고 기록')+'</small></span>'+CHEV+'</button></div>'+(DETX?'<div class="dtb">'+body+'</div>':'')}
 /* 종목 화면 위 탭: 통계 · 수업(설정에서 켰을 때만). 하나뿐이면 탭을 그리지 않는다 */
 function pTabs(lb){if(!lsOn()){RTAB='s';return ''}if(RTAB!=='l')RTAB='s';return '<div class="seg pseg" role="group" aria-label="'+lb+'">'+[['s','통계'],['l','수업']].map(o=>'<button data-rtab="'+o[0]+'" class="'+(RTAB===o[0]?'on':'')+'" aria-pressed="'+(RTAB===o[0])+'">'+o[1]+'</button>').join('')+'</div>'}
 const lastTalk=p=>{const L=xlOf(p.id);return L.length?talkHTML(p,L[L.length-1]):''};
@@ -353,16 +355,16 @@ function runPage(p){const A=xlOf(p.id);let h=pTabs('러닝 보기');
  h+=lastTalk(p)+'<button class="btn" data-open="xr:'+esc(p.id)+'|new">+ 기록 남기기</button>';
  if(hasT)h+='<div class="seg" role="group" aria-label="장소">'+[['a','전체'],['o','야외'],['t','트레드밀']].map(o=>'<button data-rpl="'+o[0]+'" class="'+(RPL===o[0]?'on':'')+'" aria-pressed="'+(RPL===o[0])+'">'+o[1]+'</button>').join('')+'</div>'+(RPL==='a'?'<p class="fine">야외와 트레드밀은 재는 방식이 달라 값이 조금 달라요. 나눠 보면 더 정확해요.</p>':'');
  if(!L.length)h+='<p class="empty">'+(A.length?'이 장소의 기록이 없어요.':'아직 기록이 없어요. 쌓이면 브리핑과 나아진 정도, 변화, 최고 기록이 보여요.')+'</p>';
- else{const G=runSignals(p,L),R=brief(p,L);h+=glanceHTML(p,L,G,runVerdict(G,p,L),R.nb)+wkChartHTML(p,L)+lastHTML(p,L,['km','min','pace','hr','cad','eff'])+moreHTML(briefHTML(p,L,1)+improveHTML(p,L)+flowHTML(p,L,statKeys(p))+bestHTML(p,L,['km','pace','eff','cad'])+cZoneHTML())+tableHTML(p,L,['km','pace','hr','cad'])}
- return h+'<button class="btn ghost" data-open="tpe:'+esc(p.id)+'">이름 · 색 · 그림 고치기</button>'}
+ else{const G=runSignals(p,L),R=brief(p,L);h+=glanceHTML(p,L,G,runVerdict(G,p,L),R.nb)+moreHTML(sigsHTML(G)+wkChartHTML(p,L)+lastHTML(p,L,['km','min','pace','hr','cad','eff'])+briefHTML(p,L,1)+improveHTML(p,L)+flowHTML(p,L,statKeys(p))+bestHTML(p,L,['km','pace','eff','cad'])+cZoneHTML())+tableHTML(p,L,['km','pace','hr','cad'])}
+ return h+'<div class="tfoot"><button class="lk" data-open="tpe:'+esc(p.id)+'">이름 · 색 · 그림 고치기</button></div>'}
 function tpPage(p){const L=xlOf(p.id),ks=statKeys(p),k1=ks.filter(k=>k!=='n'),tk=tileKeys(p),t=trk(p),tb=t==='str'||t==='end';
  let h=tb?pTabs('종목 보기'):'';
  if(tb&&RTAB==='l')return h+tLearnTab(p);
  h+=lastTalk(p)+'<button class="btn" data-open="xr:'+esc(p.id)+'|new">+ 기록 남기기</button>';
  if(!L.length)h+='<p class="empty">아직 기록이 없어요. 쌓이면 브리핑과 변화, 최고 기록이 보여요.</p>';
  else if(onlyMin(p))h+=briefHTML(p,L)+lastHTML(p,L,tk)+wkChartHTML(p,L)+moreHTML(flowHTML(p,L,ks)+bestHTML(p,L,k1))+tableHTML(p,L,k1);
- else{const R=brief(p,L),G=t==='str'?strSignals(p,L):t==='end'?endSignals(p,L):tpSignals(p,L);h+=glanceHTML(p,L,G,t==='str'?strVerdict(G,R,p):t==='end'?endVerdict(G,L):tpVerdict(G,R,L),R.nb)+wkChartHTML(p,L)+lastHTML(p,L,tk)+moreHTML(briefHTML(p,L,1)+flowHTML(p,L,ks)+bestHTML(p,L,k1)+(smode(p)==='kr'?repPRHTML(p,L):''))+tableHTML(p,L,k1)}
- return h+'<button class="btn ghost" data-open="tpe:'+esc(p.id)+'">이름 · 색 · 그림 고치기</button><button class="btn warn" id="tpdel" data-id="'+esc(p.id)+'">종목 지우기</button>'}
+ else{const R=brief(p,L),G=t==='str'?strSignals(p,L):t==='end'?endSignals(p,L):tpSignals(p,L);h+=glanceHTML(p,L,G,t==='str'?strVerdict(G,R,p):t==='end'?endVerdict(G,L):tpVerdict(G,R,L),R.nb)+moreHTML(sigsHTML(G)+wkChartHTML(p,L)+lastHTML(p,L,tk)+briefHTML(p,L,1)+flowHTML(p,L,ks)+bestHTML(p,L,k1)+(smode(p)==='kr'?repPRHTML(p,L):''))+tableHTML(p,L,k1)}
+ return h+'<div class="tfoot"><button class="lk" data-open="tpe:'+esc(p.id)+'">이름 · 색 · 그림 고치기</button><button class="lk del" id="tpdel" data-id="'+esc(p.id)+'">종목 지우기</button></div>'}
 /* 기록 한 건: 남기기 · 고치기 (달력에서 고른 날로도) */
 function xrSheet(arg){const[pid,rid,dt,sg]=arg.split('|'),p=tpOf(pid);if(!p)return null;ODD=null;ODDOK.clear();const nw=rid==='new',e=nw?{d:isDate(dt)&&dt<=TODAY?dt:TODAY,v:{},memo:''}:(S.xl[pid]||[]).find(x=>x.id===rid);if(!e)return null;const md=smode(p),ins=inMet(p).filter(k=>k!=='min'&&!(md&&['kg','reps','sets','sec'].includes(k))),v=e.v||{},mn=num(v.min)?+v.min:null,sc=secT(p),run=isRun(p),tot=mn!=null?Math.round(mn*60):null,pl=nw?(()=>{const L=xlOf(p.id);return isT(L[L.length-1])?'t':'o'})():isT(e)?'t':'o';
  let h=hd(p.n,nw?'기록 남기기':mdK(e.d)+' 기록')+'<div class="shb" id="xrf" data-p="'+esc(p.id)+'" data-r="'+esc(nw?'new':e.id)+'"><label class="fl"><span>날짜</span><input class="inp" id="xrd" type="date" max="'+TODAY+'" value="'+esc(e.d)+'"></label>';
