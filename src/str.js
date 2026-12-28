@@ -75,7 +75,7 @@ function strSignals(p,L){const G0=tpSignals(p,L),kg=G0.find(g=>g.id==='k'),ng=G0
  if(kg)kg.ls='e1';const o=sNext(p);if(kg&&o.tag==='가볍게'){kg.s='w';kg.d='같은 무게에서 4번 내리 횟수가 늘지 않았어요. 한 번 가볍게 하고 다시 올려요.'}
  return [kg,g,ng].filter(Boolean)}
 function strVerdict(G,R,p){if(!R.A.length)return{s:'n',h:'최근 4주 기록이 없어요',a:'오늘 하나 남기면 여기서부터 다시 봐 드려요.'};const k=G.find(g=>g.id==='k'),s=G.find(g=>g.id==='sets'),n=G.find(g=>g.id==='n');
- if(k&&k.s==='w')return{s:'w',h:'제자리예요',a:'한 번 10% 가볍게 하고 다시 올려요.'};if(s&&s.s==='w')return{s:'w',h:'양이 많아요',a:'세트를 조금 줄이고 잠을 챙겨요.'};if(n&&n.s==='w')return{s:'w',h:'횟수가 줄었어요',a:n.d};
+ if(k&&k.s==='w')return{s:'w',h:'제자리예요',a:'한 번 10% 가볍게 하고 다시 올려요.'};if(s&&s.s==='w')return{s:'w',h:'양이 많아요',a:'세트를 조금 줄이고 잠을 챙겨요.'};if(n&&n.s==='w')return{s:'w',h:'운동 횟수가 줄었어요',a:n.d};
  {const ev=earlyV(xlOf(p.id),R.A);if(ev)return ev}
  if(k&&k.s==='g')return{s:'g',h:'잘 늘고 있어요',a:smode(p)==='kr'?'지금처럼 횟수를 채우고 무게를 올려 가요.':'지금처럼 세트마다 조금씩 늘려 가요.'};return{s:'n',h:'꾸준히 하고 있어요',a:R.hd}}
 

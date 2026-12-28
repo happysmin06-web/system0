@@ -32,7 +32,7 @@ html{margin:0;background:var(--bg);color:var(--ink)}
 body{margin:0;background:transparent;color:var(--ink)}
 /* 바탕: 옅은 노을빛(어두울 땐 저녁 하늘)이 화면에 붙어 있다 */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgg);pointer-events:none}
-body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));word-break:keep-all;overflow-wrap:break-word}
 input,textarea{-webkit-user-select:text;user-select:text}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%}
 input::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
@@ -85,9 +85,10 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .ql{background:var(--gc);border-radius:16px;padding:0 14px}
 .xrow{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border-bottom:.5px solid var(--sep);text-align:left;font-size:15px}
 .xrow:last-child{border-bottom:0}
-.xrow .m{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
-.xrow .m b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.xrow .m small{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xrow .m{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0;/* 두 줄로 넘긴 줄도 위아래가 붙지 않게(한 줄짜리는 52px 그대로) */padding:4px 0}
+/* 긴 이름 · 긴 설명은 '…'로 자르기 전에 두 줄로 넘긴다 */
+.xrow .m b{font-weight:600;overflow-wrap:anywhere}
+.xrow .m small{font-size:13px;color:var(--sub);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .xrow .tm{font-size:14px;color:var(--sub);width:74px;flex:none;white-space:nowrap}
 .xrow .r{font-size:14px;color:var(--sub);flex:none;white-space:nowrap}
 .xrow .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
@@ -1161,6 +1162,13 @@ html.lvo body{overflow:hidden}
 .lvrest .chips{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
 .lvrest .chips::-webkit-scrollbar{display:none}
 .lvrest .chips button{min-height:34px;padding:0 11px;font-size:13.5px;flex:none}
+/* 작게 그리는 단추도 누르는 칸은 40px 넘게(보이는 모양은 그대로). 쉬는 시간 줄은 옆으로 넘기는 칸이라 넓힌 만큼 안쪽을 띄운다 */
+.lvrest .chips{padding:3px;margin:-3px}
+.calbar .seg button,.calbar>.btn.sm,#xrlast,.cols button,.lvrest .chips button{position:relative}
+.calbar .seg button::after,.calbar>.btn.sm::after,#xrlast::after,.lvrest .chips button::after{content:"";position:absolute;inset:-4px 0}
+.lvrest .chips button::after{inset:-3px}
+.cols button::after{content:"";position:absolute;inset:-4px}
+.u input{align-self:stretch}
 .lvnx{padding:0 12px 0 16px;margin-top:12px;background:var(--gc);border-radius:18px;box-shadow:var(--hi),var(--sh1)}
 .lvnx .m small{font-size:12.5px;color:var(--sub)}
 .lvdone{text-align:center;margin:28px 0 22px}
@@ -1174,7 +1182,7 @@ html.lvo body{overflow:hidden}
 .lvsum .tl.good{color:var(--acct);font-weight:700}
 .lvsum .tl.tw{color:var(--sigt)}
 .live>.btn{margin-top:16px}
-.grpc{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px 4px;scrollbar-width:none}
+.grpc{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 14px;scrollbar-width:none}
 .grpc::-webkit-scrollbar{display:none}
 .grpc button{flex:none;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:40px;background:var(--gc);box-shadow:var(--hi),var(--sh1)}
 .grpc .gadd{color:var(--acct);font-weight:600;background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 35%,var(--sep))}

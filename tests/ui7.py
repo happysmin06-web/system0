@@ -1244,7 +1244,7 @@ def glancesec(pg):
     boot(pg, at(2026, 12, 16, 9, 0), cstore(r, lg))
     pg.evaluate("pushTp('run');RTAB='s';render()"); pg.wait_for_timeout(300)
     g = G()
-    ok("G 2주차: 양 늘리기 · 체력은 회색 안내 (5주 · 4주씩 쌓이면) · 판정은 아낌(시작한 지 n일째 · 3주쯤 쌓이면)", g[1]["s"] == "n" and "5주 넘게 쌓이면" in g[1]["d"] and g[2]["s"] == "n" and "4주씩 쌓이면" in g[2]["d"] and "시작한 지" in t(pg, "#tpb .glh b") and "3주쯤 쌓이면" in t(pg, "#tpb .glh"), g)
+    ok("G 2주차: 양 늘리기 · 체력은 회색 안내 (5주 · 4주씩 쌓이면) · 판정은 아낌(시작한 지 n일째 · 3주가 되면)", g[1]["s"] == "n" and "5주 넘게 쌓이면" in g[1]["d"] and g[2]["s"] == "n" and "4주씩 쌓이면" in g[2]["d"] and "시작한 지" in t(pg, "#tpb .glh b") and "3주가 되면" in t(pg, "#tpb .glh"), g)
     # F. 심박 없이
     r, lg = gl_runs()
     r = [(d, km, mn, None, fl) for d, km, mn, hr, fl in r]
@@ -1855,7 +1855,7 @@ def settings(pg, ctx):
     boot(pg, at(2026, 12, 14, 9, 0), S)
     ok("G 7일 넘게 백업 없으면 친구가 말할 거리로 둠 · 톱니의 점은 친구를 쉬게 했을 때만", pg.evaluate("helpItems().some(x=>x.id==='bk')") and pg.locator("#v-today .gear.dot").count() == 0 and pg.evaluate("(()=>{S.cfg.nopet=1;render();const n=$$('#v-today .gear.dot').length;delete S.cfg.nopet;render();return n})()") == 1)
     c(pg, "#v-today .gear", 400)
-    ok("G 설정: 나 · 주차 · 날씨 · 루틴 · 백업 · 도움말 · 버전 12.2.0 · 라이트/다크 고르기는 없음", all(x in t(pg, "#shc") for x in ("이름", "주차", "날씨 보기", "루틴", "백업", "쓰는 법", "오르다 · 버전 12.2.0")) and pg.locator("#shc [data-theme]").count() == 0 and "라이트" not in t(pg, "#shc"))
+    ok("G 설정: 나 · 주차 · 날씨 · 루틴 · 백업 · 도움말 · 버전 12.2.1 · 라이트/다크 고르기는 없음", all(x in t(pg, "#shc") for x in ("이름", "주차", "날씨 보기", "루틴", "백업", "쓰는 법", "오르다 · 버전 12.2.1")) and pg.locator("#shc [data-theme]").count() == 0 and "라이트" not in t(pg, "#shc"))
     pg.fill("#stname", "민수"); pg.fill("#stbd", "2005-12-20"); c(pg, "#stsave", 300)
     ok("G 이름 · 생일 저장", st(pg)["prof"]["name"] == "민수" and st(pg)["prof"]["bd"] == "2005-12-20")
     sw = pg.evaluate("(()=>{const a=$('#lsonsw'),b=$('#wxsw'),c=x=>getComputedStyle(x).backgroundColor;const on=[a,b].find(x=>x.classList.contains('on')),off=[a,b].find(x=>!x.classList.contains('on'));return [on&&c(on),off&&c(off),getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()]})()")

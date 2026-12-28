@@ -44,7 +44,7 @@ function talkStr(p,e,P,o,md){const A=setsOf(p,e);if(!A.length)return null;const 
   const pW=Math.max(...Q.map(top)),pE=Math.max(0,...Q.map(x=>(x.v||{}).e1||0)),pR=Math.max(0,...Q.map(x=>Math.max(0,...setsOf(p,x).filter(y=>+y.kg===W).map(y=>+y.r||0))));
   if(W>pW){o.h=fmtKg(W)+'kg, 가장 무거운 무게!';o.mood='good';o.pb=heldAt(Q,top,pW);o.L.push('지금까지 가장 무거웠던 '+fmtKg(pW)+'kg보다 '+fmtKg(Math.round((W-pW)*100)/100)+'kg 더 들었어요.')}
   else if(e1&&pE&&e1>pE*1.01){o.h='추정 1RM '+fmtKg(e1)+'kg, 최고 기록!';o.mood='good';o.pb=heldAt(Q,x=>(x.v||{}).e1,pE);o.L.push('이전 최고는 '+fmtKg(pE)+'kg이었어요. '+fmtKg(W)+'kg × '+r+'회로 끌어올렸어요.')}
-  else if(pR&&r>pR){o.h=fmtKg(W)+'kg로 '+r+'회, 이 무게 최다 횟수!';o.mood='good';o.L.push('이 무게의 지난 최고는 '+pR+'회였어요.')}
+  else if(pR&&r>pR){o.h=fmtKg(W)+'kg으로 '+r+'회, 이 무게 최다 횟수!';o.mood='good';o.L.push('이 무게의 지난 최고는 '+pR+'회였어요.')}
   else{o.h=tpick([A.length+'세트 끝!',A.length+'세트 마무리!',A.length+'세트 해냈어요!'],e);o.L.push(setsText(p,e)+'.');const lv=(Q[Q.length-1].v||{}).vv;if(vv&&lv){const d=Math.round(vv-lv);if(d>=Math.max(1,lv*.03))o.L.push('지난번보다 모두 합쳐 '+d+'kg 더 들었어요.')}}
   if(!o.w){const LL=Q.concat([e]),rr=repRange(p,LL),hi=rr[1],inc=incOf(p,W),L4=LL.slice(-4),sumAt=x=>setsOf(p,x).filter(y=>+y.kg===W).reduce((t,y)=>t+(+y.r||0),0),stall=LL.length>=5&&L4.every(x=>top(x)===W)&&sumAt(L4[3])<=sumAt(L4[0]);
    if(stall)o.L.push(fmtKg(W)+'kg에서 4번째 횟수가 그대로예요. 한 번 10% 가볍게 다지고 다시 올려도 좋아요.');

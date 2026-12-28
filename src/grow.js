@@ -80,7 +80,7 @@ function growCard(){const R=growth();if(!R)return '<button class="gl gwb gwe" da
 /* 실력 줄 하나를 말로: 처음과 비교해 얼마나 달라졌는지. z = 끝맺음까지(카드 제목), 아니면 목록에 넣을 짧은 말 */
 function gWhat(s,i,z){const y=s.Y[i]/10*s.sc,q=Math.round((Math.exp(y)-1)*100),a=Math.abs(q)+'%',e=(x,w)=>x+(z?' '+w:''),two=(u,w,f,h)=>u===w?e(h+' '+f(w)+(z?'로':''),'그대로예요'):e(h+' '+f(u)+'에서 '+f(w)+'로',w>u?'늘었어요':'줄었어요');
  if(s.k==='reps')return two(Math.round(30*(Math.exp(s.b0)-1)),Math.round(30*(Math.exp(s.b0+y)-1)),n=>n+'회','한 세트');
- if(s.k==='sec')return two(Math.round(Math.exp(s.b0)),Math.round(Math.exp(s.b0+y)),n=>hms(n/60),'버틴 시간');
+ if(s.k==='sec')return two(Math.round(Math.exp(s.b0)),Math.round(Math.exp(s.b0+y)),secTxt,'버틴 시간');
  if(!q)return z?'처음과 비슷해요':'처음과 비슷';
  if(s.k==='e1rm')return e(a+(q>0?' 더 무겁게':' 가볍게'),'들어요');
  if(s.k==='eff')return e('같은 심박으로 '+a+(q>0?' 더 멀리':' 덜'),'가요');
@@ -113,6 +113,6 @@ document.addEventListener('pointerdown',gTouch);document.addEventListener('point
 function growTp(p){const R=growth();if(!R)return '';const w=isRun(p)&&RPL!=='a'?RPL==='t':null,Q=R.S.filter(s=>s.p.id===p.id&&(w==null||/트레드밀$/.test(s.n)===w)).sort((a,b)=>b.cn[R.N-1]-a.cn[R.N-1]||b.A.length-a.A.length),s=Q[0];if(!s||dd(xlOf(p.id)[0].d,TODAY)<20)return '';const m=s.m*2-s.A.length;
  if(m>0)return '<p class="gwn0">'+(isRun(p)?'편하게 달린 기록이 ':'기록이 ')+m+'번 더 쌓이면 실력의 선이 시작돼요.</p>';
  const i=R.N-1,off=s.on,N=i-off+1,T={N,d0:addD(R.d0,off)},a=Float64Array.from({length:N},(_,x)=>s.Y[off+x]),q=(Math.exp(a[N-1]/10*s.sc)-1)*100,pl=!isRun(p)||R.S.filter(x=>x.p.id===p.id).length<2?s.p.n!==s.n?' · 트레드밀':'':' · '+plW(/트레드밀$/.test(s.n));
- return '<div class="gwo"><p><small>처음과 비교하면'+esc(pl)+'</small><b>'+esc(gWhat(s,i,1))+'</b></p>'+gChart(T,{a,H:108,k:'tp',v:s.k==='reps'?Math.round(30*(Math.exp(s.b0+a[N-1]/10*s.sc)-1))+'회':s.k==='sec'?hms(Math.exp(s.b0+a[N-1]/10*s.sc)/60):gS(Math.round(q))+'%',c:col(p.c),lb:gWhat(s,i,1)})+'</div>'}
+ return '<div class="gwo"><p><small>처음과 비교하면'+esc(pl)+'</small><b>'+esc(gWhat(s,i,1))+'</b></p>'+gChart(T,{a,H:108,k:'tp',v:s.k==='reps'?Math.round(30*(Math.exp(s.b0+a[N-1]/10*s.sc)-1))+'회':s.k==='sec'?secTxt(Math.exp(s.b0+a[N-1]/10*s.sc)):gS(Math.round(q))+'%',c:col(p.c),lb:gWhat(s,i,1)})+'</div>'}
 /* 오늘 화면 날짜 아래의 한 줄 */
 function growLine(){const R=growth();if(!R)return '';const V=gSay(R);return '<button class="gwq" data-open="grow" aria-label="성장 '+V.A.g+', '+esc(V.h)+'">성장 <b>'+gV(V.A.g)+'</b> · '+esc(V.h)+CHEV+'</button>'}

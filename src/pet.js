@@ -398,7 +398,7 @@ function petPick(x,y){const P=PET;P.up=Date.now();clearTimeout(P.itm);if(!P.fix)
 function petThrow(vx,vy){const P=PET,h=P.hold;if(!h)return;P.hold=null;P.mode='fly';P.only=null;P.soft=P.hole=0;P.after=null;P.r+=P.tilt||0;P.tilt=0;P.vx=vx;P.vy=vy;P.vr=vx/P.R*.5;P.hits=0;P.spd=Math.hypot(vx,vy);P.L=petSurf();catToss();P.rd=null;petP('tumble');petKick()}
 function petTap(){const P=PET;P.up=Date.now();haptic();P.vq=-3;petKick();if(P.in){petRun([{k:'pose',p:'perk',ms:800},{k:'pose',p:'look',ms:300}]);return}helpTap()}
 /* 쪽지를 바로 놓아 버린다(집어 들었을 때 · 창이 열릴 때) */
-function petNoteCut(){const P=PET,n=P.nt;clearTimeout(P.ntm);if(n&&n.m!=='out'){n.m='out';n.v=0}}
+function petNoteCut(){const P=PET,n=P.nt;clearTimeout(P.ntm);/* 끊은 쪽지는 끝난 말이다: 남겨 두면 민트로 남고 다음 쪽지를 못 가져온다 */P.say=null;if(n&&n.m!=='out'){n.m='out';n.v=0}}
 
 /* ── 창 끝에 올라타기 ── 아래에서 창이 올라오면 그 윗변에 실려 함께 올라가고, 닫히면 함께 내려와 탭 막대에 내려선다.
    창이 높아 위에 자리가 없으면 윗변 너머로 얼굴만 내민다. 창과 똑같은 곡선 · 똑같은 순간에 움직여야 틈이 벌어지지 않아서, 자리마다 점을 찍어 한 번에 맡긴다 */
