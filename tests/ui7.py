@@ -1380,7 +1380,7 @@ def talksec(pg):
     ok("T 설정에 '수업 보기' 스위치 (기본 켜짐)", pg.locator("#lsonsw").count() == 1 and pg.get_attribute("#lsonsw", "aria-checked") == "true")
     c(pg, "#lsonsw", 300)
     ok("T 수업 끄기 → 저장", st(pg)["cfg"].get("nolsn") is True and pg.get_attribute("#lsonsw", "aria-checked") == "false")
-    pg.evaluate("closeSheet(true)"); pg.evaluate("RTAB='l';render()"); pg.wait_for_timeout(300)
+    pg.evaluate("closeSheet(true)"); pg.evaluate("RTAB='l'"); det(pg, 300)
     ok("T 수업을 끄면 종목 화면 탭이 사라지고 통계만 · ? 수업 단추도 없음", pg.locator("#tpb .pseg").count() == 0 and pg.locator("#tpb .qb").count() == 0 and pg.locator("#tpb .gl").count() == 1)
     pg.evaluate("openSheet('set')"); pg.wait_for_timeout(300); c(pg, "#lsonsw", 300); pg.evaluate("closeSheet(true)"); pg.wait_for_timeout(200)
     ok("T 다시 켜면 통계 · 수업 탭과 ? 단추", pg.locator("#tpb .pseg [data-rtab]").count() == 2 and pg.locator("#tpb .qb").count() >= 1 and "nolsn" not in st(pg)["cfg"])
@@ -3665,7 +3665,7 @@ def pet1180(pg, ctx):
         v = J("""ex=>{const G=exHorizon();if(!G)return null;home();let z=1,g=0,n=0,up=0;const r=play([{k:'far',ex}],c=>{if(c.k!=='far')return;z=Math.min(z,PET.sc);if(c.m===2||c.m===3||c.m===5){n++;g=Math.max(g,Math.abs(PET.y+PET.R-G.f(PET.x)))}if(c.m===4)up=Math.max(up,G.f(PET.x)-PET.y-PET.R)});for(let i=0;i<200;i++)petStep(1/120);return[+z.toFixed(2),+g.toFixed(1),n,Math.round(up),PET.srf.id].concat(r)}""", bg in ("space", "dusk")); ok(f"O 배경 속 지평선까지 멀리 가서(작아지고 발이 닿고 천천히 껑충) 돌아옴({bg})", v and v[0] == .44 and v[1] < 1.5 and v[2] > 200 and v[3] > 20 and v[4] == "nav" and v[5] == "", v)
     J("ls.set('sys7-bg','space');applyTheme();home()"); p.wait_for_timeout(120)
     v = J("()=>{const L=goX('flip');if(!L)return null;let t=0,g=0,n=0;const r=play(L,c=>{if(c.k==='flip'&&(c.m===2||c.m===3)){n++;t=Math.max(t,PET.tl);g=Math.max(g,Math.abs(PET.y-PET.R-c.U.el.getBoundingClientRect().bottom))}});return[+t.toFixed(2),+g.toFixed(1),n].concat(r)}"); ok("O 중력을 뒤집어 카드 밑면을 거꾸로 걷다가 떨어짐", v and v[0] == 3.14 and v[1] < 1 and v[2] > 200 and v[3] == "", v)
-    J("pushTp('run')"); p.wait_for_timeout(400); J("(()=>{const L=[...$$('#tpb svg.tpc')];L[0].scrollIntoView({block:'center'})})()"); p.wait_for_timeout(200)
+    J("pushTp('run')"); p.wait_for_timeout(400); det(p); J("(()=>{const L=[...$$('#tpb svg.tpc')];L[0].scrollIntoView({block:'center'})})()"); p.wait_for_timeout(200)
     v = J("()=>{home();const A=exRidge();if(!A)return null;let top=null,fl=0,end=null,b=A.reduce((m,q)=>q.y<m.y?q:m,A[0]);const r=play([{k:'ridge',pr:'pack'}],c=>{if(c.k!=='ridge')return;if(c.m===3){fl=1;top=c.A[c.i]}if(c.m===4)end=c.i===c.A.length-1});return[A.length,fl,top&&Math.abs(top.y-b.y)<1,end].concat(r)}"); ok("O 종목 화면의 기록 그래프를 올라 가장 높은 데에 깃발을 꽂고, 마지막 기록에 앉음", v and v[1] == 1 and v[2] and v[3] and v[4] == "", v)
     J("popTp()"); p.wait_for_timeout(350)
     # ── 부르면 ── 걸어서 오고, 제 힘으로 한 번에 뛰어오르는 높이는 몸길이 셋까지
@@ -3880,7 +3880,7 @@ def pet1150(pg, ctx):
     p.clock.set_fixed_time(at(2026, 12, 23, 18, 28)); J("render()"); ok("L 러닝 루틴 12분 전이면 어느 탭에서든 몸을 풂", J("petSoon()&&petSoon().k==='run'")); p.clock.set_fixed_time(at(2026, 12, 23, 18, 5)); ok("L 35분 전이면 아직", J("petSoon()") is None)
     # 돌아다니는 중에 할 말이 생기면 하던 것을 그만두고 쪽지부터
     for k in ("climb", "roll"):
-        J("go('today')"); p.wait_for_function("PET.mode==='rest'&&!PET.c&&!PET.Q.length", timeout=9000); quiet(); J("PET.srf=petNav();petFix(true);PET.x=petHomeX();PET.y=PET.srf.y-PET.R;petClimb()"); p.wait_for_function("k=>PET.c&&PET.c.k===k&&(k!=='climb'||PET.c.go===1)", arg=k, timeout=20000)
+        J("go('today')"); p.wait_for_function("PET.mode==='rest'&&!PET.c&&!PET.Q.length", timeout=9000); quiet(); J("k=>{PET.srf=petNav();petFix(true);PET.x=petHomeX();PET.y=PET.srf.y-PET.R;if(k==='climb')petClimb();else petRun([{k:'roll',x:PET.srf.x0,v:petPace()}].concat(petStop(PET.srf)))}", k); p.wait_for_function("k=>PET.c&&PET.c.k===k&&(k!=='climb'||PET.c.go===1)", arg=k, timeout=20000)
         J("(()=>{window.__hi=helpItems;helpItems=()=>[{id:'zz:'+Math.random(),who:'k',pr:-1,h:'시험 쪽지',b:[['네',()=>{}]]}];HLAT=0;HLN=0;helpTick()})()"); p.wait_for_function("PET.nt&&PET.nt.m==='rest'&&PET.srf.id==='note'", timeout=12000); v = J("(()=>{const r=PET.el.getBoundingClientRect(),n=$('#pnt').getBoundingClientRect();return[$('#pnt').innerText.includes('시험 쪽지'),+(r.top+PET.B/2+PET.R-n.top).toFixed(1)]})()"); ok(f"L 돌아다니는 중({k})에 할 말이 생기면 쪽지를 끌고 와 그 위에 섬", v[0] and abs(v[1]) < 3, v); J("helpItems=__hi;petNoteOut()"); p.wait_for_function("!PET.nt&&PET.mode==='rest'&&!PET.c", timeout=9000); quiet()
     # 제자리에서 달리지 않음(끝자리에서 벽에 막힌 것처럼 보인다): 러닝 루틴 15분 전에 6분
     p.clock.set_fixed_time(at(2026, 12, 23, 18, 25)); r = J("""()=>{closeSheet(true);go('today');const P=PET;cancelAnimationFrame(P.raf);P.raf=-1;clearTimeout(P.itm);clearTimeout(HLT);const dz=petDoze;petDoze=()=>{};const h=1/120,bad=[];let rx=null,rt=0,idle=0,laps=0,lc=null;for(let i=0;i<360/h;i++){petStep(h);if(P.c!==lc){lc=P.c;if(lc&&lc.k==='roll'&&lc.v>PWX)laps++}if((P.pose==='run'||P.pose==='walk'||P.pose==='pull'||P.pose==='jog')&&P.mode==='rest'&&!(P.c&&/^(far|orbit)$/.test(P.c.k))){rx=rx==null?P.x:rx;rt+=h;if(Math.abs(P.x-rx)>6){rx=P.x;rt=0}else if(rt>.45){bad.push([P.pose,P.x]);rt=0}}else{rx=null;rt=0}if(P.mode==='rest'&&!P.c&&!P.Q.length){idle+=h;if(idle>.4){idle=0;P.seen=Date.now();petPlay()}}}petDoze=dz;P.raf=0;P.seen=0;petKick();return[bad.length,laps]}"""); p.clock.set_fixed_time(dt); ok("L 러닝 몸 풀기는 진짜로 왔다 갔다 달림 · 제자리에서 달리는 일은 없음", r[0] == 0 and r[1] >= 1, r)
@@ -4011,7 +4011,7 @@ def pet1140(pg, ctx):
         g = ask(q); ok(f"J 7 '{q}'", g[0] == w, g)
     ok("J 7 날씨를 끈 채로 물으면 켜기 단추", ask("내일 비 와?")[2] == ["날씨 켜기"])
     # 8 통계 숫자 풀이
-    J("closeSheet(true);go('rec');pushTp('run')"); p.wait_for_timeout(700); ok("J 8 통계 칸은 모두 누를 수 있음", J("$$('#tpb .tile').length") > 0 and J("$$('#tpb button.tile[data-ask]').length") == J("$$('#tpb .tiles .tile').length"), J("[$$('#tpb .tile').length,$$('#tpb button.tile[data-ask]').length]"))
+    J("closeSheet(true);go('rec');pushTp('run')"); p.wait_for_timeout(700); det(p); ok("J 8 통계 칸은 모두 누를 수 있음", J("$$('#tpb .lastc .tile').length") > 0 and J("$$('#tpb .lastc button.tile[data-ask]').length") == J("$$('#tpb .lastc .tile').length"), J("[$$('#tpb .lastc .tile').length,$$('#tpb .lastc button.tile[data-ask]').length]"))
     J("$('#tpb button.tile[data-ask]').click()"); p.wait_for_timeout(600); ok("J 8 누르면 뜻 · 마지막 값 · 평소와 견줌", J("sTop()") == "ask" and "예요." in t(p, "#askr .aka") and "평소" in t(p, "#askr") and p.locator("#askr .akv .tile").count() == 2, t(p, "#askr")); J("closeSheet(true)"); p.wait_for_timeout(500)
     # 집어 던지기
     quiet(); J("PET.say=null;petNoteCut()"); p.wait_for_timeout(900); quiet(); b = J("(()=>{const r=PET.el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]})()"); touch("touchStart", *b)

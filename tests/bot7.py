@@ -290,13 +290,15 @@ def play(pg, d, rng):
                 issue(d, "해설", f"빈 값: {tt[:80]}")
             if "해설 · 오늘" not in pg.locator("#tpb .talk").inner_text():
                 issue(d, "해설", "통계 맨 위 해설이 방금 기록이 아님")
-            if "최근 4주 한눈에" not in pg.locator("#tpb").inner_text() or pg.locator("#tpb .gl .sg").count() != 3:
-                issue(d, "러닝", "한눈에 없음")
-            if pg.locator("#tpb .wkc2").count() != 1:
+            if "최근 4주" not in pg.locator("#tpb .gl").inner_text():
+                issue(d, "러닝", "최근 4주 카드 없음")
+            pg.evaluate("DETX=true;render()"); pg.wait_for_timeout(120)   # 12.2: 세 신호 · 주간 그래프는 '자세한 숫자와 그래프' 안에 있다
+            if pg.locator("#tpb .dtb .sg").count() < 3:
+                issue(d, "러닝", f"신호 {pg.locator('#tpb .dtb .sg').count()}")
+            if pg.locator("#tpb .dtb .wkc2").count() != 1:
                 issue(d, "운동", "주간 그래프 없음")
-            pg.evaluate("DETX=true;render()"); pg.wait_for_timeout(120)
-            if pg.locator("#tpb .dtb .chart").count() != 4:
-                issue(d, "운동", f"그래프 {pg.locator('#tpb .dtb .chart').count()}")
+            if pg.locator("#tpb .dtb .chart:not(.wkc2)").count() != 4:
+                issue(d, "운동", f"그래프 {pg.locator('#tpb .dtb .chart:not(.wkc2)').count()}")
             if stats["runs"] >= 3 and "최고 기록" not in pg.locator("#tpb").inner_text():
                 issue(d, "운동", "최고 기록 없음")
             if stats["runs"] >= 4 and pg.locator("#tpb .imp li").count() < 4 and pg.locator("#tpb [data-rpl]").count() == 0:
@@ -488,6 +490,8 @@ def play(pg, d, rng):
         days, n, mins = len({e["d"] for e in R}), len(R), sum(e["v"].get("min", 0) for e in R)
         tab(pg, "rec")
         c(pg, "#rbody .gwb", 400)   # 12.2: 이번 주는 성장 창 맨 아래의 운동 통계 줄에 있다
+        if not pg.evaluate("(()=>{const R=growth();if(!R)return true;const A=gInt(R,R.N-1);return A.g===A.sk+A.vo+A.co+A.go&&[...R.g].every(isFinite)})()"):
+            issue(d, "성장", "네 숫자의 합이 다르거나 셈이 깨짐")
         wk = pg.locator('#shc [data-open="ws"]').inner_text()
         if (f"{days}일 운동" if days else "아직 없어요") not in wk or (mins and pg.evaluate(f"fmtMin({mins})") not in wk):
             issue(d, "통계", f"이번 주 한 줄 {days}일·{mins}분 아님: {wk[:60]}")
