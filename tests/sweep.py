@@ -83,7 +83,7 @@ def main():
                       go(f"openSheet('xr:{tp}|new')", f"기록 새 {tp}"); go("closeSheet(true)", "x", 100)
                       go(f"openSheet('xr:{tp}|'+xlOf('{tp}').pop().id)", f"기록 고치기 {tp}"); go("closeSheet(true)", "x", 100)
                       go(f"openSheet('tpe:{tp}')", f"종목 고치기 {tp}"); go("closeSheet(true);popTp()", "x", 200)
-                  for sh in ("set", "frame", "rt:new", "rt:r2", "rt:sleep", "ev:e1|2026-12-16", "eve:new||g", "eve:new|2026-12-20", "dd:g1", "ck:k1", "ck:new", "cat", "tpe:new", "ws", "wkp:2026-12-10", "cs", "help", "terms", "find"):
+                  for sh in ("set", "frame", "rt:new", "rt:r2", "rt:sleep", "ev:e1|2026-12-16", "eve:new||g", "eve:new|2026-12-20", "dd:g1", "ck:k1", "ck:new", "cat", "tpe:new", "grow", "ws", "wkp:2026-12-10", "cs", "help", "terms", "find"):
                       go(f"openSheet('{sh}')", f"창 {sh}", 400); go("closeSheet(true)", "x", 120)
                   for q in ("", "러닝 5킬로 32분 심박 150 케이던스 168 힘들었어", "벤치 60 10 10 10 10 8 8", "내일 3시부터 5시까지 강남에서 아주아주 긴 이름의 약속이 있는 날", "금요일까지 과제 내기", "월수금 7시 헬스", "3월 15일 하프마라톤 목표", "이번 달 몇 번 뛰었어?", "올해 운동 며칠 했어", "가장 멀리 뛴 날", "러닝 최고기록", "평균 심박", "지난번 러닝", "이번 주랑 지난주 비교", "체력 늘고 있나", "왜 힘들었지", "며칠 연속이야", "오늘 뛰어도 돼?", "이번 주 일정", "내일 언제 비어?", "지금 뭐 할 시간이야", "다음 일정", "심박당 거리가 뭐야?", "목표 어때", "이번 주 정리", "뭐 할 수 있어", "로또 번호", "과제", "무릎 아파", "설정 열어"):
                       go("(()=>{ASKV='';openSheet('ask');$('#askq').value=" + json.dumps(q, ensure_ascii=False) + ";askRun(true)})()", f"묻기 {q}", 300); go("closeSheet(true)", "x", 60)

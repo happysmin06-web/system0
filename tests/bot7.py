@@ -487,10 +487,11 @@ def play(pg, d, rng):
         R = [e for p in S["tp"] for e in S["xl"].get(p["id"], []) if w0 <= e["d"] <= ds]
         days, n, mins = len({e["d"] for e in R}), len(R), sum(e["v"].get("min", 0) for e in R)
         tab(pg, "rec")
-        wk = pg.locator("#rbody .wkl").inner_text()
+        c(pg, "#rbody .gwb", 400)   # 12.2: 이번 주는 성장 창 맨 아래의 운동 통계 줄에 있다
+        wk = pg.locator('#shc [data-open="ws"]').inner_text()
         if (f"{days}일 운동" if days else "아직 없어요") not in wk or (mins and pg.evaluate(f"fmtMin({mins})") not in wk):
             issue(d, "통계", f"이번 주 한 줄 {days}일·{mins}분 아님: {wk[:60]}")
-        c(pg, "#rbody .wkl", 400)
+        c(pg, '#shc [data-open="ws"]', 400)
         txt = pg.locator("#shc .stc").inner_text()
         if f"{days}일" not in txt or f"{n}번" not in txt or (mins and pg.evaluate(f"fmtMin({mins})") not in txt):
             issue(d, "통계", f"운동 통계 {days}일·{n}번·{mins}분 아님: {txt[:80]}")

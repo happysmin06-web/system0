@@ -90,6 +90,24 @@ def tdd(pg):
     return pg.evaluate("(()=>{renderToday();return $('#tdd').innerText})()")
 
 
+FC = "#tpb .dtb .chart:not(.wkc2)"  # '자세히' 안의 변화 그래프 (맨 앞의 주간 그래프는 빼고)
+
+
+def det(pg, ms=250):
+    """종목 화면의 '자세한 숫자와 그래프'를 펼친다. 12.2부터 신호 · 주간 그래프 · 최근 칸도 이 안에 있다"""
+    pg.evaluate("DETX=true;render()"); pg.wait_for_timeout(ms)
+
+
+def wstat(pg):
+    """운동 통계 창: 운동 탭 맨 위의 성장 그래프 → 창 맨 아래 줄 (12.2)"""
+    c(pg, "#rbody .gwb", 450); c(pg, '#shc [data-open="ws"]', 450)
+
+
+def wdots(pg, d):
+    """달력 월 보기의 그 날 칸에 찍힌 운동 점의 수 (12.2부터 종목 이름 대신 색 점)"""
+    return pg.locator(f'#calg [data-cday="{d}"] .wdt u').count()
+
+
 def still(pg):
     """10.14 숫자가 차오르는 동안(0.7초)은 읽지 않는다"""
     try:
@@ -605,7 +623,7 @@ def rec(pg):
     boot(pg, at(2026, 12, 14, 9, 0), base())
     tab(pg, "rec")
     v = t(pg, "#v-rec")
-    ok("F 운동 탭: 이번 주 · 종목(러닝 포함) · 해설은 기록이 있을 때만 (시간 재기 · 지난 기록 · 테마 없음)", all(x in v for x in ("운동", "러닝", "이번 주", "종목")) and "시간 재기" not in v and "지난 기록" not in v and "테마" not in v and pg.locator("#rbody .rhero").count() == 0 and pg.locator("#rbody .tdc").count() == 0 and pg.locator("#rbody .talk").count() == 0, v[:200])
+    ok("F 운동 탭: 성장(기록이 없으면 안내) · 종목(러닝 포함) · 해설은 기록이 있을 때만 (시간 재기 · 지난 기록 · 테마 없음)", all(x in v for x in ("운동", "러닝", "성장", "여기서부터 선이 시작돼요", "종목")) and pg.locator("#rbody svg.gwc").count() == 0 and "시간 재기" not in v and "지난 기록" not in v and "테마" not in v and pg.locator("#rbody .rhero").count() == 0 and pg.locator("#rbody .tdc").count() == 0 and pg.locator("#rbody .talk").count() == 0, v[:200])
     ok("F 아래 탭 이름 = 오늘 · 달력 · 운동", pg.locator("#nav button").all_inner_texts() == ["오늘", "달력", "운동"])
     s = st(pg)
     ok("F 러닝은 기본 종목(id run · 수치 7개) · 시간 재기 칸 없음 · 코치 칸(주 3번)", [p["id"] for p in s["tp"]] == ["run"] and s["tp"][0]["k"] == "run" and s["tp"][0]["m"] == RUNM and "tmr" not in s and s["coach"] == {"n": 3, "log": {}}, [s.get("tp"), s.get("coach"), "tmr" in s])
@@ -665,6 +683,7 @@ def rec(pg):
     pg.fill("#xrd", "2026-12-13"); pg.fill('#xrf [data-xm="x1"]', "30"); pg.fill("#xrm", "인터벌"); c(pg, "#xrsave", 400)
     x = st(pg)["xl"][ids["버피"]]
     ok("F 직접 적기: 어제 30회 · 메모 · 버피 화면으로", x[0]["v"] == {"x1": 30} and x[0]["d"] == "2026-12-13" and x[0]["memo"] == "인터벌" and pg.locator("#sheet").is_hidden() and "버피" in t(pg, "#tpb h1"), x)
+    det(pg)
     ok("F 최근 카드에 '고치기' · 표 위에 고치는 법 안내", pg.locator("#tpb .lastc .lh2 .lk").inner_text() == "고치기" and "줄을 누르면 고치거나 지울 수 있어요" in t(pg, "#tpb"))
     c(pg, "#tpb .lastc [data-open^='xr:']", 400)
     ok("F 최근 카드의 '고치기' → 그 기록 고치기 창", pg.input_value('#xrf [data-xm="x1"]') == "30" and pg.locator("#xrdel").count() == 1)
@@ -675,10 +694,11 @@ def rec(pg):
     ok("F 기록 고치기 (35회) · 화면에 바로", st(pg)["xl"][ids["버피"]][0]["v"] == {"x1": 35} and "35" in t(pg, "#tpb .tbl"))
     c(pg, "#tpback", 400)
     pg.evaluate("([r,j,b])=>commit(s=>{s.xl[r].push({id:'w1',d:'2026-12-08',v:{km:4,min:24},memo:'',at:'1'},{id:'w4',d:'2026-11-25',v:{km:3,min:20},memo:'',at:'4'});s.xl[j].push({id:'w3',d:'2026-12-10',v:{min:30},memo:'',at:'3'});s.xl[b].push({id:'w2',d:'2026-12-09',v:{x1:40},memo:'',at:'2'})})", ["run", ids["줄넘기 2단"], ids["버피"]])
-    wk = t(pg, "#rbody .wkl")
-    ok("F 이번 주 한 줄: 1일 운동 · 1시간 7분 · 요일 막대 7개", "1일 운동" in wk and "1시간 7분" in wk and pg.locator("#rbody .wkl .mini i").count() == 7, wk)
+    c(pg, "#rbody .gwb", 450)
+    wk = t(pg, '#shc [data-open="ws"]')
+    ok("F 성장 창 아래의 운동 통계 줄: 이번 주 1일 운동 · 1시간 7분", "이번 주 1일 운동" in wk and "1시간 7분" in wk, wk)
     ok("F 최근 4주에 한 종목은 큰 칸(범주 순서 · 같은 범주는 많이 한 순서: 러닝 · 버피 · 줄넘기 2단) · 기록 없는 걷기는 아래 목록", pg.evaluate("[...document.querySelectorAll('#rbody .tpg .tpt')].map(b=>b.dataset.tp)") == ["run", ids["버피"], ids["줄넘기 2단"]] and pg.locator(f'#rbody .tpls [data-tp="{ids["걷기"]}"]').count() == 1, pg.evaluate("[...document.querySelectorAll('#rbody .tpg .tpt')].map(b=>b.dataset.tp)"))
-    c(pg, "#rbody .wkl", 400)
+    c(pg, '#shc [data-open="ws"]', 400)
     ok("F 운동 통계: 주 · 12월 5주차 · 지금 주 = 3주차", "운동 통계" in t(pg, "#shh h1") and pg.locator("#shc .wks button").count() == 5 and t(pg, "#shc .wks button.on").startswith("3주차"), pg.locator("#shc .wks button").all_inner_texts())
     ok("F 요약: 운동한 날 1일 · 기록 2번 · 운동 시간 1시간 7분", all(x in t(pg, "#shc .stc") for x in ("1일", "2번", "1시간 7분")), t(pg, "#shc .stc"))
     ok("F 하루 가용시간 %는 없음", "가용시간" not in t(pg, "#shc") and "%" not in t(pg, "#shc .stc"))
@@ -699,10 +719,11 @@ def rec(pg):
     ok("F 러닝 칸에 최근 기록(5km 크게 · 오늘) · 버피 칸에 마지막 기록(35회 · 이름 되풀이 없음)", t(pg, '#rbody .tpg [data-tp="run"] .tpv') == "5km" and "오늘" in t(pg, '#rbody .tpg [data-tp="run"] small') and t(pg, f'#rbody [data-tp="{ids["버피"]}"] .tpv') == "35회" and "어제" in pg.locator(f'#rbody [data-tp="{ids["버피"]}"]').inner_text() and "35회" in pg.locator(f'#rbody [data-tp="{ids["버피"]}"]').inner_text(), [t(pg, '#rbody .tpg [data-tp="run"]'), pg.locator(f'#rbody [data-tp="{ids["버피"]}"]').inner_text()])
     # 큰 그림 달력에 운동한 날
     tab(pg, "cal"); c(pg, '[data-calv="m"]', 700)
-    ok("F 달력 월 보기: 운동한 날 칸에 종목", "버피" in pg.locator('[data-cday="2026-12-09"]').inner_text() and pg.locator('[data-cday="2026-12-09"].wo').count() == 1 and "러닝" in pg.locator('[data-cday="2026-12-14"]').inner_text() and "줄넘기 2단" in pg.locator('[data-cday="2026-12-14"]').inner_text())
+    ok("F 달력 월 보기: 운동한 날 칸에 종목마다 색 점 하나(9일 1개 · 14일 2개) · 이름은 칸에 적지 않음", wdots(pg, "2026-12-09") == 1 and pg.locator('[data-cday="2026-12-09"].wo').count() == 1 and wdots(pg, "2026-12-14") == 2 and not any(x in t(pg, "#calg") for x in ("버피", "러닝", "줄넘기")), [wdots(pg, "2026-12-09"), wdots(pg, "2026-12-14")])
+    ok("F 점의 색은 그 종목의 색(버피 색 6)", "--c6" in (pg.locator('#calg [data-cday="2026-12-09"] .wdt u').first.get_attribute("style") or ""))
     sty = pg.evaluate("['2026-12-09','2026-12-11'].map(d=>{const c=getComputedStyle(document.querySelector('[data-cday=\"'+d+'\"]'));return [c.fontSize,c.color,c.paddingTop]})")
     ok("F 운동한 날 칸도 다른 칸과 모양이 같음 (요일 머리 스타일과 안 겹침)", sty[0] == sty[1], sty)
-    ok("F 운동 안 한 날은 표시 없음", pg.locator('[data-cday="2026-12-11"].wo').count() == 0)
+    ok("F 운동 안 한 날은 표시 없음", pg.locator('[data-cday="2026-12-11"].wo').count() == 0 and wdots(pg, "2026-12-11") == 0)
     c(pg, '[data-cday="2026-12-09"]', 300)
     ok("F 날짜를 누르면 그날 한 운동 (운동 · 버피 40회)", "운동" in t(pg, ".dayl") and "버피" in t(pg, ".dayl") and "40회" in t(pg, ".dayl"), t(pg, ".dayl"))
     c(pg, '.dayl [data-open^="xr:"]', 400)
@@ -715,7 +736,7 @@ def rec(pg):
     c(pg, '#shc [data-open="xr:run|new|2026-12-11"]', 400)
     ok("F 고른 날짜(12/11)로 기록 창", pg.input_value("#xrd") == "2026-12-11")
     pg.fill('#xrf [data-xm="km"]', "3"); pg.fill("#xrmn", "20"); c(pg, "#xrsave", 400)
-    ok("F 남기면 달력으로 · 11일 칸에 러닝", pg.locator("#sheet").is_hidden() and "러닝" in pg.locator('[data-cday="2026-12-11"]').inner_text() and "러닝" in t(pg, ".dayl"))
+    ok("F 남기면 달력으로 · 11일 칸에 점 하나 · 아래 목록에 러닝", pg.locator("#sheet").is_hidden() and wdots(pg, "2026-12-11") == 1 and "러닝" in t(pg, ".dayl"))
     c(pg, '.dayl [data-open^="xr:"]', 400); c(pg, "#xrdel", 200); mok(pg, 300)
     ok("F 달력에서 기록 지우기 · 아래 탭 보임", pg.locator("#sheet").is_hidden() and pg.locator('[data-cday="2026-12-11"].wo').count() == 0 and pg.locator("#nav").is_visible())
     c(pg, '[data-cday="2026-12-20"]', 300)
@@ -732,20 +753,22 @@ def rec(pg):
     tab(pg, "rec")
     ok("F 7.1 내 항목 → 종목 · 러닝이 기본으로 앞에", [p["n"] for p in st(pg)["tp"]] == ["러닝", "자전거"] and "자전거" in t(pg, "#rbody .tpg"), [p["n"] for p in st(pg)["tp"]])
     c(pg, '#rbody [data-tp="i1"]', 400)
-    ok("F 종목 화면: 한눈에 · 주간 그래프 · 최근 · 자세히(접힘) · 표", all(x in t(pg, "#tpb") for x in ("최근 4주 한눈에", "강도 나눔", "양 늘리기", "체력", "해설 · ", "이번 주", "최근", "자세한 숫자와 그래프", "기록 · 6번")) and pg.locator("#tpb .dtb").count() == 0, t(pg, "#tpb")[:200])
-    pg.evaluate("DETX=true;render()"); pg.wait_for_timeout(250)
-    ok("F 자세히: 4주 비교 · 흐름 · 최고 기록", all(x in t(pg, "#tpb .dtb") for x in ("4주 비교", "변화", "최고 기록")))
+    ok("F 종목 화면: 한마디와 실력의 선 · 자세히(접힘) · 표 · 주간 그래프와 최근 칸은 접어 둠", all(x in t(pg, "#tpb") for x in ("최근 4주", "해설 · ", "처음과 비교하면", "자세한 숫자와 그래프", "기록 · 6번")) and pg.locator("#tpb .gl svg.gwc").count() == 1 and pg.locator("#tpb .dtb, #tpb .wkc2, #tpb .lastc").count() == 0, t(pg, "#tpb")[:200])
+    det(pg)
+    ok("F 자세히: 신호 셋 · 이번 주 · 최근 · 4주 비교 · 흐름 · 최고 기록", all(x in t(pg, "#tpb .dtb") for x in ("강도 나눔", "양 늘리기", "체력", "이번 주", "최근", "4주 비교", "변화", "최고 기록")))
     tl = pg.locator("#tpb .lastc .tile")
     ok("F 최근 4칸 (거리 · 속도 · 심박 · 시간): 거리 ▲ 초록 · 속도 ▲ 초록 · 심박 ▼ 초록", tl.count() == 4 and "거리" in tl.nth(0).inner_text() and "up" in (tl.nth(0).locator("em").get_attribute("class") or "") and "up" in (tl.nth(1).locator("em").get_attribute("class") or "") and "▼" in tl.nth(2).inner_text() and "up" in (tl.nth(2).locator("em").get_attribute("class") or "") and "시간" in tl.nth(3).inner_text(), [tl.nth(i).inner_text() for i in range(tl.count())])
     ok("F 이번 주: 주간 거리 그래프 머리에 3번 · 34km", "이번 주 3번 · 34km" in t(pg, "#tpb .wkc2"), t(pg, "#tpb .wkc2"))
     bf = t(pg, "#tpb .brf")
     ok("F 브리핑: 최근 4주 6번(시작한 지 26일이라 주 1.6번) · 그 전 4주가 없으면 견주기는 나중에 · 합계 거리 61km · 처음과 견주면 늘었어요", "6번 · 주 1.6번" in bf and "61km" in bf and "처음과 비교하면" in bf and "늘었어요" in bf, bf)
-    ok("F 흐름(회마다): 그래프 4개 · 거리는 막대 · 속도는 선 · 평균", pg.locator("#tpb .dtb .chart").count() == 4 and pg.locator("#tpb .dtb .chart").nth(0).locator(".bar").count() == 6 and pg.locator("#tpb .dtb .chart").nth(2).locator(".pt0").count() == 6 and "평균" in t(pg, "#tpb .dtb .chart"))
+    ok("F 흐름(회마다): 그래프 4개 · 거리는 막대 · 속도는 선 · 평균", pg.locator(FC).count() == 4 and pg.locator(FC).nth(0).locator(".bar").count() == 6 and pg.locator(FC).nth(2).locator(".pt0").count() == 6 and "평균" in t(pg, FC))
     c(pg, '#tpb [data-tpv="w"]', 300)
-    ok("F 흐름 '주': 주 합계 · 주 평균", "주 합계" in t(pg, "#tpb .dtb .chart") and "주 평균" in pg.locator("#tpb .dtb .chart").nth(2).inner_text())
+    ok("F 흐름 '주': 주 합계 · 주 평균", "주 합계" in t(pg, FC) and "주 평균" in pg.locator(FC).nth(2).inner_text())
     c(pg, '#tpb [data-tpv="m"]', 300)
-    ok("F 흐름 '월'", "월 합계" in t(pg, "#tpb .dtb .chart"))
+    ok("F 흐름 '월'", "월 합계" in t(pg, FC))
     ok("F 최고 기록: 가장 긴 거리 · 속도 · 가장 낮은 심박", "가장 긴 거리" in t(pg, "#tpb") and "가장 낮은 심박" in t(pg, "#tpb") and pg.locator("#tpb .dtb>.tiles .tile").count() == 3)
+    ok("F 표는 최근 3줄 먼저 · 더 보기", pg.locator("#tpb .tbl .tr:not(.th)").count() == 3 and pg.locator("#xrmore").count() == 1)
+    c(pg, "#xrmore", 300)
     ok("F 표: 6줄 · 최고 값은 색 글씨", pg.locator("#tpb .tbl .tr:not(.th)").count() == 6 and pg.locator("#tpb .tbl .bst").count() >= 3)
     c(pg, '#tpb .tbl [data-open="xr:i1|v0"]', 400)
     ok("F 표의 줄을 누르면 고치기 창 (수치 채워짐)", pg.input_value('#xrf [data-xm="km"]') == "8" and pg.input_value("#xrmn") == "35")
@@ -806,10 +829,10 @@ def runs(pg):
     ok("R 페이스: 처음 → 최근 · 1km에 몇 초(보이는 두 값의 차) · 'Dkm면 몇 분 빨리' (계산 확인)", m and abs(a_ - p0 * 60) <= .5 and abs(b_ - p1 * 60) <= .5 and int(m[5] or 0) * 60 + int(m[6] or 0) == a_ - b_ and float(m[7]) == D and abs(int(m[8] or 0) * 60 + int(m[9] or 0) - (a_ - b_) * D) <= .5, [imp[1], p0, p1, ds, D])
     ok("R 거리(야외 · 편하게 달린 날): 3km → 3.51km · 0.51km(보이는 두 값의 차) · 400m 트랙 1바퀴 반", "3km → 3.51km" in imp[2] and "0.51km 늘었어요" in imp[2] and "400m 트랙을 1바퀴 반 더" in imp[2], imp[2])
     ok("R 케이던스(야외 · 편하게 달린 날): 160 → 162 · 2 늘었어요 · 약 66걸음 더 · 170까지 8", "160 → 162spm · 2 늘었어요" in imp[3] and "약 66걸음 더" in imp[3] and "170까지 8 남았어요" in imp[3], imp[3])
-    ch = pg.locator("#tpb .dtb .chart")
+    ch = pg.locator(FC)
     ok("R 흐름: 그래프 4개 (심박당 거리 · 거리 · 페이스 · 케이던스)", ch.count() == 4 and [ch.nth(i).locator(".hd2 b").inner_text().split(" ·")[0] for i in range(4)] == ["심박당 거리", "거리", "페이스", "케이던스"])
     ok("R 그래프 설명 · 케이던스 170 기준선 · 페이스에 평균 심박 겹침", "심박 한 번에 가는 거리" in ch.nth(0).inner_text() and "170" in ch.nth(3).locator("svg").text_content() and "심박 148" in ch.nth(2).locator("svg").text_content())
-    cy = pg.evaluate("[...document.querySelectorAll('#tpb .dtb .chart')[2].querySelectorAll('.pt0 circle.jb')].map(c=>+c.getAttribute('cy'))")
+    cy = pg.evaluate("[...document.querySelectorAll('#tpb .dtb .chart:not(.wkc2)')[2].querySelectorAll('.pt0 circle.jb')].map(c=>+c.getAttribute('cy'))")
     ok("R 페이스는 위로 갈수록 빠름 (빨라진 마지막 점이 첫 점보다 위)", len(cy) == 7 and cy[-1] < cy[0], cy)
     ok("R 트레드밀 기록은 점선 테두리 점", ch.nth(0).locator(".pt0.t").count() == 2)
     c(pg, '#tpb [data-rpl="o"]', 300)
@@ -1162,7 +1185,9 @@ def glancesec(pg):
     boot(pg, at(2026, 12, 16, 9, 0), cstore(r, lg))
     pg.evaluate("pushTp('run');RTAB='s';render()"); pg.wait_for_timeout(300)
     g = G()
-    ok("G 세 신호: 강도 나눔 · 양 늘리기 · 체력 (이 순서)", [x["id"] for x in g] == ["mix", "load", "fit"] and pg.locator("#tpb .gl .sg").count() == 3, g)
+    ok("G 모두 괜찮으면 신호는 접어 두고 한마디와 실력의 선만", pg.locator("#tpb .sg").count() == 0 and pg.locator("#tpb .gl svg.gwc").count() == 1 and "같은 심박으로" in t(pg, "#tpb .gwo") and "더 멀리 가요" in t(pg, "#tpb .gwo"), t(pg, "#tpb .gl"))
+    det(pg)
+    ok("G 자세히 안의 세 신호: 강도 나눔 · 양 늘리기 · 체력 (이 순서)", [x["id"] for x in g] == ["mix", "load", "fit"] and pg.locator("#tpb .dtb .sg").count() == 3, g)
     ok("G 고른 6주: 쉬운 강도 100% 초록 · 7일 ÷ 4주 평균 1배 초록 · 같은 심박에서 7% 더 멀리 초록", g[0]["s"] == "g" and "100%" in g[0]["v"] and g[1]["s"] == "g" and abs(g[1]["r"] - 1) < .01 and g[2]["s"] == "g" and "7% 더 멀리" in g[2]["v"], g)
     v = t(pg, "#tpb .gl")
     ok("G 판정: '잘 쌓고 있어요' 초록 · 할 일 한 줄", "잘 쌓고 있어요" in t(pg, "#tpb .glh b") and "s-g" in (pg.get_attribute("#tpb .glh", "class") or "") and "같은 심박에서 7% 더 멀리 가요" in t(pg, "#tpb .glh p"), v[:200])
@@ -1170,11 +1195,18 @@ def glancesec(pg):
     c(pg, "#tpb .sg:nth-child(2) .qb", 400)
     ok("G '왜요?' 누르면 3-2 마일리지 늘리기 수업", "마일리지 늘리기" in t(pg, "#shh h1"))
     pg.evaluate("closeSheet(true)"); pg.wait_for_timeout(250)
+    pg.evaluate("DETX=false;render()"); pg.wait_for_timeout(250)
     order = pg.evaluate("[...document.querySelectorAll('#tpb > *')].map(e=>e.className||e.id).join('|')")
-    ok("G 차례: 코치 한 줄 → 기록 남기기 → 한눈에 → 주간 거리 → 최근 → 자세히(접힘) → 기록 표", order.index("gl") < order.index("wkc2") < order.index("lastc") < order.index("ql") and pg.locator("#tpb .dtb").count() == 0 and pg.locator("#tpb .brf").count() == 0 and pg.locator("#tpb .chart").count() == 1 and pg.locator("#tpb .wkc2").count() == 1, order)
+    ok("G 차례: 해설 → 한마디와 실력의 선 → 자세히(접힘) → 기록 표 → 고치기 링크", order.index("talk") < order.index("gl") < order.index("ql") < order.index("tbl") < order.index("tfoot") and pg.locator("#tpb .dtb, #tpb .brf, #tpb .chart, #tpb .lastc").count() == 0, order)
+    det(pg)
+    order = pg.evaluate("[...document.querySelectorAll('#tpb .dtb > *')].map(e=>e.className||e.id).join('|')")
+    ok("G 자세히 안의 차례: 신호 → 주간 거리 → 최근 → 4주 비교", order.index("sgs") < order.index("wkc2") < order.index("lastc") < order.index("brf") and pg.locator("#tpb .wkc2").count() == 1, order)
     ok("G 주간 거리 12주 막대 · 이번 주 1번 · 5km", pg.locator("#tpb .wkc2 .bar").count() >= 6 and "이번 주 1번 · 5km" in t(pg, "#tpb .wkc2"), t(pg, "#tpb .wkc2"))
     ok("G 최근: 같은 종류(이지런)끼리 견줌", "최근 · 이지런" in t(pg, "#tpb .lastc") and "그 전 이지런 10번 평균과 비교해요" in t(pg, "#tpb .lastc"), t(pg, "#tpb .lastc")[-80:])
-    ok("G 기록 표는 10줄 · 더 보기", pg.locator("#tpb .tbl .tr:not(.th)").count() == 10 and pg.locator("#xrmore").count() == 1)
+    pg.evaluate("DETX=false;render()"); pg.wait_for_timeout(200)
+    ok("G 기록 표는 3줄 먼저 · 더 보기", pg.locator("#tpb .tbl .tr:not(.th)").count() == 3 and pg.locator("#xrmore").count() == 1)
+    c(pg, "#xrmore", 300)
+    ok("G 더 보기 → 10줄", pg.locator("#tpb .tbl .tr:not(.th)").count() == 10 and pg.locator("#xrmore").count() == 1)
     c(pg, "#xrmore", 300)
     ok("G 더 보기 → 모두 (19줄)", pg.locator("#tpb .tbl .tr:not(.th)").count() == 19)
     c(pg, "#dtx", 300)
@@ -1224,6 +1256,7 @@ def glancesec(pg):
     r, lg = gl_runs(end="2026-12-12")
     boot(pg, at(2026, 12, 16, 9, 0), cstore(r, lg))
     pg.evaluate("pushTp('run');RTAB='s';render()"); pg.wait_for_timeout(300)
+    det(pg)
     ok("G 마지막이 롱런 → '최근 · 롱런' · 그 전 롱런과 견줌", "최근 · 롱런" in t(pg, "#tpb .lastc") and "그 전 롱런" in t(pg, "#tpb .lastc"))
     # H. 다른 종목 (팔굽혀펴기): 꾸준함 · 진도
     S = cstore([])
@@ -1238,9 +1271,11 @@ def glancesec(pg):
     S["xl"]["pu"] = xs
     boot(pg, at(2026, 12, 16, 9, 0), S)
     pg.evaluate("pushTp('pu')"); pg.wait_for_timeout(300)
-    v = t(pg, "#tpb .gl")
-    ok("G 팔굽혀펴기: 꾸준함(주 2번 · 초록) · 진도(최고 한 세트 횟수 18회 · 20% 높아졌어요)", pg.locator("#tpb .gl .sg").count() == 3 and "꾸준함" in v and "주 2번" in v and "진도" in v and "18회" in v and "20% 높아졌어요" in v and "한 주 세트" in v and pg.locator("#tpb .sg.s-g").count() == 2 and "세트마다 조금씩 늘려 가요" in v, v)
-    ok("G 팔굽혀펴기 판정: '잘 늘고 있어요' · 아래에 주간 총 횟수 · 자세히는 접힘", "잘 늘고 있어요" in t(pg, "#tpb .glh b") and "주간 총 횟수" in t(pg, "#tpb .wkc2") and pg.locator("#tpb .dtb").count() == 0, t(pg, "#tpb .glh"))
+    ok("G 팔굽혀펴기 판정: '잘 늘고 있어요' · 실력의 선(한 세트 15회에서 18회로) · 자세히는 접힘", "잘 늘고 있어요" in t(pg, "#tpb .glh b") and "한 세트 15회에서 18회로 늘었어요" in t(pg, "#tpb .gwo") and pg.locator("#tpb .dtb").count() == 0, t(pg, "#tpb .gl"))
+    det(pg)
+    v = t(pg, "#tpb .glh") + t(pg, "#tpb .dtb .sgs")
+    ok("G 팔굽혀펴기: 꾸준함(주 2번 · 초록) · 진도(최고 한 세트 횟수 18회 · 20% 높아졌어요)", pg.locator("#tpb .dtb .sg").count() == 3 and "꾸준함" in v and "주 2번" in v and "진도" in v and "18회" in v and "20% 높아졌어요" in v and "한 주 세트" in v and pg.locator("#tpb .sg.s-g").count() == 2 and "세트마다 조금씩 늘려 가요" in v, v)
+    ok("G 팔굽혀펴기 자세히: 주간 총 횟수", "주간 총 횟수" in t(pg, "#tpb .wkc2"), t(pg, "#tpb .wkc2"))
     ok("G 팔굽혀펴기 넘침 없음", over(pg) <= 0)
 
 
@@ -1403,16 +1438,16 @@ def briefsec(pg):
     bf = t(pg, "#tpb .brf") + " " + t(pg, "#tpb .glh") + " " + t(pg, "#tpb .glnb")
     # 최근 4주(11-19 ~ 12-16): 11-24, 12-1, 12-8, 12-15 → 4번 · 그 전 4주(10-22 ~ 11-18): 10-27, 11-3, 11-10, 11-17 → 4번
     e1 = round(70 * (1 + 8 / 30), 1)
-    ok("K3 근력 브리핑: 같은 횟수 · 추정 1RM이 오름 · 최고 추정 1RM 88.7kg", "4번 · 주 1번" in bf and "같아요" in bf and "높아졌어요" in t(pg, "#tpb .gl") and f"{e1}kg" in bf, bf)
+    ok("K3 근력 브리핑: 같은 횟수 · 추정 1RM이 오름 · 최고 추정 1RM 88.7kg", "4번 · 주 1번" in bf and "같아요" in bf and "높아졌어요" in t(pg, "#tpb .dtb .sgs") and "더 무겁게 들어요" in t(pg, "#tpb .gwo") and f"{e1}kg" in bf, [bf, t(pg, "#tpb .gwo"), t(pg, "#tpb .dtb .sgs")])
     ok("K3 브리핑 줄: 횟수 · 최고 추정 1RM · 최고 무게 · 볼륨(%) · 총 횟수 · 초록 ▲", all(x in bf for x in ("횟수", "최고 추정 1RM", "최고 무게", "볼륨", "총 횟수")) and pg.locator("#tpb .brw em.up").count() >= 3 and "%" in bf)
     ok("K3 새 최고: 12월 15일 최고 추정 1RM · 최고 무게", "새 최고 · 12월 15일 최고 추정 1RM" in t(pg, "#tpb .glnb") and "외 " in t(pg, "#tpb .glnb"), t(pg, "#tpb .glnb"))
     ok("K3 처음과 견주면: 추정 1RM 63.3kg → 최근 3번 평균 · % 높아졌어요", "처음과 비교하면 · 추정 1RM 63.3kg → 최근 3번 평균" in bf and "높아졌어요" in bf, bf)
     ok("K3 최근 칸에 추정 1RM · 최고 기록에 최고 추정 1RM", "추정 1RM" in t(pg, "#tpb .lastc") and "최고 추정 1RM" in t(pg, "#tpb"))
-    ch = pg.locator("#tpb .dtb .chart .hd2 b").all_inner_texts()
-    ok("K3 흐름(회마다): 추정 1RM 그래프가 맨 앞 · 설명 · 운동 횟수는 회마다엔 없음", ch[0].startswith("추정 1RM") and "한 번에 들 수 있는 최대 무게" in t(pg, "#tpb .dtb .chart") and not any(x.startswith("운동 횟수") for x in ch), ch)
+    ch = pg.locator(FC + " .hd2 b").all_inner_texts()
+    ok("K3 흐름(회마다): 추정 1RM 그래프가 맨 앞 · 설명 · 운동 횟수는 회마다엔 없음", ch[0].startswith("추정 1RM") and "한 번에 들 수 있는 최대 무게" in t(pg, FC) and not any(x.startswith("운동 횟수") for x in ch), ch)
     c(pg, '#tpb [data-tpv="w"]', 300)
-    ch = pg.locator("#tpb .dtb .chart .hd2 b").all_inner_texts()
-    ok("K3 흐름(주): 운동 횟수 · 주마다 그래프 (막대)", any(x.startswith("운동 횟수") and "주마다" in x for x in ch) and pg.locator("#tpb .dtb .chart").last.locator(".bar").count() >= 8, ch)
+    ch = pg.locator(FC + " .hd2 b").all_inner_texts()
+    ok("K3 흐름(주): 운동 횟수 · 주마다 그래프 (막대)", any(x.startswith("운동 횟수") and "주마다" in x for x in ch) and pg.locator(FC).last.locator(".bar").count() >= 8, ch)
     ok("K3 근력 화면 넘침 없음", over(pg) <= 0)
     # 기록이 8주 넘게 없으면
     old = [{"id": "o1", "d": "2026-09-01", "v": {"kg": 50, "reps": 8, "sets": 3}, "at": "1"}]
@@ -1426,7 +1461,7 @@ def briefsec(pg):
     cpage(pg, at(2026, 12, 16, 9, 0), cstore(runs, log=lg))
     c(pg, '#tpb [data-rtab="s"]', 300); pg.evaluate("DETX=true;render()"); pg.wait_for_timeout(250)
     bf = t(pg, "#tpb .brf")
-    ok("K3 러닝 4주 비교: 그 전 4주는 시작한 뒤 23일뿐이라 28일로 늘려 견줌(5번 → 6.1번) → 횟수 ▲ 1번 · 거리 42km ▲ · 페이스(이지런) 빨라짐 · 체력은 한눈에(같은 심박에서 더 멀리)", "▲ 1번" in bf and "평균 페이스(이지런)" in bf and "42km" in bf and "빨라짐" in bf and "같은 심박에서" in t(pg, "#tpb .gl") and "더 멀리" in t(pg, "#tpb .gl"), bf)
+    ok("K3 러닝 4주 비교: 그 전 4주는 시작한 뒤 23일뿐이라 28일로 늘려 견줌(5번 → 6.1번) → 횟수 ▲ 1번 · 거리 42km ▲ · 페이스(이지런) 빨라짐 · 체력은 신호와 실력의 선에(같은 심박에서 더 멀리)", "▲ 1번" in bf and "평균 페이스(이지런)" in bf and "42km" in bf and "빨라짐" in bf and "더 멀리" in t(pg, "#tpb .dtb .sgs") and "같은 심박으로" in t(pg, "#tpb .gwo") and "더 멀리 가요" in t(pg, "#tpb .gwo"), [bf, t(pg, "#tpb .gwo")])
     ok("K3 러닝 브리핑: 시간은 시간 · 분으로 (4시간 12분)", "4시간 12분" in bf, bf)
     ok("K3 러닝 브리핑: 강도 나눔 막대 · 쉬운 5 · 오래 1 · 템포 1 · 쉬운 강도 시간 %", pg.locator("#tpb .bmix .zbar i").count() == 3 and "이지런 5번 · 롱런 1번 · 템포런 1번" in bf and "쉬운 강도 시간" in bf, bf)
     ok("K3 통계 맨 위는 코치 한 줄 대신 해설", pg.locator("#tpb .cstr").count() == 0 and pg.locator("#tpb .talk").count() == 1)
@@ -1494,6 +1529,7 @@ def sets(pg):
     g0 = pg.evaluate("!!GS&&!!$('#gst')"); pg.wait_for_timeout(1200); pg.evaluate("$('#gst')&&$('#gst').click()"); pg.wait_for_function("!GS", timeout=6000)
     ok("S 3주 전 최고를 넘어서 신기록 장면이 먼저 나오고, 톡 치면 끝남", g0)
     ok("S 남긴 뒤 해설: 한 세트 20회, 최다 기록! · 지난 최고 14회", "한 세트 20회, 최다 기록!" in say(pg) and "14회" in t(pg, "#pnt"), t(pg, "#pnt"))
+    det(pg)
     ok("S 최근: 세트 칩 3개 · 체감", pg.locator("#tpb .lastc .setc span").count() == 3 and "체감 · 조금 힘듦" in t(pg, "#tpb .lastc"))
     ok("S 기록 목록: 20 · 16 · 12회 · 총 48회(세트 수는 칩으로 보이니 빼고) · 최고 표시 · 예전 기록은 14 · 14 · 14회", "20 · 16 · 12회" in t(pg, "#tpb") and "총 48회" in t(pg, "#tpb .setr") and "3세트 · 총" not in t(pg, "#tpb .setr") and "최고 총 횟수" in t(pg, "#tpb .setr") and "14 · 14 · 14회" in t(pg, "#tpb"))
     ok("S 이번 주: 주간 총 횟수 그래프 머리에 1번 · 48회", "이번 주 1번 · 48회" in t(pg, "#tpb .wkc2"), t(pg, "#tpb .wkc2"))
@@ -1541,6 +1577,7 @@ def sets(pg):
     ok("S 걷기 기록: 거리 · 시간 · 걸음 · 심박 · 체감", all(pg.locator(f'#xrf [data-xm="{k}"]').count() == 1 for k in ("km", "steps", "hr")) and pg.locator("#xrh").count() == 1 and pg.locator("#xrf [data-xfl]").count() == 6)
     pg.fill('#xrf [data-xm="km"]', "4"); pg.fill("#xrmn", "48"); pg.fill('#xrf [data-xm="steps"]', "5600"); c(pg, "#xrsave", 400)
     pg.evaluate("closeSheet(true);pushTp('wk')"); pg.wait_for_timeout(300)
+    det(pg)
     ok("S 걷기 화면: 페이스 12:00/km 계산 · 최근 칸에 페이스", "12:00" in t(pg, "#tpb .lastc") and "페이스" in t(pg, "#tpb .lastc"), t(pg, "#tpb .lastc"))
 
 def sbar(pg, ctx):
@@ -1584,10 +1621,11 @@ def fix87(pg, ctx):
     tiles = {x: t(pg, f'#rbody [data-tp="{x}"]') for x in ("pu", "b")}
     ok("PL 종목 칸: 큰 숫자 하나 (팔굽혀펴기 모두 48회 · 3세트 / 벤치 가장 무거운 55kg × 8 · 4세트)", "48회" in t(pg, '#rbody [data-tp="pu"] .tpv') and "3세트" in tiles["pu"] and "55kg × 8" in t(pg, '#rbody [data-tp="b"] .tpv') and "4세트" in tiles["b"], tiles)
     pg.evaluate("pushTp('b')"); pg.wait_for_timeout(300)
-    ok("PL 근력: 총 횟수 · 세트는 좋고 나쁨 색 없음 · 최고 기록에 '최고 세트'·'최고 총 횟수' 없음", pg.evaluate("[...document.querySelectorAll('#tpb .lastc .tile')].filter(t=>/총 횟수|세트/.test(t.querySelector('span').innerText)).every(t=>!t.querySelector('em')||!/up|dn2/.test(t.querySelector('em').className))") and "최고 세트" not in t(pg, "#tpb") and "최고 총 횟수" not in t(pg, "#tpb"))
+    det(pg)
+    ok("PL 근력: 총 횟수 · 세트는 좋고 나쁨 색 없음 · 최고 기록에 '최고 세트'·'최고 총 횟수' 없음", pg.locator("#tpb .lastc .tile").count() > 2 and pg.evaluate("[...document.querySelectorAll('#tpb .lastc .tile')].filter(t=>/총 횟수|세트/.test(t.querySelector('span').innerText)).every(t=>!t.querySelector('em')||!/up|dn2/.test(t.querySelector('em').className))") and "최고 세트" not in t(pg, "#tpb") and "최고 총 횟수" not in t(pg, "#tpb"))
     pg.evaluate("popTp()"); tab(pg, "cal")
     pg.evaluate("CALM='2026-12';CALV='m';render()"); pg.wait_for_timeout(300)
-    ok("PL 월 칸: 운동 틀 종목은 짧은 이름 (벤치 · 팔굽혀)", "벤치" in t(pg, '.cdy[data-md="2026-12-10"]') and "팔굽혀" in t(pg, '.cdy[data-md="2026-12-10"]') and "벤치프레" not in t(pg, '.cdy[data-md="2026-12-10"]'), t(pg, '.cdy[data-md="2026-12-10"]'))
+    ok("PL 월 칸: 그날 한 두 종목이 점 두 개로 · 종목 이름은 안 적고 일정만 글로", wdots(pg, "2026-12-10") == 2 and "스터디" in t(pg, '.cdy[data-md="2026-12-10"]') and not any(x in t(pg, '.cdy[data-md="2026-12-10"]') for x in ("벤치", "팔굽")), t(pg, '.cdy[data-md="2026-12-10"]'))
     c(pg, '[data-calv="l"]', 400)
     ok("PL 목록: 매주 스터디는 다가오는 첫 번째 한 번만 (매주 표시)", t(pg, "#calv").count("스터디") == 1 and "매주" in t(pg, "#calv"), t(pg, "#calv")[:300])
     # 수업 복습
@@ -1817,7 +1855,7 @@ def settings(pg, ctx):
     boot(pg, at(2026, 12, 14, 9, 0), S)
     ok("G 7일 넘게 백업 없으면 친구가 말할 거리로 둠 · 톱니의 점은 친구를 쉬게 했을 때만", pg.evaluate("helpItems().some(x=>x.id==='bk')") and pg.locator("#v-today .gear.dot").count() == 0 and pg.evaluate("(()=>{S.cfg.nopet=1;render();const n=$$('#v-today .gear.dot').length;delete S.cfg.nopet;render();return n})()") == 1)
     c(pg, "#v-today .gear", 400)
-    ok("G 설정: 나 · 주차 · 날씨 · 루틴 · 백업 · 도움말 · 버전 12.1.1 · 라이트/다크 고르기는 없음", all(x in t(pg, "#shc") for x in ("이름", "주차", "날씨 보기", "루틴", "백업", "쓰는 법", "오르다 · 버전 12.1.1")) and pg.locator("#shc [data-theme]").count() == 0 and "라이트" not in t(pg, "#shc"))
+    ok("G 설정: 나 · 주차 · 날씨 · 루틴 · 백업 · 도움말 · 버전 12.2.0 · 라이트/다크 고르기는 없음", all(x in t(pg, "#shc") for x in ("이름", "주차", "날씨 보기", "루틴", "백업", "쓰는 법", "오르다 · 버전 12.2.0")) and pg.locator("#shc [data-theme]").count() == 0 and "라이트" not in t(pg, "#shc"))
     pg.fill("#stname", "민수"); pg.fill("#stbd", "2005-12-20"); c(pg, "#stsave", 300)
     ok("G 이름 · 생일 저장", st(pg)["prof"]["name"] == "민수" and st(pg)["prof"]["bd"] == "2005-12-20")
     sw = pg.evaluate("(()=>{const a=$('#lsonsw'),b=$('#wxsw'),c=x=>getComputedStyle(x).backgroundColor;const on=[a,b].find(x=>x.classList.contains('on')),off=[a,b].find(x=>!x.classList.contains('on'));return [on&&c(on),off&&c(off),getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()]})()")
@@ -1944,7 +1982,7 @@ def layout(pg, ctx):
                     ok(f"H {tag} 누르는 칸 40px 이상", not tp, tp[:6])
                     if w == 402:
                         shot(pg, tag, True)
-        for k in ("frame", "set", "dd:g2", "eve:new|2026-12-13", "eve:new||g", "ev:e1|2026-12-12", "ws", "tpe:new", "tpe:i1", "cat", "xr:i1|new", "xr:i1|a", "rg:i1", "wkp:2026-12-12", "cs", "tips", "rt:sleep"):
+        for k in ("frame", "set", "dd:g2", "eve:new|2026-12-13", "eve:new||g", "ev:e1|2026-12-12", "grow", "ws", "tpe:new", "tpe:i1", "cat", "xr:i1|new", "xr:i1|a", "rg:i1", "wkp:2026-12-12", "cs", "tips", "rt:sleep"):
             pg.evaluate(f"openSheet('{k}')"); pg.wait_for_timeout(350)
             tag = f"{w}{theme[0]}_sheet_{k.split(':')[0]}" + ("_g" if k.endswith("|g") else "_new" if k.endswith("|new") else "_rec" if k == "xr:i1|a" else "")
             sw = pg.evaluate("document.getElementById('shc').scrollWidth-document.getElementById('shc').clientWidth")
@@ -2213,7 +2251,7 @@ def plan10(pg):
 
 
 def tab101(pg):
-    """10.1 운동 탭: 코치 한 줄 · 이번 주 한 줄 · 자주 하는 종목(최근 4주) · 접어 둔 종목(범주마다 선) · 별표 없음"""
+    """10.1 운동 탭: 성장 그래프(12.2, 그 전엔 코치 한 줄과 이번 주 한 줄) · 자주 하는 종목(최근 4주) · 접어 둔 종목(범주마다 선) · 별표 없음"""
     S = cstore([])
     S["tp"] += [{"id": "pu", "k": "pu", "n": "팔굽혀펴기", "c": 3, "m": ["reps", "sets", "tr"], "fav": 1},
                 {"id": "pull", "k": "pull", "n": "턱걸이", "c": 4, "m": ["reps", "sets", "tr"]},
@@ -2225,7 +2263,7 @@ def tab101(pg):
     S["xl"]["pu"] = [{"id": "p1", "d": "2026-12-16", "s": [{"r": 10}, {"r": 14}, {"r": 11}, {"r": 10}, {"r": 5}], "v": {"sets": 5, "tr": 50, "reps": 14}, "at": "1"}]
     S["xl"]["lp"] = [{"id": "l1", "d": "2026-10-01", "s": [{"kg": 80, "r": 10}], "v": {"kg": 80, "reps": 10, "sets": 1}, "at": "1"}]
     boot(pg, at(2026, 12, 17, 19, 41), S); tab(pg, "rec")
-    ok("A 맨 위: 코치 줄 없음(친구가 맡음) · 해설 카드 없음 · 이번 주 한 줄 3일 운동", pg.locator("#rbody .mot").count() == 0 and pg.locator("#rbody .talk").count() == 0 and "3일 운동" in t(pg, "#rbody .wkl"), [t(pg, "#rbody .mot"), t(pg, "#rbody .wkl")])
+    ok("A 맨 위: 코치 줄 없음(친구가 맡음) · 해설 카드 없음 · 성장 그래프와 네 가지 높이", pg.locator("#rbody .mot").count() == 0 and pg.locator("#rbody .talk").count() == 0 and pg.locator("#rbody > .gwb svg.gwc").count() == 1 and all(x in t(pg, "#rbody .gwp") for x in ("실력", "운동량", "꾸준함", "목표")), [t(pg, "#rbody .mot"), t(pg, "#rbody .gwb")])
     tops = pg.evaluate("[...document.querySelectorAll('#rbody .tpg .tpt')].map(b=>b.dataset.tp)")
     ok("A 자주 하는 종목 = 최근 4주에 한 것만, 범주 순서(러닝 · 팔굽혀펴기) · 별표가 있어도 기록 없으면 위로 안 올라옴", tops == ["run", "pu"] and "자주 하는 종목" in t(pg, "#rbody .sech h2"), tops)
     ok("A 큰 칸: 러닝 4.25km · 오늘 · 40분 / 팔굽혀펴기 50회 · 어제 · 5세트", t(pg, '#rbody [data-tp="run"] .tpv') == "4.25km" and "오늘 · 40분" in t(pg, '#rbody [data-tp="run"] small') and t(pg, '#rbody [data-tp="pu"] .tpv') == "50회" and "어제 · 5세트" in t(pg, '#rbody [data-tp="pu"] small'))
@@ -2241,8 +2279,10 @@ def tab101(pg):
     ok("A 돌아오면 펼친 채 그대로(같은 실행 동안)", pg.locator("#rbody .tpls").count() == 1)
     c(pg, "#rbody .tmore", 300)
     ok("A 접기 → 다시 접힘", pg.locator("#rbody .tpls").count() == 0 and "종목 5개 더" in t(pg, "#rbody .tmore"))
-    c(pg, "#rbody .wkl", 400)
-    ok("A 이번 주 한 줄을 누르면 운동 통계", "운동 통계" in t(pg, "#shh h1")); esc(pg)
+    c(pg, "#rbody .gwb", 450)
+    ok("A 성장 그래프를 누르면 성장 창 · 맨 아래 줄에 이번 주 3일 운동", t(pg, "#shh h1") == "성장" and "이번 주 3일 운동" in t(pg, '#shc [data-open="ws"]'), t(pg, '#shc [data-open="ws"]'))
+    c(pg, '#shc [data-open="ws"]', 450)
+    ok("A 그 줄을 누르면 운동 통계", "운동 통계" in t(pg, "#shh h1")); pg.evaluate("closeSheet(true)"); pg.wait_for_timeout(250)
     # 4주 안에 기록이 없으면: 가장 최근에 한 것부터 4개까지 큰 칸
     S2 = json.loads(json.dumps(S)); S2["xl"]["run"] = [{"id": "r0", "d": "2026-09-01", "v": {"km": 5, "min": 30}, "at": "1"}]; S2["xl"]["pu"] = [{"id": "p0", "d": "2026-10-20", "s": [{"r": 10}], "v": {"sets": 1, "tr": 10}, "at": "1"}]
     boot(pg, at(2026, 12, 17, 9, 0), S2); tab(pg, "rec")
@@ -2259,8 +2299,8 @@ def tab101(pg):
     ok("A 묶음을 고르면 머리가 묶음 이름 · 그 종목만 큰 칸 · 운동 시작 · 묶음 고치기 · 접는 줄 없음", t(pg, "#rbody .sech h2") == "하체 날" and pg.evaluate("[...document.querySelectorAll('#rbody .tpg .tpt')].map(b=>b.dataset.tp)") == ["sq", "lp"] and pg.locator("#rbody [data-lgrp]").count() == 1 and pg.locator("#rbody .gedit").count() == 1 and pg.locator("#rbody .tmore").count() == 0)
     # 375 폭에서 머리 줄 · 큰 칸 글자가 넘치지 않음
     pg.set_viewport_size({"width": 375, "height": 812}); c(pg, '#rbody [data-grpf=""]', 300)
-    ov = pg.evaluate("[...document.querySelectorAll('#rbody .sech,#rbody .tpt>*,#rbody .wkl')].filter(e=>e.scrollWidth>e.clientWidth+1).length")
-    ok("A 375 폭: 머리 줄 · 큰 칸 글자 · 이번 주 한 줄이 넘치지 않음(칸 속 빛 알맹이는 잘려서 셈하지 않음)", ov == 0, ov)
+    ov = pg.evaluate("[...document.querySelectorAll('#rbody .sech,#rbody .tpt>*,#rbody .gwb,#rbody .gwb .glh>*,#rbody .gwp>*>*')].filter(e=>e.scrollWidth>e.clientWidth+1).length")
+    ok("A 375 폭: 머리 줄 · 큰 칸 글자 · 성장 카드가 넘치지 않음(칸 속 빛 알맹이는 잘려서 셈하지 않음)", ov == 0, ov)
 
 def coach101(pg):
     """10.1.1 코치 한 줄: 상황에 맞춰 · 다듬은 해요체 · 번역투 짜임 없음 · 앞날 점치지 않음"""
@@ -2317,6 +2357,7 @@ def run1012(pg):
     boot(pg, at(2026, 12, 19, 18, 9), S3)
     ok("R 심박만 높고 빠르지 않으면(더운 날 · 피곤한 날) 이지런 그대로", pg.evaluate("(()=>{const st=cSt();return kindOf(st,xlOf('run')[3])})()") == "easy")
     boot(pg, at(2026, 12, 19, 18, 9), S); pg.evaluate("pushTp('run')"); pg.wait_for_timeout(400)
+    det(pg)
     ok("R 최근 칸: '최근 · 템포런' · 그 전 템포런이 없으니 ▲▼ 없음", "최근 · 템포런" in t(pg, "#tpb .lastc") and pg.locator("#tpb .lastc em.up, #tpb .lastc em.dn2").count() == 0)
     tk = pg.evaluate("(()=>{const p=tpOf('run'),L=xlOf('run');const o=talkOf(p,L[3]);return o.h+' '+o.L.join(' ')})()")
     ok("R 해설: 가장 빠른 페이스 · 1분 55초(115초 아님)", "가장 빠른 페이스" in tk and "1분 55초" in tk and "115초" not in tk, tk)
@@ -2361,7 +2402,7 @@ def cmp102(pg):
     S2 = cstore([]); S2["tp"].append({"id": "pu", "k": "pu", "n": "팔굽혀펴기", "c": 3, "m": ["reps", "sets", "tr"]})
     S2["xl"]["pu"] = [{"id": "p1", "d": "2026-12-16", "s": [{"r": 10}, {"r": 14}, {"r": 11}], "v": {"sets": 3, "tr": 35, "reps": 14}, "at": "1"}]
     boot(pg, at(2026, 12, 19, 20, 0), S2); pg.evaluate("pushTp('pu');DETX=true;render()"); pg.wait_for_timeout(400)
-    gl = t(pg, "#tpb .gl")
+    gl = t(pg, "#tpb .dtb .sgs")
     ok("D 시작한 지 4일 · 1번 → 꾸준함 '주 1번'(4주로 나눠 0.3번 아님) · 그 전 4주가 다 쌓이면", "주 1번" in gl and "주 0.3번" not in gl and "그 전 4주가 다 쌓이면" in gl, gl)
     ok("D 판정 아끼기: '꾸준히 하고 있어요' 대신 '시작한 지 4일째예요'", "시작한 지 4일째예요" in t(pg, "#tpb .glh") and "꾸준히 하고 있어요" not in gl, t(pg, "#tpb .glh"))
     # 기간: 그 전 4주가 시작한 뒤 14일뿐 → 횟수 · 합계 견주지 않음
@@ -2390,8 +2431,8 @@ def cmp102(pg):
     ok("E 체력 신호: 힘든 날을 빼면 그 전 4주와 비슷(좋아졌다고 하지 않음)", pg.evaluate("endSignals(tpOf('wk'),xlOf('wk'))[2].s") == "n", pg.evaluate("endSignals(tpOf('wk'),xlOf('wk'))[2]"))
     # 운동 통계: 이번 주에 시작했으면 지난주와 견주지 않음
     S7 = cstore([]); S7["xl"]["run"] = [run(0, "2026-12-15", 3.62, 35, 150), run(1, "2026-12-16", 3.5, 33.1, 146)]
-    boot(pg, at(2026, 12, 17, 20, 0), S7); tab(pg, "rec"); c(pg, "#rbody .wkl", 400)
-    ok("W 운동 통계: 이번 주에 시작했으면 '지난주 같은 때보다' 없음", "지난주" not in t(pg, "#shc"), t(pg, "#shc")[:200]); esc(pg)
+    boot(pg, at(2026, 12, 17, 20, 0), S7); tab(pg, "rec"); wstat(pg)
+    ok("W 운동 통계: 이번 주에 시작했으면 '지난주 같은 때보다' 없음", "운동 통계" in t(pg, "#shh h1") and "지난주" not in t(pg, "#shc"), t(pg, "#shc")[:200]); pg.evaluate("closeSheet(true)"); pg.wait_for_timeout(250)
     # 수업 숫자: 케이던스는 이지런끼리
     S8 = cstore([]); S8["coach"].update({"rhr": 60, "mhr": 198}); S8["xl"]["run"] = [run(0, "2026-12-15", 3.62, 33.9, 148, 163), run(1, "2026-12-16", 3.45, 33.1, 146, 162), run(2, "2026-12-17", 4.25, 40.38, 155, 165), run(3, "2026-12-19", 4.05, 30.15, 167, 177)]
     boot(pg, at(2026, 12, 20, 20, 0), S8)
@@ -2425,7 +2466,7 @@ def glass105(pg):
     ok("B 풍경 위를 눌러도 그 칸이 눌림", hit)
     gl = pg.evaluate("""[getComputedStyle(document.querySelector('.tpt'),'::after').content,getComputedStyle(document.querySelector('#rbody .btn'),'::after').content,getComputedStyle(document.querySelector('#rbody .btn')).textShadow]""")
     ok("C 반사광 · 빛 알맹이 없음(칸 ::after · 단추 ::after · 글자 그림자)", gl[0] in ("none", "normal") and gl[1] in ("none", "normal") and gl[2] == "none", gl)
-    bg = pg.evaluate("[getComputedStyle(document.querySelector('.wkl')).backgroundColor,getComputedStyle(document.querySelector('.tpt')).backgroundColor]")
+    bg = pg.evaluate("[getComputedStyle(document.querySelector('.gwb')).backgroundColor,getComputedStyle(document.querySelector('.tpt')).backgroundColor]")
     ok("C 카드는 바탕이 비치는 반투명 면", all(x.startswith("rgba(") and 0 < float(x.split(",")[-1].strip(" )")) < 1 for x in bg), bg)
     pg.click("[data-rmore]"); pg.wait_for_timeout(200)
     rw = pg.evaluate("""[...document.querySelectorAll('#rbody .tpr')].map(b=>{const s=b.querySelector(':scope>svg.tsc'),r=b.getBoundingClientRect(),q=s&&s.getBoundingClientRect(),c=b.querySelector('.chev').getBoundingClientRect();
@@ -2433,7 +2474,7 @@ def glass105(pg):
     ok("D 목록 줄에도 조그맣게(줄의 절반 이하 · 꺾쇠 앞에서 멈춤)", len(rw) >= 2 and all(x["ok"] for x in rw), rw)
     ok("D 직접 만든 종목은 별빛", pg.evaluate("document.querySelector('[data-tp=\"my\"] .tsc').innerHTML===__nz(SCN.spark)"))
     pg.evaluate("applyTheme('dark')"); pg.wait_for_timeout(100)
-    dk = [pg.evaluate("getComputedStyle(document.querySelector('#rbody .tpr .tsc')).color"), pg.evaluate("getComputedStyle(document.querySelector('#rbody .wkl')).backgroundColor")]
+    dk = [pg.evaluate("getComputedStyle(document.querySelector('#rbody .tpr .tsc')).color"), pg.evaluate("getComputedStyle(document.querySelector('#rbody .gwb')).backgroundColor")]
     ok("E 어두운 화면: 풍경은 밝게 섞인 색 · 카드는 비치는 면", dk[0].startswith(("rgb", "color")) and dk[1].startswith("rgba(") and .3 < float(dk[1].rstrip(")").split(",")[3]) < .6, dk)
 
 
@@ -2447,7 +2488,7 @@ def bg106(pg):
     pg.evaluate("window.__nz=x=>{const t=document.createElementNS('http://www.w3.org/2000/svg','svg');t.innerHTML=x;return t.innerHTML}")
     b = pg.evaluate("(()=>{const b=$('#bgx'),c=getComputedStyle(b);return [c.position,c.zIndex,c.pointerEvents,b.querySelectorAll(':scope>i').length,!!b.querySelector('.bsc'),b.getAttribute('aria-hidden'),b.parentElement===document.body]})()")
     ok("A 바탕 층: 화면에 붙고(fixed) 맨 뒤 · 눌리지 않음 · 그림 한 장 · 운동 탭엔 종목 그림 없음", b == ["fixed", "-1", "none", 0, False, "true", True] and "bg/space.webp" in pg.evaluate("getComputedStyle($('#bgx .wall')).backgroundImage"), b)
-    bl = pg.evaluate("[...document.querySelectorAll('#rbody .tpt,#rbody .wkl')].map(e=>{const c=getComputedStyle(e),a=c.backgroundColor.match(/[\\d.]+/g);return [c.backdropFilter||c.webkitBackdropFilter,a.length>3?+a[3]:1]})")
+    bl = pg.evaluate("[...document.querySelectorAll('#rbody .tpt,#rbody .gwb')].map(e=>{const c=getComputedStyle(e),a=c.backgroundColor.match(/[\\d.]+/g);return [c.backdropFilter||c.webkitBackdropFilter,a.length>3?+a[3]:1]})")
     ok("A 카드는 바탕이 또렷이 비치는 맑은 유리(색 한 겹 · 실시간 흐림 없음)", len(bl) >= 2 and all(x[0] == "none" and .3 < x[1] < .6 for x in bl), bl)
     pg.click('.tpt[data-tp="run"]'); pg.wait_for_timeout(500)
     sc = pg.evaluate("(()=>{const s=$('#bgx .bsc');return s&&[s.innerHTML===__nz(SCN.run),$('#bgx').style.getPropertyValue('--ic'),s.getAttribute('preserveAspectRatio'),!document.querySelector('#tpb .pt .tsc')]})()")
@@ -2494,7 +2535,7 @@ def wk107(pg):
     pg.evaluate("closeSheet(true)"); pg.wait_for_timeout(300)
     ok("B 달력 줄도 49 · 50 · 51 · 52 · 53주", pg.evaluate("[...document.querySelectorAll('#calg .wkn')].map(e=>e.textContent).join(',')") == "49주,50주,51주,52주,53주")
     ok("B 올해 몇째 주도 1월 1일이 든 주가 1주: 12/31은 53주, 다음 날 1/1은 1주, 1/4는 2주", pg.evaluate("[wkLab('2026-12-31'),wkLab('2027-01-01'),wkLab('2027-01-04'),wkLab('2026-01-01')]") == ["53주", "1주", "2주", "1주"])
-    tab(pg, "rec"); pg.evaluate("pushTp('run')"); pg.wait_for_timeout(400)
+    tab(pg, "rec"); pg.evaluate("pushTp('run')"); pg.wait_for_timeout(400); det(pg)
     xs = pg.locator("#tpb .wkc2 svg text.cx").all_text_contents()
     ok("C 주간 거리 아래: 올해 주차(42주 ~ 52주)", xs == ["42주", "44주", "46주", "48주", "50주", "52주"], xs)
     pg.evaluate("commit(s=>{s.cfg.wkn='m'});render()"); pg.wait_for_timeout(300)
@@ -2504,14 +2545,14 @@ def wk107(pg):
     ok("C 이번 주가 12/28~1/3이면: 12/29엔 12월 5주, 1/1이 지나면 1월 1주로 이어받음(지난 뒤에도 1월 1주)", [x.split("|")[1] for x in tr] == ["12월 5", "1월 1", "1월 1"], tr)
     vb = pg.evaluate("document.querySelector('#tpb .wkc2 svg').viewBox.baseVal.height")
     ok("C 두 줄 글자가 잘리지 않게 그래프 높이 늘림", vb >= 136, vb)
-    tab(pg, "rec"); c(pg, "#rbody .wkl", 400)
+    pg.evaluate("popTp()"); tab(pg, "rec"); wstat(pg)
     ws = pg.locator("#shc .wks button").all_inner_texts()
     ok("F 운동 통계 창의 주차도 달력 줄과 같음(12월 1~5주차 · 지금 4주차)", len(ws) == 5 and [x.split("\n")[0] for x in ws] == ["1주차", "2주차", "3주차", "4주차", "5주차"] and t(pg, "#shc .wks button.on").startswith("4주차"), ws)
     pg.evaluate("closeSheet(true)"); pg.wait_for_timeout(200); pg.evaluate("pushTp('run')"); pg.wait_for_timeout(300)
+    c(pg, "#dtx", 350)
     tl = pg.evaluate("[...document.querySelectorAll('#tpb .lastc .tile')].map(x=>[x.querySelector('span').textContent,(x.querySelector('em')||{}).textContent||'',(x.querySelector('em')||{className:''}).className])")
     ok("D 최근 카드: 거리 차이 0.003은 반올림하면 0.00이라 '그대로'", any(x[0] == "거리" and x[1] == "그대로" and x[2] == "eq" for x in tl), tl)
     ok("D 최근 카드: 반올림해서 0이면 ▲ 0.00 대신 '그대로'(회색)", not any(("0.00" in x[1] or x[1].strip() in ("▲ 0", "▼ 0", "▲ 0:00", "▼ 0:00")) for x in tl) and all(x[2] == "eq" for x in tl if x[1] == "그대로"), tl)
-    pg.evaluate("$('#dtx').click()"); pg.wait_for_timeout(300)
     ch = pg.locator("#tpb .chart").filter(has_text="심박당 거리").first
     tg = ch.locator("svg .ctg text").all_text_contents()
     ok("E 심박당 거리: 빠르게 달린 날(12/19)은 '템포런' 이름표를 단 점", tg == ["템포런"] and "이름표" in ch.inner_text(), [tg, ch.inner_text()[:120]])
@@ -2675,6 +2716,7 @@ def hr1013(pg):
     pg.evaluate("pushTp('run')"); pg.wait_for_timeout(400)
     lr = pg.evaluate("lsMy(LESSONS.find(l=>l.my==='ratio'))")
     ok("H 같은 셈: 80/20 수업의 내 숫자도 쉬운 77% · 힘든 23%", "77%" in lr and "23%" in lr, lr)
+    det(pg)
     ok("H 최근 칸: '최근 · 템포런' · 체감 힘듦", "최근 · 템포런" in t(pg, "#tpb .lastc") and "체감 · 힘듦" in t(pg, "#tpb .lastc"))
     S2 = json.loads(json.dumps(S)); S2["xl"]["run"][5]["fl"] = 4
     boot(pg, at(2026, 12, 22, 20, 0), S2)
@@ -2873,11 +2915,11 @@ def rise1014(pg):
     z = pg.evaluate("document.querySelector('#rbody .tpt .tpv').textContent")
     f = lambda s: float(re.match(r"[\d.]+", s)[0])
     ok("X 운동 탭을 열면 큰 숫자가 차오름(0부터) · 끝은 1.64km 그대로 · 글자 수가 같아 옆이 밀리지 않음", f(a) < .4 and f(a) < f(m) < 1.64 and z == "1.64km" and len(a) == len(m) == len(z), [a, m, z])
-    pg.evaluate("pushTp('run')"); pg.wait_for_timeout(30)
+    pg.evaluate("pushTp('run');document.querySelector('#dtx').click()"); pg.wait_for_timeout(30)
     g = pg.evaluate("""(()=>{const sv=document.querySelector('#tpb .wkc2 svg'),B=[...sv.querySelectorAll('.br')],cs=getComputedStyle(B[0]);
       return {rise:sv.classList.contains('rise'),n:B.length,i:B.map(b=>+b.style.getPropertyValue('--i')),an:cs.animationName,org:cs.transformOrigin,box:cs.transformBox,
         tiles:[...document.querySelectorAll('#tpb .lastc .tile b')].map(b=>b.textContent),sg:[...document.querySelectorAll('#tpb .sgv')].map(e=>e.textContent)}})()""")
-    ok("X 종목 화면을 열면 주간 막대가 왼쪽부터 차례로 바닥에서 쌓임", g["rise"] and g["n"] >= 2 and g["i"] == sorted(g["i"]) and g["an"] == "barup" and g["box"] == "fill-box", g)
+    ok("X 종목 화면의 자세히를 펼치면 주간 막대가 왼쪽부터 차례로 바닥에서 쌓임", g["rise"] and g["n"] >= 2 and g["i"] == sorted(g["i"]) and g["an"] == "barup" and g["box"] == "fill-box", g)
     pg.wait_for_timeout(1300)
     h = pg.evaluate("({tiles:[...document.querySelectorAll('#tpb .lastc .tile b')].map(b=>b.textContent),sg:[...document.querySelectorAll('#tpb .sgv')].map(e=>e.textContent),cnt:document.querySelectorAll('#tpb [data-cnt]').length})")
     ok("X 차오른 뒤 값은 원래 글자 그대로: 1.64 · 14분 44초 · 8:59 · 161 · '최근 7일 17.8km'", h["tiles"][0].startswith("1.64") and h["tiles"][1] == "14분 44초" and h["tiles"][2].startswith("8:59") and h["tiles"][3].startswith("161") and any("최근 7일 17.8km" == x for x in h["sg"]) and h["cnt"] == 0, h)
@@ -2888,9 +2930,9 @@ def rise1014(pg):
     pg.evaluate("commit(s=>{s.xl.run.push({id:'nw',d:TODAY,v:{km:2.4,min:20},at:'2026-12-22T21:11:00Z'})})"); pg.wait_for_timeout(100); pg.evaluate("popTp()"); pg.evaluate("go('today')"); pg.evaluate("go('rec')")
     ok("X 새 기록이 생기면 다시 차오름", pg.evaluate("!!document.querySelector('#rbody [data-cnt]')")); pg.wait_for_timeout(900)
     pg.evaluate("commit(s=>{s.xl.run=s.xl.run.filter(e=>e.id!=='nw')})"); pg.evaluate("pushTp('run')"); pg.wait_for_timeout(1300)
-    pg.evaluate("render()"); pg.wait_for_timeout(60)
+    pg.evaluate("DETX=true;render()"); pg.wait_for_timeout(60)
     ok("X 매분 다시 그릴 때는 움직이지 않음", pg.evaluate("!document.querySelector('#tpb svg.tpc.rise')&&document.querySelector('#tpb .lastc .tile b').textContent.startsWith('1.64')"))
-    pg.evaluate("document.querySelector('#dtx').click()"); pg.wait_for_timeout(60)
+    pg.evaluate("DETX=false;render();document.querySelector('#dtx').click()"); pg.wait_for_timeout(60)
     k = pg.evaluate("[...document.querySelectorAll('#tpb .dtb svg.tpc')].map(s=>[s.classList.contains('rise'),!!s.querySelector('.ln')])")
     ok("X 자세한 그래프를 펼치면 선이 왼쪽부터 그려짐", len(k) >= 3 and all(r for r, _ in k) and sum(1 for _, l in k if l) >= 2 and pg.locator("#tpb .dtb svg.tpc .br").count() >= 6, k)
     pg.wait_for_timeout(1300)
@@ -2898,7 +2940,7 @@ def rise1014(pg):
     H = cstore([("2026-12-20", 3, 25, 165, 5), ("2026-12-22", 2, 15, 170, 6)])
     for e in H["xl"]["run"]: e["v"]["cad"] = 168
     boot(pg, at(2026, 12, 22, 21, 10), H); pg.evaluate("pushTp('run');DETX=true;render()"); pg.wait_for_timeout(300)
-    ok("X 힘든 날뿐이면 심박당 거리 칸에 이유를 적음(그래프 4칸 그대로)", pg.locator("#tpb .dtb .chart").count() == 4 and "편하게 달린 날이 하나 생기면" in t(pg, "#tpb .dtb"), pg.locator("#tpb .dtb .chart").count())
+    ok("X 힘든 날뿐이면 심박당 거리 칸에 이유를 적음(그래프 4칸 그대로)", pg.locator(FC).count() == 4 and "편하게 달린 날이 하나 생기면" in t(pg, "#tpb .dtb"), pg.locator(FC).count())
 
 
 def chip1014(pg):
@@ -3252,7 +3294,7 @@ def fast1110(pg):
     pg.evaluate("(()=>{const o=document.querySelector('.fpsp');let k=0;const t=setInterval(()=>{if(!o.isConnected||k++>400){clearInterval(t);return}const e=new Event('touchmove',{bubbles:true,cancelable:true});o.dispatchEvent(e)},16)})()")
     pg.wait_for_selector(".fpsp.done", timeout=15000)
     li = pg.evaluate("[...document.querySelectorAll('.fpsp.done li')].map(l=>[l.querySelector('span').textContent,+l.querySelector('b').textContent])"); ft = pg.evaluate("document.querySelector('.fpsp.done').textContent")
-    ok("Q 버전 글자를 다섯 번 누르면 이 기기의 빠르기를 잼: 여섯 가지 · 손가락까지", "문질러" in b_ and [x[0] for x in li] == ["가만히 있을 때", "달력 넘기기", "종목 화면 넘기기", "창 열기", "유리 방울", "손가락"] and all(x[1] > 0 for x in li) and "버전 12.1.1" in ft, [li, ft])
+    ok("Q 버전 글자를 다섯 번 누르면 이 기기의 빠르기를 잼: 여섯 가지 · 손가락까지", "문질러" in b_ and [x[0] for x in li] == ["가만히 있을 때", "달력 넘기기", "종목 화면 넘기기", "창 열기", "유리 방울", "손가락"] and all(x[1] > 0 for x in li) and "버전 12.2.0" in ft, [li, ft])
     pg.click(".fpsp.done .btn"); pg.wait_for_timeout(200)
     ok("Q 닫으면 보던 화면 그대로", pg.locator(".fpsp").count() == 0 and pg.evaluate("TAB") == "today" and pg.evaluate("SHEET.length") == 0)
 
@@ -4061,6 +4103,134 @@ def pet1140(pg, ctx):
     ok("J 오류 없음", er == [], er[:3]); cx.close()
 
 
+def grow1220(pg):
+    """12.2 성장: 실력 · 운동량 · 꾸준함 · 목표를 더한 높이를 선 하나로 · 창 · 오늘의 한 줄 · 종목의 실력 선 · 달력의 점"""
+    J, T0 = pg.evaluate, datetime(2026, 12, 16).date()
+    day = lambda n: (T0 - timedelta(days=n)).isoformat()
+    noon = at(2026, 12, 16, 12, 0)
+    # 1. 기록이 하나도 없을 때
+    boot(pg, noon, base())
+    ok("기록이 없으면 성장은 없음 · 오늘 화면 날짜 아래는 일정 · 루틴 개수", J("growth()") is None and re.search(r"일정 \d+개 · 루틴 \d+개", t(pg, "#tsys")) is not None and pg.locator("#tsys .gwq").count() == 0, t(pg, "#tsys"))
+    J("openSheet('grow')"); pg.wait_for_timeout(300)
+    ok("기록이 없어도 창을 열면 안내와 기준 네 가지", "여기서부터 선이 시작돼요" in t(pg, "#shc") and pg.locator("#shc .gwk dt").all_inner_texts() == ["실력", "운동량", "꾸준함", "목표 평가"] and pg.locator("#shc svg.gwc").count() == 0 and pg.locator('#shc [data-open="ws"]').count() == 1, t(pg, "#shc")[:200])
+    J("closeSheet(true)"); tab(pg, "rec"); c(pg, "#rbody .gwe", 400)
+    ok("운동 탭의 안내 카드를 눌러도 같은 창", t(pg, "#shh h1") == "성장"); J("closeSheet(true)")
+    # 2. 셈: 같은 식을 파이썬으로 따로 셈해 견준다. 20주 동안 평일마다 50분, 가운데부터 같은 심박으로 8% 더 멀리
+    N, R = 141, []
+    for n in range(N - 1, -1, -1):
+        d = T0 - timedelta(days=n)
+        if d.weekday() < 5 and n:
+            R.append((d.isoformat(), 7.0 if n > 70 else 7.56, 50, 130, 2))
+    S = cstore(R, extra={"mhr": 196, "rhr": 60})
+    S["ev"] = {"g": {"t": "큰 시험", "d": "2027-03-01", "ad": True, "rep": {"f": "n"}, "link": True}}
+    S["rate"] = {day(n): {"g": 2 if n % 2 else 1} for n in range(60, 0, -1)}
+    S["ck"] = [{"id": "k1", "t": "제때", "d": day(9), "done": day(10)}, {"id": "k2", "t": "늦게", "d": day(9), "done": day(5)}, {"id": "k3", "t": "아직", "d": day(4)}, {"id": "k4", "t": "앞날", "d": "2026-12-30"}]
+    boot(pg, noon, S)
+    first = datetime.strptime(R[0][0], "%Y-%m-%d").date(); n = (T0 - first).days + 1
+    A, B = 1 - math.exp(-1 / 42), 1 - math.exp(-1 / 28)
+    ran, v, c_, o, last = {x[0] for x in R}, 0, 0, 0, -1
+    ob = {}
+    for k, x in S["rate"].items(): ob.setdefault(k, []).append(x["g"])
+    for k, x in ((day(10), 1), (day(5), 0), (day(3), -1)): ob.setdefault(k, []).append(x)
+    for i in range(n):
+        d = first + timedelta(days=i); w = sum((d - timedelta(days=j)).isoformat() in ran for j in range(7))
+        v += ((50 if d.isoformat() in ran else 0) - v) * A; c_ += (min(1, w / 5) - c_) * A
+        if d.isoformat() in ob: o += (sum(ob[d.isoformat()]) / len(ob[d.isoformat()]) - o) * B; last = i
+        elif last >= 0 and i - last > 28: o -= o * A
+    want = {"vo": 10 * min(1, v * 7 / 300), "co": 10 * c_, "go": 5 * o}
+    g = J("(()=>{const R=growth(),i=R.N-1;return {N:R.N,d0:R.d0,sk:R.sk[i],vo:R.vo[i],co:R.co[i],go:R.go[i],g:R.g[i]}})()")
+    ok("운동량 · 꾸준함 · 목표가 따로 셈한 값과 같음(할 일: 제때 +1 · 늦게 0 · 밀린 것은 다음 날 −1)", g["N"] == n and g["d0"] == first.isoformat() and all(abs(g[k] - want[k]) < 1e-6 for k in want), [g, want])
+    ok("실력: 같은 심박으로 8% 더 멀리 가면 꼭 10", abs(g["sk"] - 10) < .02, g["sk"])
+    ok("합계는 네 가지를 더한 값", abs(g["g"] - g["sk"] - g["vo"] - g["co"] - g["go"]) < 1e-9, g)
+    bad = J("(()=>{const R=growth(),b=[];for(let i=0;i<R.N;i++){const A=gInt(R,i),V=gSay(R,i);if(GPT.reduce((t,k)=>t+A[k],0)!==A.g||GPT.reduce((t,k)=>t+V.D[k],0)!==V.D.g)b.push(i)}return b})()")
+    ok("보이는 숫자: 날마다 네 가지를 더하면 합계 · 달라진 만큼도 더하면 맞음", bad == [], bad[:5])
+    # 3. 넘치게 해도 10에서 멈춤 · 몸무게와 앞날 기록은 세지 않음
+    J("()=>commit(s=>{s.tp.push({id:'bw',k:'bw',n:'몸무게',c:2,m:['bw']});s.xl.bw=[{id:'w',d:'2026-01-01',v:{bw:60},at:'1'}];s.xl.run.push({id:'zz',d:'2026-12-20',v:{km:30,min:300},at:'2'})})")
+    ok("몸무게 기록과 앞날 기록은 성장에 들어가지 않음", J("(()=>{const R=growth();return [R.d0,R.g[R.N-1]]})()") == [g["d0"], g["g"]], J("growth().d0"))
+    J("()=>commit(s=>{s.xl.run=s.xl.run.concat(s.xl.run.filter(e=>e.d<=TODAY).map((e,i)=>({id:'y'+i,d:e.d,v:{min:200},at:'3'})))})")
+    ok("한 주에 스무 시간을 해도 운동량은 10까지", J("(()=>{const R=growth();return Math.max(...R.vo)<=10&&Math.max(...R.co)<=10&&R.vo[R.N-1]===10})()"))
+    # 4. 한마디가 갈리는 자리
+    say = lambda n, d, e=0, rec=1, low=None: J("""([n,D,E,rec,low])=>{const F=()=>new Float64Array(n),R={N:n,d0:addD(TODAY,1-n),g:F(),sk:F(),vo:F(),co:F(),go:F(),dy:new Uint8Array(n).fill(rec),od:new Uint8Array(n)};
+      for(let i=0;i<n;i++){const j=n-1-i;R.co[i]=10;R.vo[i]=5+(j<28?D:j<56?0:-E);R.g[i]=R.co[i]+R.vo[i]}
+      if(low!=null)for(let i=n-15;i<n-6;i++){R.vo[i]=5+low;R.g[i]=10+R.vo[i]}return gSay(R).h}""", [n, d, e, rec, low])
+    V = [say(20, 5), say(21, 0), say(60, 0, 0, 0), say(60, 3), say(60, 2), say(60, 1, 3), say(60, 1, 2), say(60, -2), say(60, -3), say(60, -3, 0, 1, -6)]
+    ok("한마디: 20일째는 시작 · 21일부터 비교 · 기록이 없으면 말을 아낌 · +3부터 오름 · 8주에 +4면 천천히 · −3부터 쉬어 감 · 가장 낮은 때보다 오르면 다시 오름", V == ["이제 시작이에요", "지키고 있어요", "최근 기록이 적어요", "오르고 있어요", "지키고 있어요", "천천히 오르고 있어요", "지키고 있어요", "지키고 있어요", "쉬어 가는 중이에요", "다시 오르고 있어요"], V)
+    E8 = J("""()=>{const n=60,F=()=>new Float64Array(n),R={N:n,d0:addD(TODAY,1-n),g:F(),sk:F(),vo:F(),co:F(),go:F(),dy:new Uint8Array(n).fill(1),od:new Uint8Array(n)};for(let i=0;i<n;i++){R.vo[i]=i<4?2:i<32?5:6;R.co[i]=10;R.g[i]=R.vo[i]+10}const V=gSay(R);return [V.h,V.r,V.D.g,V.D.vo,V.p]}""")
+    ok("천천히 오를 때는 한마디도 줄의 차이도 8주 전과 비교", E8[:4] == ["천천히 오르고 있어요", "8주 전", 4, 4] and "8주 전보다 +4" in E8[4], E8)
+    # 5. 화면: 운동 탭 맨 위 → 창 → 운동 통계
+    boot(pg, noon, S); tab(pg, "rec"); still(pg)
+    num = lambda q: [int(x.replace("−", "-")) for x in pg.locator(q).all_inner_texts()]
+    P = num("#rbody .gwp b"); top = int(J("$('#rbody .gwn').textContent"))
+    ok("운동 탭 맨 위: 선 하나 · 지금과 4주 전 구슬 · 아래 네 숫자를 더하면 선 끝의 숫자", len(P) == 4 and sum(P) == top == round(g["g"]) and pg.locator("#rbody .gwc .jb, #rbody .gwc .pt0").count() >= 2 and "4주 전" in J("$('#rbody .gwc').textContent"), [P, top, g["g"]])
+    c(pg, "#rbody .gwb", 450)
+    Q = num("#shc .gwi .v>b"); dl = [x.replace("−", "-").replace("그대로", "0") for x in pg.locator("#shc .gwi .v small").all_inner_texts()]
+    hv = re.search(r"((?:4주 전|8주 전|처음)보다) ([+−]?\d+)\.", t(pg, "#shc .glh p"))
+    ok("창: 네 줄의 숫자를 더하면 합계 · 줄마다 붙은 차이를 더하면 한마디의 차이 · 언제와 비교했는지도 같음", Q == P and hv is not None and sum(int(x) for x in dl) == int(hv[2].replace("−", "-")) and t(pg, "#shc .gwh") == hv[1], [Q, dl, t(pg, "#shc .gwh"), t(pg, "#shc .glh p")])
+    ok("창: 줄마다 까닭(실력은 처음과 비교 · 한 주 시간과 날 · 평가와 할 일)", "같은 심박으로 8% 더 멀리" in t(pg, "#shc .gwi:nth-child(1)") and "한 주에" in t(pg, "#shc .gwi:nth-child(2)") and "일쯤 운동했어요" in t(pg, "#shc .gwi:nth-child(3)") and "달력 탭에서 고른 평가 평균 +1.5 · 끝낸 할 일 2개" in t(pg, "#shc .gwi:nth-child(4)"), t(pg, "#shc .gwl"))
+    r = J("(()=>{const r=$('#gwt svg').getBoundingClientRect();return [r.left,r.top,r.width,r.height]})()")
+    pg.mouse.move(r[0] + 6, r[1] + 60); pg.mouse.down(); a = t(pg, "#gwr"); pg.mouse.move(r[0] + r[2] * .5, r[1] + 60); m = t(pg, "#gwr"); pg.mouse.move(r[0] + r[2] - 2, r[1] + 60); z = t(pg, "#gwr"); pg.mouse.up()
+    rd = lambda s: [int(x.replace("−", "-")) for x in re.findall(r"(?<=\s)[−]?\d+(?=\s|$|\n)", s.replace("\n", " ").replace(" · ", " "))]
+    fd = f"{first.month}월 {first.day}일"
+    ok("선을 짚으면 그날의 높이와 네 가지를 읽어 줌(왼쪽 끝은 첫날, 오른쪽 끝은 오늘) · 더하면 맞음", a.startswith(fd) and z.startswith("오늘 ") and a != m != z and all(len(rd(x)) == 5 and rd(x)[0] == sum(rd(x)[1:]) for x in (a, m, z)), [a, m, z])
+    c(pg, '#shc [data-open="ws"]', 400)
+    ok("창 맨 아래 줄 → 운동 통계", "운동 통계" in t(pg, "#shh h1"))
+    J("closeSheet(true)"); pg.wait_for_timeout(250)
+    # 6. 오늘 화면의 한 줄
+    tab(pg, "today")
+    ok("오늘: 날짜 아래에 '성장 n · 한마디' · 운동 탭과 같은 숫자", re.sub(r"\s+", " ", t(pg, "#tsys")).startswith(f"성장 {top} · ") and "일정" not in t(pg, "#tsys"), t(pg, "#tsys"))
+    c(pg, "#tsys .gwq", 400); ok("그 줄을 누르면 성장 창", t(pg, "#shh h1") == "성장"); J("closeSheet(true)"); pg.wait_for_timeout(250)
+    # 7. 처음 몇 주
+    F = [(day(n), 4, 30, 135, 2) for n in (12, 9, 6, 3, 1)]
+    boot(pg, noon, cstore(F, extra={"mhr": 196, "rhr": 60})); tab(pg, "rec")
+    v = t(pg, "#rbody .gwb")
+    ok("13일째: 이제 시작이에요 · 칭찬하지 않음 · 4주 전 표시 없음", "이제 시작이에요" in v and "13일째예요" in v and "4주 전" not in J("$('#rbody .gwc').textContent") and "s-n" in (pg.get_attribute("#rbody .gwb .glh", "class") or ""), v)
+    c(pg, "#rbody .gwb", 450)
+    ok("두 주가 안 되면 '한 주에 며칠'로 부풀리지 않고 지금까지 한 만큼만 · 달라진 만큼도 안 적음", "지금까지 2시간 30분쯤 운동했어요" in t(pg, "#shc .gwl") and "지금까지 5일 운동했어요" in t(pg, "#shc .gwl") and "한 주에" not in t(pg, "#shc .gwl") and pg.locator("#shc .gwi .v small, #shc .gwh").count() == 0, t(pg, "#shc .gwl"))
+    ok("목표가 없으면 목표 평가 줄이 하는 법을 알려 줌", "목표를 정하면 달력 탭에서 날마다 평가할 수 있어요" in t(pg, "#shc .gwi:nth-child(4)"), t(pg, "#shc .gwi:nth-child(4)"))
+    J("closeSheet(true)"); J("pushTp('run')"); pg.wait_for_timeout(350)
+    ok("종목 화면: 3주가 안 되면 실력의 선이 없음", pg.locator("#tpb .gwo, #tpb .gwn0").count() == 0)
+    X = [(day(n), 4, 30, 135, 2) for n in (25, 20, 8, 3)]
+    boot(pg, noon, cstore(X, extra={"mhr": 196, "rhr": 60})); J("pushTp('run')"); pg.wait_for_timeout(350)
+    ok("종목 화면: 3주가 넘었는데 모자라면 몇 번 더인지", "편하게 달린 기록이 2번 더 쌓이면 실력의 선이 시작돼요" in t(pg, "#tpb .gl"), t(pg, "#tpb .gl"))
+    Z = cstore([]); Z["ev"] = S["ev"]; Z["rate"] = {day(n): {"g": -2} for n in range(40, 0, -1)}
+    boot(pg, noon, Z); tab(pg, "rec"); v = J("(()=>{const R=growth(),s=$('#rbody .gwc'),b=s.getBBox(),y=[...s.querySelectorAll('path')][0].getAttribute('d').match(/ ([\\d.]+)H/)[1];return [R.g[R.N-1],$('#rbody .gwn').textContent,+y,s.viewBox.baseVal.height]})()")
+    ok("목표에서 멀어지기만 하면 0 아래로 내려감 · 빼기 기호 · 바닥선이 올라와 선이 안 잘림", -8.5 < v[0] < -7 and v[1] == "−8" and v[2] < v[3] - 40 and "조금 내려왔어요" in t(pg, "#rbody .gwb") and "목표 평가가 낮아졌어요" in t(pg, "#rbody .gwb"), [v, t(pg, "#rbody .gwb")])
+    # 8. 종목의 실력 선: 야외와 트레드밀은 따로 · 맨몸은 횟수로
+    U2 = cstore([], extra={"mhr": 196, "rhr": 60})
+    U2["xl"]["run"] = [{"id": f"o{k}", "d": day(n), "v": {"km": km, "min": 30, "hr": 135}, "at": str(k), **({"pl": "t"} if pl else {})} for k, (n, km, pl) in enumerate([(n, 4 if n > 40 else 4.2, 0) for n in range(75, 0, -5)] + [(n, 4.4 if n > 40 else 5, 1) for n in range(73, 0, -9)])]
+    U2["xl"]["run"].sort(key=lambda e: e["d"])
+    U2["tp"].append({"id": "pu", "k": "pu", "n": "팔굽혀펴기", "c": 3, "m": ["reps", "sets", "tr"]})
+    U2["xl"]["pu"] = [{"id": f"p{n}", "d": day(n), "s": [{"r": 10 if n > 40 else 14}], "v": {"sets": 1, "reps": 10 if n > 40 else 14, "tr": 10 if n > 40 else 14}, "at": "1"} for n in range(75, 0, -5)]
+    boot(pg, noon, U2); J("pushTp('run')"); pg.wait_for_timeout(350)
+    a = t(pg, "#tpb .gwo"); c(pg, '#tpb [data-rpl="t"]', 300); b = t(pg, "#tpb .gwo"); c(pg, '#tpb [data-rpl="o"]', 300); d = t(pg, "#tpb .gwo")
+    ok("러닝: 야외와 트레드밀의 선은 따로 · 고른 장소를 따라감", "같은 심박으로 5% 더 멀리 가요" in a and "야외" in a + d and "14% 더 멀리 가요" in b and "트레드밀" in b and "5% 더 멀리 가요" in d, [a, b, d])
+    J("pushTp('pu')"); pg.wait_for_timeout(350)
+    ok("맨몸: 한 세트 10회에서 14회로 · 선 끝에 14회", "한 세트 10회에서 14회로 늘었어요" in t(pg, "#tpb .gwo") and J("$('#tpb .gwn').textContent") == "14회", t(pg, "#tpb .gwo"))
+    # 9. 달력의 점: 종목마다 하나 · 여러 번 해도 하나 · 다섯까지
+    M = cstore([(day(1), 5, 30, 140, 2), (day(1), 3, 20, 140, 2), (day(2), 5, 30, 140, 2)])
+    for k in range(6): M["tp"].append({"id": f"z{k}", "n": f"종목{k}", "c": k % 6 + 1, "m": ["min"]}); M["xl"][f"z{k}"] = [{"id": f"m{k}", "d": day(3), "v": {"min": 10}, "at": str(k)}]
+    boot(pg, noon, M); tab(pg, "cal"); c(pg, '[data-calv="m"]', 600)
+    ok("달력: 같은 종목은 두 번 해도 점 하나 · 여섯 가지를 해도 다섯까지 · 안 한 날은 0", [wdots(pg, day(k)) for k in (1, 2, 3, 5)] == [1, 1, 5, 0], [wdots(pg, day(k)) for k in (1, 2, 3, 5)])
+    y = J("['%s','%s'].map(d=>{const c=document.querySelector('#calg [data-cday=\"'+d+'\"]'),n=c.querySelector('.dn').getBoundingClientRect(),w=c.querySelector('.wdt').getBoundingClientRect(),r=c.getBoundingClientRect();return [w.top>=n.bottom-1,w.left>=r.left-1&&w.right<=r.right+1]})" % (day(3), day(1)))
+    ok("점은 날짜 바로 아래 · 칸을 안 벗어남", all(all(x) for x in y), y)
+    # 10. 움직임은 열 때 한 번 · 좁은 화면 · 오래 쌓인 기록의 빠르기
+    boot(pg, noon, S); J("go('rec')"); pg.wait_for_timeout(40)
+    a = J("$('#rbody .gwc').classList.contains('rise')"); pg.wait_for_timeout(1200); J("render()"); pg.wait_for_timeout(40)
+    ok("운동 탭을 열면 선이 한 번 그려지고, 매분 다시 그릴 때는 가만히", a is True and J("$('#rbody .gwc').classList.contains('rise')") is False)
+    for w in (375, 320):
+        pg.set_viewport_size({"width": w, "height": 700}); out = []
+        for js, q in (("SUB=null;go('rec')", "#rbody .gwb"), ("openSheet('grow')", "#shc"), ("closeSheet(true);go('today')", "#tsys"), ("pushTp('run')", "#tpb .gl")):
+            J(js); pg.wait_for_timeout(350); out.append([over(pg), J("q=>{const e=document.querySelector(q);return e.scrollWidth-e.clientWidth}", q)])
+        ok(f"{w} 폭: 성장 카드 · 창 · 오늘의 한 줄 · 종목 화면이 넘치지 않음", all(a <= 0 and b <= 0 for a, b in out), out)
+        J("popTp()")
+    pg.set_viewport_size({"width": 402, "height": 874})
+    ms = J("""()=>{const L=[];for(let i=1100;i>0;i--)L.push({id:'q'+i,d:addD(TODAY,-i),v:{km:5+i%3*.1,min:30,hr:140},at:''+i});commit(s=>{s.xl.run=L});GC={k:null};const t=performance.now();growth();return [performance.now()-t,growth().N]}""")
+    ok("3년 치를 날마다 남겨도 셈이 0.12초 안", ms[1] == 1101 and ms[0] < 120, ms)
+    J("()=>commit(s=>{s.xl={run:[]};s.rate={};s.ck=[]})")
+    J("SUB=null;go('rec')"); pg.wait_for_timeout(200); a = pg.locator("#rbody .gwe").count(); J("go('today')"); pg.wait_for_timeout(200)
+    ok("기록을 모두 지우면 성장도 바로 사라짐(운동 탭은 안내로, 오늘은 예전 글로)", J("growth()") is None and a == 1 and pg.locator("#tsys .gwq").count() == 0)
+
+
 def main():
     names = sys.argv[1].split(",") if len(sys.argv) > 1 and sys.argv[1] != "all" else None
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "-d", str(APP)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -4068,7 +4238,7 @@ def main():
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path=CHROME)
-            for name, fn in [("처음", onboard), ("오늘", today), ("하루 틀", frame), ("큰 그림·일정", cal), ("큰 그림·그날", big), ("기록", rec), ("러닝", runs), ("챙김", chk), ("수업", learn), ("브리핑", briefsec), ("한눈에", glancesec), ("흉내 고침", lifefix), ("해설", talksec), ("점검 9.0.1", fix901), ("달력 탭", caltab), ("운동 중", livesec), ("운동 탭 10.1", tab101), ("코치 한 줄", coach101), ("빠르게 달린 날", run1012), ("같은 것끼리", cmp102), ("맑은 유리", glass105), ("고정된 바탕", bg106), ("주차", wk107), ("기간 띠", span108), ("번쩍임", fx109), ("오늘 시계", clk1011), ("여는 화면", spl1012), ("체감 보정", hr1013), ("여는 화면 움직임", spl1013), ("산 움직임", mtn1013), ("쌓이는 하늘", sky1014), ("차오르기", rise1014), ("따라다니는 위치 바", hold1015), ("빠르기 11.1", fast1110), ("움직이는 우주", live1120), ("유리 방울", drop1100), ("배경 네 장", bg1100), ("읽히는 글자", read1015), ("달력 글자", chip1014), ("트랙 · 탭 막대", trk1014), ("오늘 계획", plan10), ("세트", sets), ("지우기", deletes), ("8.7", fix87), ("띠", sbar), ("유리", glass), ("확대", zoomfix), ("날씨·하늘", wxsec), ("설정", settings), ("화면", layout), ("숨은 별", egg1130), ("시계 친구", pet1140), ("친구의 몸", pet1150), ("점잖게 걷기", pet1161), ("장면과 장난", pet1170), ("몸의 물리와 탐험", pet1180), ("시계 안의 고양이", cat1200), ("밤의 고양이", night1201), ("들렀다 가는 손님", visit1210), ("평가 얼굴", face1160)]:
+            for name, fn in [("처음", onboard), ("오늘", today), ("하루 틀", frame), ("큰 그림·일정", cal), ("큰 그림·그날", big), ("기록", rec), ("러닝", runs), ("챙김", chk), ("수업", learn), ("브리핑", briefsec), ("한눈에", glancesec), ("흉내 고침", lifefix), ("해설", talksec), ("점검 9.0.1", fix901), ("달력 탭", caltab), ("운동 중", livesec), ("운동 탭 10.1", tab101), ("코치 한 줄", coach101), ("빠르게 달린 날", run1012), ("같은 것끼리", cmp102), ("맑은 유리", glass105), ("고정된 바탕", bg106), ("주차", wk107), ("기간 띠", span108), ("번쩍임", fx109), ("오늘 시계", clk1011), ("여는 화면", spl1012), ("체감 보정", hr1013), ("여는 화면 움직임", spl1013), ("산 움직임", mtn1013), ("쌓이는 하늘", sky1014), ("차오르기", rise1014), ("따라다니는 위치 바", hold1015), ("빠르기 11.1", fast1110), ("움직이는 우주", live1120), ("유리 방울", drop1100), ("배경 네 장", bg1100), ("읽히는 글자", read1015), ("달력 글자", chip1014), ("트랙 · 탭 막대", trk1014), ("오늘 계획", plan10), ("세트", sets), ("지우기", deletes), ("8.7", fix87), ("띠", sbar), ("유리", glass), ("확대", zoomfix), ("날씨·하늘", wxsec), ("설정", settings), ("화면", layout), ("숨은 별", egg1130), ("시계 친구", pet1140), ("친구의 몸", pet1150), ("점잖게 걷기", pet1161), ("장면과 장난", pet1170), ("몸의 물리와 탐험", pet1180), ("시계 안의 고양이", cat1200), ("밤의 고양이", night1201), ("들렀다 가는 손님", visit1210), ("평가 얼굴", face1160), ("성장", grow1220)]:
                 if names and name not in names and fn.__name__ not in names:
                     continue
                 ctx = b.new_context(viewport={"width": 402, "height": 874}, timezone_id="Asia/Seoul", locale="ko-KR", accept_downloads=True, service_workers="block")

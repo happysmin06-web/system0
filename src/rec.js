@@ -40,7 +40,7 @@ function wkRow(x){return '<button class="xrow" data-open="xr:'+esc(x.p.id)+'|'+e
 const SLID='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>';
 const PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
-/* ── 운동 탭: 코치 한 줄 · 이번 주 · 자주 하는 종목(최근 4주에 한 것, 큰 칸) · 나머지는 접어 두고 범주마다 선으로 나눈다 ── */
+/* ── 운동 탭: 성장 그래프(12.2, 그 전엔 이번 주 한 줄. 이번 주는 성장 창의 운동 통계 줄에) · 자주 하는 종목(최근 4주에 한 것, 큰 칸) · 나머지는 접어 두고 범주마다 선으로 나눈다 ── */
 /* 코치 한 줄: 지금 상황에 맞춰 하나 고른다. 오늘 했는지 · 며칠째인지 · 며칠 쉬었는지 · 오늘 운동 루틴 시각 · 잘 시간.
    다듬은 해요체로 짧게. 영어 격언을 옮긴 짜임('A가 아니라 B', '~가 ~를 만든다')은 쓰지 않는다.
    앞날을 점치거나 기록을 판정하지 않는다. 같은 상황이면 그날은 늘 같은 말 */
@@ -114,9 +114,6 @@ function renderRec(){const all=tpSorted(),g=GRPF?grpOf(GRPF):null;/* 코치는 �
   if(rest.length&&open)h+=tpList(rest);
   if(open||!rest.length)h+='<div class="tfoot"><button class="lk" data-open="cat">+ 종목 담기</button>'+(S.grp.length?'':'<button class="lk" data-open="grp:new">+ 묶음 만들기</button>')+'</div>'}
  $('#rbody').innerHTML=h+'</div>'}
-/* 이번 주: 얇은 한 줄. 누르면 운동 통계 */
-function weekLine(){const w=wkStart(TODAY),A=wkAgg(w,addD(w,6)),ds=[0,1,2,3,4,5,6].map(i=>addD(w,i)),cn=ds.map(s=>Object.values(A.day[s]||{}).reduce((a,b)=>a+b,0)),mx=Math.max(2,...cn);
- return '<button class="wkl" data-open="ws" aria-label="운동 통계"><span class="m"><small>이번 주</small><b>'+(A.days.size?A.days.size+'일 운동'+(A.min?' · '+fmtMin(A.min):''):'아직 없어요')+'</b></span><span class="mini" aria-hidden="true">'+ds.map((s,i)=>'<i class="'+(s===TODAY?'on':'')+(s>TODAY?' f':'')+'" style="height:'+(cn[i]?Math.max(18,cn[i]/mx*100):0).toFixed(1)+'%;'+(cn[i]?'background:var(--acc)':'')+'"></i>').join('')+'</span>'+CHEV+'</button>'}
 /* ── 종목 화면: 꽉 찬 화면으로 밀려 들어온다. 왼쪽 가장자리를 밀거나 '운동'을 누르면 돌아간다 ── */
 function renderTp(){const p=tpOf(SUB);if(!p)return;const run=isRun(p);
  $('#tpact').innerHTML='<button class="ib" data-open="xr:'+esc(p.id)+'|new" aria-label="기록 남기기">'+PLUS+'</button>'+(run?'<button class="ib" data-open="cs" aria-label="심박 설정">'+SLID+'</button>':'');

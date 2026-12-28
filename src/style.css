@@ -385,10 +385,6 @@ button.bc{min-height:44px}
 .tile b small{font-size:12px;font-weight:500;color:var(--sub);margin-left:3px}
 .tile em{font-style:normal;font-size:12px;font-weight:600}
 .shb>.tiles .tile em{color:var(--sub);font-weight:500}
-.wkl{display:flex;align-items:baseline;gap:8px;font-size:15px;margin-top:-4px}
-.wkl b{font-weight:700;flex:none}
-.wkl span{color:var(--ink)}
-.wkl+.cmp{margin-top:-12px}
 .ins{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .ins li{position:relative;padding:10px 12px 10px 30px;background:var(--well);border-radius:12px;font-size:14px;line-height:1.45;color:var(--ink)}
 .ins li::before{content:"";position:absolute;left:12px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--sub)}
@@ -532,7 +528,7 @@ svg.tpc text.cv{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-li
 main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .imp li,#tpb .ins li,#tpb .way,#tpb>.tiles .tile{box-shadow:var(--hi),var(--sh1)}
 main .empty{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sep)}
 main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,var(--sep));background:color-mix(in srgb,var(--acc) 5%,transparent)}
-.thc:active,.ddc:active,.adc:active,.tpt:active,.wkl:active{transform:translateY(1px) scale(.985);box-shadow:var(--hi),var(--shp)}
+.thc:active,.ddc:active,.adc:active,.tpt:active{transform:translateY(1px) scale(.985);box-shadow:var(--hi),var(--shp)}
 .btn:active{transform:translateY(1px) scale(.98);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 1px rgba(0,0,0,.25)}
 .btn.ghost:active,.btn.warn:active{box-shadow:var(--inset)}
 .chips button.on{box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 12px -8px rgba(0,0,0,.5)}
@@ -594,7 +590,7 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 #tpb .lastc .tile{background:var(--well);box-shadow:var(--inset)}
 #tpb .imp li,#tpb .ins li{background:var(--gc);border-radius:14px}
 #tpb .sub2{font-size:17px;font-weight:700;margin:8px 4px -4px}
-#tpb .wkl,#tpb .cmp,#tpb>.fine{padding:0 4px}
+#tpb .cmp,#tpb>.fine{padding:0 4px}
 #tpb .chart{padding:12px 14px 10px}
 #tpb .row2{padding:0 0 0 4px;margin-top:6px}
 #tpb .row2 .sub2{margin:0}
@@ -1230,13 +1226,6 @@ html.lvo body{overflow:hidden}
 
 /* ───── 10.1 운동 탭: 코치 한 줄 · 이번 주 한 줄 · 자주 하는 종목 · 접어 둔 종목(범주마다 선) ───── */
 .mot{margin:2px 4px 0;font-size:16px;line-height:1.45;color:var(--sub);word-break:keep-all;text-wrap:balance}
-.wkl{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:10px 14px;border-radius:16px;background:var(--well);text-align:left;min-height:52px;transition:transform .12s ease}
-.wkl .m{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
-.wkl small{font-size:13px;color:var(--sub);flex:none}
-.wkl b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wkl .mini{display:flex;align-items:flex-end;gap:3px;height:22px;width:60px;flex:none;border-bottom:1.5px solid var(--trk)}
-.wkl .mini i{flex:1;border-radius:2px 2px 0 0}
-.wkl .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sech .btn.sm{display:inline-flex;align-items:center;gap:6px;flex:none}
 .sech .btn svg{width:15px;height:15px;fill:currentColor}
 .tpt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-width:0;min-height:124px;padding:14px;border-radius:22px;background:var(--gc);text-align:left;transition:transform .12s ease,box-shadow .12s ease}
@@ -1286,7 +1275,7 @@ html.lvo body{overflow:hidden}
  --hair:rgba(255,255,255,.1)}
 :root:not([data-theme="dark"]){--bg:#F7F5FF}
 /* 카드: 바탕이 비치는 면 */
-main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .imp li,#tpb .ins li,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.wkl,.lvr{background:var(--gl);box-shadow:var(--rim),var(--sh1)}
+main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .imp li,#tpb .ins li,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.lvr{background:var(--gl);box-shadow:var(--rim),var(--sh1)}
 .ddc{box-shadow:inset 3px 0 0 var(--dc,transparent),var(--rim),var(--sh1)}
 /* 창 안 카드: 창 바탕 위라 옅은 보랏빛 우물 */
 #shc .ql,#shc .ccard,#shc .chart{background:var(--gl2);box-shadow:inset 0 0 0 .5px var(--hair)}
@@ -1340,7 +1329,7 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 .tpr>*{position:relative}
 .tpr .tsc{inset:0 34px 0 auto;width:140px;opacity:.3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
 :root[data-theme="dark"] .tpr .tsc{opacity:.34}
-@media (prefers-reduced-transparency:reduce){.tsc{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.wkl,.ddc{background:var(--card)}}
+@media (prefers-reduced-transparency:reduce){.tsc{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.ddc{background:var(--card)}}
 
 /* ───── 10.6 고정된 바탕 위를 지나가는 유리 ─────
    바탕(#bgx)은 화면에 붙어 있고, 카드는 그 위를 흐린 유리로 지나간다. 지나갈 때 카드 속 빛이 바뀐다 */
@@ -1361,7 +1350,7 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 #bgx .t{opacity:.45}#bgx .s{stroke-width:2.2}#bgx .f{fill:currentColor;fill-opacity:.14;stroke:none}#bgx .g{fill:currentColor;fill-opacity:.55;stroke:none}
 #bgx .d{stroke-dasharray:4 7}#bgx .o{stroke-width:6;stroke-dasharray:0 11}#bgx .w{stroke-width:7;opacity:.5}#bgx .f2{stroke-dasharray:3 3.6}
 /* 카드: 바탕을 흐리게 비추는 유리. 카드 안의 카드는 흐림 없이 옅은 면만(겹 흐림은 무겁다) */
-main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.wkl,.lvr{
+main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.lvr{
  -webkit-backdrop-filter:blur(12px) saturate(1.8);backdrop-filter:blur(12px) saturate(1.8)}
 :root{--gl:rgba(255,255,255,.45)}
 :root[data-theme="dark"]{--gl:rgba(255,255,255,.06)}
@@ -1389,7 +1378,7 @@ svg.tpc .ctg rect{fill:var(--fill);stroke:var(--sub);stroke-width:.6;stroke-opac
 svg.tpc .ctg text{font-size:11px;font-weight:600;fill:var(--sub)}
 .tile em.eq{color:var(--sub);font-style:normal}
 svg.tpc text.cx2{font-size:11px;opacity:.75}
-@media (prefers-reduced-transparency:reduce){#bgx{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.wkl,.ddc,#tpb .lastc,#tpb .chart{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
+@media (prefers-reduced-transparency:reduce){#bgx{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.ddc,#tpb .lastc,#tpb .chart{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
 
 /* ───── 10.10 오르다 빛: 앱 아이콘의 말투를 앱 전체로 ─────
    밤: 아이콘과 같은 남보라 밤하늘을 조금 더 밝게. 위 왼쪽 보라 · 위 오른쪽 분홍 · 아래 민트(산) 빛
@@ -1605,10 +1594,10 @@ html[data-lv] #bgx .wall{opacity:0}html[data-lv] #bgx .uv{transition-duration:.5
 /* 배경 위에 바로 놓인 글: 옅은 그늘로 띄운다 */
 :root[data-bg][data-theme="dark"] #app,:root[data-bg][data-theme="dark"] #live{text-shadow:0 1px 2.5px rgba(0,0,0,.62),0 0 10px rgba(0,0,0,.42)}
 /* 유리 위의 글은 뒤가 이미 어두우니 그늘 하나면 된다(번진 그늘은 글자마다 다시 셈해야 해서, 넘길 때 새로 나타나는 줄이 늦어진다) */
-:root[data-bg][data-theme="dark"] main :is(.ql,.thc,.nowc,.rtc,.adc,.calg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,.gl,.talk,.ddc,.wkl,.lastc,.goalc,.chart,.tbl,.way,.tile,.imp,.ins,.stc,.brf,.cstr,.seg,.wxc,.tevb,.btn),:root[data-bg][data-theme="dark"] #live :is(.lvin,.lvs,.lvnx,.lvsum,.seg){text-shadow:0 1px 1.5px rgba(0,0,0,.5)}
+:root[data-bg][data-theme="dark"] main :is(.ql,.thc,.nowc,.rtc,.adc,.calg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,.gl,.talk,.ddc,.lastc,.goalc,.chart,.tbl,.way,.tile,.imp,.ins,.stc,.brf,.cstr,.seg,.wxc,.tevb,.btn),:root[data-bg][data-theme="dark"] #live :is(.lvin,.lvs,.lvnx,.lvsum,.seg){text-shadow:0 1px 1.5px rgba(0,0,0,.5)}
 :root[data-bg] .btn:not(.ghost):not(.warn),:root[data-bg] .on,:root[data-bg] .tag.inv,:root[data-bg] .cdy .dn{text-shadow:none}
 /* 유리 카드 */
-main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.wkl,.lvr,.sky .nowc,.wxc,.tevb{background:var(--gl);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--rim),var(--sh1)}
+main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.lvr,.sky .nowc,.wxc,.tevb{background:var(--gl);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--rim),var(--sh1)}
 .ddc{box-shadow:inset 3px 0 0 var(--dc,transparent),var(--rim),var(--sh1)}
 :root[data-bg][data-theme="dark"] .tpt{background:radial-gradient(95% 105% at 100% 100%,color-mix(in srgb,var(--ic,var(--acc)) 24%,transparent),transparent 72%),var(--gl)}
 /* 배경 위에 바로 놓인 나머지 칸(브리핑 · 수업 머리 · 운동하면서 적기 · 숫자 칸 …)도 같은 유리 */
@@ -1761,7 +1750,7 @@ svg.tpc text.co,svg.tpc text.cv{stroke:var(--halo)}
 .gb>i,.gb>b,.zbar i,.sgbar i,.pqbar i,.lvr .lrb i,.stepd i.on{background-image:linear-gradient(rgba(255,255,255,0) 14%,rgba(255,255,255,.80) 22%,rgba(255,255,255,.80) 30%,rgba(255,255,255,0) 42%),linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,0) 50%,rgba(255,255,255,.42)),linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,0) 26%)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.26)}
 .gb>i,.gb>b,.pqbar i,.lvr .lrb i{background-image:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.10) 46%,rgba(255,255,255,.34))!important}
 :root[data-theme="dark"] :is(.sgbar,.zbar){--z0:#7F78F6;--z1:#94A3B8;--z2:#4C8DFF;--z3:#2FBF66;--z4:#FF8640;--z5:#FF5D62}
-.wkl .mini i,.thc .mini i{background-image:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.72) 26%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.3) 88%);border-radius:3px 3px 0 0}
+.thc .mini i{background-image:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.72) 26%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.3) 88%);border-radius:3px 3px 0 0}
 .cbar,.qr .evb{background-image:var(--jgv)!important}
 /* 굵은 막대: 쇠기둥처럼 보이지 않게, 왼쪽에 가는 반짝임 한 줄 · 아래쪽에 고인 속빛 */
 .bc .bk i{background-image:radial-gradient(1.7px 43% at 6.4px 47%,rgba(255,255,255,.92) 55%,rgba(255,255,255,0)),linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.22) 34%,rgba(255,255,255,0) 60%),radial-gradient(130% 70% at 78% 104%,rgba(255,255,255,.52),rgba(255,255,255,0) 72%),linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 86%,rgba(0,0,0,.14))!important;box-shadow:inset 0 1.2px .8px -.3px rgba(255,255,255,.8),inset 0 0 0 .5px rgba(255,255,255,.3);opacity:.94}
@@ -1907,7 +1896,7 @@ body.kb #shc{padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(
 :root[data-theme="dark"] .xodd .pb:not(.g){background:color-mix(in srgb,var(--acct) 14%,rgba(10,12,30,.62))}
 /* 배경의 밝은 지평선이나 노을 띠 위로 지나가도 작은 글자가 읽히게 */
 :root[data-bg][data-theme="dark"] main :is(.brf .lh2 span,.brw em,.tfoot .lk){text-shadow:0 0 2px rgba(10,7,22,.95),0 0 5px rgba(10,7,22,.92),0 0 11px rgba(10,7,22,.85)}
-:root[data-bg="dusk"][data-theme="dark"] main .brw em{text-shadow:0 0 1px #0A0716,0 0 3px #0A0716,0 0 5px #0A0716,0 0 8px rgba(10,7,22,.95),0 0 14px rgba(10,7,22,.9)}:root[data-bg="dusk"][data-theme="dark"] main .brw em.dn2{color:color-mix(in srgb,var(--sigt) 58%,#fff)}
+:root[data-bg="dusk"][data-theme="dark"] main .brw em{text-shadow:0 0 1px #0A0716,0 0 3px #0A0716,0 0 5px #0A0716,0 0 8px rgba(10,7,22,.95),0 0 14px rgba(10,7,22,.9)}:root[data-bg="dusk"][data-theme="dark"] main .brw em.dn2{color:color-mix(in srgb,var(--sigt) 42%,#fff)}
 /* 해설 카드의 친구 */
 .ttoast .pav{margin:-3px -2px -3px -6px}
 .tile[data-ask]{text-align:left}
@@ -1915,7 +1904,7 @@ body.kb #shc{padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(
 html.petn body{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}html.petn.lbon body{padding-bottom:calc(182px + env(safe-area-inset-bottom,0px))}
 html.petn #toasts{bottom:calc(134px + var(--pn,0px) + env(safe-area-inset-bottom,0px))}html.petn.lbon #toasts{bottom:calc(196px + var(--pn,0px) + env(safe-area-inset-bottom,0px))}
 /* 성장(12.2): 선 하나와 네 가지. 운동 탭 맨 위 카드와 성장 창 */
-.gwb,.gwe{width:100%;margin-top:16px;text-align:left;gap:10px}
+.gwb{width:100%;margin-top:16px;text-align:left;gap:10px}
 .gwb{transition:transform .12s ease}.gwb:active{transform:translateY(1px) scale(.985)}
 .gwb .glh small{display:flex;align-items:center;justify-content:space-between}
 .gwb .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1930,7 +1919,7 @@ svg.tpc text.gwn{font-size:17px;font-weight:800;letter-spacing:-.4px}
 .gws{gap:14px}
 #gwt{touch-action:pan-y}
 .gwr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:13.5px;min-height:20px;font-variant-numeric:tabular-nums}.gwr b{font-size:15px;font-weight:700}.gwr span{color:var(--sub)}
-.gwl{display:flex;flex-direction:column}
+.gwh{margin:2px 0 -14px;text-align:right;font-size:12.5px;color:var(--sub)}.gwl{display:flex;flex-direction:column}
 .gwi{display:grid;grid-template-columns:minmax(0,1fr) 78px 74px;align-items:center;gap:0 10px;padding:11px 0;border-top:.5px solid var(--sep)}
 .gwi>b{font-size:16px;font-weight:700}.gwi>p{grid-column:1/-1;font-size:13.5px;line-height:1.45;color:var(--sub);word-break:keep-all}
 .gwi .v{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;font-variant-numeric:tabular-nums}.gwi .v b{font-size:20px;font-weight:800;letter-spacing:-.4px}.gwi .v small{font-size:12.5px;color:var(--sub);min-width:32px;text-align:right}

@@ -12,7 +12,7 @@ C.NOTXT = "*,*::before,*::after,*::placeholder{color:transparent!important;-webk
 TH = [a for a in ARG if a in ("space", "aurora", "dusk", "cloud")] or ["space", "aurora", "dusk", "cloud"]
 QUICK = "quick" in ARG
 SCR = [("오늘", "TAB='today';SUB=null;closeSheet(true);render()"), ("달력 월", "TAB='cal';CALV='m';render()"), ("달력 목록", "CALV='l';render()"), ("달력 년", "CALV='y';render()"), ("운동", "CALV='m';TAB='rec';SUB=null;RECMORE=true;render()"), ("러닝", "pushTp('run');DETX=true;render()"), ("러닝 수업", "RTAB='l';render()"), ("레그프레스", "RTAB='s';popTp();pushTp('legp');DETX=true;render()")]
-SHE = ["set", "ws", "xr:run|new", "xr:legp|new", "eve:new|2026-12-20", "cs", "help", "ls:a1", "find", "cat", "ck:new", "day", "tpe:run", "add:e|2026-12-16"]
+SHE = ["set", "grow", "ws", "xr:run|new", "xr:legp|new", "eve:new|2026-12-20", "cs", "help", "ls:a1", "find", "cat", "ck:new", "day", "tpe:run", "add:e|2026-12-16"]
 if QUICK: SHE = SHE[:4]
 def main():
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "-d", str(APP)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.8)

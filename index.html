@@ -426,10 +426,6 @@ button.bc{min-height:44px}
 .tile b small{font-size:12px;font-weight:500;color:var(--sub);margin-left:3px}
 .tile em{font-style:normal;font-size:12px;font-weight:600}
 .shb>.tiles .tile em{color:var(--sub);font-weight:500}
-.wkl{display:flex;align-items:baseline;gap:8px;font-size:15px;margin-top:-4px}
-.wkl b{font-weight:700;flex:none}
-.wkl span{color:var(--ink)}
-.wkl+.cmp{margin-top:-12px}
 .ins{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .ins li{position:relative;padding:10px 12px 10px 30px;background:var(--well);border-radius:12px;font-size:14px;line-height:1.45;color:var(--ink)}
 .ins li::before{content:"";position:absolute;left:12px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--sub)}
@@ -573,7 +569,7 @@ svg.tpc text.cv{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-li
 main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .imp li,#tpb .ins li,#tpb .way,#tpb>.tiles .tile{box-shadow:var(--hi),var(--sh1)}
 main .empty{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sep)}
 main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,var(--sep));background:color-mix(in srgb,var(--acc) 5%,transparent)}
-.thc:active,.ddc:active,.adc:active,.tpt:active,.wkl:active{transform:translateY(1px) scale(.985);box-shadow:var(--hi),var(--shp)}
+.thc:active,.ddc:active,.adc:active,.tpt:active{transform:translateY(1px) scale(.985);box-shadow:var(--hi),var(--shp)}
 .btn:active{transform:translateY(1px) scale(.98);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 1px rgba(0,0,0,.25)}
 .btn.ghost:active,.btn.warn:active{box-shadow:var(--inset)}
 .chips button.on{box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 12px -8px rgba(0,0,0,.5)}
@@ -635,7 +631,7 @@ main .empty.add2{box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--acc
 #tpb .lastc .tile{background:var(--well);box-shadow:var(--inset)}
 #tpb .imp li,#tpb .ins li{background:var(--gc);border-radius:14px}
 #tpb .sub2{font-size:17px;font-weight:700;margin:8px 4px -4px}
-#tpb .wkl,#tpb .cmp,#tpb>.fine{padding:0 4px}
+#tpb .cmp,#tpb>.fine{padding:0 4px}
 #tpb .chart{padding:12px 14px 10px}
 #tpb .row2{padding:0 0 0 4px;margin-top:6px}
 #tpb .row2 .sub2{margin:0}
@@ -1271,13 +1267,6 @@ html.lvo body{overflow:hidden}
 
 /* ───── 10.1 운동 탭: 코치 한 줄 · 이번 주 한 줄 · 자주 하는 종목 · 접어 둔 종목(범주마다 선) ───── */
 .mot{margin:2px 4px 0;font-size:16px;line-height:1.45;color:var(--sub);word-break:keep-all;text-wrap:balance}
-.wkl{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:10px 14px;border-radius:16px;background:var(--well);text-align:left;min-height:52px;transition:transform .12s ease}
-.wkl .m{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
-.wkl small{font-size:13px;color:var(--sub);flex:none}
-.wkl b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wkl .mini{display:flex;align-items:flex-end;gap:3px;height:22px;width:60px;flex:none;border-bottom:1.5px solid var(--trk)}
-.wkl .mini i{flex:1;border-radius:2px 2px 0 0}
-.wkl .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sech .btn.sm{display:inline-flex;align-items:center;gap:6px;flex:none}
 .sech .btn svg{width:15px;height:15px;fill:currentColor}
 .tpt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-width:0;min-height:124px;padding:14px;border-radius:22px;background:var(--gc);text-align:left;transition:transform .12s ease,box-shadow .12s ease}
@@ -1327,7 +1316,7 @@ html.lvo body{overflow:hidden}
  --hair:rgba(255,255,255,.1)}
 :root:not([data-theme="dark"]){--bg:#F7F5FF}
 /* 카드: 바탕이 비치는 면 */
-main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .imp li,#tpb .ins li,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.wkl,.lvr{background:var(--gl);box-shadow:var(--rim),var(--sh1)}
+main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .imp li,#tpb .ins li,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.lvr{background:var(--gl);box-shadow:var(--rim),var(--sh1)}
 .ddc{box-shadow:inset 3px 0 0 var(--dc,transparent),var(--rim),var(--sh1)}
 /* 창 안 카드: 창 바탕 위라 옅은 보랏빛 우물 */
 #shc .ql,#shc .ccard,#shc .chart{background:var(--gl2);box-shadow:inset 0 0 0 .5px var(--hair)}
@@ -1381,7 +1370,7 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 .tpr>*{position:relative}
 .tpr .tsc{inset:0 34px 0 auto;width:140px;opacity:.3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
 :root[data-theme="dark"] .tpr .tsc{opacity:.34}
-@media (prefers-reduced-transparency:reduce){.tsc{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.wkl,.ddc{background:var(--card)}}
+@media (prefers-reduced-transparency:reduce){.tsc{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.ddc{background:var(--card)}}
 
 /* ───── 10.6 고정된 바탕 위를 지나가는 유리 ─────
    바탕(#bgx)은 화면에 붙어 있고, 카드는 그 위를 흐린 유리로 지나간다. 지나갈 때 카드 속 빛이 바뀐다 */
@@ -1402,7 +1391,7 @@ main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb 
 #bgx .t{opacity:.45}#bgx .s{stroke-width:2.2}#bgx .f{fill:currentColor;fill-opacity:.14;stroke:none}#bgx .g{fill:currentColor;fill-opacity:.55;stroke:none}
 #bgx .d{stroke-dasharray:4 7}#bgx .o{stroke-width:6;stroke-dasharray:0 11}#bgx .w{stroke-width:7;opacity:.5}#bgx .f2{stroke-dasharray:3 3.6}
 /* 카드: 바탕을 흐리게 비추는 유리. 카드 안의 카드는 흐림 없이 옅은 면만(겹 흐림은 무겁다) */
-main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.wkl,.lvr{
+main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.lvr{
  -webkit-backdrop-filter:blur(12px) saturate(1.8);backdrop-filter:blur(12px) saturate(1.8)}
 :root{--gl:rgba(255,255,255,.45)}
 :root[data-theme="dark"]{--gl:rgba(255,255,255,.06)}
@@ -1430,7 +1419,7 @@ svg.tpc .ctg rect{fill:var(--fill);stroke:var(--sub);stroke-width:.6;stroke-opac
 svg.tpc .ctg text{font-size:11px;font-weight:600;fill:var(--sub)}
 .tile em.eq{color:var(--sub);font-style:normal}
 svg.tpc text.cx2{font-size:11px;opacity:.75}
-@media (prefers-reduced-transparency:reduce){#bgx{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.wkl,.ddc,#tpb .lastc,#tpb .chart{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
+@media (prefers-reduced-transparency:reduce){#bgx{display:none}main .ql,.thc,.tpt,.tpls,.gl,.talk,.ddc,#tpb .lastc,#tpb .chart{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
 
 /* ───── 10.10 오르다 빛: 앱 아이콘의 말투를 앱 전체로 ─────
    밤: 아이콘과 같은 남보라 밤하늘을 조금 더 밝게. 위 왼쪽 보라 · 위 오른쪽 분홍 · 아래 민트(산) 빛
@@ -1646,10 +1635,10 @@ html[data-lv] #bgx .wall{opacity:0}html[data-lv] #bgx .uv{transition-duration:.5
 /* 배경 위에 바로 놓인 글: 옅은 그늘로 띄운다 */
 :root[data-bg][data-theme="dark"] #app,:root[data-bg][data-theme="dark"] #live{text-shadow:0 1px 2.5px rgba(0,0,0,.62),0 0 10px rgba(0,0,0,.42)}
 /* 유리 위의 글은 뒤가 이미 어두우니 그늘 하나면 된다(번진 그늘은 글자마다 다시 셈해야 해서, 넘길 때 새로 나타나는 줄이 늦어진다) */
-:root[data-bg][data-theme="dark"] main :is(.ql,.thc,.nowc,.rtc,.adc,.calg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,.gl,.talk,.ddc,.wkl,.lastc,.goalc,.chart,.tbl,.way,.tile,.imp,.ins,.stc,.brf,.cstr,.seg,.wxc,.tevb,.btn),:root[data-bg][data-theme="dark"] #live :is(.lvin,.lvs,.lvnx,.lvsum,.seg){text-shadow:0 1px 1.5px rgba(0,0,0,.5)}
+:root[data-bg][data-theme="dark"] main :is(.ql,.thc,.nowc,.rtc,.adc,.calg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,.gl,.talk,.ddc,.lastc,.goalc,.chart,.tbl,.way,.tile,.imp,.ins,.stc,.brf,.cstr,.seg,.wxc,.tevb,.btn),:root[data-bg][data-theme="dark"] #live :is(.lvin,.lvs,.lvnx,.lvsum,.seg){text-shadow:0 1px 1.5px rgba(0,0,0,.5)}
 :root[data-bg] .btn:not(.ghost):not(.warn),:root[data-bg] .on,:root[data-bg] .tag.inv,:root[data-bg] .cdy .dn{text-shadow:none}
 /* 유리 카드 */
-main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.wkl,.lvr,.sky .nowc,.wxc,.tevb{background:var(--gl);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--rim),var(--sh1)}
+main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .way,#tpb>.tiles .tile,.gl,.talk,.ddc,.lvr,.sky .nowc,.wxc,.tevb{background:var(--gl);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--rim),var(--sh1)}
 .ddc{box-shadow:inset 3px 0 0 var(--dc,transparent),var(--rim),var(--sh1)}
 :root[data-bg][data-theme="dark"] .tpt{background:radial-gradient(95% 105% at 100% 100%,color-mix(in srgb,var(--ic,var(--acc)) 24%,transparent),transparent 72%),var(--gl)}
 /* 배경 위에 바로 놓인 나머지 칸(브리핑 · 수업 머리 · 운동하면서 적기 · 숫자 칸 …)도 같은 유리 */
@@ -1802,7 +1791,7 @@ svg.tpc text.co,svg.tpc text.cv{stroke:var(--halo)}
 .gb>i,.gb>b,.zbar i,.sgbar i,.pqbar i,.lvr .lrb i,.stepd i.on{background-image:linear-gradient(rgba(255,255,255,0) 14%,rgba(255,255,255,.80) 22%,rgba(255,255,255,.80) 30%,rgba(255,255,255,0) 42%),linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,0) 50%,rgba(255,255,255,.42)),linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,0) 26%)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.26)}
 .gb>i,.gb>b,.pqbar i,.lvr .lrb i{background-image:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.10) 46%,rgba(255,255,255,.34))!important}
 :root[data-theme="dark"] :is(.sgbar,.zbar){--z0:#7F78F6;--z1:#94A3B8;--z2:#4C8DFF;--z3:#2FBF66;--z4:#FF8640;--z5:#FF5D62}
-.wkl .mini i,.thc .mini i{background-image:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.72) 26%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.3) 88%);border-radius:3px 3px 0 0}
+.thc .mini i{background-image:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.72) 26%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.3) 88%);border-radius:3px 3px 0 0}
 .cbar,.qr .evb{background-image:var(--jgv)!important}
 /* 굵은 막대: 쇠기둥처럼 보이지 않게, 왼쪽에 가는 반짝임 한 줄 · 아래쪽에 고인 속빛 */
 .bc .bk i{background-image:radial-gradient(1.7px 43% at 6.4px 47%,rgba(255,255,255,.92) 55%,rgba(255,255,255,0)),linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.22) 34%,rgba(255,255,255,0) 60%),radial-gradient(130% 70% at 78% 104%,rgba(255,255,255,.52),rgba(255,255,255,0) 72%),linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 86%,rgba(0,0,0,.14))!important;box-shadow:inset 0 1.2px .8px -.3px rgba(255,255,255,.8),inset 0 0 0 .5px rgba(255,255,255,.3);opacity:.94}
@@ -1948,7 +1937,7 @@ body.kb #shc{padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(
 :root[data-theme="dark"] .xodd .pb:not(.g){background:color-mix(in srgb,var(--acct) 14%,rgba(10,12,30,.62))}
 /* 배경의 밝은 지평선이나 노을 띠 위로 지나가도 작은 글자가 읽히게 */
 :root[data-bg][data-theme="dark"] main :is(.brf .lh2 span,.brw em,.tfoot .lk){text-shadow:0 0 2px rgba(10,7,22,.95),0 0 5px rgba(10,7,22,.92),0 0 11px rgba(10,7,22,.85)}
-:root[data-bg="dusk"][data-theme="dark"] main .brw em{text-shadow:0 0 1px #0A0716,0 0 3px #0A0716,0 0 5px #0A0716,0 0 8px rgba(10,7,22,.95),0 0 14px rgba(10,7,22,.9)}:root[data-bg="dusk"][data-theme="dark"] main .brw em.dn2{color:color-mix(in srgb,var(--sigt) 58%,#fff)}
+:root[data-bg="dusk"][data-theme="dark"] main .brw em{text-shadow:0 0 1px #0A0716,0 0 3px #0A0716,0 0 5px #0A0716,0 0 8px rgba(10,7,22,.95),0 0 14px rgba(10,7,22,.9)}:root[data-bg="dusk"][data-theme="dark"] main .brw em.dn2{color:color-mix(in srgb,var(--sigt) 42%,#fff)}
 /* 해설 카드의 친구 */
 .ttoast .pav{margin:-3px -2px -3px -6px}
 .tile[data-ask]{text-align:left}
@@ -1956,7 +1945,7 @@ body.kb #shc{padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(
 html.petn body{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}html.petn.lbon body{padding-bottom:calc(182px + env(safe-area-inset-bottom,0px))}
 html.petn #toasts{bottom:calc(134px + var(--pn,0px) + env(safe-area-inset-bottom,0px))}html.petn.lbon #toasts{bottom:calc(196px + var(--pn,0px) + env(safe-area-inset-bottom,0px))}
 /* 성장(12.2): 선 하나와 네 가지. 운동 탭 맨 위 카드와 성장 창 */
-.gwb,.gwe{width:100%;margin-top:16px;text-align:left;gap:10px}
+.gwb{width:100%;margin-top:16px;text-align:left;gap:10px}
 .gwb{transition:transform .12s ease}.gwb:active{transform:translateY(1px) scale(.985)}
 .gwb .glh small{display:flex;align-items:center;justify-content:space-between}
 .gwb .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1971,7 +1960,7 @@ svg.tpc text.gwn{font-size:17px;font-weight:800;letter-spacing:-.4px}
 .gws{gap:14px}
 #gwt{touch-action:pan-y}
 .gwr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:13.5px;min-height:20px;font-variant-numeric:tabular-nums}.gwr b{font-size:15px;font-weight:700}.gwr span{color:var(--sub)}
-.gwl{display:flex;flex-direction:column}
+.gwh{margin:2px 0 -14px;text-align:right;font-size:12.5px;color:var(--sub)}.gwl{display:flex;flex-direction:column}
 .gwi{display:grid;grid-template-columns:minmax(0,1fr) 78px 74px;align-items:center;gap:0 10px;padding:11px 0;border-top:.5px solid var(--sep)}
 .gwi>b{font-size:16px;font-weight:700}.gwi>p{grid-column:1/-1;font-size:13.5px;line-height:1.45;color:var(--sub);word-break:keep-all}
 .gwi .v{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;font-variant-numeric:tabular-nums}.gwi .v b{font-size:20px;font-weight:800;letter-spacing:-.4px}.gwi .v small{font-size:12.5px;color:var(--sub);min-width:32px;text-align:right}
@@ -2061,7 +2050,7 @@ svg.tpc text.gwn{font-size:17px;font-weight:800;letter-spacing:-.4px}
 <script>
 'use strict';
 /* 오르다 (예전 이름 system) · 오늘과 그날을 잇고 매일 달리게 하는 앱 */
-const VER='12.1.1',KEY='sys7';
+const VER='12.2.0',KEY='sys7';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -2908,7 +2897,7 @@ function wkRow(x){return '<button class="xrow" data-open="xr:'+esc(x.p.id)+'|'+e
 const SLID='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>';
 const PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
-/* ── 운동 탭: 코치 한 줄 · 이번 주 · 자주 하는 종목(최근 4주에 한 것, 큰 칸) · 나머지는 접어 두고 범주마다 선으로 나눈다 ── */
+/* ── 운동 탭: 성장 그래프(12.2, 그 전엔 이번 주 한 줄. 이번 주는 성장 창의 운동 통계 줄에) · 자주 하는 종목(최근 4주에 한 것, 큰 칸) · 나머지는 접어 두고 범주마다 선으로 나눈다 ── */
 /* 코치 한 줄: 지금 상황에 맞춰 하나 고른다. 오늘 했는지 · 며칠째인지 · 며칠 쉬었는지 · 오늘 운동 루틴 시각 · 잘 시간.
    다듬은 해요체로 짧게. 영어 격언을 옮긴 짜임('A가 아니라 B', '~가 ~를 만든다')은 쓰지 않는다.
    앞날을 점치거나 기록을 판정하지 않는다. 같은 상황이면 그날은 늘 같은 말 */
@@ -2982,9 +2971,6 @@ function renderRec(){const all=tpSorted(),g=GRPF?grpOf(GRPF):null;/* 코치는 �
   if(rest.length&&open)h+=tpList(rest);
   if(open||!rest.length)h+='<div class="tfoot"><button class="lk" data-open="cat">+ 종목 담기</button>'+(S.grp.length?'':'<button class="lk" data-open="grp:new">+ 묶음 만들기</button>')+'</div>'}
  $('#rbody').innerHTML=h+'</div>'}
-/* 이번 주: 얇은 한 줄. 누르면 운동 통계 */
-function weekLine(){const w=wkStart(TODAY),A=wkAgg(w,addD(w,6)),ds=[0,1,2,3,4,5,6].map(i=>addD(w,i)),cn=ds.map(s=>Object.values(A.day[s]||{}).reduce((a,b)=>a+b,0)),mx=Math.max(2,...cn);
- return '<button class="wkl" data-open="ws" aria-label="운동 통계"><span class="m"><small>이번 주</small><b>'+(A.days.size?A.days.size+'일 운동'+(A.min?' · '+fmtMin(A.min):''):'아직 없어요')+'</b></span><span class="mini" aria-hidden="true">'+ds.map((s,i)=>'<i class="'+(s===TODAY?'on':'')+(s>TODAY?' f':'')+'" style="height:'+(cn[i]?Math.max(18,cn[i]/mx*100):0).toFixed(1)+'%;'+(cn[i]?'background:var(--acc)':'')+'"></i>').join('')+'</span>'+CHEV+'</button>'}
 /* ── 종목 화면: 꽉 찬 화면으로 밀려 들어온다. 왼쪽 가장자리를 밀거나 '운동'을 누르면 돌아간다 ── */
 function renderTp(){const p=tpOf(SUB);if(!p)return;const run=isRun(p);
  $('#tpact').innerHTML='<button class="ib" data-open="xr:'+esc(p.id)+'|new" aria-label="기록 남기기">'+PLUS+'</button>'+(run?'<button class="ib" data-open="cs" aria-label="심박 설정">'+SLID+'</button>':'');
@@ -3460,10 +3446,10 @@ function tLearnTab(p){const t=trk(p),L=t==='str'?LESSONS.filter(x=>x.u===4):ENDL
           달리기 · 지구력: 편하게 한 날의 심박당 거리(심박이 없으면 빠르기) 8% · 근력: 추정 1RM 15% · 맨몸: 횟수를 같은 식(1 + 횟수 ÷ 30)으로 바꿔 15% · 버티기: 시간 40%
    운동량 한 주 운동 시간. 10 = 한 주 300분(세계보건기구 권장량 150~300분의 위쪽). 그보다 많은 양은 더 치지 않는다
    꾸준함 한 주에 운동한 날. 10 = 한 주 5일. 쉬는 날을 벌하지 않으려고 5일에서 멈춘다
-   목표   오늘 평가(−2~+2)와 할 일. 10 = 날마다 '많이 가까이'. 평가한 날로 4주쯤의 평균이라 하루 평가 하나로는 거의 움직이지 않는다
+   목표 평가  달력 탭 맨 아래에서 목표마다 고르는 오늘 평가(−2~+2)와 할 일. 10 = 날마다 '많이 가까이'. 평가한 날로 4주쯤의 평균이라 하루 평가 하나로는 거의 움직이지 않는다
    운동량과 꾸준함은 하루에 2%쯤 옅어지고 그날 한 만큼 다시 쌓인다(42일 지수 평균, 훈련 효과가 쌓이고 빠지는 빠르기). 그래서 며칠 쉬어도 거의 그대로고, 몰아서 해도 한 번에 뛰지 않는다
    '오르고 있어요'는 4주 전보다 3, 또는 8주 전보다 4 넘게 올랐을 때만. 지어낸 사람 30명씩으로 재 보니, 다섯 달 뒤 제자리인 사람에게 잘못 말하는 일이 100번에 5번쯤이고 꾸준히 느는 사람은 80번 넘게 알아본다 */
-const GTAU=42,GA=1-Math.exp(-1/GTAU),GB=1-Math.exp(-1/28),GWK=300,GDAY=5,GSET=3,GPT=['sk','vo','co','go'],GN={sk:'실력',vo:'운동량',co:'꾸준함',go:'목표'};
+const GTAU=42,GA=1-Math.exp(-1/GTAU),GB=1-Math.exp(-1/28),GWK=300,GDAY=5,GSET=3,GPT=['sk','vo','co','go'],GN={sk:'실력',vo:'운동량',co:'꾸준함',go:'목표 평가'};
 const GSC={eff:Math.log(1.08),spd:Math.log(1.08),str:Math.log(1.15),sec:Math.log(1.4)};
 /* 한 번 운동한 시간(분): 시간이 있으면 그대로, 근력은 한 세트를 3분으로, 둘 다 없으면 30분 */
 function gMin(p,e){const v=e.v||{};if(num(v.min)&&+v.min>0)return Math.min(240,+v.min);const n=smode(p)?setsOf(p,e).length:0;return n?Math.min(120,n*GSET):30}
@@ -3503,17 +3489,17 @@ function growth(){const ky=REV+'|'+TODAY+'|'+S.tp.length;if(GC.k===ky&&GC.s===S)
 /* 보이는 숫자: 네 가지를 더하면 언제나 합계와 같게 나눈다 */
 function gInt(R,i){const T=Math.round(R.g[i]),o={},A=GPT.map(k=>({k,v:R[k][i]}));let r=T;A.forEach(x=>{o[x.k]=Math.floor(x.v);x.f=x.v-Math.floor(x.v);r-=o[x.k]});A.sort((x,y)=>y.f-x.f);for(let j=0;r>0&&j<4;j++){o[A[j].k]++;r--}o.g=T;return o}
 /* ── 화면: 운동 탭 맨 위의 선 하나. 누르면 네 가지가 얼마나 쌓였는지와 기준이 나온다 ── */
-const gS=n=>n>0?'+'+n:n<0?'−'+-n:'0';
+const gS=n=>n>0?'+'+n:n<0?'−'+-n:'0',gV=n=>n<0?'−'+-n:''+(n||0);
 /* 4주 전과 비교한 한마디. 보이는 숫자끼리 빼므로 네 가지의 차이를 더하면 언제나 전체의 차이와 같다 */
 function gSay(R,i){if(i==null)i=R.N-1;const n=i+1,j=Math.max(0,i-28),A=gInt(R,i),B=gInt(R,j),D={};['g'].concat(GPT).forEach(k=>D[k]=A[k]-B[k]);let c=0;for(let x=Math.max(0,i-27);x<=i;x++)if(R.dy[x]||R.od[x])c++;
- const o=(s,h,p)=>({s,h,p,A,D,j}),d=D.g,w=(n>28?'4주 전':'처음')+'보다 '+gS(d)+'. ',top=f=>GPT.slice().sort((x,y)=>f*(D[y]-D[x]))[0];
+ const r=n>28?'4주 전':'처음',o=(s,h,p)=>({s,h,p,A,D,r}),d=D.g,w=r+'보다 '+gS(d)+'. ',top=f=>GPT.slice().sort((x,y)=>f*(D[y]-D[x]))[0];
  if(n<21)return o('n','이제 시작이에요',n+'일째예요. 3주가 되면 처음과 비교해요.');
  if(c<3)return o('n','최근 기록이 적어요','4주 안에 3번 넘게 쌓이면 다시 비교해요.');
  if(d>=3){const k=top(1);return o('g','오르고 있어요',w+(k==='go'?'목표에 많이 가까워졌어요.':jo(GN[k],'이','가')+' 가장 많이 올랐어요.'))}
  if(d<=-3){let m=1e9;for(let x=j;x<=i;x++)m=Math.min(m,R.g[x]);const u=A.g-Math.round(m);if(u>=2&&R.g[i]-R.g[i-7]>=1)return o('g','다시 오르고 있어요','가장 낮았던 날보다 '+gS(u)+'. 이대로 이어 가요.');
-  const k=top(-1);return k==='vo'||k==='co'?o('n','쉬어 가는 중이에요',w+(D.sk>=-1?'실력은 그대로예요.':'다시 시작하면 금방 올라와요.')):o('n','조금 내려왔어요',w+(k==='go'?'목표 평가가 낮아졌어요.':'실력이 가장 많이 달라졌어요.'))}
- if(d>=1&&n>57){const Z=gInt(R,i-56),u=A.g-Z.g;if(u>=4){const k=GPT.slice().sort((x,y)=>(A[y]-Z[y])-(A[x]-Z[x]))[0];return o('g','천천히 오르고 있어요','8주 전보다 '+gS(u)+'. '+(k==='go'?'목표에 많이 가까워졌어요.':jo(GN[k],'이','가')+' 가장 많이 올랐어요.'))}}
- return o('n','지키고 있어요',d?w+'이 정도는 날마다 오르내려요.':(n>28?'4주 전':'처음')+'과 같은 높이예요.')}
+  const k=top(-1);return k==='vo'||k==='co'?o('n','쉬어 가는 중이에요',w+(D.sk>=-1?'실력은 그대로예요.':'실력도 조금 내려왔어요.')):o('n','조금 내려왔어요',w+(k==='go'?'목표 평가가 낮아졌어요.':'실력이 가장 많이 달라졌어요.'))}
+ if(d>=1&&n>57){const Z=gInt(R,i-56),u=A.g-Z.g;if(u>=4){const E={g:u};GPT.forEach(k=>E[k]=A[k]-Z[k]);const k=GPT.slice().sort((x,y)=>E[y]-E[x])[0];/* 창의 줄마다 붙는 차이도 이 말과 같은 때(8주 전)와 비교한다 */return Object.assign(o('g','천천히 오르고 있어요','8주 전보다 '+gS(u)+'. '+(k==='go'?'목표에 많이 가까워졌어요.':jo(GN[k],'이','가')+' 가장 많이 올랐어요.')),{D:E,r:'8주 전'})}}
+ return o('n','지키고 있어요',d?w+'이 정도는 날마다 오르내려요.':r+'과 같은 높이예요.')}
 /* 부드러운 선: 점과 점 사이에서 넘치지 않는다(오르기만 했으면 오르기만 하는 선) */
 function gPath(P){const n=P.length;if(!n)return '';let s='M'+jN(P[0][0])+' '+jN(P[0][1]);if(n<2)return s;const d=[],m=[];for(let i=0;i<n-1;i++)d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
  for(let i=0;i<n-1;i++){const h=(P[i+1][0]-P[i][0])/3;s+='C'+jN(P[i][0]+h)+' '+jN(P[i][1]+m[i]*h)+' '+jN(P[i+1][0]-h)+' '+jN(P[i+1][1]-m[i+1]*h)+' '+jN(P[i+1][0])+' '+jN(P[i+1][1])}return s}
@@ -3526,37 +3512,40 @@ function gChart(R,o){o=o||{};const a=o.a||R.g,n=R.N,H=o.H||126,B=gBox(R,a,H,o),L
  if(n>1)g+='<path class="gwa" d="'+d+'L'+f(x)+' '+f(b0)+'L'+B.x0+' '+f(b0)+'Z" style="--j:'+c+'"/>'+jLine(d,3.8,c,{k:'line'})+(o.k==='tp'?P.map(p=>'<circle class="pt0 gwz" cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="1.5"/>').join(''):'');
  if(j>=0)g+=jBall(B.X(j),B.Y(a[j]),3.9,c,{k:'pt0 o'});
  g+=jBall(x,y,5.8,'var(--now)',{k:'pt0'});
- const xw=Math.min(B.W-20,x);g+='<text class="cv gwn" x="'+f(xw)+'" y="'+f(y-13)+'" text-anchor="middle">'+esc(o.v!=null?o.v:Math.round(a[i]))+'</text>';
+ const xw=Math.min(B.W-20,x);g+='<text class="cv gwn" x="'+f(xw)+'" y="'+f(y-13)+'" text-anchor="middle">'+esc(o.v!=null?o.v:gV(Math.round(a[i])))+'</text>';
  g+='<text class="cx" x="'+(B.x0-3)+'" y="'+(H-6)+'">'+esc(o.l0||mdK(R.d0))+'</text>';if(x>84)g+='<text class="cx" x="'+f(Math.min(B.W-15,x))+'" y="'+(H-6)+'" text-anchor="middle">오늘</text>';if(j>=0&&x-B.X(j)>=38&&B.X(j)>88)g+='<text class="cx" x="'+f(B.X(j))+'" y="'+(H-6)+'" text-anchor="middle">4주 전</text>';
  return '<svg class="tpc gwc" viewBox="0 0 '+B.W+' '+H+'" role="img" aria-label="'+esc(o.lb||'성장 '+Math.round(a[i]))+'">'+g+(o.x||'')+'</svg>'}
-function gParts(A){return '<span class="gwp">'+GPT.map(k=>'<span><b>'+A[k]+'</b><small>'+GN[k]+'</small></span>').join('')+'</span>'}
-function growCard(){const R=growth();if(!R)return '<div class="gl gwe"><div class="glh"><small>성장</small><p>운동이나 목표 평가를 하나 남기면 여기서부터 선이 시작돼요.</p></div></div>';const V=gSay(R);
- return '<button class="gl gwb" data-open="grow" aria-label="성장 '+V.A.g+', '+esc(V.h)+'"><span class="glh s-'+V.s+'"><small>성장'+CHEV+'</small><b>'+esc(V.h)+'</b><span class="gwd">'+esc(V.p)+'</span></span>'+gChart(R,{v:V.A.g})+gParts(V.A)+'</button>'}
+function gParts(A){return '<span class="gwp">'+GPT.map(k=>'<span><b>'+gV(A[k])+'</b><small>'+GN[k]+'</small></span>').join('')+'</span>'}
+const GNO='운동이나 목표 평가를 하나 남기면 여기서부터 선이 시작돼요.';
+function growCard(){const R=growth();if(!R)return '<button class="gl gwb gwe" data-open="grow"><span class="glh"><small>성장'+CHEV+'</small><span class="gwd">'+GNO+'</span></span></button>';const V=gSay(R);
+ return '<button class="gl gwb" data-open="grow" aria-label="성장 '+V.A.g+', '+esc(V.h)+'"><span class="glh s-'+V.s+'"><small>성장'+CHEV+'</small><b>'+esc(V.h)+'</b><span class="gwd">'+esc(V.p)+'</span></span>'+gChart(R,{v:gV(V.A.g)})+gParts(V.A)+'</button>'}
 /* 실력 줄 하나를 말로: 처음과 비교해 얼마나 달라졌는지. z = 끝맺음까지(카드 제목), 아니면 목록에 넣을 짧은 말 */
 function gWhat(s,i,z){const y=s.Y[i]/10*s.sc,q=Math.round((Math.exp(y)-1)*100),a=Math.abs(q)+'%',e=(x,w)=>x+(z?' '+w:''),two=(u,w,f,h)=>u===w?e(h+' '+f(w)+(z?'로':''),'그대로예요'):e(h+' '+f(u)+'에서 '+f(w)+'로',w>u?'늘었어요':'줄었어요');
  if(s.k==='reps')return two(Math.round(30*(Math.exp(s.b0)-1)),Math.round(30*(Math.exp(s.b0+y)-1)),n=>n+'회','한 세트');
  if(s.k==='sec')return two(Math.round(Math.exp(s.b0)),Math.round(Math.exp(s.b0+y)),n=>hms(n/60),'버틴 시간');
  if(!q)return z?'처음과 비슷해요':'처음과 비슷';
  if(s.k==='e1rm')return e(a+(q>0?' 더 무겁게':' 가볍게'),'들어요');
- if(s.k==='eff')return e('같은 심박으로 '+a+(q>0?' 더 멀리':' 짧게'),'가요');
- return isRun(s.p)?e(a+(q>0?' 더 빠르게':' 느리게'),'달려요'):e('같은 시간에 '+a+(q>0?' 더 멀리':' 짧게'),'가요')}
+ if(s.k==='eff')return e('같은 심박으로 '+a+(q>0?' 더 멀리':' 덜'),'가요');
+ return isRun(s.p)?e(a+(q>0?' 더 빠르게':' 느리게'),'달려요'):e('같은 시간에 '+a+(q>0?' 더 멀리':' 덜'),'가요')}
 /* 지금 이어지고 있는 실력 줄: 많이 한 종목부터, 종목마다 하나 */
 function gLive(R){const i=R.N-1,o=[];R.S.filter(s=>s.on<=i&&s.cn[i]>0).sort((a,b)=>b.cn[i]-a.cn[i]).forEach(s=>{if(!o.some(x=>x.p.id===s.p.id))o.push(s)});return o}
 function gEv(R,k){const i=R.N-1,w=Math.min(42,R.N),a=R.N-w,sum=A=>{let t=0;for(let x=a;x<=i;x++)t+=A[x];return t},wk=t=>t/w*7;
  if(k==='sk'){const L=gLive(R);return L.length?L.slice(0,2).map(s=>s.p.n+' '+gWhat(s,i)).join(' · '):'아직 재는 중이에요. 같은 운동이 예닐곱 번 쌓이면 비교해요.'}
- if(k==='vo'){const m=wk(sum(R.mi));return m>=1?'한 주에 '+fmtMin(Math.round(m/5)*5||5)+'쯤 운동했어요':'최근 운동 기록이 없어요'}
- if(k==='co'){const d=wk(sum(R.dy));return d?'한 주에 '+(Math.round(d*10)/10)+'일쯤 운동했어요':'최근 운동 기록이 없어요'}
+ if(k==='vo'){const t=sum(R.mi),m=wk(t);return m<1?'최근 운동 기록이 없어요':w<14?'지금까지 '+fmtMin(Math.round(t))+'쯤 운동했어요':'한 주에 '+fmtMin(Math.round(m/5)*5||5)+'쯤 운동했어요'}
+ if(k==='co'){const t=sum(R.dy);return !t?'최근 운동 기록이 없어요':w<14?'지금까지 '+t+'일 운동했어요':'한 주에 '+(Math.round(wk(t)*10)/10)+'일쯤 운동했어요'}
  const E=[];for(let x=Math.max(0,i-27);x<=i;x++){const r=S.rate[addD(R.d0,x)]||{};for(const id in r)if(num(r[id]))E.push(+r[id])}const f=addD(TODAY,-27),C=S.ck.filter(x=>x.done&&x.done>=f&&x.done<=TODAY).length;
- return [E.length?'오늘 평가 평균 '+(avg(E)>0?'+':avg(E)<0?'−':'')+Math.abs(avg(E)).toFixed(1):'',C?'끝낸 할 일 '+C+'개':''].filter(Boolean).join(' · ')||'최근 평가가 없어요'}
+ return [E.length?'달력 탭에서 고른 평가 평균 '+(avg(E)>0?'+':avg(E)<0?'−':'')+Math.abs(avg(E)).toFixed(1):'',C?'끝낸 할 일 '+C+'개':''].filter(Boolean).join(' · ')||(ddLive().length?'달력 탭 맨 아래에서 목표마다 고르면 쌓여요':'목표를 정하면 달력 탭에서 날마다 평가할 수 있어요')}
 /* 네 가지의 작은 선: 세로 눈금이 모두 같아서 크기도 견줄 수 있다 */
 function gMini(R,k,hi){const L=gIdx(R.N),W=78,H=30,n=Math.max(28,R.N-1),P=L.map(i=>[3+(W-9)*i/n,H-5-(H-10)*Math.max(-.12,Math.min(1,R[k][i]/hi))]),e=P[P.length-1];return '<svg class="gmn" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="M3 '+(H-5)+'H'+(W-3)+'" stroke="var(--sep)"/><path d="'+gPath(P)+'" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+jN(e[0])+'" cy="'+jN(e[1])+'" r="3" fill="var(--now)"/></svg>'}
-const GCR=[['sk','처음보다 달리기 8%, 근력 15% 늘면 10이에요. 운동을 안 하던 사람이 석 달쯤 꾸준히 해야 느는 만큼이고, 위로 끝이 없어요.'],['vo','한 주에 300분 하면 10까지 올라요. 세계보건기구가 권하는 150~300분의 위쪽이에요.'],['co','한 주에 5일 하면 10까지 올라요. 쉬는 날도 필요해서 5일까지만 세요.'],['go',"날마다 '많이 가까이'면 10까지 올라요. 할 일을 제때 끝내도 올라요."]];
-const gLn=(R,i)=>{const A=gInt(R,i);return '<b>'+(i===R.N-1?'오늘':esc(mdK(addD(R.d0,i))))+' '+A.g+'</b><span>'+GPT.map(k=>GN[k]+' '+A[k]).join(' · ')+'</span>'};
-function growSheet(){const R=growth();if(!R)return hd('','성장')+'<div class="shb"><p class="empty">운동이나 목표 평가를 하나 남기면 여기서부터 선이 시작돼요.</p>'+gRule()+'</div>';
- const V=gSay(R),i=R.N-1,hi=Math.max(10,...GPT.map(k=>Math.max(...R[k]))),w=wkStart(TODAY),A=wkAgg(w,addD(w,6));
- return hd(mdK(R.d0)+'부터 '+R.N+'일째','성장')+'<div class="shb gws"><div class="glh s-'+V.s+'"><b>'+esc(V.h)+'</b><p>'+esc(V.p)+'</p></div><div class="gwt" id="gwt">'+gChart(R,{v:V.A.g,H:158,x:'<g class="gwx" hidden></g>'})+'<p class="gwr" id="gwr" aria-live="polite">'+gLn(R,i)+'</p></div>'
-  +'<div class="gwl">'+GPT.map(k=>'<div class="gwi"><b>'+GN[k]+'</b>'+gMini(R,k,hi)+'<span class="v"><b>'+V.A[k]+'</b>'+(R.N>=21?'<small>'+(V.D[k]?gS(V.D[k]):'그대로')+'</small>':'')+'</span><p>'+esc(gEv(R,k))+'</p></div>').join('')+'</div>'
-  +gRule()+'<div class="ql"><button class="xrow" data-open="ws" data-push="1"><span class="m"><b>운동 통계</b><small>이번 주 '+(A.days.size?A.days.size+'일 운동'+(A.min?' · '+fmtMin(A.min):''):'아직 없어요')+'</small></span>'+CHEV+'</button></div></div>'}
+const GCR=[['sk','처음보다 달리기 8%, 근력 15% 늘면 10이에요. 운동을 안 하던 사람이 석 달쯤 꾸준히 해야 느는 만큼이고, 위로 끝이 없어요.'],['vo','한 주에 300분 하면 10까지 올라요. 세계보건기구가 권하는 150~300분의 위쪽이에요.'],['co','한 주에 5일 하면 10까지 올라요. 쉬는 날도 필요해서 5일이면 다 채운 것으로 쳐요.'],['go',"달력 탭 맨 아래의 '목표에 가까워졌나요?'에서 고른 답이에요. 날마다 '많이 가까이'면 10까지 올라요. 할 일을 제때 끝내도 올라요."]];
+const gLn=(R,i)=>{const A=gInt(R,i);return '<b>'+(i===R.N-1?'오늘':esc(mdK(addD(R.d0,i))))+' '+gV(A.g)+'</b><span>'+GPT.map(k=>GN[k]+' '+gV(A[k])).join(' · ')+'</span>'};
+function growSheet(){const R=growth();if(!R)return hd('','성장')+'<div class="shb gws"><p class="empty">'+GNO+'</p>'+gRule()+gStat()+'</div>';
+ const V=gSay(R),i=R.N-1,hi=Math.max(10,...GPT.map(k=>Math.max(...R[k])));
+ return hd(mdK(R.d0)+'부터 '+R.N+'일째','성장')+'<div class="shb gws"><div class="glh s-'+V.s+'"><b>'+esc(V.h)+'</b><p>'+esc(V.p)+'</p></div><div class="gwt" id="gwt">'+gChart(R,{v:gV(V.A.g),H:158,x:'<g class="gwx" hidden></g>'})+'<p class="gwr" id="gwr" aria-live="polite">'+gLn(R,i)+'</p></div>'
+  +(R.N>=21?'<p class="gwh">'+V.r+'보다</p>':'')+'<div class="gwl">'+GPT.map(k=>'<div class="gwi"><b>'+GN[k]+'</b>'+gMini(R,k,hi)+'<span class="v"><b>'+gV(V.A[k])+'</b>'+(R.N>=21?'<small>'+(V.D[k]?gS(V.D[k]):'그대로')+'</small>':'')+'</span><p>'+esc(gEv(R,k))+'</p></div>').join('')+'</div>'
+  +gRule()+gStat()+'</div>'}
+/* 창 맨 아래: 운동 통계로 가는 줄. 예전에 운동 탭 맨 위에 있던 '이번 주'가 여기 있다 */
+function gStat(){const w=wkStart(TODAY),A=wkAgg(w,addD(w,6));return '<div class="ql"><button class="xrow" data-open="ws" data-push="1"><span class="m"><b>운동 통계</b><small>이번 주 '+(A.days.size?A.days.size+'일 운동'+(A.min?' · '+fmtMin(A.min):''):'아직 없어요')+'</small></span>'+CHEV+'</button></div>'}
 function gRule(){return '<div class="gwk"><div class="sub2">성장의 기준</div><p>기록을 시작한 날을 0으로 놓고 네 가지를 더한 높이예요. 내 처음과만 비교해요.</p><dl>'+GCR.map(x=>'<dt>'+GN[x[0]]+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl><p>운동량과 꾸준함은 두세 달에 걸쳐 쌓이고, 하루에 2%쯤만 옅어져서 며칠 쉬어도 거의 그대로예요. 루틴과 몸무게는 넣지 않았어요.</p></div>'}
 /* 창의 그래프를 짚으면 그날의 높이를 읽어 준다 */
 function gTouch(e){const t=e.target.closest&&e.target.closest('#gwt svg.gwc');if(!t)return;const R=growth();if(!R)return;const q=t.getBoundingClientRect(),B=gBox(R,R.g,158),n=R.N,i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-q.left)/q.width*B.W-B.x0)/(B.x1-B.x0)*Math.max(28,n-1)))),g=t.querySelector('.gwx'),x=jN(B.X(i));
@@ -3565,10 +3554,10 @@ document.addEventListener('pointerdown',gTouch);document.addEventListener('point
 /* 종목 화면의 선: 그 종목의 실력만. 기록이 모자라면 몇 번 더 필요한지 */
 function growTp(p){const R=growth();if(!R)return '';const w=isRun(p)&&RPL!=='a'?RPL==='t':null,Q=R.S.filter(s=>s.p.id===p.id&&(w==null||/트레드밀$/.test(s.n)===w)).sort((a,b)=>b.cn[R.N-1]-a.cn[R.N-1]||b.A.length-a.A.length),s=Q[0];if(!s||dd(xlOf(p.id)[0].d,TODAY)<20)return '';const m=s.m*2-s.A.length;
  if(m>0)return '<p class="gwn0">'+(isRun(p)?'편하게 달린 기록이 ':'기록이 ')+m+'번 더 쌓이면 실력의 선이 시작돼요.</p>';
- const i=R.N-1,off=s.on,N=i-off+1,T={N,d0:addD(R.d0,off)},a=Float64Array.from({length:N},(_,x)=>s.Y[off+x]),q=(Math.exp(a[N-1]/10*s.sc)-1)*100,pl=s.p.n!==s.n?' · '+s.n.split(' · ')[1]:'';
+ const i=R.N-1,off=s.on,N=i-off+1,T={N,d0:addD(R.d0,off)},a=Float64Array.from({length:N},(_,x)=>s.Y[off+x]),q=(Math.exp(a[N-1]/10*s.sc)-1)*100,pl=!isRun(p)||R.S.filter(x=>x.p.id===p.id).length<2?s.p.n!==s.n?' · 트레드밀':'':' · '+plW(/트레드밀$/.test(s.n));
  return '<div class="gwo"><p><small>처음과 비교하면'+esc(pl)+'</small><b>'+esc(gWhat(s,i,1))+'</b></p>'+gChart(T,{a,H:108,k:'tp',v:s.k==='reps'?Math.round(30*(Math.exp(s.b0+a[N-1]/10*s.sc)-1))+'회':s.k==='sec'?hms(Math.exp(s.b0+a[N-1]/10*s.sc)/60):gS(Math.round(q))+'%',c:col(p.c),lb:gWhat(s,i,1)})+'</div>'}
 /* 오늘 화면 날짜 아래의 한 줄 */
-function growLine(){const R=growth();if(!R)return '';const V=gSay(R);return '<button class="gwq" data-open="grow" aria-label="성장 '+V.A.g+', '+esc(V.h)+'">성장 <b>'+V.A.g+'</b> · '+esc(V.h)+CHEV+'</button>'}
+function growLine(){const R=growth();if(!R)return '';const V=gSay(R);return '<button class="gwq" data-open="grow" aria-label="성장 '+V.A.g+', '+esc(V.h)+'">성장 <b>'+gV(V.A.g)+'</b> · '+esc(V.h)+CHEV+'</button>'}
 
 /* ───── 해설가 ─────
    날마다 할 일을 정해 주지 않는다. 기록이 남은 뒤에만, 그 기록과 지난 기록만 보고 중계하듯 한마디 한다.
@@ -4030,7 +4019,7 @@ function setSheet(){const p=S.prof,lb=ls.get('sys7-lastbackup');
  +'<div class="sub2">백업</div><p class="fine">마지막 백업 · '+(lb?esc(mdK(lb))+' ('+dd(lb,TODAY)+'일 전)':'없음')+'</p><p class="fine">기록은 이 기기 안에만 있어요. 앱을 지우면 기록도 사라지니, 백업 파일을 파일 앱(아이클라우드 드라이브)에 저장해 두세요.</p><button class="btn" id="exp">백업 파일 저장</button><button class="btn ghost" data-import>백업 가져오기</button>'
  +'<div class="sub2">도움말</div><div class="ql"><button class="xrow" data-open="help" data-push="1"><span class="m"><b>쓰는 법</b><small>오늘, 달력, 목표, 운동, 해설, 수업</small></span>'+CHEV+'</button></div>'
  +'<button class="btn warn" id="wipe">처음부터 다시 시작</button><p class="fine ctr ver"><img src="icons/o-180.png" alt="" width="18" height="18">오르다 · 버전 '+VER+'</p>'+eggRow()+'</div>'}
-function helpSheet(){const L=['시계 친구는 이 앱에 사는 고양이예요. 목에 작은 시계를 달고 카드와 탭 막대 위를 제멋대로 걸어 다녀요. 쉴 땐 그 시계가 커지고, 그 안에서 몸이 시침, 꼬리가 분침이 돼요. 화면을 한동안 안 만지면 탭이나 보기 단추를 밟아 보고 되돌려 놓아요(기록은 안 건드려요). 빈 곳을 톡 치면 와서 킁킁거려요. 종목 화면을 열면 그 운동을 따라 하고, 가끔 단추를 들고 가거나 불을 끄는 장난도 쳐요. 화면을 만지면 모두 제자리로 돌아와요. 할 말이 생기면 쪽지를 끌고 와서 깔고 앉고, 쪽지를 물고 다니면 할 말이 남았다는 뜻이에요. 친구를 톡 치면 쪽지를 펴 보이거나 적고 묻는 창을 열어요. 가만히 대고 있으면 골골거려요. 집으면 축 늘어지고, 던지면 발로 내려서요. 노랑일 땐 지금 할 것을 챙기는 코치, 민트일 땐 남긴 기록을 풀어 주는 해설가예요. 적는 동안엔 알아들은 것의 그림이 큰 시계에 뜨고, 남기면 고리가 한 바퀴 차며 체크돼요. 운동하다 쉴 땐 꼬리가 남은 시간을 가리켜요. 설정에서 쉬게 할 수도 있어요.','적거나 묻는 창에 "러닝 5킬로 30분 심박 150", "내일 3시 치과", "금요일까지 과제 내기"처럼 적으면 알맞은 곳에 넣어요(넣기 전에 늘 먼저 보여 줘요). "이번 달 몇 번 뛰었어?", "가장 멀리 뛴 날", "내일 언제 비어?"처럼 물으면 내 기록과 일정에서 찾아요. 적은 말은 이 기기 밖으로 나가지 않아요.','일정이 운동 루틴과 겹치면 친구가 알려 주고, 그날만 시각을 옮겨 줘요. 루틴 창의 \'오늘만 바꾸기\'로 직접 옮기거나 그날만 쉴 수도 있어요. 기록 창에 평소와 너무 다른 숫자를 적으면 그 칸 아래에서 알려 줘요.','아래 탭은 오늘 · 달력 · 운동 셋이에요. 탭 막대에 손가락을 대면 위치 바가 유리 방울로 떠올라 손가락을 따라다니고, 머물거나 뗀 자리의 탭으로 바뀌어요. 지금 탭을 다시 누르면 맨 위로 가요.','배경은 설정에서 골라요: 우주 · 오로라 · 구름 위 · 산. 이 기기에만 기억해요.','배경이 우주일 때 날씨를 켜면(위치를 허락하면) 지금 있는 곳의 지구와 북쪽 하늘이 보여요. 북극성은 시계 한가운데에 있고, 별자리 · 해가 비치는 자리 · 도시 불빛은 지금 이 순간 그대로예요. 구름은 그린 것이고 양만 날씨를 따라요. 끄면 처음 우주로 돌아가요.','오늘 탭엔 명언 · 날짜 · 성장 한 줄 · 시계판 · 지금과 다음이 있고, 설정에서 날씨를 켜면 기온과 날씨도 나와요. 아래에 목표 카드가 있어요. 날짜가 지난 목표는 다음 날부터 달력에만 남아요.','오늘 일정이 있으면 시계판 오른쪽 아래에 \'일정\' 단추가 생겨요. 누르면 오늘 일정만 모아 봐요(루틴은 빼고).','달력 탭은 월 · 년 · 목록으로 봐요. 월 보기의 색 점은 그날 한 운동이고, 날짜를 누르면 그날 일정 · 할 일 · 운동이 나와요. 맨 위 +를 누르면 일정 · 할 일 · 운동 중에 골라 바로 적어요(월 보기에서 고른 날, 아니면 오늘).','년 보기는 액자 안을 위아래로 끝없이 넘기며 오늘부터 목표까지 이어진 선을 봐요. 달을 누르면 그 달로 들어가요.','일정에서 \'목표로 삼기\'를 켜면 목표가 돼요. 달력에 오늘부터 그 날까지 선이 그어지고, 그날까지 날마다 달력 탭 아래에서 오늘 한 일이 목표에 가까워졌는지 4단계로 골라요. 최근 평가 세 번의 합으로 요즘 상태(빛남 · 맑음 · 보통 · 흐림 · 어둠)가 정해지고, 평가하지 않은 날은 그대로예요.','할 일은 \'언제까지 무엇을\' 해 둘 일이에요. 달력 탭의 \'할 일\'과 그 날짜에 보이고, 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소 · 메모 · 링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.','배경 하늘의 금빛 별 하나는 기록한 날 하루예요. 운동을 적거나, 할 일을 끝내거나, 목표를 평가하면 누른 자리에서 빛이 올라가 그날의 별이 돼요. 오늘 별은 노랑이고 하루에 여러 번 적으면 커져요. 쓸수록 하늘이 채워져요.','루틴은 하루의 뼈대라 체크하지 않아요. 시계판에 점으로 보이고 \'지금\'과 \'다음\'에 나와요. 시작 시각만 정하고, \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 기본은 기상과 취침이고, 설정의 루틴에서 고쳐요.','하루는 자정에 바뀌어요.','운동 탭 맨 위의 선은 성장이에요. 기록을 시작한 날을 0으로 놓고 실력 · 운동량 · 꾸준함 · 목표를 더한 높이이고, 누르면 네 가지의 근거와 성장의 기준, 운동 통계가 나와요. 그 창에서 선을 짚으면 그날의 높이를 읽어 줘요. \'오르고 있어요\'는 4주 전보다 3, 또는 8주 전보다 4 넘게 올랐을 때만 말해요.','최근 4주에 한 종목은 큰 칸으로 위에 나오고, 나머지는 \'종목 몇 개 더\' 아래에 범주별로 접혀 있어요. 종목을 누르면 통계 · 수업 화면이 열리고(수업은 설정에서 끌 수 있어요), 왼쪽 가장자리를 밀면 돌아가요. 통계엔 한마디 · 처음과 비교한 선 · 최근 기록 3개가 먼저 나와요. 살펴볼 것이 있을 때만 그 신호가 함께 나오고, 나머지는 \'자세한 숫자와 그래프\'에 있어요.','접어 둔 종목을 펼치면 맨 아래 \'+ 묶음 만들기\'로 종목을 묶어요(예: 상체 하는 날). 묶음이 생기면 종목 칸 위에 나오고, 묶음을 고르면 그 종목만 보이고, \'운동 시작\'을 누르면 넣은 순서대로 운동해요.','운동하면서 적기: 세트를 마칠 때마다 \'적고 쉬기\'를 누르면 그 세트가 바로 기록되고 쉬는 시간이 돌아요. 쉬는 시간은 종목마다 기억해요(끔 · 60초 · 90초 · 2분 · 3분). 소리와 진동 없이, 끝나면 화면 색으로 알려요. 아래로 접으면 탭 위에 작은 막대로 남아요. 기록 창의 \'운동하면서 적기\'로 한 종목만 시작할 수도 있어요.','근력(벤치프레스 · 스쿼트 등)은 세트마다 무게 × 횟수를, 맨몸(팔굽혀펴기 · 턱걸이 등)은 횟수를, 플랭크는 버틴 시간을 적어요. 기록 창의 \'+ 세트 더하기\'는 앞 세트를 그대로 가져오고, \'그대로 불러오기\'는 지난번 세트를 통째로 가져와요. 볼륨 · 총 횟수 · 추정 1RM은 저절로 계산돼요.','해설가는 날마다 할 일을 정해 주지 않아요. 기록을 남긴 뒤에만, 그 기록과 지난 기록만 보고 한마디 해요: 첫 기록 · 신기록(가장 먼 거리 · 가장 빠른 페이스 · 가장 무거운 무게 · 최다 횟수 · 가장 오래 버틴 시간), 이번 주 몇 번째 · 몇 주째 이어짐, 최근 4번 평균과의 차이.','주의는 근거가 있을 때만 해요: 한 번 달린 거리가 최근 30일 가장 긴 거리보다 10% 넘게 김(3km 넘을 때), 편해야 할 빠르기에 평균 심박이 존2 위끝(손목 오차 2 포함)을 넘음, 최근 7일이 평소 한 주(4주 평균과 최근 8주 가장 많은 주의 80% 중 큰 쪽)의 1.5배를 넘음(기록이 5주 넘게 쌓였을 때), 체감 \'아주 힘듦\', 무게를 든 같은 부위를 전날에도 함. 몸무게 같은 몸 기록은 좋다 나쁘다 하지 않아요.','브리핑은 최근 4주를 그 전 4주와 비교해 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 근력 종목은 무게와 횟수로 계산한 추정 1RM으로 힘이 늘었는지 봐요.','비교는 늘 같은 것끼리 해요. 달리기의 페이스 · 심박당 거리 · 케이던스는 편하게 달린 날끼리, 트레드밀과 야외도 따로 봐요. 횟수와 합계는 그 종목을 시작한 날부터 세서, 시작한 지 4주가 안 되면 4주로 나누지 않아요. 시작한 지 3주가 안 됐거나 최근 4주 기록이 3번 아래면 \'잘하고 있다\'는 판정은 아끼고, 주의할 것만 말해요.','근력 해설은 이중 진행을 따라요: 모든 세트가 횟수 범위의 위쪽을 채우면 \'다음엔 무게를 올려 볼 만해요\', 같은 무게에서 4번 내리 횟수가 늘지 않으면 \'한 번 10% 가볍게 다지고 다시\'. 맨몸은 한 세트 횟수가 많아지면 더 어려운 동작을, 버티기는 2분을 넘으면 어렵게 하는 자세를 알려 줘요.','수업은 5단원 22강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기 · 근력 기초). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 러닝 화면 오른쪽 위에서 고쳐요. 해설과 통계는 일반적인 운동 안내이고 의학적 조언이 아니에요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 한 번 누르면 멈추고, 한 번 더 누르면 다시 넘어가요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','고르는 칸(월 · 년 · 목록, 통계 · 수업 같은 것)도 아래 막대처럼 어디든 손가락을 대면 유리 방울이 따라다녀요. 손가락을 뗀 자리의 칸이 골라져요.'];
+function helpSheet(){const L=['시계 친구는 이 앱에 사는 고양이예요. 목에 작은 시계를 달고 카드와 탭 막대 위를 제멋대로 걸어 다녀요. 쉴 땐 그 시계가 커지고, 그 안에서 몸이 시침, 꼬리가 분침이 돼요. 화면을 한동안 안 만지면 탭이나 보기 단추를 밟아 보고 되돌려 놓아요(기록은 안 건드려요). 빈 곳을 톡 치면 와서 킁킁거려요. 종목 화면을 열면 그 운동을 따라 하고, 가끔 단추를 들고 가거나 불을 끄는 장난도 쳐요. 화면을 만지면 모두 제자리로 돌아와요. 할 말이 생기면 쪽지를 끌고 와서 깔고 앉고, 쪽지를 물고 다니면 할 말이 남았다는 뜻이에요. 친구를 톡 치면 쪽지를 펴 보이거나 적고 묻는 창을 열어요. 가만히 대고 있으면 골골거려요. 집으면 축 늘어지고, 던지면 발로 내려서요. 노랑일 땐 지금 할 것을 챙기는 코치, 민트일 땐 남긴 기록을 풀어 주는 해설가예요. 적는 동안엔 알아들은 것의 그림이 큰 시계에 뜨고, 남기면 고리가 한 바퀴 차며 체크돼요. 운동하다 쉴 땐 꼬리가 남은 시간을 가리켜요. 설정에서 쉬게 할 수도 있어요.','적거나 묻는 창에 "러닝 5킬로 30분 심박 150", "내일 3시 치과", "금요일까지 과제 내기"처럼 적으면 알맞은 곳에 넣어요(넣기 전에 늘 먼저 보여 줘요). "이번 달 몇 번 뛰었어?", "가장 멀리 뛴 날", "내일 언제 비어?"처럼 물으면 내 기록과 일정에서 찾아요. 적은 말은 이 기기 밖으로 나가지 않아요.','일정이 운동 루틴과 겹치면 친구가 알려 주고, 그날만 시각을 옮겨 줘요. 루틴 창의 \'오늘만 바꾸기\'로 직접 옮기거나 그날만 쉴 수도 있어요. 기록 창에 평소와 너무 다른 숫자를 적으면 그 칸 아래에서 알려 줘요.','아래 탭은 오늘 · 달력 · 운동 셋이에요. 탭 막대에 손가락을 대면 위치 바가 유리 방울로 떠올라 손가락을 따라다니고, 머물거나 뗀 자리의 탭으로 바뀌어요. 지금 탭을 다시 누르면 맨 위로 가요.','배경은 설정에서 골라요: 우주 · 오로라 · 구름 위 · 산. 이 기기에만 기억해요.','배경이 우주일 때 날씨를 켜면(위치를 허락하면) 지금 있는 곳의 지구와 북쪽 하늘이 보여요. 북극성은 시계 한가운데에 있고, 별자리 · 해가 비치는 자리 · 도시 불빛은 지금 이 순간 그대로예요. 구름은 그린 것이고 양만 날씨를 따라요. 끄면 처음 우주로 돌아가요.','오늘 탭엔 명언 · 날짜 · 성장 한 줄 · 시계판 · 지금과 다음이 있고, 설정에서 날씨를 켜면 기온과 날씨도 나와요. 아래에 목표 카드가 있어요. 날짜가 지난 목표는 다음 날부터 달력에만 남아요.','오늘 일정이 있으면 시계판 오른쪽 아래에 \'일정\' 단추가 생겨요. 누르면 오늘 일정만 모아 봐요(루틴은 빼고).','달력 탭은 월 · 년 · 목록으로 봐요. 월 보기의 색 점은 그날 한 운동이고, 날짜를 누르면 그날 일정 · 할 일 · 운동이 나와요. 맨 위 +를 누르면 일정 · 할 일 · 운동 중에 골라 바로 적어요(월 보기에서 고른 날, 아니면 오늘).','년 보기는 액자 안을 위아래로 끝없이 넘기며 오늘부터 목표까지 이어진 선을 봐요. 달을 누르면 그 달로 들어가요.','일정에서 \'목표로 삼기\'를 켜면 목표가 돼요. 달력에 오늘부터 그 날까지 선이 그어지고, 그날까지 날마다 달력 탭 아래에서 오늘 한 일이 목표에 가까워졌는지 4단계로 골라요. 최근 평가 세 번의 합으로 요즘 상태(빛남 · 맑음 · 보통 · 흐림 · 어둠)가 정해지고, 평가하지 않은 날은 그대로예요.','할 일은 \'언제까지 무엇을\' 해 둘 일이에요. 달력 탭의 \'할 일\'과 그 날짜에 보이고, 동그라미를 누르면 다 한 거예요.','일정은 반복, 종일, 여러 날, 장소 · 메모 · 링크를 넣을 수 있어요. 아이폰 캘린더에 보내면 알림을 받을 수 있어요.','배경 하늘의 금빛 별 하나는 기록한 날 하루예요. 운동을 적거나, 할 일을 끝내거나, 목표를 평가하면 누른 자리에서 빛이 올라가 그날의 별이 돼요. 오늘 별은 노랑이고 하루에 여러 번 적으면 커져요. 쓸수록 하늘이 채워져요.','루틴은 하루의 뼈대라 체크하지 않아요. 시계판에 점으로 보이고 \'지금\'과 \'다음\'에 나와요. 시작 시각만 정하고, \'범위로 정하기\'를 켜면 \'이 시각부터 이 시각 사이\'가 돼요. 기본은 기상과 취침이고, 설정의 루틴에서 고쳐요.','하루는 자정에 바뀌어요.','운동 탭 맨 위의 선은 성장이에요. 기록을 시작한 날을 0으로 놓고 실력 · 운동량 · 꾸준함 · 목표 평가를 더한 높이이고, 누르면 네 가지의 근거와 성장의 기준, 운동 통계가 나와요. 그 창에서 선을 짚으면 그날의 높이를 읽어 줘요. \'오르고 있어요\'는 4주 전보다 3, 또는 8주 전보다 4 넘게 올랐을 때만 말해요.','최근 4주에 한 종목은 큰 칸으로 위에 나오고, 나머지는 \'종목 몇 개 더\' 아래에 범주별로 접혀 있어요. 종목을 누르면 통계 · 수업 화면이 열리고(수업은 설정에서 끌 수 있어요), 왼쪽 가장자리를 밀면 돌아가요. 통계엔 한마디 · 처음과 비교한 선 · 최근 기록 3개가 먼저 나와요. 살펴볼 것이 있을 때만 그 신호가 함께 나오고, 나머지는 \'자세한 숫자와 그래프\'에 있어요.','접어 둔 종목을 펼치면 맨 아래 \'+ 묶음 만들기\'로 종목을 묶어요(예: 상체 하는 날). 묶음이 생기면 종목 칸 위에 나오고, 묶음을 고르면 그 종목만 보이고, \'운동 시작\'을 누르면 넣은 순서대로 운동해요.','운동하면서 적기: 세트를 마칠 때마다 \'적고 쉬기\'를 누르면 그 세트가 바로 기록되고 쉬는 시간이 돌아요. 쉬는 시간은 종목마다 기억해요(끔 · 60초 · 90초 · 2분 · 3분). 소리와 진동 없이, 끝나면 화면 색으로 알려요. 아래로 접으면 탭 위에 작은 막대로 남아요. 기록 창의 \'운동하면서 적기\'로 한 종목만 시작할 수도 있어요.','근력(벤치프레스 · 스쿼트 등)은 세트마다 무게 × 횟수를, 맨몸(팔굽혀펴기 · 턱걸이 등)은 횟수를, 플랭크는 버틴 시간을 적어요. 기록 창의 \'+ 세트 더하기\'는 앞 세트를 그대로 가져오고, \'그대로 불러오기\'는 지난번 세트를 통째로 가져와요. 볼륨 · 총 횟수 · 추정 1RM은 저절로 계산돼요.','해설가는 날마다 할 일을 정해 주지 않아요. 기록을 남긴 뒤에만, 그 기록과 지난 기록만 보고 한마디 해요: 첫 기록 · 신기록(가장 먼 거리 · 가장 빠른 페이스 · 가장 무거운 무게 · 최다 횟수 · 가장 오래 버틴 시간), 이번 주 몇 번째 · 몇 주째 이어짐, 최근 4번 평균과의 차이.','주의는 근거가 있을 때만 해요: 한 번 달린 거리가 최근 30일 가장 긴 거리보다 10% 넘게 김(3km 넘을 때), 편해야 할 빠르기에 평균 심박이 존2 위끝(손목 오차 2 포함)을 넘음, 최근 7일이 평소 한 주(4주 평균과 최근 8주 가장 많은 주의 80% 중 큰 쪽)의 1.5배를 넘음(기록이 5주 넘게 쌓였을 때), 체감 \'아주 힘듦\', 무게를 든 같은 부위를 전날에도 함. 몸무게 같은 몸 기록은 좋다 나쁘다 하지 않아요.','브리핑은 최근 4주를 그 전 4주와 비교해 횟수 · 양 · 나아진 정도 · 새 최고 기록을 짧게 알려 줘요. 근력 종목은 무게와 횟수로 계산한 추정 1RM으로 힘이 늘었는지 봐요.','비교는 늘 같은 것끼리 해요. 달리기의 페이스 · 심박당 거리 · 케이던스는 편하게 달린 날끼리, 트레드밀과 야외도 따로 봐요. 횟수와 합계는 그 종목을 시작한 날부터 세서, 시작한 지 4주가 안 되면 4주로 나누지 않아요. 시작한 지 3주가 안 됐거나 최근 4주 기록이 3번 아래면 \'잘하고 있다\'는 판정은 아끼고, 주의할 것만 말해요.','근력 해설은 이중 진행을 따라요: 모든 세트가 횟수 범위의 위쪽을 채우면 \'다음엔 무게를 올려 볼 만해요\', 같은 무게에서 4번 내리 횟수가 늘지 않으면 \'한 번 10% 가볍게 다지고 다시\'. 맨몸은 한 세트 횟수가 많아지면 더 어려운 동작을, 버티기는 2분을 넘으면 어렵게 하는 자세를 알려 줘요.','수업은 5단원 22강이에요(시작 전에 · 훈련의 종류 · 한 주 짜기 · 몸 지키기 · 근력 기초). 강마다 내 심박과 기록으로 된 \'내 숫자\'와 확인 문제 하나가 있고, 맞히면 마친 수업이 돼요.','심박 구간은 최대 심박(워치 값, 없으면 208 − 0.7 × 나이)으로 계산하고, 안정시 심박을 넣으면 여유 심박으로 나눠요. 러닝 화면 오른쪽 위에서 고쳐요. 해설과 통계는 일반적인 운동 안내이고 의학적 조언이 아니에요.','맨 위의 명언은 열 때마다 무작위로 시작해 5초마다 바뀌어요. 한 번 누르면 멈추고, 한 번 더 누르면 다시 넘어가요. 동서양 고전 · 속담 · 운동선수의 말 130여 개를 우리말로 옮겼어요.','고르는 칸(월 · 년 · 목록, 통계 · 수업 같은 것)도 아래 막대처럼 어디든 손가락을 대면 유리 방울이 따라다녀요. 손가락을 뗀 자리의 칸이 골라져요.'];
  return hd('설정','쓰는 법')+'<ol class="fine" style="font-size:15px;color:var(--ink);padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:0">'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="fine" style="margin-top:16px">화면 점검 · '+innerWidth+'×'+innerHeight+' · 기기 '+screen.width+'×'+screen.height+(window.visualViewport?' · 보이는 '+Math.round(visualViewport.height):'')+' · 문서 '+document.documentElement.scrollHeight+(STANDALONE?' · 홈 화면 앱':'')+'</p>'}
 
 /* 하루 틀 */
