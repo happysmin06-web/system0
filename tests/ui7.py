@@ -1855,7 +1855,7 @@ def settings(pg, ctx):
     boot(pg, at(2026, 12, 14, 9, 0), S)
     ok("G 7일 넘게 백업 없으면 친구가 말할 거리로 둠 · 톱니의 점은 친구를 쉬게 했을 때만", pg.evaluate("helpItems().some(x=>x.id==='bk')") and pg.locator("#v-today .gear.dot").count() == 0 and pg.evaluate("(()=>{S.cfg.nopet=1;render();const n=$$('#v-today .gear.dot').length;delete S.cfg.nopet;render();return n})()") == 1)
     c(pg, "#v-today .gear", 400)
-    ok("G 설정: 나 · 주차 · 날씨 · 루틴 · 백업 · 도움말 · 버전 12.2.1 · 라이트/다크 고르기는 없음", all(x in t(pg, "#shc") for x in ("이름", "주차", "날씨 보기", "루틴", "백업", "쓰는 법", "오르다 · 버전 12.2.1")) and pg.locator("#shc [data-theme]").count() == 0 and "라이트" not in t(pg, "#shc"))
+    ok("G 설정: 나 · 주차 · 날씨 · 루틴 · 백업 · 도움말 · 버전 12.2.2 · 라이트/다크 고르기는 없음", all(x in t(pg, "#shc") for x in ("이름", "주차", "날씨 보기", "루틴", "백업", "쓰는 법", "오르다 · 버전 12.2.2")) and pg.locator("#shc [data-theme]").count() == 0 and "라이트" not in t(pg, "#shc"))
     pg.fill("#stname", "민수"); pg.fill("#stbd", "2005-12-20"); c(pg, "#stsave", 300)
     ok("G 이름 · 생일 저장", st(pg)["prof"]["name"] == "민수" and st(pg)["prof"]["bd"] == "2005-12-20")
     sw = pg.evaluate("(()=>{const a=$('#lsonsw'),b=$('#wxsw'),c=x=>getComputedStyle(x).backgroundColor;const on=[a,b].find(x=>x.classList.contains('on')),off=[a,b].find(x=>!x.classList.contains('on'));return [on&&c(on),off&&c(off),getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()]})()")
@@ -3512,47 +3512,78 @@ def visit1210(pg, ctx):
 
 
 def night1201(pg, ctx):
-    """12.0.1 밤의 고양이: 밤에 열어도 고양이가 있다 · 자다가 화면이 켜지면 하품하고 기지개를 켜며 깬다 · 사람이 깨어 있으면 함께 깨어 있고, 1분 비우면 다시 잔다 · 늦은 밤 한마디는 하룻밤에 한 번"""
+    """밤의 고양이(12.0.1, 12.2.2에서 고침): 잘 시간 내내 제자리에서 잔다. 앱을 열어도, 화면을 만져도, 나갔다 들어와도 깨지 않는다 · 고양이를 톡 치거나 집으면 잠깐 깼다가 다시 자러 간다 · 기상 시각이 지나면 하품하고 기지개를 켜며 일어난다 · 늦은 밤 한마디는 쪽지로 물고 있다가, 치면 하룻밤에 한 번"""
     runs = [("2026-12-15", 3.62, 33.9, 148, 4), ("2026-12-21", 4.41, 41.0167, 151, 4), ("2026-12-22", 1.64, 14.7333, 161, 5)]
     S0 = cstore(runs, extra={"mhr": 198, "rhr": 60}); S0["prof"]["d"] = "2026-12-01"; S0["rt"] = copy.deepcopy(BASE_RT)
     LN = '{"hi":1,"sh":{},"ln":"2026-12-23"}'
     X = {"sys7-bg": "space", "sys7-help": LN, "sys7-pet": "2026-12-23", "sys7-lastbackup": "2026-12-20"}; dn = at(2026, 12, 24, 1, 54)
-    cx = ctx.browser.new_context(viewport={"width": 402, "height": 874}, device_scale_factor=2, timezone_id="Asia/Seoul", locale="ko-KR", service_workers="block", has_touch=True, is_mobile=True); p = cx.new_page(); er = []
-    p.on("pageerror", lambda e: er.append(str(e))); p.goto(U); cd = cx.new_cdp_session(p); J = p.evaluate
+    def phone():
+        cx = ctx.browser.new_context(viewport={"width": 402, "height": 874}, device_scale_factor=2, timezone_id="Asia/Seoul", locale="ko-KR", service_workers="block", has_touch=True, is_mobile=True); p = cx.new_page()
+        p.on("pageerror", lambda e: er.append(str(e))); p.goto(U); return cx, p, cx.new_cdp_session(p)
+    er = []; cx, p, cd = phone(); J = p.evaluate
     def touch(k, x=0, y=0):
         cd.send("Input.dispatchTouchEvent", {"type": k, "touchPoints": [] if k == "touchEnd" else [{"x": x, "y": y}]})
+    def tap(x, y):
+        touch("touchStart", x, y); touch("touchEnd")
+    def hide(h):
+        J("h=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>h});document.dispatchEvent(new Event('visibilitychange'))}", h)
+    def watch():   # 지금부터 거치는 자세와 가장 멀리 간 거리를 적는다. 드문 손님은 따로 본다
+        J("()=>{PET.own=lateK();window.__q=[];const x0=PET.x;window.__far=0;const f=()=>{const P=PET;if(__q[__q.length-1]!==P.pose)__q.push(P.pose);__far=Math.max(__far,Math.abs(P.x-x0));requestAnimationFrame(f)};f()}")
+    CAT = "[PET.x,PET.fix?PET.y:PET.y-(scrollY-PET.oy)]"; BED = "PET.pose==='sleep'&&PET.mode==='rest'&&!PET.nt&&!PET.in"
     INK = "(()=>{const c=PET.cv,d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0,r=0;for(let i=0;i<d.length;i+=4){if(d[i+3]>120){n++;if(d[i]>220&&d[i+1]<140&&d[i+2]<150)r++}}return[n,r]})()"
-    # 막 열었을 때부터 일어날 때까지
-    boot(p, dn, S0, X); J("()=>{window.__q=[];const f=()=>{const k=PET.pose;if(__q[__q.length-1]!==k)__q.push(k);requestAnimationFrame(f)};f()}"); v = J("[PET.pose,petNight(),petZzz(),PET.srf.id]"); k0 = J(INK)
+    # 앱을 열어도 · 화면을 만져도 계속 잠(12.2.1까지는 0.9초 뒤에 깨어나 돌아다녔다)
+    boot(p, dn, S0, X); watch(); v = J("[PET.pose,petNight(),petZzz(),PET.srf.id]"); k0 = J(INK)
     ok("Q 새벽 1시 54분에 열면 고양이가 웅크려 자고 있음", v == ["sleep", True, True, "nav"] and k0[0] > 700, [v, k0]); ok("Q 성탄 모자는 잘 때도 씀", J("petHat()") == "santa" and k0[1] > 25, k0)
-    p.wait_for_function("window.__q.includes('csit')||window.__q.includes('clock')", timeout=16000); q = J("__q"); ok("Q 알아채고 고개를 들고 · 하품하고 · 기지개를 켜고 · 앉음", q[:4] == ["sleep", "loaf", "yawn", "cats"] and q[4] in ("csit", "clock"), q)
-    ok("Q 깬 뒤엔 안 자는 것으로 침 · 밤이라 잔잔한 장면을 고름", J("[petZzz(),petCat()]") == [False, "bed"], J("[petZzz(),petCat()]"))
-    J("clearTimeout(HLT);clearTimeout(PET.itm)"); J("(()=>{const P=PET;P.Q=[];P.c=null;P.srf=petNav();petFix(true);P.x=petHomeX();P.y=P.srf.y-P.R;petCalm();clearTimeout(P.itm)})()"); w0 = J("(()=>{let n=0;const r0=petRun;petRun=L=>{n++;return true};for(let i=0;i<6;i++)petPlay();petRun=r0;clearTimeout(PET.itm);return n})()"); ok("Q 깨어 있는 동안엔 밤에도 돌아다님", w0 == 6, w0)
-    # 1분 비우면 다시 잠
-    v = J("(()=>{const P=PET;P.Q=[];P.c=null;P.up=Date.now()-59000;petCalm();const a=P.pose;P.up=Date.now()-61000;petCalm();clearTimeout(P.itm);return[a,P.pose]})()"); ok("Q 1분 동안 아무도 안 만지면 다시 잠", v[0] in ("csit", "loaf", "clock") and v[1] == "sleep", v)
-    v = J("(()=>{const P=PET;let n=0;const r0=petRun;petRun=L=>{n++;return true};petPlay();petRun=r0;clearTimeout(P.itm);return[n,P.pose]})()"); ok("Q 자는 동안엔 돌아다니지 않음", v == [0, "sleep"], v)
-    # 자는 고양이를 쓰다듬으면 깨지 않음 · 다른 곳을 만지면 깸
-    c = J("[PET.x,PET.fix?PET.y:PET.y-(scrollY-PET.oy)]"); touch("touchStart", *c); p.wait_for_timeout(700); a = J("[!!(PET.c&&PET.c.k==='purr'),PET.pose]"); touch("touchEnd"); p.wait_for_timeout(400); b = J("[PET.pose,petZzz()]"); ok("Q 자는 고양이를 쓰다듬으면 자면서 골골거림 · 안 깸", a == [True, "sleep"] and b == ["sleep", True], [a, b])
-    touch("touchStart", 60, 250); touch("touchEnd"); p.wait_for_timeout(120); v = J("[petRising(),petZzz(),PET.Q.length]"); ok("Q 화면을 만지면 깸", v[:2] == [True, False], v)
-    v = J("(()=>{const n0=PET.Q.filter(q=>q.wk).length;const r=petCome(120,500);return[r,n0,PET.Q.filter(q=>q.wk).length,PET.Q[PET.Q.length-1].k]})()"); ok("Q 깨는 중에 부르면 기지개까지 켜고 옴", v[0] is True and v[1] == v[2] and v[3] == "fn", v)
-    p.wait_for_function("!petRising()&&PET.c&&PET.c.k==='roll'", timeout=12000); ok("Q 기지개를 켠 다음 걸어옴", J("PET.pose") in ("walk", "run"), J("PET.pose"))
-    # 나갔다 들어와도 깸
-    J("(()=>{const P=PET;clearTimeout(P.itm);petFix(true);P.mode='rest';P.Q=[];P.c=null;P.srf=petNav();P.x=petHomeX();P.y=P.srf.y-P.R;P.up=Date.now()-61000;petP('sleep')})()"); J("h=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>h});document.dispatchEvent(new Event('visibilitychange'))}", True); p.wait_for_timeout(150); J("h=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>h});document.dispatchEvent(new Event('visibilitychange'))}", False); p.wait_for_timeout(120); ok("Q 나갔다 들어오면 자다가 깸", J("petRising()") is True)
-    # 집으면 바로 깸
-    J("(()=>{const P=PET;clearTimeout(P.itm);P.mode='rest';P.Q=[];P.c=null;P.srf=petNav();P.x=petHomeX();P.y=P.srf.y-P.R;P.up=0;petP('sleep')})()"); ok("Q 자는 고양이를 집으면 깸", J("(()=>{petPick(PET.x,PET.y);const a=[PET.mode,petZzz()];petThrow(0,0);return a})()") == ["held", False])
-    # 늦은 밤 한마디: 깬 다음에 · 하룻밤에 한 번 · 다음 밤엔 다시
-    boot(p, at(2026, 12, 24, 0, 30), S0, {**X, "sys7-help": '{"hi":1,"sh":{}}'}); J("HLN=0"); v = J("[helpItems().map(x=>x.id)[0],(()=>{HLAT=0;helpTick();return PET.say})()]"); ok("Q 자는 동안엔 말을 꺼내지 않음", v == ["late", None], v); p.wait_for_function("PET.nt&&PET.nt.m==='rest'", timeout=26000); a = t(p, "#pnt"); ok("Q 깬 다음에 고양이가 쪽지를 끌고 옴 · '시계 친구'", "잘 시간이 한참 지났어요." in a and a.startswith("시계 친구"), a)
-    ok("Q 말한 밤을 적어 둠", J("[hlGet().ln,lateK()]") == ["2026-12-23", "2026-12-23"], J("hlGet()")); J("$('#pnt [data-pb]').click()"); p.wait_for_function("PET.pose==='sleep'&&!PET.nt", timeout=9000); ok("Q '잘게요'를 누르면 고양이도 같이 잠", J("petZzz()") is True)
-    ok("Q 자정을 넘겨도 같은 밤엔 다시 말하지 않음", J("helpItems().every(x=>x.id!=='late')")); H1 = J("localStorage.getItem('sys7-help')")
+    p.wait_for_timeout(900); ok("Q 막 열었을 땐 잠깐 코 잠", J("PET.pr") == "zz", J("PET.pr")); p.wait_for_timeout(1700); tap(60, 250); p.wait_for_timeout(1500); v = J("[__q,__far,petRising()]"); ok("Q 앱을 열어도, 화면을 만져도 제자리에서 계속 잠", v == [["sleep"], 0, False], v)
+    v = J("(()=>{const P=PET;let n=0;const r0=petRun;petRun=L=>{n++;return true};for(let i=0;i<6;i++)petPlay();const c=petCome(120,500);petRun=r0;clearTimeout(P.itm);return[n,c,P.pose]})()"); ok("Q 자는 동안엔 돌아다니지 않음 · 빈 곳을 톡 쳐도 안 옴", v == [0, False, "sleep"], v)
+    J("go('cal')"); p.wait_for_timeout(350); J("go('rec');pushTp('run')"); p.wait_for_timeout(900); J("popTp();go('today')"); p.wait_for_timeout(350); J("petOver(PET.x,600,1,40)"); p.wait_for_timeout(300); v = J("[__q,__far,PET.mode]"); ok("Q 탭을 옮기거나 종목 화면을 열어도, 유리 방울이 발밑을 지나가도 계속 잠", v == [["sleep"], 0, "rest"], v)
+    J("PET.pt=10;PET.seen=Date.now();petKick()"); p.wait_for_timeout(1200); a = J("PET.raf!==0"); J("PET.seen-=21000"); p.wait_for_function("PET.raf===0", timeout=8000); tap(60, 250); p.wait_for_timeout(400); ok("Q 숨 쉬는 그림은 보고 있을 때만 그림 · 안 만진 지 20초가 지나면 멈춤 · 만지면 다시", a and J("PET.raf!==0&&PET.pose==='sleep'"), a)
+    c = J(CAT); touch("touchStart", *c); p.wait_for_timeout(700); a = J("[!!(PET.c&&PET.c.k==='purr'),PET.pose]"); touch("touchEnd"); p.wait_for_timeout(400); b = J("[PET.pose,petZzz()]"); ok("Q 자는 고양이를 쓰다듬으면 자면서 골골거림 · 안 깸", a == [True, "sleep"] and b == ["sleep", True], [a, b])
+    ride = lambda k: (J("k=>openSheet(k)", k), p.wait_for_function("PET.host===1", timeout=5000), p.wait_for_timeout(200), J("[PET.pose,CT[PET.pose](PET.pt).sh,PET.vis<2*PET.R-2]"), J("closeSheet()"), p.wait_for_function(BED, timeout=6000))[3]   # [자세, 감은 눈, 창 위에 자리가 모자란지]
+    v = ride("rt:sleep"); ok("Q 창이 올라오면 웅크린 채 창 끝에 실려 감 · 닫히면 그대로 잠", v == ["sleep", 1, False], v)
+    # 할 일을 마치면 다시 제자리로
+    J("petSaid('시험이에요.',{mk:'up',ic:'run',cl:'#6FEFC9',ms:700})"); p.wait_for_function("PET.nt&&PET.nt.m==='rest'", timeout=9000); p.wait_for_function(BED, timeout=20000); v = J("[PET.srf.id,Math.abs(PET.x-petHomeX())<4]"); ok("Q 남긴 기록에 한마디 하고 나면 제자리로 돌아가 다시 잠", v == ["nav", True], v)
+    v = J("(()=>{petPick(PET.x,PET.y);const a=[PET.mode,petZzz()];petThrow(260,-900);__q.length=0;return a})()"); ok("Q 자는 고양이를 집으면 깸", v == ["held", False], v)
+    p.wait_for_function(BED, timeout=25000); p.wait_for_timeout(120); v = J("[PET.srf.id,Math.abs(PET.x-petHomeX())<4,__q.slice(-2)]"); ok("Q 놓으면 혼자 제자리로 돌아가 하품하고 다시 잠", v == ["nav", True, ["yawn", "sleep"]], [v, J("__q")])
+    J("(()=>{const P=PET;clearTimeout(P.itm);P.own='';P.tch=0;const r=Math.random;Math.random=()=>0;petPlay();Math.random=r})()"); a = J("PET.c?PET.c.k:PET.Q.length&&PET.Q[0].k"); J("PET.own=lateK()"); p.wait_for_function("!PET.an&&!PET.c&&" + BED, timeout=30000); ok("Q 드문 손님이 다녀가도 고양이는 제자리에서 다시 잠", a == "owlw" and J("Math.abs(PET.x-petHomeX())<4"), a)
+    # 늦은 밤 한마디: 자면서 쪽지를 물고 있음 · 치면 폄 · 하룻밤에 한 번 · 다음 밤엔 다시
+    boot(p, at(2026, 12, 24, 0, 30), S0, {**X, "sys7-help": '{"hi":1,"sh":{}}'}); watch(); J("HLN=0"); v = J("[helpItems().map(x=>x.id)[0],(()=>{HLAT=0;helpTick();return PET.say})(),petMemo()]"); p.wait_for_timeout(1500); ok("Q 자는 동안엔 말을 꺼내지 않고 쪽지를 물고 있음", v == ["late", None, True] and J("__q") == ["sleep"], [v, J("__q")])
+    tap(*J(CAT)); p.wait_for_function("PET.nt&&PET.nt.m==='rest'", timeout=9000); a = t(p, "#pnt"); ok("Q 고양이를 톡 치면 쪽지를 폄 · '시계 친구'", "잘 시간이 한참 지났어요." in a and a.startswith("시계 친구"), a)
+    ok("Q 말한 밤을 적어 둠", J("[hlGet().ln,lateK()]") == ["2026-12-23", "2026-12-23"], J("hlGet()")); J("$('#pnt [data-pb]').click()"); p.wait_for_function(BED, timeout=9000); ok("Q '잘게요'를 누르면 고양이도 같이 잠", J("petZzz()") is True)
+    ok("Q 자정을 넘겨도 같은 밤엔 다시 말하지 않음", J("helpItems().every(x=>x.id!=='late')&&!petMemo()")); H1 = J("localStorage.getItem('sys7-help')"); p.wait_for_timeout(300); tap(*J(CAT)); p.wait_for_timeout(500); ok("Q 들은 뒤에 치면 적거나 묻는 창", J("sTop()") == "ask", J("sTop()")); J("closeSheet()"); p.wait_for_timeout(400)
     boot(p, at(2026, 12, 23, 23, 50), {**S0, "rt": [dict(r, t=1320) if r["id"] == "sleep" else r for r in S0["rt"]]}, {**X, "sys7-help": '{"hi":1,"sh":{}}'}); ok("Q 밤 11시 50분에 말하면 그날 밤으로 적음", J("[helpItems()[0].id,lateK()]") == ["late", "2026-12-23"], J("[helpItems()[0].id,lateK()]"))
     boot(p, at(2026, 12, 25, 0, 30), S0, {**X, "sys7-help": H1}); ok("Q 다음 날 밤엔 다시 한 번", J("lateK()") == "2026-12-24" and J("hlGet().ln") == "2026-12-23", [J("lateK()"), J("hlGet().ln")])
+    # 켜 둔 채 취침 · 기상 시각이 될 때, 덮어 뒀다가 열 때
+    boot(p, at(2026, 12, 23, 22, 59), S0, X); p.wait_for_timeout(300); a = J("[petNight(),PET.pose!=='sleep']"); p.clock.set_fixed_time(at(2026, 12, 23, 23, 0)); J("PET.own=lateK();tick()"); p.wait_for_function(BED, timeout=20000); ok("Q 켜 둔 채 취침 시각이 되면 자러 감", a == [False, True] and J("Math.abs(PET.x-petHomeX())<4"), a)
+    p.clock.set_fixed_time(at(2026, 12, 24, 7, 0)); J("tick()"); p.wait_for_timeout(100); ok("Q 켜 둔 채 기상 시각이 되면 일어남", J("petRising()") is True)
+    boot(p, at(2026, 12, 23, 21, 0), S0, X); J("petRun([{k:'roll',x:PET.x-120}])"); p.wait_for_timeout(500); hide(True); p.clock.set_fixed_time(dn); hide(False); v = J("[PET.pose,petRising(),Math.abs(PET.x-petHomeX())<1]"); ok("Q 저녁에 덮어 둔 앱을 밤에 열면 벌써 제자리에서 자고 있음", v == ["sleep", False, True], v)
+    watch(); hide(True); p.wait_for_timeout(100); hide(False); p.wait_for_timeout(1300); ok("Q 밤에 나갔다 들어와도 계속 잠", J("[__q,__far]") == [["sleep"], 0], J("[__q,__far]"))
+    hide(True); p.clock.set_fixed_time(at(2026, 12, 24, 7, 40)); hide(False); p.wait_for_timeout(100); v = J("(()=>{const n0=PET.Q.filter(q=>q.wk).length,a=petRising(),r=petCome(120,500);return[a,r,n0,PET.Q.filter(q=>q.wk).length,PET.Q[PET.Q.length-1].k]})()"); ok("Q 아침에 열면 일어남 · 일어나는 중에 부르면 기지개까지 켜고 옴", v[:2] == [True, True] and v[2] == v[3] and v[4] == "fn", v)
+    p.wait_for_function("!petRising()&&PET.c&&PET.c.k==='roll'", timeout=12000); q = J("__q"); ok("Q 고개를 들고 · 하품하고 · 기지개를 켠 다음 걸어옴", q[:4] == ["sleep", "loaf", "yawn", "cats"] and J("PET.pose") in ("walk", "run"), q)
     # 낮은 그대로 · 움직임 줄이기
     boot(p, at(2026, 12, 24, 13, 0), S0, {**X, "sys7-pet": "2026-12-24"}); p.wait_for_timeout(500); ok("Q 낮엔 자지 않음", J("[petNight(),petZzz(),PET.pose!=='sleep']") == [False, False, True], J("[petNight(),petZzz(),PET.pose]"))
-    p.emulate_media(reduced_motion="reduce"); boot(p, dn, S0, X); p.wait_for_timeout(1600); ok("Q 움직임을 줄여 두면 밤엔 자는 모습 그대로", J("[PET.pose,petRising()]") == ["sleep", False], J("[PET.pose,petRising()]")); p.emulate_media(reduced_motion="no-preference")
-    # 빠르게 5분: 밤에 계속 만지며 볼 때 · 오류와 이상한 자리가 없음
-    boot(p, dn, S0, X); p.wait_for_timeout(300); v = J("""()=>{const P=PET;cancelAnimationFrame(P.raf);P.raf=-1;clearTimeout(P.itm);clearTimeout(HLT);const dz=petDoze,DN=Date.now,D0=DN();let T=0;petDoze=()=>{};Date.now=()=>D0+T*1000;P.up=D0;petWake();const h=1/120,sn={},st={sleep:0,walk:0,bad:0};let idle=0,nx=0;
-      for(let i=0;i<300/h;i++){T+=h;petStep(h);if(P.fun){if(P.fun.T0==null)P.fun.T0=T;else if(T-P.fun.T0>17)funKill()}if(i%240===0)P.up=P.tch=P.seen=Date.now();if(P.lsc)sn[P.lsc]=1;if(P.pose==='sleep'&&!P.c)st.sleep+=h;if(P.pose==='walk')st.walk+=h;if(!isFinite(P.x+P.y)||P.x<-80||P.x>innerWidth+80)st.bad++;if(P.mode==='rest'&&!P.c&&!P.Q.length){idle+=h;if(!nx)nx=petLull()/1000;if(idle>nx){idle=nx=0;petPlay()}}}
-      petDoze=dz;Date.now=DN;P.raf=0;petKick();return{st,sn:Object.keys(sn)}}"""); ok("Q 밤에 만지며 보는 5분: 걷고 놀고, 자지 않음 · 화면 밖으로 안 나감", v["st"]["sleep"] < 1 and v["st"]["walk"] > 15 and v["st"]["bad"] == 0 and len(v["sn"]) >= 4, v)
+    p.emulate_media(reduced_motion="reduce"); boot(p, dn, S0, X); p.wait_for_timeout(1600); ok("Q 움직임을 줄여 두면 밤엔 자는 모습 그대로", J("[PET.pose,petRising(),PET.pr||'']") == ["sleep", False, ""], J("[PET.pose,petRising(),PET.pr]")); p.emulate_media(reduced_motion="no-preference")
+    # 취침이 자정 뒤여도(12.2.1까지는 그런 날 빈 시간이 하루 종일 '잘 시간'이었다) · 기상을 꺼 둬도 · 눕는 범위여도
+    R = lambda sl, wk, **k: [dict(BASE_RT[0], t=wk or 420, on=wk is not None, **({"t2": k["w2"]} if "w2" in k else {})), dict(BASE_RT[1], t=sl, **({"t2": k["s2"]} if "s2" in k else {}))]
+    for n, rt, T in (("1:00에 자고 8:00–9:00에 일어남", R(60, 480, w2=540), ((0, 30, 0, 0), (1, 50, 1, 1), (7, 50, 1, 1), (8, 20, 0, 0), (13, 0, 0, 0), (22, 30, 0, 0))), ("23:00에 자고 기상은 끔", R(1380, None), ((23, 30, 1, 1), (3, 0, 1, 1), (15, 0, 0, 0))), ("22:30–23:30에 눕고 6:00에 일어남", R(1350, 360, s2=1410), ((22, 40, 0, 1), (23, 59, 1, 1), (5, 40, 1, 1), (6, 30, 0, 0)))):
+        g = []
+        for h_, m_, w, k in T:   # w = 고양이가 자는지, k = '지금' 칸이 '잘 시간'인지(눕는 범위에는 칸만 먼저 바뀐다)
+            boot(p, at(2026, 12, 24, h_, m_), {**S0, "rt": rt}, X); v = [J("petNight()"), "잘 시간" in t(p, "#nowc .nrow")]
+            if v != [bool(w), bool(k)]:
+                g.append([h_, m_, v])
+        ok(f"Q 잘 시간은 취침부터 다음 기상까지만({n})", g == [], g)
+    # 빠르게 5분: 밤에 계속 만지며 볼 때
+    boot(p, dn, S0, X); p.wait_for_timeout(300); v = J("""()=>{const P=PET;P.own=lateK();cancelAnimationFrame(P.raf);P.raf=-1;clearTimeout(P.itm);clearTimeout(HLT);const dz=petDoze,DN=Date.now,D0=DN(),x0=P.x;let T=0;petDoze=()=>{};Date.now=()=>D0+T*1000;const h=1/120,st={sleep:0,far:0,bad:0};
+      for(let i=0;i<300/h;i++){T+=h;petStep(h);if(i%240===0){P.tch=P.seen=Date.now();petWake()}if(i%1080===0)petPlay();if(P.pose==='sleep'&&!P.c&&!P.Q.length)st.sleep+=h;st.far=Math.max(st.far,Math.abs(P.x-x0));if(!isFinite(P.x+P.y))st.bad++}
+      petDoze=dz;Date.now=DN;P.raf=0;petKick();return st}"""); ok("Q 밤에 만지며 보는 5분: 제자리에서 계속 잠", v["sleep"] > 299 and v["far"] == 0 and v["bad"] == 0, v)
+    cx.close()
+    # 아이폰 여백: 자는 자리가 글을 가리지 않음 · 아래 여백을 뒤늦게 잡아도 다시 맞춤
+    cx, p, cd = phone(); J = p.evaluate; G = lambda n, d, c: {"t": n, "d": d, "ad": True, "rep": {"f": "n"}, "c": c, "link": True, "at": "2026-12-01"}; EV = {"g1": G("시험", "2027-11-18", 2), "g2": G("하프마라톤", "2027-03-14", 3)}
+    pad = lambda b: cd.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": 59, "topMax": 59, "bottom": b, "bottomMax": b}})
+    HIT = "()=>{const P=PET,b=petNav().y,o=[],w=document.createTreeWalker($('#app'),4),g=document.createRange();let n;while(n=w.nextNode()){if(!n.data.trim()||!n.parentElement.offsetWidth)continue;g.selectNodeContents(n);for(const r of g.getClientRects())if(Math.min(r.right,P.x+18)-Math.max(r.left,P.x-18)>1&&Math.min(r.bottom,b)-Math.max(r.top,b-34)>r.height/2)o.push(n.data.trim())}return{hit:o,gap:+(P.y+P.R-b).toFixed(1),p:P.pose,x:P.x,in:P.x>=petNav().x0&&P.x<=petNav().x1}}"
+    for n in (1, 2):
+        pad(0); boot(p, dn, {**S0, "ev": dict(list(EV.items())[:n])}, X); a = J("PET.y"); pad(34); p.wait_for_timeout(700); v = J(HIT); ok(f"Q 아이폰: 아래 여백이 늦게 와도 막대 위에서 잠 · 글을 안 가림(목표 {n}개)", v["hit"] == [] and abs(v["gap"]) < .6 and v["p"] == "sleep" and v["in"] and a - J("PET.y") > 20, [v, a, J("PET.y")])
+    v = ride("xr:run|new"); ok("Q 아이폰: 창이 높으면 얼굴만 내밀고 눈을 감은 채 좀 · 닫히면 그대로 잠", v == ["meer", 1, True], v)
     ok("Q 오류 없음", er == [], er[:3]); cx.close()
 
 
@@ -4028,12 +4059,12 @@ def pet1140(pg, ctx):
     J("(()=>{openSheet('xr:run|new');$('#xrmn').value=30;$('#xrf [data-xm=km]').value=4;$('#xrsave').click()})()"); p.wait_for_timeout(600); ok("J 쉬게 하면 남긴 뒤 한마디는 예전처럼 아래에서", p.locator("#toasts .ttoast").count() == 1 and "해설 · 러닝" in t(p, "#toasts .ttoast") and p.locator("#toasts .ttoast .pav").count() == 1, t(p, "#toasts"))
     J("commit(s=>{delete s.cfg.nopet});render()"); p.wait_for_timeout(400); ok("J 다시 켜면 돌아옴", J("PET.mode") == "rest" and J("!$('#pet').hidden"))
     # 밤 · 움직임 줄이기 · 밝은 배경
-    boot(p, at(2026, 12, 23, 23, 20), S0, X); p.wait_for_timeout(700); ok("J 잘 시간엔 잠(열면 알아채고 깸)", P0()["p"] in ("sleep", "loaf") and J("helpItems().filter(x=>x.pr<=1).length") <= 1, P0())
+    boot(p, at(2026, 12, 23, 23, 20), S0, X); p.wait_for_timeout(700); ok("J 잘 시간엔 잠(열어도 안 깸)", P0()["p"] == "sleep" and J("helpItems().filter(x=>x.pr<=1).length") <= 1, P0())
     p.emulate_media(reduced_motion="reduce"); boot(p, dt, S0, {k: v for k, v in X.items() if k != "sys7-pet"}); p.wait_for_timeout(900); a = P0(); ok("J 움직임을 줄여 두면 떨어지지 않고 그 자리에", a["m"] == "rest" and abs(a["foot"]) < .6, a); p.emulate_media(reduced_motion="no-preference")
     # 드문 손님 둘: 산양과 부엉이
     G = lambda: J("[palDay().slice(0,1),PET.mode!=='off'&&!PET.el.hidden&&!('pal' in PET)&&!$('#pfl')]")  # [드문 날의 까닭, 고양이가 제자리에]
     for h_, m_, d_ in ((23, 45, 23), (0, 1, 24), (1, 54, 24), (4, 30, 24), (6, 59, 24)):
-        boot(p, at(2026, 12, d_, h_, m_), S0, X); p.wait_for_timeout(500); g1 = G(); a = P0(); ok(f"J 밤에도 고양이가 있음({h_}시 {m_:02d}분): 다른 동물이 자리를 차지하지 않음 · 자다가 깸", g1 == ["", True] and a["p"] in ("sleep", "loaf"), [g1, a["p"]])
+        boot(p, at(2026, 12, d_, h_, m_), S0, X); p.wait_for_timeout(500); g1 = G(); a = P0(); ok(f"J 밤에도 고양이가 있음({h_}시 {m_:02d}분): 다른 동물이 자리를 차지하지 않음 · 자고 있음", g1 == ["", True] and a["p"] == "sleep", [g1, a["p"]])
     boot(p, at(2026, 12, 24, 0, 1), S0, X); p.wait_for_timeout(700)
     ok("J 잘 시간이 한 시간 지나면 할 말은 하나 '잘 시간이 한참 지났어요' · 고양이가 말함", J("helpItems()[0].id") == "late" and J("helpItems()[0].who") == "m", J("helpItems().map(x=>x.id)"))
     ok("J 밤엔 겹친 일정 같은 말을 먼저 꺼내지 않음", J("(()=>{const M=hlGet();M.sh={late:TODAY};hlSet(M);HLAT=0;HLN=0;PET.say=null;helpTick();return PET.say===null})()"))
@@ -4056,7 +4087,7 @@ def pet1140(pg, ctx):
     # 산양이 들렀다 감(자세한 것은 visit1210)
     J("go('today');PET.say=null;petNoteCut()"); p.wait_for_timeout(900); quiet(); J("PET.Q=[];PET.c=null;petFix(true);PET.srf=petNav();PET.x=petHomeX();PET.y=PET.srf.y-PET.R;PET.mode='rest';PET.gvn=0;PET.tch=0"); x0 = J("PET.x"); a1 = J("petVisit()"); p.wait_for_timeout(900); g = J("({an:!!PET.an&&PET.an.g===1,v:!$('#pan').hidden,k:PET.c&&PET.c.k,n:PET.c&&PET.c.U.length})"); p.wait_for_function("!PET.an", timeout=15000); h = J("({v:$('#pan').hidden,d:PET.gvn>0,m:PET.mode,x:PET.x})")
     ok("J 드문 날: 산양이 들러 카드를 딛고 오르고 떠남 · 고양이는 제자리", a1 is True and g["an"] and g["v"] and g["k"] == "goatw" and g["n"] >= 2 and h == {"v": True, "d": True, "m": "rest", "x": x0}, [a1, g, h, x0]); ok("J 드문 날: 한 시간 안엔 또 오지 않음", J("(()=>{PET.tch=0;return petVisit()})()") is False)
-    s1 = st(p); boot(p, at(2027, 1, 4, 23, 30), s1, X); p.wait_for_timeout(600); g1 = G(); boot(p, at(2027, 1, 5, 8, 0), s1, X); p.wait_for_timeout(600); ok("J 드문 날: 그날 자정까지 · 다음 날엔 보통 날", g1 == ["r", True] and G() == ["", True], [g1, G()])
+    s1 = st(p); boot(p, at(2027, 1, 4, 23, 30), s1, X); p.wait_for_timeout(600); g1 = G(); v = J("(()=>{PET.tch=PET.gvn=0;petPlay();return[!!PET.an,PET.c,PET.pose]})()"); ok("J 드문 날에도 잘 시간엔 손님 없이 잠", v == [False, None, "sleep"], v); boot(p, at(2027, 1, 5, 8, 0), s1, X); p.wait_for_timeout(600); ok("J 드문 날: 그날 자정까지 · 다음 날엔 보통 날", g1 == ["r", True] and G() == ["", True], [g1, G()])
     s1["xl"]["run"] = [e for e in s1["xl"]["run"] if e["id"] != "zz"]; boot(p, at(2027, 1, 4, 23, 30), s1, X); p.wait_for_timeout(500); ok("J 드문 날: 그 기록을 지우면 보통 날", G() == ["", True])
     s2 = copy.deepcopy(S0); s2["ev"]["g1"]["d"] = "2027-01-20"; boot(p, at(2027, 1, 20, 7, 30), s2, X); p.wait_for_timeout(500); g1 = G(); h1 = J("helpItems()[0].h"); w1 = J("helpItems()[0].who"); s2["ev"]["g1"]["at"] = "2026-12-30"; boot(p, at(2027, 1, 20, 7, 30), s2, X); p.wait_for_timeout(500)
     ok("J 드문 날: 한 달 넘게 이어 온 목표의 그날 · 3주짜리 목표는 아님 · 고양이가 말함", g1 == ["g", True] and h1 == "오늘이 바로 '시험' 날이에요." and w1 == "m" and G() == ["", True], [g1, h1, w1, G()])

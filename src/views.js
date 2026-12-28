@@ -90,11 +90,10 @@ function wrap2(t,w,fs){fitT('',1,fs);const fit=s=>FITC.measureText(s).width<=w;i
 let FITC=null;function fitT(t,w,fs){if(!FITC)FITC=document.createElement('canvas').getContext('2d');FITC.font='600 '+fs+'px -apple-system,"Apple SD Gothic Neo",sans-serif';if(FITC.measureText(t).width<=w)return t;let s=t;while(s.length>1&&FITC.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'}
 const leftK=m=>m<1?'곧':fmtMin(m)+' 뒤';
 function nowItem(L,a){const fut=L.filter(x=>x.A>a);for(let i=L.length-1;i>=0;i--){const x=L[i];if(x.A>a)continue;const nxA=(L.find(y=>y.A>x.A)||{}).A,end=x.B!=null?x.B:Math.min(x.A+60,nxA!=null?nxA:1e9);if(a<end)return x}return null}
-/* 잠: 눕는 범위(또는 취침 뒤 한 시간)가 지나도 다음 기상까지는 '잘 시간'. 자정을 넘긴 새벽도 어제 취침이 있었으면 오늘 기상 전까지 잘 시간.
+/* 잠: 가장 최근의 취침부터 그다음 기상까지. 눕는 범위(또는 취침 뒤 한 시간)가 지나도, 취침이 자정 앞이든 뒤든 같다. 기상을 안 쓰는 날이면 다음 일정이나 루틴 전까지(길어도 10시간).
    돌려주는 건 작은 글씨(기상 시각까지), 잘 시간이 아니면 null */
-function sleepNow(L,a){const isK=(x,k)=>x.kind==='rt'&&S.rt.some(r=>r.id===x.id&&r.key===k),sl=L.find(x=>isK(x,'sleep')),wk=L.find(x=>isK(x,'wake'));
- if(sl&&a>=sl.A){const w=rtsOf(addD(TODAY,1)).find(r=>r.key==='wake');return w?hm(w.A)+'까지':hm(sl.A)+'부터'}
- const ys=rtsOf(addD(TODAY,-1)).find(r=>r.key==='sleep');if(ys&&(wk?a<wk.A:!L.some(x=>x.A<=a)))return wk?hm(wk.A)+'까지':hm(ys.A)+'부터';return null}
+function sleepNow(L,a){const T=k=>[-1,0,1].map(z=>{const r=rtsOf(addD(TODAY,z)).find(r=>r.key===k);return r?r.A+1440*z:null}).filter(x=>x!=null),sl=T('sleep').filter(x=>x<=a).pop();if(sl==null)return null;const w=T('wake').find(x=>x>sl&&x-sl<=840);
+ if(w!=null)return a<w?hm(norm(w))+'까지':null;return a-sl<600&&!L.some(x=>x.A>sl&&x.A<=a)?hm(norm(sl))+'부터':null}
 function renderNow(){const el=$('#nowc');if(!el||TAB!=='today')return;const a=nowA(),L=todayItems(),past=L.filter(x=>x.A<=a),fut=L.filter(x=>x.A>a);let cur=nowItem(L,a),nx=fut[0]||null;const zz=cur?null:sleepNow(L,a);
  if(!nx){const t=rtsOf(addD(TODAY,1))[0];if(t)nx={n:t.n,A:1440+t.A,tl:hm(t.t),tm:true}}
  let h='<div class="nrow"><span class="tag">지금</span><span class="m">';

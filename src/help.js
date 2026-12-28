@@ -41,10 +41,10 @@ let HLT=0,HLAT=0,HLN=0;
 function helpSoon(ms){clearTimeout(HLT);HLT=setTimeout(helpTick,ms||1600)}
 function helpTick(){const P=PET;if(P.mode==='off'||!S||!S.prof)return;const L=helpItems();P.pend=L[0]||null;/* 할 말이 있으면 돌아다니던 것을 그만두고 말부터 한다(공중이면 내려선 다음에) */if(petBusy()||P.mode==='held'||P.hole||P.say||P.nt||P.an||P.vw||petRising()){helpSoon(2500);return}if(Date.now()-HLN<1400){helpSoon(1500);return}
  /* 하루에 네 번까지만 먼저 말을 꺼낸다. 기한이 이미 지난 할 일은 먼저 꺼내지 않는다(치면 말한다) */const M=hlGet(),nd=Object.values(M.sh).filter(d=>d===TODAY).length,/* 잘 시간엔 깨우는 말을 하지 않는다 */ng=palNight()||petNight(),it=L.find(x=>M.sh[x.id]!==TODAY&&x.pr!==7&&(x.pr<=0||nd<4)&&(!ng||x.pr<0)&&/* 자고 있으면 깬 다음에 */!petZzz());if(it&&Date.now()-HLAT>9e4){M.sh[it.id]=TODAY;if(it.id==='hi')M.hi=1;if(it.id==='late')M.ln=lateK();hlSet(M);HLAT=Date.now();P.pend=it;petSay(it);return}
- if(P.fix&&P.mode==='rest'&&!P.c&&!P.Q.length&&(P.pose==='clock'||P.pose==='raise'||P.pose==='sleep'))petCalm()}
+ if(P.fix&&P.mode==='rest'&&!P.c&&!P.Q.length){if(P.pose==='clock'||P.pose==='raise')petCalm();else petWake()}}
 document.addEventListener('touchstart',()=>{HLN=Date.now();PET.seen=HLN},{passive:true});
 /* 친구를 톡 침: 할 말이 있으면 쪽지, 쪽지가 떠 있거나 할 말이 없으면 적거나 묻는 창 */
-function helpTap(){const P=PET;if(P.pend&&!P.say&&!P.nt){petSay(P.pend,true);return}petNoteCut();ASKV='';AKL=null;openSheet('ask')}
+function helpTap(){const P=PET,x=P.pend;if(x&&!P.say&&!P.nt){/* 늦은 밤의 한마디는 고양이를 쳐서 들었어도 그 밤엔 다 한 것이다 */if(x.id==='late'){const M=hlGet();M.ln=lateK();hlSet(M);P.pend=null}petSay(x,true);return}petNoteCut();ASKV='';AKL=null;openSheet('ask')}
 /* 한 일을 짧게 알려 준다 */
 function petSaid(h,o){const it=Object.assign({who:'k',h,mood:'good',ms:3200},o||{});if(PET.mode==='off'){toast(h);return}PET.say=null;/* 쪽지가 떠 있으면 글을 바로 바꾸고 시계 안 표시도 함께, 없으면 표시부터 보이고 말한다 */if(it.mk&&PET.nt&&PET.nt.m==='rest'&&PET.mode==='rest'&&PET.srf&&PET.srf.id==='note'&&!petAir(PET.c)){petNoteSet(it);petShow(it.ic,it.cl,it.mk,petCalm,it.q,it.ft);return}if(it.mk)petShow(it.ic,it.cl,it.mk,()=>petTell(it),it.q,it.ft);else petLater(()=>petTell(it))}
 /* 창이 다 닫히고 친구가 내려선 뒤에 */
