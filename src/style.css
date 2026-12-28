@@ -1905,8 +1905,9 @@ body.kb #shc{padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(
 /* 평소와 다른 숫자 */
 .xodd{scroll-margin:14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:11px 12px 11px 16px;border-radius:20px;background:color-mix(in srgb,#FFCB52 13%,var(--gl2));box-shadow:inset 0 0 0 .6px color-mix(in srgb,#FFCB52 46%,transparent);animation:up .26s cubic-bezier(.2,.8,.2,1)}.xodd .m{flex:1 1 150px;min-width:0;display:flex;flex-direction:column}.xodd b{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}.xodd small{font-size:13.5px;color:var(--sub)}.xodd .bs{display:flex;gap:7px;margin-left:auto}
 :root[data-theme="dark"] .xodd .pb:not(.g){background:color-mix(in srgb,var(--acct) 14%,rgba(10,12,30,.62))}
-/* 산 배경의 노을 띠 위에서도 오른 숫자가 읽히게 */
-:root[data-bg="dusk"] :is(.brw,.brf) em.up{text-shadow:0 0 2px rgba(22,8,38,.95),0 0 5px rgba(22,8,38,.9),0 0 11px rgba(22,8,38,.8)}
+/* 배경의 밝은 지평선이나 노을 띠 위로 지나가도 작은 글자가 읽히게 */
+:root[data-bg][data-theme="dark"] main :is(.brf .lh2 span,.brw em,.tfoot .lk){text-shadow:0 0 2px rgba(10,7,22,.95),0 0 5px rgba(10,7,22,.92),0 0 11px rgba(10,7,22,.85)}
+:root[data-bg="dusk"][data-theme="dark"] main .brw em{text-shadow:0 0 1px #0A0716,0 0 3px #0A0716,0 0 5px #0A0716,0 0 8px rgba(10,7,22,.95),0 0 14px rgba(10,7,22,.9)}:root[data-bg="dusk"][data-theme="dark"] main .brw em.dn2{color:color-mix(in srgb,var(--sigt) 58%,#fff)}
 /* 해설 카드의 친구 */
 .ttoast .pav{margin:-3px -2px -3px -6px}
 .tile[data-ask]{text-align:left}
@@ -1920,7 +1921,7 @@ html.petn #toasts{bottom:calc(134px + var(--pn,0px) + env(safe-area-inset-bottom
 .gwb .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gwd{font-size:15px;line-height:1.45;word-break:keep-all}
 svg.gwc{margin-top:0;padding:0}/* .tpc(목록의 범주 이름)의 안쪽 여백이 그래프에도 걸린다 */
-svg.gwc .gwa{fill:var(--j);fill-opacity:.11;stroke:none}
+svg.gwc .gwa{fill:var(--j);fill-opacity:.11;stroke:none}.tpc.rise .gwa{animation:fade .6s ease both;animation-delay:.36s}.gwz{fill:none;stroke:none}
 svg.tpc text.gwn{font-size:17px;font-weight:800;letter-spacing:-.4px}
 .gwp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-top:.5px solid var(--sep);padding-top:12px}
 .gwp>span{display:flex;flex-direction:column;align-items:center;gap:1px}

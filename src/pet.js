@@ -165,7 +165,7 @@ function petRest(){const P=PET;if(P.mode==='off')return;const r=S&&S.live&&S.liv
 /* ── 디딜 곳 ── 탭 막대(운동 중이면 그 위의 막대), 지금 화면의 카드들. y = 윗변, x0~x1 = 고리 한가운데가 갈 수 있는 자리 */
 const petSafe=()=>Math.max(0,$('#sbar').getBoundingClientRect().height/1.5)+6;
 function petNav(){const l=$('#lbar'),e=l&&!l.hidden?l:$('#nav'),b=e.getBoundingClientRect(),R=PET.R,c=Math.min(26,b.height/2-4);return{id:'nav',el:e,x0:b.left+c,x1:b.right-c,y:b.top}}
-const PSEL={today:'.nowc,.ddc,#tevb,.wxc,.seg',cal:'#calg,.dayl .ql,#ctodo .ql,#crate .rtc,.yframe,.seg',rec:'.wkl,.tpt,.tpls,.btn.sm',tp:'.talk,.gl,.chart,.lastc,#tpb>.btn,.seg'};
+const PSEL={today:'.nowc,.ddc,#tevb,.wxc,.seg',cal:'#calg,.dayl .ql,#ctodo .ql,#crate .rtc,.yframe,.seg',rec:'.gwb,.tpt,.tpls,.btn.sm',tp:'.talk,.gl,.chart,.lastc,#tpb>.btn,.seg'};
 function petSurf(){const R=PET.R,top=petSafe()+2*R+34,N=petNav(),L=[N];$$('#app>section:not([hidden]) :is('+PSEL[TAB==='rec'&&SUB?'tp':TAB]+')').forEach((e,i)=>{const b=e.getBoundingClientRect();if(b.width<76||b.top<top||b.top>N.y-2*R-14||b.left<0||b.left>innerWidth-90)return;const v=e.id==='nowc'&&$('#tevb')&&!$('#tevb').hidden?$('#tevb').getBoundingClientRect().left-R-8:1e9;L.push({id:'c',el:e,o:0,x0:Math.max(12+R,b.left+20),x1:Math.min(innerWidth-12-R,b.right-20),xp:v,y:b.top})});
  const t=TAB==='today'&&$('#dial .trk');if(t){const b=t.getBoundingClientRect(),d=$('#dial').getBoundingClientRect(),x=b.left+b.width/2;if(b.top>top)L.push({id:'c',dial:1,el:$('#dial'),o:b.top-d.top,x0:x-9,x1:x+9,y:b.top})}return L}
 /* 뛰는 순간의 자리(그사이 화면이 넘어갔을 수 있다) */

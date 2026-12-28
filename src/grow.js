@@ -57,7 +57,7 @@ function gSay(R,i){if(i==null)i=R.N-1;const n=i+1,j=Math.max(0,i-28),A=gInt(R,i)
  if(d<=-3){let m=1e9;for(let x=j;x<=i;x++)m=Math.min(m,R.g[x]);const u=A.g-Math.round(m);if(u>=2&&R.g[i]-R.g[i-7]>=1)return o('g','다시 오르고 있어요','가장 낮았던 날보다 '+gS(u)+'. 이대로 이어 가요.');
   const k=top(-1);return k==='vo'||k==='co'?o('n','쉬어 가는 중이에요',w+(D.sk>=-1?'실력은 그대로예요.':'다시 시작하면 금방 올라와요.')):o('n','조금 내려왔어요',w+(k==='go'?'목표 평가가 낮아졌어요.':'실력이 가장 많이 달라졌어요.'))}
  if(d>=1&&n>57){const Z=gInt(R,i-56),u=A.g-Z.g;if(u>=4){const k=GPT.slice().sort((x,y)=>(A[y]-Z[y])-(A[x]-Z[x]))[0];return o('g','천천히 오르고 있어요','8주 전보다 '+gS(u)+'. '+(k==='go'?'목표에 많이 가까워졌어요.':jo(GN[k],'이','가')+' 가장 많이 올랐어요.'))}}
- return o('n','지키고 있어요',d?w+'이 정도는 날마다 오르내려요.':'4주 전과 같은 높이예요.')}
+ return o('n','지키고 있어요',d?w+'이 정도는 날마다 오르내려요.':(n>28?'4주 전':'처음')+'과 같은 높이예요.')}
 /* 부드러운 선: 점과 점 사이에서 넘치지 않는다(오르기만 했으면 오르기만 하는 선) */
 function gPath(P){const n=P.length;if(!n)return '';let s='M'+jN(P[0][0])+' '+jN(P[0][1]);if(n<2)return s;const d=[],m=[];for(let i=0;i<n-1;i++)d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
  for(let i=0;i<n-1;i++){const h=(P[i+1][0]-P[i][0])/3;s+='C'+jN(P[i][0]+h)+' '+jN(P[i][1]+m[i]*h)+' '+jN(P[i+1][0]-h)+' '+jN(P[i+1][1]-m[i+1]*h)+' '+jN(P[i+1][0])+' '+jN(P[i+1][1])}return s}
@@ -67,7 +67,7 @@ function gBox(R,a,H,o){const n=R.N,W=320,x0=9,x1=W-15,y0=o&&o.y0||30,y1=H-24,sp=
 function gIdx(n){const s=n<=30?1:n<=92?3:7,L=[];for(let i=n-1;i>0;i-=s)L.unshift(i);if(L[0]!==0)L.unshift(0);if(L.length>2&&L[1]-L[0]<s*.6)L.splice(1,1);return L}
 function gChart(R,o){o=o||{};const a=o.a||R.g,n=R.N,H=o.H||126,B=gBox(R,a,H,o),L=gIdx(n),P=L.map(i=>[B.X(i),B.Y(a[i])]),c=o.c||'var(--acc)',i=n-1,j=n>28?n-29:-1,x=B.X(i),y=B.Y(a[i]),d=gPath(P),b0=B.Y(0),f=v=>v.toFixed(1);
  let g='<path d="M'+B.x0+' '+f(b0)+'H'+(B.W-4)+'" stroke="var(--sep)" stroke-width="1"/>';
- if(n>1)g+='<path class="gwa" d="'+d+'L'+f(x)+' '+f(b0)+'L'+B.x0+' '+f(b0)+'Z" style="--j:'+c+'"/>'+jLine(d,3.8,c,{k:'line'});
+ if(n>1)g+='<path class="gwa" d="'+d+'L'+f(x)+' '+f(b0)+'L'+B.x0+' '+f(b0)+'Z" style="--j:'+c+'"/>'+jLine(d,3.8,c,{k:'line'})+(o.k==='tp'?P.map(p=>'<circle class="pt0 gwz" cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="1.5"/>').join(''):'');
  if(j>=0)g+=jBall(B.X(j),B.Y(a[j]),3.9,c,{k:'pt0 o'});
  g+=jBall(x,y,5.8,'var(--now)',{k:'pt0'});
  const xw=Math.min(B.W-20,x);g+='<text class="cv gwn" x="'+f(xw)+'" y="'+f(y-13)+'" text-anchor="middle">'+esc(o.v!=null?o.v:Math.round(a[i]))+'</text>';
@@ -107,7 +107,7 @@ function gTouch(e){const t=e.target.closest&&e.target.closest('#gwt svg.gwc');if
  g.removeAttribute('hidden');g.innerHTML='<path d="M'+x+' '+B.y0+'V'+jN(B.Y(0))+'" stroke="var(--sub)" stroke-width="1"/><circle cx="'+x+'" cy="'+jN(B.Y(R.g[i]))+'" r="4.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>';$('#gwr').innerHTML=gLn(R,i)}
 document.addEventListener('pointerdown',gTouch);document.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')gTouch(e)});
 /* 종목 화면의 선: 그 종목의 실력만. 기록이 모자라면 몇 번 더 필요한지 */
-function growTp(p){const R=growth();if(!R)return '';const Q=R.S.filter(s=>s.p.id===p.id).sort((a,b)=>b.cn[R.N-1]-a.cn[R.N-1]||b.A.length-a.A.length),s=Q[0];if(!s||dd(xlOf(p.id)[0].d,TODAY)<20)return '';const m=s.m*2-s.A.length;
+function growTp(p){const R=growth();if(!R)return '';const w=isRun(p)&&RPL!=='a'?RPL==='t':null,Q=R.S.filter(s=>s.p.id===p.id&&(w==null||/트레드밀$/.test(s.n)===w)).sort((a,b)=>b.cn[R.N-1]-a.cn[R.N-1]||b.A.length-a.A.length),s=Q[0];if(!s||dd(xlOf(p.id)[0].d,TODAY)<20)return '';const m=s.m*2-s.A.length;
  if(m>0)return '<p class="gwn0">'+(isRun(p)?'편하게 달린 기록이 ':'기록이 ')+m+'번 더 쌓이면 실력의 선이 시작돼요.</p>';
  const i=R.N-1,off=s.on,N=i-off+1,T={N,d0:addD(R.d0,off)},a=Float64Array.from({length:N},(_,x)=>s.Y[off+x]),q=(Math.exp(a[N-1]/10*s.sc)-1)*100,pl=s.p.n!==s.n?' · '+s.n.split(' · ')[1]:'';
  return '<div class="gwo"><p><small>처음과 비교하면'+esc(pl)+'</small><b>'+esc(gWhat(s,i,1))+'</b></p>'+gChart(T,{a,H:108,k:'tp',v:s.k==='reps'?Math.round(30*(Math.exp(s.b0+a[N-1]/10*s.sc)-1))+'회':s.k==='sec'?hms(Math.exp(s.b0+a[N-1]/10*s.sc)/60):gS(Math.round(q))+'%',c:col(p.c),lb:gWhat(s,i,1)})+'</div>'}
