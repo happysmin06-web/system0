@@ -15,7 +15,7 @@ const ZT=2,zOver=(Z,h)=>!!Z&&num(h)&&+h>Z.b[2]-1+ZT;
    안정시 심박이 없으면 나이로 어림한 존은 거칠어서, 내 지난 달리기(최근 10번)와 견준다:
    평균 심박이 가운데값보다 10 넘게 높고 페이스가 8% 넘게 빠를 때. 같은 st 안에서는 한 번만 계산 */
 function fastDay(st,e){const c=st._fd||(st._fd=new Map());if(c.has(e))return c.get(e);const h=st.v(e,'hr');let r=false;
- if(num(h)){const Z=zones();if(Z&&Z.rhr!=null)r=zOver(Z,h);else{const i=st.A.indexOf(e),P=(i<0?st.A.filter(x=>x.d<e.d):st.A.slice(0,i)).slice(-10).filter(x=>num(st.v(x,'hr'))&&num(st.v(x,'pace'))),pc=st.v(e,'pace');
+ if(num(h)){const Z=zones();if(Z&&Z.rhr!=null)r=zOver(Z,h);else{const i=st.A.indexOf(e),P=(i<0?st.A.filter(x=>x.d<e.d):st.A.slice(0,i)).filter(x=>sameD(x,e)).slice(-10).filter(x=>num(st.v(x,'hr'))&&num(st.v(x,'pace'))),pc=st.v(e,'pace');
   if(P.length>=3&&num(pc)){const mh=med(P.map(x=>+st.v(x,'hr'))),mp=med(P.map(x=>+st.v(x,'pace')));r=+h>=mh+10&&+pc<=mp*.92}}}
  c.set(e,r);return r}
 /* 체감으로 보정(10.13): 체감 '힘듦' 이상이면 평균 심박이 낮게 나와도 힘든 날이다.
@@ -44,14 +44,16 @@ function cSt(){const p=runP(),lg=S.coach.log,A=p?xlOf(p.id).filter(e=>{const v=e
  /* 안 뛴 날: 쉬는 날로 남긴 날은 빼고, 아프거나 다쳤거나 시간이 없어 쉬었으면 그 뒤 3일도 뺀다 (시험 · 감기 주간에 재촉하지 않게) */
  let idle=0;if(last){const ex=new Set();for(const d in lg){const g=lg[d];if(!g||g.a!=='rest'||d<=last.d)continue;const n=g.why==='sick'||g.why==='hurt'||g.why==='time'?3:0;for(let i=0;i<=n;i++)ex.add(addD(d,i))}for(let d=addD(last.d,1);d<TODAY;d=addD(d,1))if(!ex.has(d))idle++}
  let streak=0;for(let d=yd;P.some(e=>e.d===d);d=addD(d,-1))streak++;
- const v=(e,k)=>mval(p,k,e.v||{}),R6=P.slice(-6),f28=addD(TODAY,-28),P28=P.filter(e=>e.d>=f28),k28=P28.map(e=>v(e,'km')).filter(x=>x!=null),w=wkStart(TODAY);
+ const v=(e,k)=>mval(p,k,e.v||{}),f28=addD(TODAY,-28),P28=P.filter(e=>e.d>=f28),k28=noW(P28).map(e=>v(e,'km')).filter(x=>x!=null),w=wkStart(TODAY);
  /* 닻: 4~8주 전의 평소 값. 지금의 평소 값이 그보다 25% 넘게 벗어나지 않게 묶는다 — 답이 쌓여 한쪽으로 끝없이 불어나거나 줄어드는 것을 막는다 */
- const O=P.filter(e=>e.d>=addD(TODAY,-56)&&e.d<f28),anc=k=>{const m=med(O.map(e=>v(e,k)));return m},cl=(x,a)=>x==null||a==null||O.length<3?x:Math.max(a*.75,Math.min(a*1.25,x));
- return{p,A,P,T,last,yd,lastY:!!last&&last.d===yd,gap:last?dd(last.d,TODAY):null,idle,streak,typMin:cl(med(R6.map(e=>v(e,'min'))),anc('min')),typKm:cl(med(R6.map(e=>v(e,'km'))),anc('km')),long28:k28.length?Math.max(...k28):null,n28:P28.length,W:A.filter(e=>e.d>=w&&e.d<=TODAY),w,nT:S.coach.n||3,lastFl:last&&last.fl||0,v}}
+ const typ=(Q,k)=>{const O=Q.filter(e=>e.d>=addD(TODAY,-56)&&e.d<f28),x=med(Q.slice(-6).map(e=>v(e,k))),a=med(O.map(e=>v(e,k)));return x==null||a==null||O.length<3?x:Math.max(a*.75,Math.min(a*1.25,x))};
+ /* 트레드밀 거리와 워치 거리가 섞여 있으면 평소 거리도 따로(3번 넘게 쌓인 쪽만). 안 그러면 바꾼 뒤에 예전 이지런이 롱런으로 바뀐다 */
+ const tyD=mixT(P)?{t:typ(P.filter(e=>plK(e)==='t'),'km'),m:P.filter(e=>plK(e)==='m').length>2?typ(P.filter(e=>plK(e)==='m'),'km'):null}:null;
+ return{p,A,P,T,last,yd,lastY:!!last&&last.d===yd,gap:last?dd(last.d,TODAY):null,idle,streak,typMin:typ(P,'min'),typKm:typ(P,'km'),tyD,long28:k28.length?Math.max(...k28):null,n28:P28.length,W:A.filter(e=>e.d>=w&&e.d<=TODAY),w,nT:S.coach.n||3,lastFl:last&&last.fl||0,v}}
 /* 그날 무엇을 했는지: 코치에게 답한 날은 그 답, 아니면 거리로 (평소의 1.25배 이상이면 오래 달리기) */
 /* 달리기 종류: 적어 둔 종류 → 빠르게 달린 날이면 템포런 → 거리로 롱런 → 체감 '힘듦' 이상이면 템포런(10.13) → 이지런.
    심박을 안 봐서 빠르게 달린 날이 이지런으로 섞이던 것을 고침(10.1.2) */
-function kindOf(st,e){const pk=planKind(e);if(pk)return pk;if(fastDay(st,e))return 'tempo';const km=st.v(e,'km');if(km!=null&&st.typKm&&km>=st.typKm*1.25)return 'long';return feltHard(e)?'tempo':'easy'}
+function kindOf(st,e){const pk=planKind(e);if(pk)return pk;if(fastDay(st,e))return 'tempo';const km=st.v(e,'km'),ty=st.tyD&&st.tyD[plK(e)]||st.typKm;if(km!=null&&ty&&km>=ty*1.25)return 'long';return feltHard(e)?'tempo':'easy'}
 /* 이번 주 계획: 쉬운 달리기가 대부분(시간으로 80% 안팎), 오래 달리기 한 번, 힘든 달리기 한 번(최근 4주 6번 넘게 달렸을 때만).
    힘든 날은 템포와 인터벌을 번갈아 한다(인터벌은 최근 4주 8번 넘게 달렸을 때부터). 같은 것만 되풀이하지 않게. */
 const PLAN={2:['easy','long'],3:['easy','H','long'],4:['easy','H','easy','long'],5:['easy','H','easy','easy','long'],6:['easy','H','easy','easy','easy','long']};

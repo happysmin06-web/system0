@@ -112,6 +112,11 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
 .cols .dflt{background:#fff;box-shadow:inset 0 0 0 1.5px var(--sep)}
 .fl{display:flex;flex-direction:column;gap:6px}
 .fl>span,.lb{font-size:13px;color:var(--sub);font-weight:500}
+/* 거리 칸의 이름이 곧 단추(트레드밀 거리 ↔ 워치 거리): 보이는 글은 이름표 크기, 누르는 칸은 위아래 틈까지 40px 넘게 */
+.fl>.dmb{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:3px;font-size:13px;line-height:inherit;font-weight:600;color:var(--acct);white-space:nowrap}
+.fl>.dmb::after{content:"";position:absolute;inset:-16px -4px -6px}
+.dmb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl>[hidden]{display:none}
 .fl2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .u{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;border-radius:12px;background:var(--well);box-shadow:var(--inset)}
@@ -523,7 +528,7 @@ svg.tpc text.cr{fill:var(--sub)}
 svg.tpc text.co{fill:var(--sub);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
 svg.tpc text.cv{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
 .tbl.run .tr{grid-template-columns:52px repeat(var(--n),minmax(0,1fr))}
-.tbl .tr>span:first-child small{display:block;font-size:11px;color:var(--acct)}
+.tbl .tr>span:first-child small{display:block;font-size:11px;color:var(--sub)}
 .tbl .fe{font-size:12px;line-height:1.25;color:var(--sub)}
 /* ───── 7.5 입체: 뜬 카드 · 파인 칸 · 눌림 ───── */
 main .ql,.thc,.nowc,.rtc,.adc,.calg,.yg,.yframe,.dv,.rgl,.ccard,.tpt,.tpls,#tpb .lastc,#tpb .goalc,#tpb .chart,#tpb .tbl,#tpb .imp li,#tpb .ins li,#tpb .way,#tpb>.tiles .tile{box-shadow:var(--hi),var(--sh1)}

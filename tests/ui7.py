@@ -4231,6 +4231,78 @@ def grow1220(pg):
     ok("기록을 모두 지우면 성장도 바로 사라짐(운동 탭은 안내로, 오늘은 예전 글로)", J("growth()") is None and a == 1 and pg.locator("#tsys .gwq").count() == 0)
 
 
+def dm1221(pg):
+    """12.2.1 트레드밀의 거리를 본 곳: 워치 거리로 적다가 화면의 거리로 바꿔 적어도 둘을 섞어 비교하지 않는다(모두 지어낸 기록)"""
+    J, T0 = pg.evaluate, datetime(2026, 12, 16).date()
+    day = lambda n: (T0 - timedelta(days=n)).isoformat()
+    noon, Q = at(2026, 12, 16, 12, 0), {"sys7-pet": "off", "sys7-help": '{"hi":1}'}
+
+    def run(n, km, mn=40, hr=150, dm=None, pl="t", cad=165, fl=3):
+        return {"id": f"d{n}", "d": day(n), "v": {"km": km, "min": mn, "hr": hr, "cad": cad}, "fl": fl, "at": day(n) + "T09:00:00.000Z", **({"pl": pl} if pl else {}), **({"dm": dm} if dm is not None else {})}
+
+    def store(L):
+        S = cstore([], extra={"mhr": 196, "rhr": 60}); S["xl"]["run"] = L; return S
+    lab = lambda: J("[...document.querySelectorAll('#xrf .fl')].map(f=>f.firstElementChild&&[...f.children].slice(0,2).filter(x=>!x.hidden&&!x.classList.contains('u')).map(x=>x.textContent).join('|')).filter(x=>/거리/.test(x))")
+    # 1. 기록 창: 거리 칸의 이름이 거리를 본 곳
+    boot(pg, noon, store([run(n, 4.8) for n in range(9, 0, -2)]), Q); J("pushTp('run');openSheet('xr:run|new')"); pg.wait_for_timeout(350)
+    a = lab(); b = J("(()=>{const b=$('#xrdm'),r=b.getBoundingClientRect();let n=0;for(let y=r.top-30;y<r.bottom+20;y++){const e=document.elementFromPoint(r.left+r.width/2,y);if(e&&e.closest('#xrdm'))n++}return n})()")
+    c(pg, "#xrdm", 120); d = lab(); e = J("[document.activeElement.tagName,$('#xrdm').getAttribute('aria-label')]")
+    ok("기록 창: 트레드밀이면 '트레드밀 거리', 누르면 '워치 거리' · 누르는 칸 40px 넘게 · 글자판이 안 올라옴", a == ["트레드밀 거리"] and d == ["워치 거리"] and b >= 40 and e[0] != "INPUT" and "워치. 누르면 트레드밀 화면으로" in e[1], [a, d, b, e])
+    c(pg, '#xrf [data-xpl="o"]', 120); a = lab(); c(pg, '#xrf [data-xpl="t"]', 120)
+    ok("야외로 바꾸면 그냥 '거리', 돌아오면 고른 대로", a == ["거리"] and lab() == ["워치 거리"], [a, lab()])
+    # 2. 워치 거리로 적다가 화면의 거리로 적은 첫 기록
+    c(pg, "#xrdm", 120); pg.fill("#xrmn", "40"); pg.fill('#xrf [data-xm="km"]', "4"); pg.fill('#xrf [data-xm="hr"]', "150"); c(pg, "#xrsave", 500)
+    e = [x for x in st(pg)["xl"]["run"] if x["d"] == day(0)][0]; w = t(pg, "#tpb .talk")
+    ok("화면의 거리로 남기면 dm 1 · 해설은 첫 기록이라 말하고 느려졌다거나 짧아졌다고 하지 않음", e.get("dm") == 1 and e["pl"] == "t" and "트레드밀 거리로 적은 첫 기록이에요" in w and not re.search("느렸|짧게|신기록|가장 빠른", w), [e, w])
+    J("openSheet('xr:run|d1')"); pg.wait_for_timeout(350); a = lab(); c(pg, "#xrsave", 400); e1 = [x for x in st(pg)["xl"]["run"] if x["id"] == "d1"][0]
+    J("openSheet('xr:run|d1')"); pg.wait_for_timeout(350); c(pg, "#xrdm", 100); pg.fill('#xrf [data-xm="km"]', "4.1"); c(pg, "#xrsave", 400); e2 = [x for x in st(pg)["xl"]["run"] if x["id"] == "d1"][0]
+    J("openSheet('xr:run|d1')"); pg.wait_for_timeout(350); b = lab(); c(pg, '#xrf [data-xpl="o"]', 100); c(pg, "#xrsave", 400); e3 = [x for x in st(pg)["xl"]["run"] if x["id"] == "d1"][0]
+    ok("예전 기록은 '워치 거리' · 그냥 저장하면 그대로 두고, 바꾸면 dm 1, 야외로 옮기면 지움", a == ["워치 거리"] and "dm" not in e1 and e2["dm"] == 1 and e2["v"]["km"] == 4.1 and b == ["트레드밀 거리"] and "dm" not in e3 and "pl" not in e3, [a, e1, e2, b, e3])
+    J("askLog({p:tpOf('run'),d:TODAY,v:{km:4.1,min:41},t:'t'})"); pg.wait_for_timeout(300); a = J("xlOf('run').filter(e=>e.d===TODAY).map(e=>e.dm)")
+    J("openSheet('xr:run|new')"); pg.wait_for_timeout(300); c(pg, "#xrdm", 100); pg.fill("#xrmn", "30"); pg.fill('#xrf [data-xm="km"]', "3.6"); c(pg, "#xrsave", 400); J("openSheet('xr:run|new')"); pg.wait_for_timeout(300); b = lab()
+    J("askLog({p:tpOf('run'),d:TODAY,v:{km:3.6,min:30},t:'t'})"); d = J("xlOf('run').filter(e=>e.d===TODAY).map(e=>e.dm).sort()")
+    ok("말로 적어도 같은 거리로 · 워치를 고르면 다음부터 워치", a == [1, 1] and b == ["워치 거리"] and d == [0, 0, 1, 1], [a, b, d])
+    # 3. 성장: 실력이 그대로인 사람. 워치는 20% 길게 재고, 25일 전부터 화면의 거리로 적었다
+    J("closeSheet(true)"); flat = lambda tag: store([run(n, 4.8 if n > 25 else 4, dm=1 if tag and n <= 25 else None) for n in range(60, 0, -1) if n % 7 not in (0, 3)])
+    boot(pg, noon, flat(0), Q); a = J("(()=>{const R=growth();return [R.sk[R.N-1],gSay(R).h]})()"); boot(pg, noon, flat(1), Q); b = J("(()=>{const R=growth(),k=R.S[0];return [Math.max(...R.sk.map(Math.abs)),gSay(R).h,R.S.length,k.mx,k.n]})()")
+    ok("성장: 섞으면 실력이 뚝 떨어지지만, 나눠 재면 바꾼 날에도 그대로", a[0] < -10 and b[0] < .01 and b[1] != "조금 내려왔어요" and b[2:] == [1, True, "러닝 · 트레드밀"], [a, b])
+    up = store([run(n, 4.8 if n > 60 else 4.992, dm=None) for n in range(100, 40, -2)] + [run(n, 4 if n > 20 else 4.16, dm=1) for n in range(39, 0, -1) if n % 2])
+    boot(pg, noon, up, Q); J("pushTp('run')"); pg.wait_for_timeout(300); w = t(pg, "#tpb .gwo"); J("openSheet('grow')"); pg.wait_for_timeout(300); g = t(pg, "#shc .gwk"); J("closeSheet(true)")
+    ok("바꾸기 전에 는 4%와 바꾼 뒤에 는 4%가 한 선으로 이어짐 · 기준에 그 말", re.search(r"같은 심박으로 [78]% 더 멀리 가요", w) is not None and "한 선으로 이었어요" in g, [w, g[-120:]])
+    boot(pg, noon, store([run(n, 4.8) for n in (30, 27, 24)] + [run(n, 4, dm=1) for n in (4, 2)]), Q); J("pushTp('run')"); pg.wait_for_timeout(300)
+    ok("선이 시작되기까지 남은 수는 지금 적는 거리로 셈", "편하게 달린 기록이 4번 더 쌓이면" in t(pg, "#tpb .gwn0"), t(pg, "#tpb .gl"))
+    # 4. 섞여 있는 동안의 비교: 양은 시간으로, 페이스와 심박당 거리는 같은 거리끼리
+    boot(pg, noon, flat(1), Q); G = J("runSignals(tpOf('run'),xlOf('run')).map(g=>[g.id,g.s,g.v,g.d])")
+    ok("양 늘리기는 시간으로 · 체력은 같은 거리끼리 · 떨어졌다는 말 없음", "시간" in G[1][2] and "km" not in G[1][2] + G[1][3] and "섞여 있어서 시간으로" in G[1][3] and G[2][2] == "그대로" and re.search("(트레드밀|워치) 거리 기록끼리", G[2][3]) is not None, G[1:])
+    J("pushTp('run');DETX=true;render()"); pg.wait_for_timeout(300); bf = t(pg, "#tpb .brf"); im = t(pg, "#tpb"); be = pg.locator("#tpb .tiles").last.inner_text()
+    row = lambda n: next((x for x in pg.locator("#tpb .brw").all_inner_texts() if x.startswith(n)), "")
+    ok("4주 비교: 거리 합계는 견주지 않고 케이던스는 그대로 견줌 · 페이스에는 어느 거리인지", not re.search("[▲▼]|비슷", row("거리")) and "비슷해요" in row("평균 케이던스\n") and re.match(r"평균 페이스\((트레드밀|워치) 거리\)", row("평균 페이스")) is not None, bf)
+    ok("최고 기록: 페이스는 트레드밀 거리에서, 가장 긴 거리는 모두에서 · 어느 거리인지 적음", re.search(r"4\.8km\n[^\n]*워치 거리", be.replace("4.8\nkm", "4.8km")) is not None and re.search(r"10:00/km\n[^\n]*트레드밀 거리", be.replace("10:00\n/km", "10:00/km")) is not None, be)
+    ok("나아진 정도는 트레드밀 거리만 · 그래프 아래에 바꾼 날", "트레드밀 거리만 · 처음 3번 → 최근 3번" in im and "11월 21일부터 트레드밀 거리예요" in im and "주간 시간" in im, im[-900:])
+    n = J("[...document.querySelectorAll('#tpb .dtb .chart:not(.wkc2)')].map(x=>[x.querySelector('.hd2 b').textContent.split(' ·')[0],x.querySelector('.cv')?.textContent||'',x.querySelector('.hd2>span').textContent])")
+    ok("페이스 그래프의 평균과 최고도 트레드밀 거리에서", any(x[0] == "페이스" and "10:00" in x[2] for x in n), n)
+    ok("트레드밀에서만 달렸으면 장소 거르기가 없음", pg.locator("#tpb [data-rpl]").count() == 0)
+    a = t(pg, "#tpb .tbl"); J("XRN=99;render()"); pg.wait_for_timeout(200); b = t(pg, "#tpb .tbl"); d = t(pg, "#tpb .tbl + .fine"); w = J("[$('#tpb .wkc2 .hd2').textContent,$('#tpb .wkc2 .cv').textContent]")
+    ok("기록 표: 어느 줄이 워치 거리인지(그 줄이 보일 때만 설명) · 주간 시간은 머리와 막대가 같은 표기", "워치 거리" not in a and "워치 거리" in b and "워치 거리는 트레드밀에서" in d and w[1] == "1시간 20분" and w[0].endswith("2번 · " + w[1]), [a, b[-90:], d, w])
+    J("openSheet('ask')"); pg.wait_for_timeout(300); pg.fill("#askq", "가장 빨랐던 페이스"); pg.wait_for_timeout(300); a = t(pg, "#askr .aka"); pg.fill("#askq", "러닝 늘고 있어?"); pg.wait_for_timeout(300); b = t(pg, "#askr .aka"); J("closeSheet(true)")
+    ok("답변도 같은 거리끼리", "10:00/km" in a and "트레드밀 거리로 적은 날만 봤어요" in b and "처음과 비슷해요" in b, [a, b])
+    # 5. 주의: 섞여 있는 동안은 가장 긴 '시간'으로. 다 바뀌고 9주가 지나면 다시 거리로
+    boot(pg, noon, store([run(n, 4.8) for n in range(20, 3, -2)] + [run(2, 4, dm=1), run(0, 5, mn=50, dm=1)]), Q); w = J("talkOf(tpOf('run'),xlOf('run').pop()).w")
+    ok("해설의 주의: 최근 30일 가장 긴 40분보다 25%", "최근 30일 가장 긴 40분보다 25% 길었어요" in w and "달리는 시간은" in w, w)
+    boot(pg, noon, store([run(n, 4.8) for n in range(90, 70, -2)] + [run(n, 4, dm=1) for n in range(62, 0, -2)]), Q); G = J("runSignals(tpOf('run'),xlOf('run')).map(g=>g.v+' '+g.d)")
+    ok("다 바뀐 뒤에는 양을 다시 km로 봄", "km" in G[1] and "시간으로" not in G[1], G)
+    boot(pg, noon, store([run(n, 5.2) for n in range(38, 10, -2)] + [run(n, 4.1, dm=1) for n in (8, 6, 4, 2)]), Q)
+    k = J("(()=>{const st=cSt(),L=xlOf('run');return [[...new Set(L.map(e=>kindOf(st,e)))],st.long28,lsMy({my:'long'}).replace(/<[^>]+>/g,' ')]})()")
+    ok("바꾼 뒤에도 예전 이지런이 롱런으로 바뀌지 않음 · 수업의 '다음 롱런'은 트레드밀 거리에서", k[0] == ["easy"] and k[1] == 4.1 and "4.5km 안쪽" in k[2], k)
+    # 6. 그래프: 왼쪽 끝의 '최고'와 기준선의 글자가 겹치지 않음 · 좁은 화면
+    for w in (402, 375):
+        pg.set_viewport_size({"width": w, "height": 812}); boot(pg, noon, store([run(n, 4, dm=1, cad=171 if n == 23 else 166) for n in range(23, 0, -2)]), Q); J("pushTp('run');DETX=true;render()"); pg.wait_for_timeout(300)
+        o = J("""(()=>{const o=[];document.querySelectorAll('#tpb svg.tpc').forEach(s=>{const T=[...s.querySelectorAll('text')].map(t=>[t.textContent,t.getBoundingClientRect()]);T.forEach(([a,A],i)=>T.slice(i+1).forEach(([b,B])=>{if(Math.min(A.right,B.right)-Math.max(A.left,B.left)>1&&Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top)>3)o.push(a+' / '+b)}))});return o})()""")
+        J("openSheet('xr:run|new')"); pg.wait_for_timeout(350); q = J("(()=>{const b=$('#xrdm').getBoundingClientRect(),f=$('#xrdm').parentElement.getBoundingClientRect(),s=$('#xrsave').getBoundingClientRect();return [f.right-b.right,innerHeight-s.bottom]})()"); J("closeSheet(true)")
+        ok(f"{w} 폭: 그래프의 글자가 서로 안 겹침 · 거리 이름이 칸 안에 · 남기기가 화면 안", o == [] and q[0] >= 0 and q[1] >= 0, [o, q])
+    pg.set_viewport_size({"width": 402, "height": 874})
+
+
 def main():
     names = sys.argv[1].split(",") if len(sys.argv) > 1 and sys.argv[1] != "all" else None
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "-d", str(APP)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -4238,7 +4310,7 @@ def main():
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path=CHROME)
-            for name, fn in [("처음", onboard), ("오늘", today), ("하루 틀", frame), ("큰 그림·일정", cal), ("큰 그림·그날", big), ("기록", rec), ("러닝", runs), ("챙김", chk), ("수업", learn), ("브리핑", briefsec), ("한눈에", glancesec), ("흉내 고침", lifefix), ("해설", talksec), ("점검 9.0.1", fix901), ("달력 탭", caltab), ("운동 중", livesec), ("운동 탭 10.1", tab101), ("코치 한 줄", coach101), ("빠르게 달린 날", run1012), ("같은 것끼리", cmp102), ("맑은 유리", glass105), ("고정된 바탕", bg106), ("주차", wk107), ("기간 띠", span108), ("번쩍임", fx109), ("오늘 시계", clk1011), ("여는 화면", spl1012), ("체감 보정", hr1013), ("여는 화면 움직임", spl1013), ("산 움직임", mtn1013), ("쌓이는 하늘", sky1014), ("차오르기", rise1014), ("따라다니는 위치 바", hold1015), ("빠르기 11.1", fast1110), ("움직이는 우주", live1120), ("유리 방울", drop1100), ("배경 네 장", bg1100), ("읽히는 글자", read1015), ("달력 글자", chip1014), ("트랙 · 탭 막대", trk1014), ("오늘 계획", plan10), ("세트", sets), ("지우기", deletes), ("8.7", fix87), ("띠", sbar), ("유리", glass), ("확대", zoomfix), ("날씨·하늘", wxsec), ("설정", settings), ("화면", layout), ("숨은 별", egg1130), ("시계 친구", pet1140), ("친구의 몸", pet1150), ("점잖게 걷기", pet1161), ("장면과 장난", pet1170), ("몸의 물리와 탐험", pet1180), ("시계 안의 고양이", cat1200), ("밤의 고양이", night1201), ("들렀다 가는 손님", visit1210), ("평가 얼굴", face1160), ("성장", grow1220)]:
+            for name, fn in [("처음", onboard), ("오늘", today), ("하루 틀", frame), ("큰 그림·일정", cal), ("큰 그림·그날", big), ("기록", rec), ("러닝", runs), ("챙김", chk), ("수업", learn), ("브리핑", briefsec), ("한눈에", glancesec), ("흉내 고침", lifefix), ("해설", talksec), ("점검 9.0.1", fix901), ("달력 탭", caltab), ("운동 중", livesec), ("운동 탭 10.1", tab101), ("코치 한 줄", coach101), ("빠르게 달린 날", run1012), ("같은 것끼리", cmp102), ("맑은 유리", glass105), ("고정된 바탕", bg106), ("주차", wk107), ("기간 띠", span108), ("번쩍임", fx109), ("오늘 시계", clk1011), ("여는 화면", spl1012), ("체감 보정", hr1013), ("여는 화면 움직임", spl1013), ("산 움직임", mtn1013), ("쌓이는 하늘", sky1014), ("차오르기", rise1014), ("따라다니는 위치 바", hold1015), ("빠르기 11.1", fast1110), ("움직이는 우주", live1120), ("유리 방울", drop1100), ("배경 네 장", bg1100), ("읽히는 글자", read1015), ("달력 글자", chip1014), ("트랙 · 탭 막대", trk1014), ("오늘 계획", plan10), ("세트", sets), ("지우기", deletes), ("8.7", fix87), ("띠", sbar), ("유리", glass), ("확대", zoomfix), ("날씨·하늘", wxsec), ("설정", settings), ("화면", layout), ("숨은 별", egg1130), ("시계 친구", pet1140), ("친구의 몸", pet1150), ("점잖게 걷기", pet1161), ("장면과 장난", pet1170), ("몸의 물리와 탐험", pet1180), ("시계 안의 고양이", cat1200), ("밤의 고양이", night1201), ("들렀다 가는 손님", visit1210), ("평가 얼굴", face1160), ("성장", grow1220), ("거리를 본 곳", dm1221)]:
                 if names and name not in names and fn.__name__ not in names:
                     continue
                 ctx = b.new_context(viewport={"width": 402, "height": 874}, timezone_id="Asia/Seoul", locale="ko-KR", accept_downloads=True, service_workers="block")

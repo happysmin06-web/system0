@@ -101,7 +101,8 @@ function onClick(e){if(SUPPRESS)return;const t=e.target,bp=t.closest&&t.closest(
  if(b.id==='tpdel'){const p=tpOf(D.id);if(!p)return;const nr=(S.xl[p.id]||[]).length;modal('정말 \''+p.n+'\' 종목을 지울까요?',(nr?'기록 '+nr+'개가 함께 지워져요. ':'')+'지우면 되돌릴 수 없어요.',[{t:'지우기',cls:'warn',fn:()=>{commit(s=>{s.tp=s.tp.filter(x=>x.id!==p.id);delete s.xl[p.id];pruneTp(s)});backOrClose();refreshSheet();toast('지웠어요')}},{t:'취소',cls:'ghost'}]);return}
  if(D.take){const c=catItem(D.take);if(!c||S.tp.some(x=>x.k===c.k))return;commit(s=>{s.tp.push({id:uid('p'),k:c.k,n:c.n,c:c.bc||nextCol(s.tp.map(x=>x.c),TPC),m:c.m.slice()})});haptic();refreshSheet();toast(c.n+' · 종목으로 담았어요');return}
  if(b.id==='xrsave'){xrSave();return}
- if(D.xpl){$$('#xrf [data-xpl]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});haptic();return}
+ if(D.xpl){$$('#xrf [data-xpl]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});dmLb();haptic();return}
+ if(b.id==='xrdm'){const f=$('#xrf');f.dataset.dm=f.dataset.dm==='1'?'0':'1';dmLb();haptic();return}
  if(b.id==='xrsadd'){setsAdd();return}
  if(D.sdel){setsDel(b);return}
  if(b.id==='xrlast'){setsLast();return}

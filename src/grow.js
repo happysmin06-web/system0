@@ -15,7 +15,7 @@ function gMin(p,e){const v=e.v||{};if(num(v.min)&&+v.min>0)return Math.min(240,+
 function gSeries(d0){const O=[],ix=d=>dd(d0,d);
  S.tp.forEach(p=>{if(isBody(p)||onlyMin(p))return;const L=xlOf(p.id).filter(e=>e.d<=TODAY);if(!L.length)return;const v=(e,k)=>mval(p,k,e.v||{}),put=(k,n,A,sc,m)=>{A=A.filter(x=>x.z!=null&&isFinite(x.z));if(A.length)O.push({p,k,n,A,sc,m})};
   if(isRun(p)){const st=cSt(),E=L.filter(e=>!isHard(kindOf(st,e))&&kindOf(st,e)!=='race');[false,true].forEach(t=>{const R=E.filter(e=>isT(e)===t);if(!R.length)return;const H=R.filter(e=>v(e,'eff')),hr=H.length*2>=R.length;
-    put(hr?'eff':'spd',p.n+(t?' · 트레드밀':''),(hr?H:R.filter(e=>v(e,'pace'))).map(e=>({i:ix(e.d),z:hr?Math.log(v(e,'eff')):-Math.log(v(e,'pace'))})),hr?GSC.eff:GSC.spd,3)});return}
+    put(hr?'eff':'spd',p.n+(t?' · 트레드밀':''),(hr?H:R.filter(e=>v(e,'pace'))).map(e=>({i:ix(e.d),z:hr?Math.log(v(e,'eff')):-Math.log(v(e,'pace')),g:+(plK(e)==='m')})),hr?GSC.eff:GSC.spd,3)});return}
   const md=smode(p);
   if(md==='kr')return put('e1rm',p.n,L.map(e=>{const y=v(e,'e1rm');return{i:ix(e.d),z:y>0?Math.log(y):null}}),GSC.str,2);
   if(md==='r')return put('reps',p.n,L.map(e=>{const y=v(e,'reps');return{i:ix(e.d),z:y>0?Math.log(1+y/30):null}}),GSC.str,2);
@@ -23,10 +23,18 @@ function gSeries(d0){const O=[],ix=d=>dd(d0,d);
   if(trk(p)==='end'){const dk=p.m.includes('km')?'km':p.m.includes('m')?'m':null;if(!dk)return;const R=L.filter(e=>v(e,dk)>0&&v(e,'min')>0&&!endHard(p,L,e)),H=R.filter(e=>v(e,'hr')>0),hr=H.length*2>=R.length;put(hr?'eff':'spd',p.n,(hr?H:R).map(e=>({i:ix(e.d),z:Math.log(v(e,dk)/v(e,'min')/(hr?v(e,'hr'):1))})),hr?GSC.eff:GSC.spd,3)}});
  return O}
 /* 그 줄의 날마다의 높이: 최근 4주의 가운데값(모자라면 최근 몇 번). 처음 4주(많아야 앞쪽 절반)의 가운데값이 0 */
-function gLevel(s,N){const A=s.A,n=A.length,m=s.m,Y=new Float64Array(N);s.on=N;s.cn=new Int16Array(N);let a=0,b=0;
- if(n>=m*2){let c=A.filter(x=>x.i-A[0].i<28).length;const n0=Math.max(m,Math.min(c,n>>1)),b0=med(A.slice(0,n0).map(x=>x.z)),on=A[n0-1].i;s.b0=b0;s.n0=n0;s.on=on;let lv=0,pk='';
+function gLev(A,s,N){const n=A.length,m=s.m,Y=new Float64Array(N),o={on:N,Y};let a=0,b=0;
+ if(n>=m*2){let c=A.filter(x=>x.i-A[0].i<28).length;const n0=Math.max(m,Math.min(c,n>>1)),b0=med(A.slice(0,n0).map(x=>x.z)),on=A[n0-1].i;o.b0=b0;o.n0=n0;o.on=on;let lv=0,pk='';
   for(let i=on;i<N;i++){while(b<n&&A[b].i<=i)b++;while(a<b&&A[a].i<i-27)a++;const f=b-a>=m?a:Math.max(0,b-m*2),g=b-a>=m||A[b-1].i>=i-83;if(g){const k=f+'|'+b;if(k!==pk){pk=k;lv=10*(med(A.slice(f,b).map(x=>x.z))-b0)/s.sc}}Y[i]=lv}}
- {let u=0,w=0;for(let i=0;i<N;i++){while(w<n&&A[w].i<=i)w++;while(u<w&&A[u].i<i-55)u++;s.cn[i]=w-u}}
+ return o}
+/* 날마다 세는 최근 k일의 기록 수 */
+function gCnt(A,N,k){const C=new Int16Array(N),n=A.length;let u=0,w=0;for(let i=0;i<N;i++){while(w<n&&A[w].i<=i)w++;while(u<w&&A[u].i<=i-k)u++;C[i]=w-u}return C}
+/* 트레드밀 거리를 보는 곳이 바뀌면(워치 → 화면) 두 값을 섞지 않는다. 높이를 따로 재고, 날마다 '달라진 만큼'만 최근 4주에 많이 적은 쪽을 크게 쳐서 한 선으로 잇는다.
+   그래서 바꾼 날 선이 꺾이지 않고, 그 전에 오른 만큼도 남는다. s.nd = 선이 시작되려면 더 필요한 기록 수(지금 적는 쪽) */
+function gLevel(s,N){const A=s.A,m2=s.m*2,G=[0,1].map(g=>A.filter(x=>(x.g||0)===g)).filter(B=>B.length),P=G.map(B=>gLev(B,s,N));s.cn=gCnt(A,N,56);s.mx=G.length>1;
+ s.nd=P.some(q=>q.on<N)?0:m2-G.find(B=>B.includes(A[A.length-1])).length;if(!s.mx)return Object.assign(s,P[0]);
+ const C=G.map(B=>gCnt(B,N,28)),Y=new Float64Array(N);s.on=Math.min(P[0].on,P[1].on);
+ for(let i=s.on+1;i<N;i++){let t=0,q=0;P.forEach((x,j)=>{if(i>x.on){t+=C[j][i];q+=(x.Y[i]-x.Y[i-1])*C[j][i]}});Y[i]=Y[i-1]+(t?q/t:0)}
  s.Y=Y;return s}
 let GC={k:null};
 /* 성장: {d0, N, g · sk · vo · co · go(날마다의 값), S(실력 줄들), …}. 기록이 없으면 null */
@@ -101,18 +109,18 @@ function growSheet(){const R=growth();if(!R)return hd('','성장')+'<div class="
  const V=gSay(R),i=R.N-1,hi=Math.max(10,...GPT.map(k=>Math.max(...R[k])));
  return hd(mdK(R.d0)+'부터 '+R.N+'일째','성장')+'<div class="shb gws"><div class="glh s-'+V.s+'"><b>'+esc(V.h)+'</b><p>'+esc(V.p)+'</p></div><div class="gwt" id="gwt">'+gChart(R,{v:gV(V.A.g),H:158,x:'<g class="gwx" hidden></g>'})+'<p class="gwr" id="gwr" aria-live="polite">'+gLn(R,i)+'</p></div>'
   +(R.N>=21?'<p class="gwh">'+V.r+'보다</p>':'')+'<div class="gwl">'+GPT.map(k=>'<div class="gwi"><b>'+GN[k]+'</b>'+gMini(R,k,hi)+'<span class="v"><b>'+gV(V.A[k])+'</b>'+(R.N>=21?'<small>'+(V.D[k]?gS(V.D[k]):'그대로')+'</small>':'')+'</span><p>'+esc(gEv(R,k))+'</p></div>').join('')+'</div>'
-  +gRule()+gStat()+'</div>'}
+  +gRule(R)+gStat()+'</div>'}
 /* 창 맨 아래: 운동 통계로 가는 줄. 예전에 운동 탭 맨 위에 있던 '이번 주'가 여기 있다 */
 function gStat(){const w=wkStart(TODAY),A=wkAgg(w,addD(w,6));return '<div class="ql"><button class="xrow" data-open="ws" data-push="1"><span class="m"><b>운동 통계</b><small>이번 주 '+(A.days.size?A.days.size+'일 운동'+(A.min?' · '+fmtMin(A.min):''):'아직 없어요')+'</small></span>'+CHEV+'</button></div>'}
-function gRule(){return '<div class="gwk"><div class="sub2">성장의 기준</div><p>기록을 시작한 날을 0으로 놓고 네 가지를 더한 높이예요. 내 처음과만 비교해요.</p><dl>'+GCR.map(x=>'<dt>'+GN[x[0]]+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl><p>운동량과 꾸준함은 두세 달에 걸쳐 쌓이고, 하루에 2%쯤만 옅어져서 며칠 쉬어도 거의 그대로예요. 루틴과 몸무게는 넣지 않았어요.</p></div>'}
+function gRule(R){return '<div class="gwk"><div class="sub2">성장의 기준</div><p>기록을 시작한 날을 0으로 놓고 네 가지를 더한 높이예요. 내 처음과만 비교해요.</p><dl>'+GCR.map(x=>'<dt>'+GN[x[0]]+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl><p>운동량과 꾸준함은 두세 달에 걸쳐 쌓이고, 하루에 2%쯤만 옅어져서 며칠 쉬어도 거의 그대로예요. 루틴과 몸무게는 넣지 않았어요.</p>'+(R&&R.S.some(s=>s.mx)?'<p>트레드밀에서 워치 거리로 적은 때와 트레드밀 거리로 적은 때는 실력을 따로 재서 한 선으로 이었어요.</p>':'')+'</div>'}
 /* 창의 그래프를 짚으면 그날의 높이를 읽어 준다 */
 function gTouch(e){const t=e.target.closest&&e.target.closest('#gwt svg.gwc');if(!t)return;const R=growth();if(!R)return;const q=t.getBoundingClientRect(),B=gBox(R,R.g,158),n=R.N,i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-q.left)/q.width*B.W-B.x0)/(B.x1-B.x0)*Math.max(28,n-1)))),g=t.querySelector('.gwx'),x=jN(B.X(i));
  g.removeAttribute('hidden');g.innerHTML='<path d="M'+x+' '+B.y0+'V'+jN(B.Y(0))+'" stroke="var(--sub)" stroke-width="1"/><circle cx="'+x+'" cy="'+jN(B.Y(R.g[i]))+'" r="4.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>';$('#gwr').innerHTML=gLn(R,i)}
 document.addEventListener('pointerdown',gTouch);document.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')gTouch(e)});
 /* 종목 화면의 선: 그 종목의 실력만. 기록이 모자라면 몇 번 더 필요한지 */
-function growTp(p){const R=growth();if(!R)return '';const w=isRun(p)&&RPL!=='a'?RPL==='t':null,Q=R.S.filter(s=>s.p.id===p.id&&(w==null||/트레드밀$/.test(s.n)===w)).sort((a,b)=>b.cn[R.N-1]-a.cn[R.N-1]||b.A.length-a.A.length),s=Q[0];if(!s||dd(xlOf(p.id)[0].d,TODAY)<20)return '';const m=s.m*2-s.A.length;
+function growTp(p){const R=growth();if(!R)return '';const w=isRun(p)&&RPL!=='a'?RPL==='t':null,Q=R.S.filter(s=>s.p.id===p.id&&(w==null||/트레드밀$/.test(s.n)===w)).sort((a,b)=>b.cn[R.N-1]-a.cn[R.N-1]||b.A.length-a.A.length),s=Q[0];if(!s||dd(xlOf(p.id)[0].d,TODAY)<20)return '';const m=s.nd;
  if(m>0)return '<p class="gwn0">'+(isRun(p)?'편하게 달린 기록이 ':'기록이 ')+m+'번 더 쌓이면 실력의 선이 시작돼요.</p>';
- const i=R.N-1,off=s.on,N=i-off+1,T={N,d0:addD(R.d0,off)},a=Float64Array.from({length:N},(_,x)=>s.Y[off+x]),q=(Math.exp(a[N-1]/10*s.sc)-1)*100,pl=!isRun(p)||R.S.filter(x=>x.p.id===p.id).length<2?s.p.n!==s.n?' · 트레드밀':'':' · '+plW(/트레드밀$/.test(s.n));
+ const i=R.N-1,off=s.on,N=i-off+1,T={N,d0:addD(R.d0,off)},a=Float64Array.from({length:N},(_,x)=>s.Y[off+x]),q=(Math.exp(a[N-1]/10*s.sc)-1)*100,pl=!isRun(p)||R.S.filter(x=>x.p.id===p.id).length<2?s.p.n!==s.n?' · 트레드밀':'':' · '+plW(/트레드밀$/.test(s.n)?'t':'o');
  return '<div class="gwo"><p><small>처음과 비교하면'+esc(pl)+'</small><b>'+esc(gWhat(s,i,1))+'</b></p>'+gChart(T,{a,H:108,k:'tp',v:s.k==='reps'?Math.round(30*(Math.exp(s.b0+a[N-1]/10*s.sc)-1))+'회':s.k==='sec'?secTxt(Math.exp(s.b0+a[N-1]/10*s.sc)):gS(Math.round(q))+'%',c:col(p.c),lb:gWhat(s,i,1)})+'</div>'}
 /* 오늘 화면 날짜 아래의 한 줄 */
 function growLine(){const R=growth();if(!R)return '';const V=gSay(R);return '<button class="gwq" data-open="grow" aria-label="성장 '+V.A.g+', '+esc(V.h)+'">성장 <b>'+gV(V.A.g)+'</b> · '+esc(V.h)+CHEV+'</button>'}
