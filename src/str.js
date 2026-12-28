@@ -30,11 +30,11 @@ function sNext(p){const L=xlOf(p.id).filter(e=>setsOf(p,e).length),md=smode(p),R
   else{const R2=R.map(r=>Math.min(hi,r+1));o={sets:R2.map(r=>({kg:W,r})),t:W+'kg × '+repsTxt(R2),why:W+'kg 그대로, 세트마다 1회씩 더. 모든 세트가 '+hi+'회가 되면 무게를 올려요.',mood:'ok',tag:'횟수 늘리기'}}
   o.rng=[lo,hi]}
  else if(md==='r'){const R=setsOf(p,e).map(x=>+x.r||0).filter(r=>r>0);if(!R.length)return Object.assign(R0,{t:'횟수를 남겨 주세요',why:'',mood:'ok'});const top=Math.max(...R),T=HARDN[p.k]||30;
-  if(top>=T)o={sets:R.map(r=>({r})),t:repsTxt(R),why:'한 세트 '+top+'회를 넘었어요. 횟수를 더 늘리기보다 '+ro(HARDX[p.k]||'더 어려운 동작')+' 바꾸면 더 잘 늘어요.',mood:'good',tag:'어려운 동작으로'};
+  if(top>=T)o={sets:R.map(r=>({r})),t:repsTxt(R),why:'한 세트 '+T+'회를 채웠어요. 횟수를 더 늘리기보다 '+ro(HARDX[p.k]||'더 어려운 동작')+' 바꾸면 더 잘 늘어요.',mood:'good',tag:'어려운 동작으로'};
   else if(fl>=6)o={sets:R.map(r=>({r})),t:repsTxt(R),why:'지난번이 아주 힘들었어요. 같은 횟수로 한 번 더 다져요.',mood:'warn',tag:'다지기'};
   else{const R2=R.map(r=>r+1);o={sets:R2.map(r=>({r})),t:repsTxt(R2),why:'세트마다 1회씩 더. 조금씩 늘리는 게 가장 오래가요.',mood:'ok',tag:'횟수 늘리기'}}}
  else{const R=setsOf(p,e).map(x=>+x.sec||0).filter(s=>s>0);if(!R.length)return Object.assign(R0,{t:'버틴 시간을 남겨 주세요',why:'',mood:'ok'});const top=Math.max(...R);
-  if(top>=120)o={sets:R.map(sec=>({sec})),t:R.map(secTxt).join(' · '),why:'2분을 넘었어요. 더 오래 버티기보다 한 팔이나 한 다리를 들어 어렵게 하면 더 잘 늘어요.',mood:'good',tag:'어려운 자세로'};
+  if(top>=120)o={sets:R.map(sec=>({sec})),t:R.map(secTxt).join(' · '),why:'2분을 채웠어요. 더 오래 버티기보다 한 팔이나 한 다리를 들어 어렵게 하면 더 잘 늘어요.',mood:'good',tag:'어려운 자세로'};
   else if(fl>=6)o={sets:R.map(sec=>({sec})),t:R.map(secTxt).join(' · '),why:'지난번이 아주 힘들었어요. 같은 시간으로 한 번 더.',mood:'warn',tag:'다지기'};
   else{const R2=R.map(s=>Math.min(120,s+5));o={sets:R2.map(sec=>({sec})),t:R2.map(secTxt).join(' · '),why:'세트마다 5초씩 더 버텨요.',mood:'ok',tag:'조금 더'}}}
  Object.assign(o,R0);
@@ -49,10 +49,10 @@ function endHard(p,L,e){const v=(x,k)=>mval(p,k,x.v||{}),h=v(e,'hr');if(feltHard
  if(P.length<3||sp(e)==null)return false;return +h>=med(P.map(x=>+v(x,'hr')))+10&&sp(e)>=med(P.map(sp))*1.08}
 function endSignals(p,L){const Z=zones(),dk=p.m.includes('km')?'km':p.m.includes('m')?'m':null,u=dk||'min',v=(e,k)=>mval(p,k,e.v||{}),f28=addD(TODAY,-27),A=L.filter(e=>e.d>=f28&&e.d<=TODAY),G=[],fm=x=>u==='km'?fmtKm(Math.round(x*10)/10)+'km':u==='m'?Math.round(x)+'m':fmtMin(Math.round(x));
  {let e=0,t=0,nh=0,nf=0;A.forEach(r=>{const m=v(r,'min')||30,h=v(r,'hr');if(Z&&num(h)){nh++;t+=m;e+=feltHard(r)&&!endLong(p,L,r)?0:m-hrHard(m,h,Z)}else if(r.fl){nf++;t+=m;if(r.fl<=3)e+=m}});
-  const g={id:'mix',t:'강도 나눔',tg:'80/20',ls:'c1'};if(!t){g.s='n';g.v='–';g.d='심박이나 체감을 남기면 쉬운 강도 비율을 보여요.'}else{const pc=Math.round(e/t*100);g.pc=pc;g.s=A.length<4?'n':pc>=75?'g':pc>=60?'w':'b';g.v='편한 강도 '+pc+'%';g.d=A.length<4?'4주 안에 4번 넘게 하면 판정해요.':(g.s==='g'?'대부분을 편하게 하고 있어요.':g.s==='w'?'편한 날이 조금 힘들어요. '+(Z?'존2('+zRange(Z,1)+')로.':'대화할 수 있는 빠르기로.'):'편한 날이 너무 힘들어요. '+(Z?'존2('+zRange(Z,1)+')까지 늦춰요.':'대화할 수 있게 늦춰요.'))+(nh?'':' 심박이 없어 체감으로 셌어요(적당 이하 = 편함).');g.viz='<div class="sgbar"><i style="width:'+pc+'%;background:'+ZC(1)+'"></i><i style="flex:1;background:'+ZC(3)+'"></i><u style="left:80%"></u></div>'}G.push(g)}
+  const g={id:'mix',t:'강도 나눔',tg:'80/20',ls:'c1'};if(!t){g.s='n';g.v='–';g.d='심박이나 체감을 남기면 쉬운 강도 비율을 보여요.'}else{const pc=Math.round(e/t*100);g.pc=pc;g.s=A.length<4?'n':pc>=75?'g':pc>=60?'w':'b';g.v='편한 강도 '+pc+'%';g.d=A.length<4?'4주 안에 4번 하면 판정해요.':(g.s==='g'?'대부분을 편하게 하고 있어요.':g.s==='w'?'편한 날이 조금 힘들어요. '+(Z?'존2('+zRange(Z,1)+')로.':'대화할 수 있는 빠르기로.'):'편한 날이 너무 힘들어요. '+(Z?'존2('+zRange(Z,1)+')까지 늦춰요.':'대화할 수 있게 늦춰요.'))+(nh?'':' 심박이 없어 체감으로 셌어요(적당 이하 = 편함).');g.viz='<div class="sgbar"><i style="width:'+pc+'%;background:'+ZC(1)+'"></i><i style="flex:1;background:'+ZC(3)+'"></i><u style="left:80%"></u></div>'}G.push(g)}
  {const sm=R=>R.reduce((a,e)=>a+(v(e,u)||0),0),a7=addD(TODAY,-6),c0=addD(TODAY,-34),W7=L.filter(e=>e.d>=a7&&e.d<=TODAY),C=L.filter(e=>e.d>=c0&&e.d<a7),ac=sm(W7),ch=Math.max(sm(C)/4,wkMax(L,u,v)*.8),small=ac<(u==='km'?10:u==='m'?2000:60),g={id:'load',t:'양 늘리기',tg:u==='min'?'한 주 시간':'한 주 거리',ls:'c2',v:'최근 7일 '+fm(ac)};let sp=null;
   if(L.length&&L[0].d<=addD(TODAY,-21))W7.forEach(e=>{const k=v(e,u);if(k==null)return;const pr=L.filter(x=>x.d>=addD(e.d,-30)&&x.d<e.d).map(x=>v(x,u)).filter(x=>x!=null);if(pr.length<3)return;const m=Math.max(...pr),r=k/m-1;if(r>.1&&(!sp||r>sp.r))sp={r,d:e.d,k,m}});
-  if(!L.length||L[0].d>c0||!ch){g.s=sp?(sp.r>.3?'b':'w'):'n';g.d=sp?mdK(sp.d)+' '+fm(sp.k)+'는 최근 30일 가장 긴 '+fm(sp.m)+'보다 '+Math.round(sp.r*100)+'% 길었어요.':'5주 넘게 쌓이면 그 전 4주와 비교해 드려요.'}
+  if(!L.length||L[0].d>c0||!ch){g.s=sp?(sp.r>.3?'b':'w'):'n';g.d=sp?mdK(sp.d)+' '+fm(sp.k)+'는 최근 30일 가장 긴 '+fm(sp.m)+'보다 '+Math.round(sp.r*100)+'% 길었어요.':'5주가 쌓이면 그 전 4주와 비교해 드려요.'}
   else{const r=ac/ch;g.r=r;g.s=sp&&sp.r>.3||(r>1.5&&!small)?'b':sp||r>1.3?'w':r<.8?'n':'g';g.d=sp?mdK(sp.d)+' '+fm(sp.k)+'는 최근 30일 가장 긴 '+fm(sp.m)+'보다 '+Math.round(sp.r*100)+'% 길었어요. 한 번에 10% 안쪽으로 늘려요.':'평소 주 평균 '+fm(ch)+'의 '+r.toFixed(1)+'배'+(r>1.3?'예요. 한 주에 확 늘리면 몸이 못 따라와요.':r<.8?' · 쉬어 가는 주예요.':' · 알맞아요.');g.viz='<div class="sgg"><span style="left:40%;width:25%"></span><i style="left:'+(Math.min(2,r)/2*100).toFixed(1)+'%"></i></div><div class="sggl"><span>적게</span><span>0.8~1.3배</span><span>많이</span></div>'}
   G.push(g)}
  {const hasE=!!dk&&L.some(e=>v(e,'hr')!=null&&v(e,'min')!=null),f=e=>{const d=v(e,dk),m=v(e,'min'),h=v(e,'hr');return d==null||!m?null:hasE?(h?d/(h*m):null):d/m},b0=addD(TODAY,-55),X=L.filter(e=>f(e)!=null&&!endHard(p,L,e)),A2=X.filter(e=>e.d>=f28).map(f),B2=X.filter(e=>e.d>=b0&&e.d<f28).map(f),g={id:'fit',t:'체력',tg:hasE?'같은 심박에서 가는 거리':'같은 시간에 가는 거리',ls:'b1'};
@@ -70,7 +70,7 @@ function endVerdict(G,L){const[mx,ld,ft]=G;if(!L.some(e=>e.d>=addD(TODAY,-27)))r
 function strSignals(p,L){const G0=tpSignals(p,L),kg=G0.find(g=>g.id==='k'),ng=G0.find(g=>g.id==='n'),part=partOf(p),a7=addD(TODAY,-6),Q=part?S.tp.filter(q=>partOf(q)===part):[p];
  let n=0;Q.forEach(q=>xlOf(q.id).filter(e=>e.d>=a7&&e.d<=TODAY).forEach(e=>{const A=setsOf(q,e);n+=A.length||(num((e.v||{}).sets)?+e.v.sets:0)}));
  const g={id:'sets',t:'한 주 세트',tg:part?PARTN[part]+' 모두':'이 종목',ls:'e4',v:'최근 7일 '+n+'세트'};
- if(part==='core'){g.s='n';g.d='몸통은 세트 수보다 자세가 먼저예요.'}else{g.s=n>20?'w':n>=10?'g':'n';g.d=n>20?'많아요. 회복이 따라오는지 봐요(잠 · 체감).':n>=10?'근육이 잘 크는 양이에요(부위마다 한 주 10세트 넘게).':n?'유지하기엔 충분해요. 키우려면 부위마다 한 주 10세트 넘게.':'최근 7일엔 없어요.'}
+ if(part==='core'){g.s='n';g.d='몸통은 세트 수보다 자세가 먼저예요.'}else{g.s=n>20?'w':n>=10?'g':'n';g.d=n>20?'많아요. 회복이 따라오는지 봐요(잠 · 체감).':n>=10?'근육이 잘 크는 양이에요(부위마다 한 주 10세트부터).':n?'유지하기엔 충분해요. 키우려면 부위마다 한 주 10세트는 필요해요.':'최근 7일엔 없어요.'}
  g.viz='<div class="sgg"><span style="left:40%;width:40%"></span><i style="left:'+(Math.min(25,n)/25*100).toFixed(1)+'%"></i></div><div class="sggl"><span>0</span><span>10~20세트</span><span>25</span></div>';
  if(kg)kg.ls='e1';const o=sNext(p);if(kg&&o.tag==='가볍게'){kg.s='w';kg.d='같은 무게에서 4번 내리 횟수가 늘지 않았어요. 한 번 가볍게 하고 다시 올려요.'}
  return [kg,g,ng].filter(Boolean)}

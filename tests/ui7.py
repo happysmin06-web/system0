@@ -1244,7 +1244,7 @@ def glancesec(pg):
     boot(pg, at(2026, 12, 16, 9, 0), cstore(r, lg))
     pg.evaluate("pushTp('run');RTAB='s';render()"); pg.wait_for_timeout(300)
     g = G()
-    ok("G 2주차: 양 늘리기 · 체력은 회색 안내 (5주 · 4주씩 쌓이면) · 판정은 아낌(시작한 지 n일째 · 3주가 되면)", g[1]["s"] == "n" and "5주 넘게 쌓이면" in g[1]["d"] and g[2]["s"] == "n" and "4주씩 쌓이면" in g[2]["d"] and "시작한 지" in t(pg, "#tpb .glh b") and "3주가 되면" in t(pg, "#tpb .glh"), g)
+    ok("G 2주차: 양 늘리기 · 체력은 회색 안내 (5주 · 4주씩 쌓이면) · 판정은 아낌(시작한 지 n일째 · 3주가 되면)", g[1]["s"] == "n" and "5주가 쌓이면" in g[1]["d"] and g[2]["s"] == "n" and "4주씩 쌓이면" in g[2]["d"] and "시작한 지" in t(pg, "#tpb .glh b") and "3주가 되면" in t(pg, "#tpb .glh"), g)
     # F. 심박 없이
     r, lg = gl_runs()
     r = [(d, km, mn, None, fl) for d, km, mn, hr, fl in r]
@@ -2417,7 +2417,7 @@ def cmp102(pg):
     S4 = cstore([]); S4["xl"]["run"] = R4
     boot(pg, at(2026, 12, 16, 9, 0), S4); pg.evaluate("pushTp('run')"); pg.wait_for_timeout(400)
     ok("V 최근 4주 2번 → '최근 4주에 2번 달렸어요' · '잘 쌓고 있어요' 아님", "최근 4주에 2번 달렸어요" in t(pg, "#tpb .glh"), t(pg, "#tpb .glh"))
-    ok("V 강도 나눔: 4번 아래면 판정하지 않음(회색 · 4번 넘게 달리면)", pg.evaluate("(()=>{const g=runSignals(tpOf('run'),xlOf('run'))[0];return g.s+'|'+g.d})()").startswith("n|4주 안에 4번 넘게"))
+    ok("V 강도 나눔: 4번 아래면 판정하지 않음(회색 · 4번 달리면)", pg.evaluate("(()=>{const g=runSignals(tpOf('run'),xlOf('run'))[0];return g.s+'|'+g.d})()").startswith("n|4주 안에 4번 달리면"))
     # 주의는 일찍부터: 시작한 지 10일, 4번 모두 빠르게 → '쉬운 날을 더 천천히' 그대로
     R5 = [run(i, d, 5, 25, 175) for i, d in enumerate(["2026-12-07", "2026-12-09", "2026-12-11", "2026-12-14"])]
     S5 = cstore([]); S5["xl"]["run"] = R5; S5["coach"].update({"rhr": 60, "mhr": 200})
@@ -3294,7 +3294,7 @@ def fast1110(pg):
     pg.evaluate("(()=>{const o=document.querySelector('.fpsp');let k=0;const t=setInterval(()=>{if(!o.isConnected||k++>400){clearInterval(t);return}const e=new Event('touchmove',{bubbles:true,cancelable:true});o.dispatchEvent(e)},16)})()")
     pg.wait_for_selector(".fpsp.done", timeout=15000)
     li = pg.evaluate("[...document.querySelectorAll('.fpsp.done li')].map(l=>[l.querySelector('span').textContent,+l.querySelector('b').textContent])"); ft = pg.evaluate("document.querySelector('.fpsp.done').textContent")
-    ok("Q 버전 글자를 다섯 번 누르면 이 기기의 빠르기를 잼: 여섯 가지 · 손가락까지", "문질러" in b_ and [x[0] for x in li] == ["가만히 있을 때", "달력 넘기기", "종목 화면 넘기기", "창 열기", "유리 방울", "손가락"] and all(x[1] > 0 for x in li) and "버전 12.2.0" in ft, [li, ft])
+    ok("Q 버전 글자를 다섯 번 누르면 이 기기의 빠르기를 잼: 여섯 가지 · 손가락까지", "문질러" in b_ and [x[0] for x in li] == ["가만히 있을 때", "달력 넘기기", "종목 화면 넘기기", "창 열기", "유리 방울", "손가락"] and all(x[1] > 0 for x in li) and "버전 " + pg.evaluate("VER") in ft, [li, ft])
     pg.click(".fpsp.done .btn"); pg.wait_for_timeout(200)
     ok("Q 닫으면 보던 화면 그대로", pg.locator(".fpsp").count() == 0 and pg.evaluate("TAB") == "today" and pg.evaluate("SHEET.length") == 0)
 

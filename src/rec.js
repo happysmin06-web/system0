@@ -296,14 +296,14 @@ function runSignals(p,L){const st=cSt(),Z=zones(),v=(e,k)=>mval(p,k,e.v||{}),f28
  /* 1. 강도 나눔 */
  {let e=0,t=0,nh=0;A.forEach(r=>{const m=v(r,'min')||0,h=v(r,'hr');if(Z&&num(h))nh++;t+=m;e+=m-hardOf(st,r,Z)});
   const g={id:'mix',t:'강도 나눔',tg:'80/20',ls:'c1'};if(!t){g.s='n';g.v='–';g.d='최근 4주 기록이 쌓이면 보여요.'}
-  else{const pc=Math.round(e/t*100),z2=Z?'존2('+zRange(Z,1)+')':'존2';g.pc=pc;g.s=A.length<4?'n':pc>=75?'g':pc>=60?'w':'b';g.v='쉬운 강도 '+pc+'%';g.d=A.length<4?'4주 안에 4번 넘게 달리면 판정해요.':(g.s==='g'?'쉬운 날을 잘 지키고 있어요.':g.s==='w'?'쉬운 날이 조금 빨라요. 이지런은 '+z2+'로.':'쉬운 날이 너무 빨라요. 이지런을 '+z2+'까지 늦춰요.')+(nh?(Z&&Z.rhr==null?' 안정시 심박을 넣으면 구간이 내 몸에 맞춰져요.':''):' 심박이 없어 달리기 종류로 셌어요.');
+  else{const pc=Math.round(e/t*100),z2=Z?'존2('+zRange(Z,1)+')':'존2';g.pc=pc;g.s=A.length<4?'n':pc>=75?'g':pc>=60?'w':'b';g.v='쉬운 강도 '+pc+'%';g.d=A.length<4?'4주 안에 4번 달리면 판정해요.':(g.s==='g'?'쉬운 날을 잘 지키고 있어요.':g.s==='w'?'쉬운 날이 조금 빨라요. 이지런은 '+z2+'로.':'쉬운 날이 너무 빨라요. 이지런을 '+z2+'까지 늦춰요.')+(nh?(Z&&Z.rhr==null?' 안정시 심박을 넣으면 구간이 내 몸에 맞춰져요.':''):' 심박이 없어 달리기 종류로 셌어요.');
    g.viz='<div class="sgbar"><i style="width:'+pc+'%;background:'+ZC(1)+'"></i><i style="flex:1;background:'+ZC(3)+'"></i><u style="left:80%"></u></div>'}
   G.push(g)}
  /* 2. 양 늘리기: 견주는 동안(약 9주) 트레드밀 거리를 본 곳이 섞이면 거리 대신 시간으로 */
  {const mx=mixT(L.filter(e=>e.d>=addD(TODAY,-62)&&e.d<=TODAY)),u=!mx&&L.some(e=>v(e,'km')!=null)?'km':'min',sm=R=>R.reduce((a,e)=>a+(v(e,u)||0),0),a7=addD(TODAY,-6),c0=addD(TODAY,-34),W7=L.filter(e=>e.d>=a7&&e.d<=TODAY),C=L.filter(e=>e.d>=c0&&e.d<a7),ac=sm(W7),ch=Math.max(sm(C)/4,wkMax(L,u,v)*.8),small=ac<(u==='km'?10:60),fm=x=>u==='km'?fmtKm(Math.round(x*10)/10)+'km':fmtMin(Math.round(x));
   const g={id:'load',t:'양 늘리기',tg:'마일리지',ls:'c2',v:'최근 7일 '+fm(ac)};let sp=null;
   const fs=x=>mx?fmtMin(Math.round(x)):fmtKm(x)+'km';if((u==='km'||mx)&&L.length&&L[0].d<=addD(TODAY,-21))W7.forEach(e=>{const k=v(e,u);if(k==null||kindOf(st,e)==='race')return;const pr=L.filter(x=>x.d>=addD(e.d,-30)&&x.d<e.d).map(x=>v(x,u)).filter(x=>x!=null);if(pr.length<3)return;const m=Math.max(...pr),r=k/m-1;if(r>.1&&(!sp||r>sp.r))sp={r,d:e.d,k,m}});
-  if(!L.length||L[0].d>c0||!ch){g.s='n';g.d='5주 넘게 쌓이면 그 전 4주와 비교해 드려요.';if(sp){g.s=sp.r>.3?'b':'w';g.sp=sp;g.d=mdK(sp.d)+' '+fs(sp.k)+(mx?'은':'는')+' 최근 30일 가장 긴 '+fs(sp.m)+'보다 '+Math.round(sp.r*100)+'% 길었어요.'}}
+  if(!L.length||L[0].d>c0||!ch){g.s='n';g.d='5주가 쌓이면 그 전 4주와 비교해 드려요.';if(sp){g.s=sp.r>.3?'b':'w';g.sp=sp;g.d=mdK(sp.d)+' '+fs(sp.k)+(mx?'은':'는')+' 최근 30일 가장 긴 '+fs(sp.m)+'보다 '+Math.round(sp.r*100)+'% 길었어요.'}}
   else{const r=ac/ch;g.r=r;g.s=sp&&sp.r>.3||(r>1.5&&!small)?'b':sp||r>1.3?'w':r<.8?'n':'g';
    g.d=sp?mdK(sp.d)+' '+fs(sp.k)+(mx?'은':'는')+' 최근 30일 가장 긴 '+fs(sp.m)+'보다 '+Math.round(sp.r*100)+'% 길었어요. 한 번에 10% 안쪽으로 늘려요.':'평소 주 평균 '+fm(ch)+'의 '+r.toFixed(1)+'배'+(r>1.3?'예요. 한 주에 확 늘리면 부상이 늘어요.':r<.8?' · 쉬어 가는 주예요.':' · 알맞아요.');if(mx)g.d+=' 트레드밀 거리와 워치 거리가 섞여 있어서 시간으로 비교했어요.';g.sp=sp;
    g.viz='<div class="sgg"><span style="left:40%;width:25%"></span><i style="left:'+(Math.min(2,r)/2*100).toFixed(1)+'%"></i></div><div class="sggl"><span>적게</span><span>0.8~1.3배</span><span>많이</span></div>'}

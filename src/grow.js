@@ -60,7 +60,7 @@ const gS=n=>n>0?'+'+n:n<0?'−'+-n:'0',gV=n=>n<0?'−'+-n:''+(n||0);
 function gSay(R,i){if(i==null)i=R.N-1;const n=i+1,j=Math.max(0,i-28),A=gInt(R,i),B=gInt(R,j),D={};['g'].concat(GPT).forEach(k=>D[k]=A[k]-B[k]);let c=0;for(let x=Math.max(0,i-27);x<=i;x++)if(R.dy[x]||R.od[x])c++;
  const r=n>28?'4주 전':'처음',o=(s,h,p)=>({s,h,p,A,D,r}),d=D.g,w=r+'보다 '+gS(d)+'. ',top=f=>GPT.slice().sort((x,y)=>f*(D[y]-D[x]))[0];
  if(n<21)return o('n','이제 시작이에요',n+'일째예요. 3주가 되면 처음과 비교해요.');
- if(c<3)return o('n','최근 기록이 적어요','4주 안에 3번 넘게 쌓이면 다시 비교해요.');
+ if(c<3)return o('n','최근 기록이 적어요','4주 안에 3번이 쌓이면 다시 비교해요.');
  if(d>=3){const k=top(1);return o('g','오르고 있어요',w+(k==='go'?'목표에 많이 가까워졌어요.':jo(GN[k],'이','가')+' 가장 많이 올랐어요.'))}
  if(d<=-3){let m=1e9;for(let x=j;x<=i;x++)m=Math.min(m,R.g[x]);const u=A.g-Math.round(m);if(u>=2&&R.g[i]-R.g[i-7]>=1)return o('g','다시 오르고 있어요','가장 낮았던 날보다 '+gS(u)+'. 이대로 이어 가요.');
   const k=top(-1);return k==='vo'||k==='co'?o('n','쉬어 가는 중이에요',w+(D.sk>=-1?'실력은 그대로예요.':'실력도 조금 내려왔어요.')):o('n','조금 내려왔어요',w+(k==='go'?'목표 평가가 낮아졌어요.':'실력이 가장 많이 달라졌어요.'))}

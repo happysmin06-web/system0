@@ -53,10 +53,10 @@ function talkStr(p,e,P,o,md){const A=setsOf(p,e);if(!A.length)return null;const 
  if(md==='r'){if(!Q.length)return first('횟수가');const R=A.map(x=>+x.r||0),r=Math.max(...R),tr=R.reduce((a,b)=>a+b,0),pR=Math.max(...Q.map(x=>Math.max(0,...setsOf(p,x).map(y=>+y.r||0)))),T=HARDN[p.k]||30;
   if(r>pR){o.h='한 세트 '+r+'회, 최다 기록!';o.mood='good';o.pb=heldAt(Q,x=>Math.max(0,...setsOf(p,x).map(y=>+y.r||0)),pR);o.L.push('지난 최고는 '+pR+'회였어요.')}
   else{o.h=tpick(['모두 '+tr+'회 끝!','합쳐서 '+tr+'회!',tr+'회 채웠어요!'],e);o.L.push(setsText(p,e)+'.');const lt=setsOf(p,Q[Q.length-1]).reduce((a,y)=>a+(+y.r||0),0);if(lt&&tr>lt)o.L.push('지난번보다 '+(tr-lt)+'회 더 했어요.')}
-  if(!o.w&&r>=T)o.L.push('한 세트 '+T+'회를 넘었어요. 이제 '+ro(HARDX[p.k]||'더 어려운 동작')+' 바꾸면 더 잘 늘어요.');return fin(o)}
+  if(!o.w&&r>=T)o.L.push('한 세트 '+T+'회를 채웠어요. 이제 '+ro(HARDX[p.k]||'더 어려운 동작')+' 바꾸면 더 잘 늘어요.');return fin(o)}
  if(!Q.length)return first('버틴 시간이');const s=Math.max(...A.map(x=>+x.sec||0)),pS=Math.max(...Q.map(x=>Math.max(0,...setsOf(p,x).map(y=>+y.sec||0))));
  if(s>pS){o.h=tsec(s)+', 가장 오래 버텼어요!';o.mood='good';o.pb=heldAt(Q,x=>Math.max(0,...setsOf(p,x).map(y=>+y.sec||0)),pS);o.L.push('지난 최고는 '+tsec(pS)+'였어요.')}else{o.h=tpick([A.length+'세트 끝!',A.length+'세트 버텼어요!',A.length+'세트 마무리!'],e);o.L.push(setsText(p,e)+'.')}
- if(!o.w&&s>=120)o.L.push('2분을 넘었어요. 더 오래보다 한 팔이나 한 다리를 들어 어렵게 하면 더 잘 늘어요.');return fin(o)}
+ if(!o.w&&s>=120)o.L.push('2분을 채웠어요. 더 오래보다 한 팔이나 한 다리를 들어 어렵게 하면 더 잘 늘어요.');return fin(o)}
 /* 무게를 든 같은 부위를 그 기록 전날에도 했는지 (맨몸 · 버티기는 빼고) */
 function talkPart(p,e){const pt=partOf(p);if(!pt||smode(p)!=='kr')return '';const y=addD(e.d,-1),q=S.tp.find(x=>smode(x)==='kr'&&partOf(x)===pt&&xlOf(x.id).some(z=>z.d===y));return q?'전날에도 '+PARTN[pt]+' 운동('+q.n+')을 했어요. 같은 부위는 48시간쯤 쉬어야 더 잘 늘어요.':''}
 /* 지구력 · 꾸준함: 거리나 시간 */
