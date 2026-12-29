@@ -97,7 +97,7 @@ function riseIn(root,key){if(RM||!root)return;if(key){const ids=key==='rec'?Obje
   B.forEach((r,i)=>{r.style.setProperty('--i',i);r.classList.add('br')});
   if(ln){const P=[...ln.querySelectorAll('path')],L=P[0].getTotalLength?P[0].getTotalLength():0;if(L>1){ln.style.setProperty('--len',L);P.forEach(e=>e.style.strokeDasharray=L+' '+L);ln.classList.add('ln');P[0].addEventListener('animationend',()=>{P.forEach(e=>e.style.strokeDasharray='');ln.classList.remove('ln')},{once:true})}}
   const x0=Math.min(...C.map(cx),1e9),x1=Math.max(...C.map(cx),-1e9);C.forEach(c=>{c.style.setProperty('--d',(x1>x0?(cx(c)-x0)/(x1-x0)*.62:0).toFixed(3)+'s');c.classList.add('pt')});
-  Q.filter(e=>e.tagName==='text'&&e.classList.contains('cv')||e.classList.contains('ctg')).forEach(e=>e.classList.add('lb'));sv.classList.add('rise')});
+  Q.filter(e=>e.tagName==='text'&&!e.classList.contains('cx')||e.classList.contains('ctg')).forEach(e=>e.classList.add('lb'));sv.classList.add('rise')});
  root.querySelectorAll('.sgbar i:first-child').forEach(i=>i.classList.add('rise'));
  root.querySelectorAll('.tpt .tpv,.lastc .tile b,.gl .sgv').forEach(cntUp)}
 

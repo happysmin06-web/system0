@@ -98,6 +98,15 @@ def det(pg, ms=250):
     pg.evaluate("DETX=true;render()"); pg.wait_for_timeout(ms)
 
 
+# 그래프의 글자를 보이는 크기(글꼴 크기)로 잰다. ov 서로 겹친 글자 · nn 숫자 없는 막대나 칸 · out 그래프 밖으로 나간 글자 · ln 선 위에 얹힌 글자
+GLY = r"""sel=>{const o={n:0,b:0,ov:[],nn:[],out:[],ln:[]};document.querySelectorAll(sel).forEach(s=>{const S=s.getBoundingClientRect(),z=S.width/s.viewBox.baseVal.width,nm=(s.getAttribute('aria-label')||'').slice(0,18),
+  T=[...s.querySelectorAll('text')].map(t=>{const r=t.getBoundingClientRect(),h=(r.height-parseFloat(getComputedStyle(t).fontSize)*z*.88)/2;return{t:t.textContent,l:r.left,r:r.right,a:r.top+h,b:r.bottom-h,c:t.getAttribute('class')||''}}),near=(t,x)=>Math.abs((t.l+t.r)/2-x)<6;
+  o.n++;T.forEach((p,i)=>{T.slice(i+1).forEach(q=>{if(Math.min(p.r,q.r)-Math.max(p.l,q.l)>.5&&Math.min(p.b,q.b)-Math.max(p.a,q.a)>.5)o.ov.push(nm+' | '+p.t+' / '+q.t)});if(p.l<S.left-2||p.r>S.right+2||p.a<S.top-1)o.out.push(nm+' | '+p.t)});
+  const B=[...s.querySelectorAll('.bar .jb')].map(e=>e.getBoundingClientRect());o.b+=B.length;B.forEach(b=>{if(!T.some(t=>/\bcv\b/.test(t.c)&&/\d/.test(t.t)&&near(t,(b.left+b.right)/2)))o.nn.push(nm)});
+  if(B.length)T.filter(t=>/\bcx\b/.test(t.c)&&!/cx2/.test(t.c)).forEach(t=>{if(!T.some(q=>/\b(cv|cz)\b/.test(q.c)&&near(q,(t.l+t.r)/2)))o.nn.push(nm+' | '+t.t)});
+  const l=s.querySelector('.line path');if(l){const m=s.getScreenCTM(),L=l.getTotalLength(),I=T.map(()=>0);for(let d=0;d<=L;d++){const q=l.getPointAtLength(d),x=q.x*m.a+m.e,y=q.y*m.d+m.f;T.forEach((t,i)=>{if(!/cx/.test(t.c)&&x>t.l&&x<t.r&&y>t.a&&y<t.b)I[i]++})}I.forEach((n,i)=>{if(n>5)o.ln.push(nm+' | '+T[i].t)})}});return o}"""
+
+
 def wstat(pg):
     """운동 통계 창: 운동 탭 맨 위의 성장 그래프 → 창 맨 아래 줄 (12.2)"""
     c(pg, "#rbody .gwb", 450); c(pg, '#shc [data-open="ws"]', 450)
@@ -1201,7 +1210,7 @@ def glancesec(pg):
     det(pg)
     order = pg.evaluate("[...document.querySelectorAll('#tpb .dtb > *')].map(e=>e.className||e.id).join('|')")
     ok("G 자세히 안의 차례: 신호 → 주간 거리 → 최근 → 4주 비교", order.index("sgs") < order.index("wkc2") < order.index("lastc") < order.index("brf") and pg.locator("#tpb .wkc2").count() == 1, order)
-    ok("G 주간 거리 12주 막대 · 이번 주 1번 · 5km", pg.locator("#tpb .wkc2 .bar").count() >= 6 and "이번 주 1번 · 5km" in t(pg, "#tpb .wkc2"), t(pg, "#tpb .wkc2"))
+    ok("G 주간 거리: 막대마다 숫자 · 이번 주 1번 · 5km", pg.locator("#tpb .wkc2 .bar").count() >= 6 and pg.evaluate(GLY, "#tpb .wkc2 svg")["nn"] == [] and "이번 주 1번 · 5km" in t(pg, "#tpb .wkc2"), t(pg, "#tpb .wkc2"))
     ok("G 최근: 같은 종류(이지런)끼리 견줌", "최근 · 이지런" in t(pg, "#tpb .lastc") and "그 전 이지런 10번 평균과 비교해요" in t(pg, "#tpb .lastc"), t(pg, "#tpb .lastc")[-80:])
     pg.evaluate("DETX=false;render()"); pg.wait_for_timeout(200)
     ok("G 기록 표는 3줄 먼저 · 더 보기", pg.locator("#tpb .tbl .tr:not(.th)").count() == 3 and pg.locator("#xrmore").count() == 1)
@@ -1855,7 +1864,7 @@ def settings(pg, ctx):
     boot(pg, at(2026, 12, 14, 9, 0), S)
     ok("G 7일 넘게 백업 없으면 친구가 말할 거리로 둠 · 톱니의 점은 친구를 쉬게 했을 때만", pg.evaluate("helpItems().some(x=>x.id==='bk')") and pg.locator("#v-today .gear.dot").count() == 0 and pg.evaluate("(()=>{S.cfg.nopet=1;render();const n=$$('#v-today .gear.dot').length;delete S.cfg.nopet;render();return n})()") == 1)
     c(pg, "#v-today .gear", 400)
-    ok("G 설정: 나 · 주차 · 날씨 · 루틴 · 백업 · 도움말 · 버전 12.2.2 · 라이트/다크 고르기는 없음", all(x in t(pg, "#shc") for x in ("이름", "주차", "날씨 보기", "루틴", "백업", "쓰는 법", "오르다 · 버전 12.2.2")) and pg.locator("#shc [data-theme]").count() == 0 and "라이트" not in t(pg, "#shc"))
+    ok("G 설정: 나 · 주차 · 날씨 · 루틴 · 백업 · 도움말 · 버전 12.2.3 · 라이트/다크 고르기는 없음", all(x in t(pg, "#shc") for x in ("이름", "주차", "날씨 보기", "루틴", "백업", "쓰는 법", "오르다 · 버전 12.2.3")) and pg.locator("#shc [data-theme]").count() == 0 and "라이트" not in t(pg, "#shc"))
     pg.fill("#stname", "민수"); pg.fill("#stbd", "2005-12-20"); c(pg, "#stsave", 300)
     ok("G 이름 · 생일 저장", st(pg)["prof"]["name"] == "민수" and st(pg)["prof"]["bd"] == "2005-12-20")
     sw = pg.evaluate("(()=>{const a=$('#lsonsw'),b=$('#wxsw'),c=x=>getComputedStyle(x).backgroundColor;const on=[a,b].find(x=>x.classList.contains('on')),off=[a,b].find(x=>!x.classList.contains('on'));return [on&&c(on),off&&c(off),getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()]})()")
@@ -2363,7 +2372,7 @@ def run1012(pg):
     ok("R 해설: 가장 빠른 페이스 · 1분 55초(115초 아님)", "가장 빠른 페이스" in tk and "1분 55초" in tk and "115초" not in tk, tk)
     pg.evaluate("DETX=true;render()"); pg.wait_for_timeout(300)
     ch = pg.locator("#tpb .chart").filter(has_text="심박당 거리").first
-    ok("R 심박당 거리(회마다): 편하게 달린 3번만 선 · 빠르게 달린 날은 이름표 단 점 1개 · 평균 0.70 · 설명에 이유", ch.locator("svg .dm").count() == 1 and ch.locator("svg .ctg").count() == 1 and "평균 0.70" in ch.inner_text() and "이름표" in ch.inner_text() and "편하게 달린 날끼리만" in ch.inner_text(), ch.inner_text())
+    ok("R 심박당 거리(회마다): 편하게 달린 3번만 선 · 빠르게 달린 날은 이름표 단 회색 점 1개 · 평균 0.70 · 설명에 이유", ch.locator("svg .dm").count() == 1 and ch.locator("svg .ctg").count() == 1 and "평균 0.70" in ch.inner_text() and "회색 점" in ch.inner_text() and "편하게 달린 날끼리만" in ch.inner_text(), ch.inner_text())
     ok("R 날짜 글자: 4번이면 4개 다(12/15 · 12/16 · 12/17 · 12/19)", ch.locator("svg text.cx").all_text_contents() == ["12/15", "12/16", "12/17", "12/19"], ch.locator("svg text.cx").all_text_contents())
     ok("R 최고 심박당 거리는 편하게 달린 날 중에서(0.72 · 12월 15일, 0.80 아님)", "최고 심박당 거리\n0.72" in t(pg, "#tpb") and "최고 심박당 거리\n0.80" not in t(pg, "#tpb"), t(pg, "#tpb")[:0])
     ok("R 4주 비교: 평균 심박당 거리(이지런) 0.70m", "평균 심박당 거리(이지런)\n0.70m" in t(pg, "#tpb .brf"), t(pg, "#tpb .brf"))
@@ -2537,14 +2546,17 @@ def wk107(pg):
     ok("B 올해 몇째 주도 1월 1일이 든 주가 1주: 12/31은 53주, 다음 날 1/1은 1주, 1/4는 2주", pg.evaluate("[wkLab('2026-12-31'),wkLab('2027-01-01'),wkLab('2027-01-04'),wkLab('2026-01-01')]") == ["53주", "1주", "2주", "1주"])
     tab(pg, "rec"); pg.evaluate("pushTp('run')"); pg.wait_for_timeout(400); det(pg)
     xs = pg.locator("#tpb .wkc2 svg text.cx").all_text_contents()
-    ok("C 주간 거리 아래: 올해 주차(42주 ~ 52주)", xs == ["42주", "44주", "46주", "48주", "50주", "52주"], xs)
+    ok("C 주간 거리 아래: 첫 기록이 든 주부터(51주 · 이번 주)", xs == ["51주", "이번 주"], xs)
+    # 석 달 치(지어낸 기록)로: 여덟 주까지
+    WL = """()=>{const p=tpOf('run'),L=[],h=document.createElement('div');for(let i=80;i>=0;i-=4)L.push({id:'q'+i,d:addD(TODAY,-i),v:{km:5,min:40}});h.innerHTML=wkChartHTML(p,L);const q=c=>[...h.querySelectorAll('text'+c)].map(t=>t.textContent);return [q('.cx:not(.cx2)'),q('.cx2'),h.querySelector('svg').viewBox.baseVal.height]}"""
+    w0 = pg.evaluate(WL)
+    ok("C 석 달 치면 여덟 주: 올해 주차 45주 ~ 51주 · 이번 주", w0[0] == [f"{n}주" for n in range(45, 52)] + ["이번 주"] and w0[1] == [], w0)
     pg.evaluate("commit(s=>{s.cfg.wkn='m'});render()"); pg.wait_for_timeout(300)
-    xs = pg.locator("#tpb .wkc2 svg text.cx:not(.cx2)").all_text_contents(); ms = pg.locator("#tpb .wkc2 svg text.cx2").all_text_contents()
-    ok("C 그달 몇째 주: 위에 주차, 아래엔 달이 바뀔 때만 · 10/26~11/1 주는 11월 1주가 이어받음", xs == ["3주", "1주", "3주", "5주", "2주", "4주"] and ms == ["10월", "11월", "12월"], [xs, ms])
+    w1 = pg.evaluate(WL)
+    ok("C 그달 몇째 주: 위에 주차, 아래엔 달이 바뀔 때만 · 11/30~12/6 주는 12월 1주가 이어받음 · '이번 주' 밑엔 달 이름 없음", w1[0] == ["2주", "3주", "4주", "5주", "1주", "2주", "3주", "이번 주"] and w1[1] == ["11월", "12월"], w1)
     tr = pg.evaluate("(()=>{const t=TODAY,o=[];for(const d of ['2026-12-29','2027-01-02','2027-01-20']){TODAY=d;o.push(wkLab('2026-12-28',0,null)+'|'+(w=>w.m+'월 '+w.n)(wkNum('2026-12-28')))}TODAY=t;return o})()")
     ok("C 이번 주가 12/28~1/3이면: 12/29엔 12월 5주, 1/1이 지나면 1월 1주로 이어받음(지난 뒤에도 1월 1주)", [x.split("|")[1] for x in tr] == ["12월 5", "1월 1", "1월 1"], tr)
-    vb = pg.evaluate("document.querySelector('#tpb .wkc2 svg').viewBox.baseVal.height")
-    ok("C 두 줄 글자가 잘리지 않게 그래프 높이 늘림", vb >= 136, vb)
+    ok("C 두 줄 글자가 잘리지 않게 그래프 높이 늘림", w1[2] - w0[2] == 14, [w0[2], w1[2]])
     pg.evaluate("popTp()"); tab(pg, "rec"); wstat(pg)
     ws = pg.locator("#shc .wks button").all_inner_texts()
     ok("F 운동 통계 창의 주차도 달력 줄과 같음(12월 1~5주차 · 지금 4주차)", len(ws) == 5 and [x.split("\n")[0] for x in ws] == ["1주차", "2주차", "3주차", "4주차", "5주차"] and t(pg, "#shc .wks button.on").startswith("4주차"), ws)
@@ -2555,7 +2567,7 @@ def wk107(pg):
     ok("D 최근 카드: 반올림해서 0이면 ▲ 0.00 대신 '그대로'(회색)", not any(("0.00" in x[1] or x[1].strip() in ("▲ 0", "▼ 0", "▲ 0:00", "▼ 0:00")) for x in tl) and all(x[2] == "eq" for x in tl if x[1] == "그대로"), tl)
     ch = pg.locator("#tpb .chart").filter(has_text="심박당 거리").first
     tg = ch.locator("svg .ctg text").all_text_contents()
-    ok("E 심박당 거리: 빠르게 달린 날(12/19)은 '템포런' 이름표를 단 점", tg == ["템포런"] and "이름표" in ch.inner_text(), [tg, ch.inner_text()[:120]])
+    ok("E 심박당 거리: 빠르게 달린 날(12/19)은 '템포런' 이름표를 단 점", tg == ["템포런"] and "회색 점" in ch.inner_text(), [tg, ch.inner_text()[:120]])
     geo = pg.evaluate("""(()=>{const s=[...document.querySelectorAll('#tpb .chart')].find(c=>c.textContent.includes('심박당 거리')).querySelector('svg'),g=s.querySelector('.ctg rect').getBBox(),vb=s.viewBox.baseVal,xs=[...s.querySelectorAll('text.cx')].map(t=>t.textContent);
       return [g.x>=0&&g.x+g.width<=vb.width&&g.y>=0,xs.includes('12/19'),[...s.querySelectorAll('text.cx')].length]})()""")
     ok("E 이름표는 그래프 안 · 그날 날짜도 아래에 있음", geo[0] and geo[1], geo)
@@ -4313,7 +4325,7 @@ def dm1221(pg):
     n = J("[...document.querySelectorAll('#tpb .dtb .chart:not(.wkc2)')].map(x=>[x.querySelector('.hd2 b').textContent.split(' ·')[0],x.querySelector('.cv')?.textContent||'',x.querySelector('.hd2>span').textContent])")
     ok("페이스 그래프의 평균과 최고도 트레드밀 거리에서", any(x[0] == "페이스" and "10:00" in x[2] for x in n), n)
     ok("트레드밀에서만 달렸으면 장소 거르기가 없음", pg.locator("#tpb [data-rpl]").count() == 0)
-    a = t(pg, "#tpb .tbl"); J("XRN=99;render()"); pg.wait_for_timeout(200); b = t(pg, "#tpb .tbl"); d = t(pg, "#tpb .tbl + .fine"); w = J("[$('#tpb .wkc2 .hd2').textContent,$('#tpb .wkc2 .cv').textContent]")
+    a = t(pg, "#tpb .tbl"); J("XRN=99;render()"); pg.wait_for_timeout(200); b = t(pg, "#tpb .tbl"); d = t(pg, "#tpb .tbl + .fine"); w = J("[$('#tpb .wkc2 .hd2').textContent,[...$$('#tpb .wkc2 .cv')].slice(-2).map(e=>e.textContent).join('')]")
     ok("기록 표: 어느 줄이 워치 거리인지(그 줄이 보일 때만 설명) · 주간 시간은 머리와 막대가 같은 표기", "워치 거리" not in a and "워치 거리" in b and "워치 거리는 트레드밀에서" in d and w[1] == "1시간 20분" and w[0].endswith("2번 · " + w[1]), [a, b[-90:], d, w])
     J("openSheet('ask')"); pg.wait_for_timeout(300); pg.fill("#askq", "가장 빨랐던 페이스"); pg.wait_for_timeout(300); a = t(pg, "#askr .aka"); pg.fill("#askq", "러닝 늘고 있어?"); pg.wait_for_timeout(300); b = t(pg, "#askr .aka"); J("closeSheet(true)")
     ok("답변도 같은 거리끼리", "10:00/km" in a and "트레드밀 거리로 적은 날만 봤어요" in b and "처음과 비슷해요" in b, [a, b])
@@ -4328,10 +4340,58 @@ def dm1221(pg):
     # 6. 그래프: 왼쪽 끝의 '최고'와 기준선의 글자가 겹치지 않음 · 좁은 화면
     for w in (402, 375):
         pg.set_viewport_size({"width": w, "height": 812}); boot(pg, noon, store([run(n, 4, dm=1, cad=171 if n == 23 else 166) for n in range(23, 0, -2)]), Q); J("pushTp('run');DETX=true;render()"); pg.wait_for_timeout(300)
-        o = J("""(()=>{const o=[];document.querySelectorAll('#tpb svg.tpc').forEach(s=>{const T=[...s.querySelectorAll('text')].map(t=>[t.textContent,t.getBoundingClientRect()]);T.forEach(([a,A],i)=>T.slice(i+1).forEach(([b,B])=>{if(Math.min(A.right,B.right)-Math.max(A.left,B.left)>1&&Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top)>3)o.push(a+' / '+b)}))});return o})()""")
+        o = J(GLY, "#tpb svg.tpc")["ov"]
         J("openSheet('xr:run|new')"); pg.wait_for_timeout(350); q = J("(()=>{const b=$('#xrdm').getBoundingClientRect(),f=$('#xrdm').parentElement.getBoundingClientRect(),s=$('#xrsave').getBoundingClientRect();return [f.right-b.right,innerHeight-s.bottom]})()"); J("closeSheet(true)")
         ok(f"{w} 폭: 그래프의 글자가 서로 안 겹침 · 거리 이름이 칸 안에 · 남기기가 화면 안", o == [] and q[0] >= 0 and q[1] >= 0, [o, q])
     pg.set_viewport_size({"width": 402, "height": 874})
+
+
+def num1223(pg):
+    """12.2.3 그래프의 숫자: 막대마다 숫자가 있고, 어떤 기록이어도 글자끼리 겹치지 않는다(모두 지어낸 기록)"""
+    J, now, Q = pg.evaluate, at(2026, 12, 22, 9, 0), {"sys7-pet": "off", "sys7-help": '{"hi":1}'}
+    W, tx = "#tpb .wkc2", lambda c: pg.locator("#tpb .wkc2 svg text" + c).all_text_contents()
+
+    def show(L, r="'run'"):
+        boot(pg, now, L if isinstance(L, dict) else cstore(L, extra={"mhr": 196, "rhr": 60}), Q); J(f"pushTp({r});TPV='w';DETX=true;render()"); pg.wait_for_timeout(300)
+    # 1. 가장 많은 주가 이번 주 바로 옆: 전에는 '최고'가 이번 주 숫자에 겹치고 나머지 주에는 숫자가 없었다
+    show([("2026-12-08", 5.1, 41, 148, 3), ("2026-12-10", 4.4, 36, 150, 3), ("2026-12-15", 6.05, 50, 149, 3), ("2026-12-17", 6.2, 51, 151, 3), ("2026-12-21", 3, 25, 150, 3)])
+    ok("막대마다 숫자: 9.5 · 12.25 · 3 · 최고는 그 숫자 위에 · 아래는 2주(12월) · 3주 · 이번 주", tx(".cv") == ["9.5", "12.25", "3"] and tx(".cb") == ["최고"] and tx(".cx") == ["2주", "12월", "3주", "이번 주"] and "주간 거리 · 3주" in t(pg, W) and "이번 주 1번 · 3km" in t(pg, W), [tx(""), t(pg, W)])
+    p = J("(()=>{const q=(c,s)=>[...document.querySelectorAll('#tpb .wkc2 '+c)].find(e=>e.textContent===s).getBoundingClientRect(),a=q('text.cb','최고'),b=q('text.cv','12.25'),d=q('text.ca','평균');return [Math.abs(a.left+a.right-b.left-b.right)/2,b.top-a.top,d.left-q('text.cv','3').right]})()")
+    ok("'최고'는 12.25 바로 위, '평균'은 점선이 끝나는 오른쪽", p[0] < 1 and 8 < p[1] < 22 and p[2] > 8, p)
+    f = pg.locator("#tpb .dtb .chart:not(.wkc2)").filter(has_text="주 합계").first.inner_text()
+    ok("평균은 끝난 두 주만(이번 주는 빼고) 10.88 · '변화 · 주'의 평균과 같음", tx(".ca") == ["평균", "10.88"] and "평균 10.88 km" in f, [tx(".ca"), f])
+    g = J(GLY, "#tpb svg.tpc"); ok("한 화면의 그래프 모두: 겹친 글자 · 숫자 없는 막대 · 밖으로 나간 글자 · 선에 얹힌 글자 없음", g["n"] >= 5 and not (g["ov"] or g["nn"] or g["out"] or g["ln"]), g)
+    # 2. 쉰 주는 0 · 거리를 안 적은 주는 – · 똑같이 많은 주가 둘이면 '최고' 없음
+    show([("2026-11-10", 8, 64, 150, 3), ("2026-11-17", 6, 48, 150, 3), ("2026-12-01", None, 40, 150, 3), ("2026-12-08", 8, 64, 150, 3), ("2026-12-15", 7, 56, 150, 3)])
+    ok("쉰 주와 이번 주는 0, 거리를 안 적은 주는 –, 평균은 거리를 아는 끝난 주로(29 ÷ 5 = 5.8) · 똑같이 8인 주가 둘이면 '최고' 없음", tx(".cv") == ["8", "6", "8", "7"] and tx(".cz") == ["0", "–", "0"] and tx(".ca") == ["평균", "5.8"] and tx(".cb") == [], tx(""))
+    show([("2026-12-21", 3, 25, 150, 3)]); ok("첫 주: 막대 하나와 숫자 하나", tx("") == ["3", "이번 주"] and "주간 거리 · 1주" in t(pg, W), tx(""))
+    # 3. 시간은 두 줄로(시간 / 분), 머리의 합과 같은 말 · 큰 볼륨도 겹치지 않음
+    S = cstore([]); S["tp"] += [{"id": "yo", "n": "스트레칭", "c": 2, "m": ["min"]}, {"id": "b", "k": "bench", "n": "벤치프레스", "c": 5, "m": ["kg", "reps", "sets", "vol", "e1rm", "tr"]}]
+    S["xl"]["yo"] = [{"id": f"y{i}", "d": d, "v": {"min": m}, "at": str(i)} for i, (d, m) in enumerate([("2026-12-08", 75), ("2026-12-15", 60), ("2026-12-21", 95)])]
+    S["xl"]["b"] = [{"id": f"b{i}", "d": (datetime(2026, 11, 3) + timedelta(days=7 * i)).date().isoformat(), "v": {"kg": 80, "reps": 12, "sets": 10 + i, "vv": 960 * (10 + i), "tr": 12 * (10 + i), "e1": 112}, "at": str(i)} for i in range(8)]
+    show(S, "'yo'"); a = tx(".cv"); ok("시간은 두 줄: 1시간 15분 · 1시간 · 1시간 35분 · 머리도 같은 말", a == ["1시간 ", "15분", "1시간", "1시간 ", "35분"] and "이번 주 1번 · 1시간 35분" in t(pg, W), [a, t(pg, W)])
+    show(S, "'b'"); a = tx(".cv"); g = J(GLY, "#tpb svg.tpc"); ok("볼륨 16,320처럼 긴 숫자: 막대마다 있고 겹치지 않음(들어가는 만큼만 주를 둠)", a[-1] == "16,320" and len(a) >= 5 and all("," in x for x in a) and not (g["ov"] or g["nn"] or g["out"] or g["ln"]), [a, g])
+    a = J("[...[...document.querySelectorAll('#tpb .dtb .chart')].find(c=>c.textContent.startsWith('무게 ')).querySelectorAll('svg text:not(.cx)')].map(e=>e.textContent)"); ok("선 그래프: 무게가 모두 80이면 '최고' 없이 마지막 값만", a == ["80"], a)
+    # 4. 무작위 기록: 넓은 화면과 좁은 화면
+    RND = r"""([N,seed,w])=>{let s=seed;const R=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},ri=(a,b)=>a+Math.floor(R()*(b-a+1)),p=tpOf('run'),T0=TODAY,L0=S.xl.run,h=$('#tpb');let n=0,b=0;const bad=[];
+      for(let i=0;i<N;i++){TODAY=addD(T0,-ri(0,370));const L=[],per=ri(1,6),base=1+R()*11,mx=R()<.3?ri(3,40):-1,end=R()<.2?ri(3,70):0;for(let k=ri(0,14)*7+ri(0,6);k>=end;k--)if(R()<per/7){const km=+(base*(.5+R())).toFixed(2),v={km,min:+(km*(6+R()*5)).toFixed(2),hr:ri(118,185),cad:ri(150,182)};if(R()<.05)delete v.km;if(R()<.1)delete v.hr;const d=addD(TODAY,-k);L.push(Object.assign({id:'z'+k,d,v,fl:ri(1,6),at:d+'T09:00:00.000Z'},k<mx?{pl:'t',dm:1}:R()<.4?{pl:'t'}:{}))}if(!L.length)continue;
+        S.xl.run=L;REV++;for(const v of['r','w','m']){TPV=v;h.innerHTML='<div class="dtb">'+wkChartHTML(p,L)+flowHTML(p,L,['eff','km','pace','cad'])+'</div>';const g=GL('#tpb svg.tpc');n+=g.n;b+=g.b;['ov','nn','out','ln'].forEach(k=>g[k].forEach(x=>bad.push(k+' #'+i+v+' '+x)));if(v==='w'){const a=[...h.querySelectorAll('.wkc2 .ca')].slice(1).map(e=>e.textContent).join(''),c=[...h.querySelectorAll('.chart:not(.wkc2)')].find(e=>e.textContent.startsWith('거리')),m=c&&/평균 ([\d.]+) km/.exec(c.querySelector('.hd2').textContent);if(a&&/주간 거리/.test(h.textContent)&&(!m||m[1]!==a))bad.push('평균 #'+i+' '+a+' / '+(m&&m[1]))}}}
+      TODAY=T0;S.xl.run=L0;REV++;return[n,b,bad.length,bad.slice(0,6)]}"""
+    show([("2026-12-15", 5, 40, 150, 3)]); J("g=>{window.GL=eval('('+g+')')}", GLY)
+    for w, sd in ((402, 11), (375, 29)):
+        pg.set_viewport_size({"width": w, "height": 874}); r = J(RND, [40, sd, w]); ok(f"무작위 기록 40벌({w} 폭): 겹친 글자 · 숫자 없는 막대 · 밖으로 나간 글자 · 선에 얹힌 글자 0 · 두 곳의 평균이 같음", r[0] > 250 and r[1] > 600 and r[2] == 0, r)
+    pg.set_viewport_size({"width": 402, "height": 874})
+    # 5. 선 그래프: 마지막 값과 심박은 선이 끝나는 오른쪽 · 빠르게 달린 날이 이어지면 이름표는 하나
+    L = [("2026-12-01", 3.6, 34, 148, 3), ("2026-12-03", 3.6, 35, 148, 3), ("2026-12-05", 3.6, 33, 147, 3), ("2026-12-08", 3.6, 34, 148, 3)] + [(f"2026-12-{d}", 4.2, m, 170, 5) for d, m in ((10, 38.5), (12, 37.5), (14, 39.5), (16, 38.5), (19, 38), (21, 39))]
+    show(L); J("TPV='r';render()"); pg.wait_for_timeout(200)
+    q = J("(()=>{const C=[...document.querySelectorAll('#tpb .dtb .chart:not(.wkc2)')],e=C.find(c=>c.textContent.startsWith('심박당 거리')),p=C.find(c=>c.textContent.startsWith('페이스')),x=[...p.querySelectorAll('.pt0 .jb')].map(b=>b.getBoundingClientRect().right),v=[...p.querySelectorAll('.cv')].map(t=>[t.textContent,Math.round(t.getBoundingClientRect().left)]),h=p.querySelector('.co').getBoundingClientRect().left;return [e.querySelectorAll('.dm').length,[...e.querySelectorAll('.ctg text')].map(t=>t.textContent),Math.max(...x),v,h]})()")
+    ok("심박당 거리: 이어진 템포런 여섯은 회색 점 여섯 · 이름표 하나 / 페이스: 마지막 값과 심박은 마지막 점 오른쪽 · 최고도 있음", q[0] == 6 and q[1] == ["템포런"] and q[3][0][0] == "9:17" and q[3][0][1] > q[2] and q[4] > q[2] and q[3][1][0] == "최고 8:56" and q[3][1][1] < q[2], q)
+    # 6. 펼치는 순간에는 숫자들도 막대를 따라 나중에 · 고양이는 숫자를 밟고 서서 가리지 않음
+    boot(pg, now, cstore([("2026-12-08", 5.1, 41, 148, 3), ("2026-12-15", 6.05, 50, 149, 3), ("2026-12-21", 3, 25, 150, 3)]), {"sys7-help": '{"hi":1}', "sys7-pet": "2026-12-22"}); J("pushTp('run');document.querySelector('#dtx').click()"); pg.wait_for_timeout(120)
+    ok("펼치는 순간: 숫자 · 최고 · 평균이 함께 나타남", J("[...document.querySelectorAll('#tpb .wkc2 svg text:not(.cx)')].every(e=>e.classList.contains('lb'))"))
+    pg.wait_for_timeout(1300); r = J("""()=>{const s=$('#tpb .wkc2 svg');s.scrollIntoView({block:'center'});const A=exRidge(),R=PET.R*.9,o=[];if(!A||A[0].s!==s)return null;const T=[...s.querySelectorAll('text:not(.cx)')].map(e=>{const r=e.getBoundingClientRect(),h=r.height*.2;return[e.textContent,r.left,r.top+h,r.right,r.bottom-h]});
+      A.forEach((q,i)=>T.forEach(w=>{const a=Math.max(w[1]-q.x,0,q.x-w[3]),b=Math.max(w[2]-q.y+PET.R,0,q.y-PET.R-w[4]);if(a*a+b*b<R*R)o.push(i+' '+w[0])}));return[A.length,A.every(q=>q.up),o]}""")
+    ok("고양이의 등산: 막대마다 숫자 위를 밟고, 설 때 가리는 숫자가 없음", r is not None and r[0] == 3 and r[1] and r[2] == [], r)
 
 
 def main():
@@ -4341,7 +4401,7 @@ def main():
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path=CHROME)
-            for name, fn in [("처음", onboard), ("오늘", today), ("하루 틀", frame), ("큰 그림·일정", cal), ("큰 그림·그날", big), ("기록", rec), ("러닝", runs), ("챙김", chk), ("수업", learn), ("브리핑", briefsec), ("한눈에", glancesec), ("흉내 고침", lifefix), ("해설", talksec), ("점검 9.0.1", fix901), ("달력 탭", caltab), ("운동 중", livesec), ("운동 탭 10.1", tab101), ("코치 한 줄", coach101), ("빠르게 달린 날", run1012), ("같은 것끼리", cmp102), ("맑은 유리", glass105), ("고정된 바탕", bg106), ("주차", wk107), ("기간 띠", span108), ("번쩍임", fx109), ("오늘 시계", clk1011), ("여는 화면", spl1012), ("체감 보정", hr1013), ("여는 화면 움직임", spl1013), ("산 움직임", mtn1013), ("쌓이는 하늘", sky1014), ("차오르기", rise1014), ("따라다니는 위치 바", hold1015), ("빠르기 11.1", fast1110), ("움직이는 우주", live1120), ("유리 방울", drop1100), ("배경 네 장", bg1100), ("읽히는 글자", read1015), ("달력 글자", chip1014), ("트랙 · 탭 막대", trk1014), ("오늘 계획", plan10), ("세트", sets), ("지우기", deletes), ("8.7", fix87), ("띠", sbar), ("유리", glass), ("확대", zoomfix), ("날씨·하늘", wxsec), ("설정", settings), ("화면", layout), ("숨은 별", egg1130), ("시계 친구", pet1140), ("친구의 몸", pet1150), ("점잖게 걷기", pet1161), ("장면과 장난", pet1170), ("몸의 물리와 탐험", pet1180), ("시계 안의 고양이", cat1200), ("밤의 고양이", night1201), ("들렀다 가는 손님", visit1210), ("평가 얼굴", face1160), ("성장", grow1220), ("거리를 본 곳", dm1221)]:
+            for name, fn in [("처음", onboard), ("오늘", today), ("하루 틀", frame), ("큰 그림·일정", cal), ("큰 그림·그날", big), ("기록", rec), ("러닝", runs), ("챙김", chk), ("수업", learn), ("브리핑", briefsec), ("한눈에", glancesec), ("흉내 고침", lifefix), ("해설", talksec), ("점검 9.0.1", fix901), ("달력 탭", caltab), ("운동 중", livesec), ("운동 탭 10.1", tab101), ("코치 한 줄", coach101), ("빠르게 달린 날", run1012), ("같은 것끼리", cmp102), ("맑은 유리", glass105), ("고정된 바탕", bg106), ("주차", wk107), ("기간 띠", span108), ("번쩍임", fx109), ("오늘 시계", clk1011), ("여는 화면", spl1012), ("체감 보정", hr1013), ("여는 화면 움직임", spl1013), ("산 움직임", mtn1013), ("쌓이는 하늘", sky1014), ("차오르기", rise1014), ("따라다니는 위치 바", hold1015), ("빠르기 11.1", fast1110), ("움직이는 우주", live1120), ("유리 방울", drop1100), ("배경 네 장", bg1100), ("읽히는 글자", read1015), ("달력 글자", chip1014), ("트랙 · 탭 막대", trk1014), ("오늘 계획", plan10), ("세트", sets), ("지우기", deletes), ("8.7", fix87), ("띠", sbar), ("유리", glass), ("확대", zoomfix), ("날씨·하늘", wxsec), ("설정", settings), ("화면", layout), ("숨은 별", egg1130), ("시계 친구", pet1140), ("친구의 몸", pet1150), ("점잖게 걷기", pet1161), ("장면과 장난", pet1170), ("몸의 물리와 탐험", pet1180), ("시계 안의 고양이", cat1200), ("밤의 고양이", night1201), ("들렀다 가는 손님", visit1210), ("평가 얼굴", face1160), ("성장", grow1220), ("거리를 본 곳", dm1221), ("그래프 숫자", num1223)]:
                 if names and name not in names and fn.__name__ not in names:
                     continue
                 ctx = b.new_context(viewport={"width": 402, "height": 874}, timezone_id="Asia/Seoul", locale="ko-KR", accept_downloads=True, service_workers="block")

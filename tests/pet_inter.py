@@ -7,9 +7,9 @@ from ui7 import at
 app,port,N=A[0],A[1],int(A[2]) if len(A)>2 else 2
 srv=subprocess.Popen([sys.executable,"-m","http.server",port,"-d",app],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(.6)
 D=sample()
-SIM="""([k,how,cut])=>{const P=PET,h=1/120,R=P.R;cancelAnimationFrame(P.raf);P.raf=-1;clearTimeout(P.itm);funKill();closeSheet(true);if(SUB)popTp();
- const [id,wh]=k.split('@');const X=PXP.find(x=>x[0]===id);CALV='m';if(TAB!==wh)go(wh);else render();scrollTo(0,0);if(id==='x:ridge')pushTp('run');P.mode='rest';P.rd=null;P.hold=null;P.in=null;P.Q=[];P.c=null;P.say=null;petBack(0);P.sc=1;P.tl=0;anOff();
- let d=null;if(id==='x:ridge'){const L=[...document.querySelectorAll('#tpb svg.tpc')];L[0]&&L[0].scrollIntoView({block:'center'});d=petNav();if(!exRidge())return['못 함',k]}else{d=petSurf().find(s=>X[1](s)>0);if(!d)return['못 함',k]}
+SIM="""([k,how,cut])=>{const P=PET,h=1/120,R=P.R;cancelAnimationFrame(P.raf);P.raf=-1;clearTimeout(P.itm);funKill();closeSheet(true);const RG=k.startsWith('x:ridge');if(SUB&&!RG)popTp();
+ const [id,wh]=k.split('@');const X=PXP.find(x=>x[0]===id);CALV='m';if(!RG){if(TAB!==wh)go(wh);else render();scrollTo(0,0)}P.mode='rest';P.rd=null;P.hold=null;P.in=null;P.Q=[];P.c=null;P.say=null;petBack(0);P.sc=1;P.tl=0;anOff();
+ let d=null;if(id==='x:ridge'){const L=document.querySelector('#tpb .wkc2 svg.tpc');L&&L.scrollIntoView({block:'center'});d=petNav();if(!exRidge())return['못 함',k]}else{d=petSurf().find(s=>X[1](s)>0);if(!d)return['못 함',k]}
  P.srf=d;petFix(d.id==='nav');P.oy=scrollY;P.x=petIn(d,P.x);P.y=(d.id==='nav'?petNav().y:d.y)-R;P.vx=P.vy=0;petRun((id==='x:ridge'?[PO('csit',300),{k:'ridge',pr:'pack'}]:X[2](petHere())).concat([PO('stand',300),{k:'fn',f:petCalm}]));
  let T=0,bad=null,done=false,zmax=0;const chk=()=>{if(!isFinite(P.x+P.y+P.q+P.r+P.tl+P.sc)){bad=['깨짐',P.c&&P.c.k,T];return true}const v=P.y-(P.fix?0:scrollY-P.oy);if(P.x<-R||P.x>innerWidth+R||v<-R*4||v>innerHeight+R*3){bad=['화면 밖',P.x,v,P.c&&P.c.k,T];return true}return false};
  const at0=[];for(let i=0;i<34*120;i++){T+=h;if(!done&&T>=cut){done=true;at0.push(P.c&&P.c.k,P.c&&P.c.m,P.zb,+P.sc.toFixed(2));
@@ -27,6 +27,7 @@ try:
     for r in range(N):
         for k in K:
             for h in H:
+                if k.startswith('x:ridge'): J("()=>{closeSheet(true);if(TAB!=='rec')go('rec');if(!SUB)pushTp('run');DETX=true;render()}"); g.wait_for_timeout(350)
                 try: v=J(SIM,[k,h,999 if h=='none' else random.uniform(.4,13 if k.split('@')[0] in('x:far','x:glass') else 7)])
                 except Exception as e: bad.append([str(e)[:300],k,h]); g.reload(); g.wait_for_timeout(1200); J("window.helpTick=()=>{};clearTimeout(HLT);petDoze=()=>{}"); continue
                 if v[0]=='못 함': no.add(k)

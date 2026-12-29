@@ -523,7 +523,6 @@ button.bc:active{transform:scale(.92)}
 .imp span{font-size:15px;font-weight:600;color:var(--ink)}
 .imp em{font-style:normal;font-size:13px;line-height:1.45;color:var(--ink);opacity:.85}
 .cnote{font-size:12px;color:var(--sub);line-height:1.4;margin-top:2px}
-svg.tpc text.cg{fill:#30B355;font-weight:600}
 svg.tpc text.cr{fill:var(--sub)}
 svg.tpc text.co{fill:var(--sub);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
 svg.tpc text.cv{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
@@ -1650,6 +1649,8 @@ html.lvo #app,html.lvo #nav{visibility:hidden}
 :root[data-bg] .mapw .yr{width:max-content;margin:0 auto 8px;padding:5px 18px 6px;border-radius:999px;top:0}
 :root[data-bg] .mapw .yr.st{background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:var(--rim),0 6px 14px -8px rgba(0,0,0,.5)}
 svg.tpc text.co,svg.tpc text.cv{stroke:var(--halo)}
+/* 그래프의 글자: cv = 값, ca = 평균, cb = 최고, cz = 0, co = 심박, cr = 기준선, cn = 이번 주 · 이번 달 */
+svg.tpc text.ca{font-weight:600}svg.tpc .cb{font-size:11px;font-weight:600;fill:var(--sub)}svg.tpc text.cb{paint-order:stroke;stroke:var(--halo);stroke-width:3px;stroke-linejoin:round}svg.tpc text.cn{fill:var(--ink);font-weight:600}
 .toast{color:#14122B}
 :root[data-bg] .tag.inv,:root[data-bg] .wks button.on,:root[data-bg] .wks button.on span,:root[data-bg] .cdy.sel .dn,:root[data-bg] .ctone.in button.on{color:#14122B}
 /* 구름 위(밝은 배경): 글은 짙은 남색, 유리는 흰빛 */
